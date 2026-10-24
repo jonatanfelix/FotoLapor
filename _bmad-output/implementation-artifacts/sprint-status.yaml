@@ -1,0 +1,71 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 11-06-2026 15:07
+last_updated: 11-06-2026 15:07
+project: FotoLapor
+project_key: NOKEY
+tracking_system: file-system
+story_location: 
+  C:/Users/jonatan/Documents/FotoLapor/_bmad-output/implementation-artifacts
+readiness:
+  verdict: CONCERNS
+  gates:
+    gate_0: blocked
+    gate_1: draft_not_approved
+    gate_2: blocked
+  next_action: "Unblock Gate 0 with a stable JDK/Android SDK/API 36 emulator; obtain
+    owner approval for Gate 1; run Gate 2 DOCX/PDF POC before Story 1.1 or any full
+    product UI."
+  blockers:
+    - "Gate 0: JDK/Gradle/Android SDK/ADB/emulator are absent from the audited workstation."
+    - "Gate 1: architecture remains draft and has no owner approval."
+    - "Gate 2: DOCX-to-PDF emulator proof and invalid-DOCX tests have not run."
+development_status:
+  epic-1: backlog
+  1-1-membuat-dan-melanjutkan-draft-dari-template-bawaan-fr-1-fr-3: backlog
+  1-2-mengambil-foto-ke-laporan-aktif-fr-3-fr-5-fr-17: backlog
+  1-3-mengimpor-foto-lokal-tanpa-mengubah-sumber-fr-4-fr-5-fr-17-f: backlog
+  1-4-mengatur-catatan-kategori-dan-urutan-foto-fr-5-fr-6: backlog
+  1-5-mengatur-fit-crop-dan-posisi-foto-fr-6: backlog
+  1-6-mengatur-watermark-foto-dan-persetujuan-lokasi-fr-5-fr-7-fr: backlog
+  1-7-meninjau-preview-dan-pagination-laporan-fr-13-fr-14-fr-15: backlog
+  1-8-menghasilkan-pdf-offline-tanpa-kuota-dengan-footer-wajib-fr: backlog
+  1-9-memantau-dan-memulihkan-ekspor-latar-belakang-fr-16: backlog
+  1-10-menyimpan-dan-membagikan-pdf-melalui-saf-fr-16-fr-17-fr-18: backlog
+  1-11-menghapus-laporan-foto-dengan-konfirmasi-dan-pemulihan-fr-2: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-membuat-template-kustom-sederhana-fr-1-fr-9: backlog
+  2-2-mengimpor-dan-memvalidasi-docx-secara-aman-fr-9-fr-10: backlog
+  2-3-memetakan-placeholder-foto-dan-meninjau-template-fr-10-fr-11: backlog
+  2-4-memakai-revisi-template-kustom-secara-konsisten-fr-1-fr-12: backlog
+  epic-2-retrospective: optional

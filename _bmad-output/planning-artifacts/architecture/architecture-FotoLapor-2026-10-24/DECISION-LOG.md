@@ -1,0 +1,42 @@
+# FotoLapor Decision Log
+
+Chronological summary derived from the BMAD workflow memlogs. Product decisions marked **Adopted** come from the owner's prompt; technical recommendations remain provisional until their gate evidence exists.
+
+| ID | Decision / status | Rationale or evidence | Revisit condition |
+|---|---|---|---|
+| D-001 | **Adopted:** native Android, offline-first core; no backend, account, cloud, internet dependency, or AI | Explicit product constraints | Only with explicit scope change by owner |
+| D-002 | **Adopted:** unlimited reports, photos, and PDF exports; only Free custom-template slots limited to three | Explicit free/pricing requirements; device storage remains physical limit | Revisit only after core is stable for Pro/billing |
+| D-003 | **Adopted:** every final PDF page has an unremovable `Generated with FotoLapor` footer rendered by export engine | Explicit brand rule | Not configurable; verify page-by-page in Gate 2/5 |
+| D-004 | **Adopted:** photo metadata watermark is separate; originals are not overwritten or automatically deleted | Explicit source-integrity rule | Revisit only for a separately approved destructive action |
+| D-005 | **Proposed for POC:** bounded OOXML importer → schema-versioned internal blocks | Lowest runtime dependency approach while preserving actual DOCX import; Android compatibility and fidelity unproven | Gate 2 fixture/library measurements; see ADR-001 |
+| D-006 | **Proposed for POC:** `PdfDocument` native renderer, shared layout plan | Avoids a general PDF dependency; API does not promise constant memory | Gate 2/5 memory, file, and layout results; see ADR-002 |
+| D-007 | **Proposed:** Room for structured metadata, app-private files for media, DataStore for small preferences, WorkManager for durable export state | Official Android offline/persistent work guidance; no project build yet | Gate 0 build, storage/recovery tests; see ADR-003 |
+| D-008 | **Candidate stable-channel toolchain, unpinned:** KGP2.4.21, AGP8.13.2, Gradle8.13.0, JDK17, compile SDK API36, Build Tools35.0.0, Compose BOM2026.06.01 (Compose1.11.4 / Material 3 1.4.0) | Official docs list API36 as the latest stable SDK platform; Compose1.12+ requires API37 and the Android17 SDK setup currently uses a Preview package. AGP8.13.x/Gradle8.13 fit the KGP matrix; this tuple remains unbuilt | Gate0 clean build/lint/tests and stable emulator smoke; reassess API37 when its SDK package is stable |
+| D-009 | **Proposed:** minSdk API24 if WorkManager 2.12.0 is used | Official WorkManager 2.12.0 minSdk is API24 | Validate device fleet; choose older WorkManager or API target only with evidence |
+| D-010 | **Proposed conservative privacy default:** exclude reports, photos, templates, Room/files, export snapshots, and settings from cloud backup and device-to-device transfer | Local-only product; backup configuration and restore behavior are not verified | Validate concrete Android rules and backup/transfer behavior; change only with explicit owner-approved transfer policy |
+| D-011 | **Proposed visual contract:** inherit Material 3 without inventing brand colors/assets | No brand palette/logo supplied; follows installed UX workflow | Update when owner supplies brand system or validates UX |
+| D-012 | **Proposed:** distinguish template schema format from immutable content revision/hash; reports/jobs pin and retain exact normalized definition | Adversarial seam review showed a schema version alone cannot reproduce export meaning | Verify migrations, edit/reopen behavior, and retries in data-model tests |
+| D-013 | **Proposed:** one total photo order: AUTO `(captureTimeUtc ?: importedAt, photoId)`; MANUAL complete contiguous ID sequence, new photos append by commit order | Repository and layout could otherwise disagree on missing timestamps or later captures | Test ordering boundaries and ensure LayoutEngine does not re-sort |
+| D-014 | **Proposed:** Template watermark config is a default copied once; per-report resolved config is the only authority for preview/export | Prevents template/settings precedence divergence | Verify snapshot, preview, and PDF use same configuration |
+| D-015 | **Proposed:** export persists `AWAITING_DESTINATION` after verified private PDF and `DESTINATION_PERMISSION_REQUIRED` for lost SAF capability; deferred copies use `takePersistableUriPermission` only for returned read/write flags, retain exact acquired flags, and release at terminal state. Without persistent access, copy promptly while the temporary grant is valid or request a new destination | Picker dismissal, process/device restart, or revoked permission cannot truthfully be success or generic render failure | Test persistable and non-persistable providers, reboot/reopen, release, interruption, reselection, and successful closed copy |
+| D-016 | **Proposed privacy default:** device GPS and EXIF GPS are separate report-level opt-ins, both off; GPS watermark is a separate off-by-default setting; derivatives strip EXIF GPS | Avoid permission bypass via photo metadata and accidental GPS disclosure | Validate user consent copy and test metadata/derivative/PDF behavior |
+| D-017 | **Proposed:** central SafeDiagnosticMapper with stable codes/allowlisted part IDs; no raw user/file/provider data in persisted/release logs | DOCX/parser/provider exceptions may contain sensitive paths, tokens, XML, URIs, or coordinates | Inject sensitive errors and verify redaction at every output boundary |
+| D-018 | **Proposed:** ReportSessionManager serializes active-report deletion with capture; deactivate before deletion and recheck report at commit | Prevents captures binding to a stale deleted report | Test delete/capture races and orphan-source recovery |
+| D-019 | **Proposed:** persist per-photo `PhotoPlacementV1` (`CONTAIN`/`COVER`, normalized focal point, bounded zoom), increment report revision, and freeze it in the shared layout/export snapshot | FR-6 requires repeatable manual position/crop across restart, preview, export, and retry | Validate crop bounds and identical Compose/PDF geometry in POC/instrumented tests |
+| D-020 | **Proposed:** a user-started export continues when app backgrounds through WorkManager foreground execution with progress/cancel notification and target-appropriate `dataSync` type; interruption is recovered from the saved snapshot | User needs durable progress/recovery for large offline exports; Android documents WorkManager long-running workers, notifications, and FGS types for local file export | Verify manifest/target permissions, notification denial, background/cancel/system-stop/reopen behavior and Play policy |
+| D-021 | **Proposed explicit-delete contract:** require confirmation listing app-owned originals/derivatives/snapshots/private PDF copies; wait for related jobs terminal; external source and SAF copies remain; retry `DELETE_PENDING` cleanup | Prevents both silent source deletion and hidden indefinite orphan retention | Test report/photo cleanup failure, process restart, active report deletion, and external file preservation |
+| D-022 | **Adopted architecture constraint:** no AI/ML/LLM, ads, analytics/telemetry (including local/offline); all Compose surfaces bind to the UX accessibility floor | Explicit product scope and cross-cutting NFR-8 must be visible in the architecture contract, not inferred from screens | Require manifest/dependency audit plus TalkBack/48dp/font/focus acceptance |
+
+## Open Decisions
+
+- Minimum/target Android API and device fleet.
+- Numeric time, memory, and PDF-size budgets after baseline.
+- DOCX subset approval after user-template examples and Gate 2 evidence.
+- Backup/restore/device-to-device transfer behavior remains unverified; default is exclusion until an explicit approved policy.
+- Validate watermark consent copy and default timestamp behavior; GPS sources and visible GPS watermark remain separately default-off.
+- Brand assets, light/dark default, and product success/adoption metrics.
+- Whether a future Pro tier uses billing and which advanced features justify it; no billing work before core stability.
+
+## Current Status
+
+Architecture and product artifacts are draft. Gate 0 is blocked; Gate 1 is not approved; Gate 2 is blocked. No product code, APK, emulator POC, generated PDF, or performance measurement exists.

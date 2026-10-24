@@ -1,0 +1,13 @@
+# Android/Gradle build artifacts
+.gradle/
+**/build/
+.idea/
+*.iml
+local.properties
+
+# Local BMAD preferences
+/_bmad/config.user.toml
+
+# Runtime evidence is retained on disk but not committed
+/test-results/
+/_bmad-output/implementation-artifacts/gate2-evidence/
