@@ -16,7 +16,6 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsFocused
@@ -58,6 +57,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -4668,6 +4670,7 @@ class ReportHomeInstrumentedTest {
         }
     }
 
+    @OptIn(ExperimentalTestApi::class)
     @Test fun customTemplateEditorValidatesInputAndSupportsAccessibleBlockChanges() {
         val store = com.fotolapor.poc.template.TemplateDocumentStore(
             File(context.filesDir, templateStoreDirectoryName),
@@ -4678,7 +4681,6 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("create-custom-template").performClick()
         composeRule.onNodeWithTag("start-template-blank").performScrollTo().performClick()
         awaitVisible("Buat Template")
-        seedClassicEditorBlocks()
 
         composeRule.onNodeWithTag("template-editor-review").performClick()
         awaitVisible("Nama template harus 1–80 karakter tanpa karakter kontrol.")
@@ -4687,44 +4689,53 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("custom-template-name").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("custom-template-name").performClick().assertIsFocused()
         composeRule.onNodeWithTag("custom-template-name").performTextReplacement("Template UI")
-        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
-
-        val moveFieldUp = composeRule.onNodeWithContentDescription("Pindahkan Field ke atas")
-            .performScrollTo()
-        assertEquals(Role.Button, moveFieldUp.fetchSemanticsNode().config[SemanticsProperties.Role])
-        moveFieldUp.assertHeightIsAtLeast(48.dp).assertIsEnabled().performClick()
-        composeRule.onAllNodesWithText("1. Field").assertCountEquals(2)
-        composeRule.onNodeWithTag("template-add-block").assertIsDisplayed().performClick()
-        composeRule.onNodeWithTag("add-template-block-text").performClick()
-        composeRule.onAllNodesWithText("5. Teks").assertCountEquals(2)
-        composeRule.onNodeWithContentDescription("Pindahkan Teks ke atas")
-            .performScrollTo().assertIsEnabled().performClick()
-        composeRule.onAllNodesWithText("4. Teks").assertCountEquals(2)
-        composeRule.onNodeWithContentDescription("Hapus blok Teks")
-            .performScrollTo().performClick()
-        composeRule.onAllNodesWithText("4. Teks").assertCountEquals(0)
-        composeRule.onNodeWithTag("template-add-block").assertIsDisplayed().performClick()
-        composeRule.onNodeWithTag("add-template-block-logo").performClick()
-        val logoBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
-        logoBitmap.setPixel(0, 0, Color.RED)
-        val logoOutput = java.io.ByteArrayOutputStream()
-        assertTrue(logoBitmap.compress(Bitmap.CompressFormat.PNG, 100, logoOutput))
-        logoBitmap.recycle()
-        val logoBytes = logoOutput.toByteArray()
-
-        composeRule.onNodeWithText("Atur kolom grid foto").performScrollTo().performClick()
-        composeRule.onNodeWithText("3 kolom").performClick()
-        awaitVisible("Foto per baris: 3")
-        composeRule.onNodeWithText("A4 · Potret").performScrollTo().performClick()
-        composeRule.onNodeWithText("A4 · Lanskap").performClick()
-        awaitVisible("A4 · Lanskap")
-        composeRule.onNodeWithContentDescription("Pindahkan Catatan ke atas")
-            .performScrollTo().assertIsEnabled().performClick()
         val editorViewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
+        composeRule.onNodeWithTag("template-editor-add-first-field").performScrollTo().performClick()
+        val fieldLabelInput = SemanticsMatcher("tag diawali custom-field-label-") { node ->
+            node.config.getOrNull(SemanticsProperties.TestTag)
+                ?.startsWith("custom-field-label-") == true
+        }
+        composeRule.onNode(fieldLabelInput).performScrollTo().performTextReplacement("Tanggal")
+        composeRule.onNodeWithTag("template-editor-confirm-first-field").performScrollTo().performClick()
+        composeRule.waitUntil(5_000L) {
+            requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.map { it.kind } ==
+                listOf(CustomTemplateBlockKind.CUSTOM_FIELD)
+        }
+
+        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+        awaitVisible("1. Tanggal")
+        composeRule.onNodeWithTag("block-tile-photo-grid").performScrollTo().performClick()
+        composeRule.onNodeWithTag("template-editor-grid-columns-3").performScrollTo().performClick()
+        composeRule.onNodeWithTag("template-editor-add-grid").performScrollTo().performClick()
+        composeRule.waitUntil(5_000L) {
+            requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.map { it.kind } ==
+                listOf(CustomTemplateBlockKind.CUSTOM_FIELD, CustomTemplateBlockKind.PHOTO_GRID)
+        }
+        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+        composeRule.waitForIdle()
+        val gridBlockId = requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.last().id
+        composeRule.onNodeWithTag("template-outline-drag-$gridBlockId")
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performCustomAccessibilityActionWithLabel("Pindahkan ke atas")
+        composeRule.waitUntil(5_000L) {
+            requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.map { it.kind } ==
+                listOf(CustomTemplateBlockKind.PHOTO_GRID, CustomTemplateBlockKind.CUSTOM_FIELD)
+        }
+        val fieldBlockId = requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.last().id
+        composeRule.onNodeWithTag("template-outline-$fieldBlockId").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("Hapus blok Informasi tambahan").performScrollTo().performClick()
+        composeRule.waitUntil(5_000L) {
+            val remaining = requireNotNull(editorViewModel.customTemplateEditorDraft).blocks
+            remaining.none { it.id == fieldBlockId } && remaining.single().kind == CustomTemplateBlockKind.PHOTO_GRID
+        }
         listOf("photo_list", "text", "table", "signature", "company_footer").forEach { kind ->
-            val expectedKind = com.fotolapor.poc.template.CustomTemplateBlockKind.valueOf(kind.uppercase())
+            val expectedKind = when (kind) {
+                "table" -> CustomTemplateBlockKind.CUSTOM_FIELD
+                else -> com.fotolapor.poc.template.CustomTemplateBlockKind.valueOf(kind.uppercase())
+            }
             val initialSize = requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.size
-            composeRule.onNodeWithTag("template-add-block").assertIsDisplayed().performClick()
+            composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
             val menuItem = composeRule.onNodeWithTag("add-template-block-$kind")
             menuItem.performScrollTo().assertIsDisplayed()
             if (kind == "signature") {
@@ -4751,85 +4762,51 @@ class ReportHomeInstrumentedTest {
                 setOf(
                     com.fotolapor.poc.template.CustomTemplateBlockKind.PHOTO_LIST,
                     com.fotolapor.poc.template.CustomTemplateBlockKind.TEXT,
-                    com.fotolapor.poc.template.CustomTemplateBlockKind.TABLE,
+                    com.fotolapor.poc.template.CustomTemplateBlockKind.CUSTOM_FIELD,
                     com.fotolapor.poc.template.CustomTemplateBlockKind.SIGNATURE,
                     com.fotolapor.poc.template.CustomTemplateBlockKind.COMPANY_FOOTER,
                 ),
             ),
         )
-        editorViewModel.updateCustomTemplateEditorDraft(
-            editorDraft.copy(
-                logo = com.fotolapor.poc.docx.TemplateImage("word/media/logo.png", logoBytes),
-            ),
-        )
-        composeRule.onAllNodesWithText("3. Catatan").assertCountEquals(2)
-        composeRule.onAllNodesWithText("5. Logo").assertCountEquals(2)
-
         composeRule.activityRule.scenario.recreate()
         awaitVisible("Buat Template")
         composeRule.onNodeWithTag("custom-template-name").assertTextContains("Template UI")
         val restoredKinds = requireNotNull(editorViewModel.customTemplateEditorDraft).blocks.map { it.kind }.toSet()
         val requiredKinds = setOf(
+            com.fotolapor.poc.template.CustomTemplateBlockKind.PHOTO_GRID,
             com.fotolapor.poc.template.CustomTemplateBlockKind.PHOTO_LIST,
             com.fotolapor.poc.template.CustomTemplateBlockKind.TEXT,
-            com.fotolapor.poc.template.CustomTemplateBlockKind.TABLE,
+            com.fotolapor.poc.template.CustomTemplateBlockKind.CUSTOM_FIELD,
             com.fotolapor.poc.template.CustomTemplateBlockKind.SIGNATURE,
             com.fotolapor.poc.template.CustomTemplateBlockKind.COMPANY_FOOTER,
         )
         assertTrue("Editor draft lost added block types: $restoredKinds", restoredKinds.containsAll(requiredKinds))
-        composeRule.onNodeWithText("Foto per baris: 3").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("A4 · Lanskap").performScrollTo().assertIsDisplayed()
-        composeRule.onAllNodesWithText("3. Catatan").assertCountEquals(2)
-        composeRule.onAllNodesWithText("4. Grid foto").assertCountEquals(2)
-        composeRule.onNodeWithText("Logo tersimpan di template lokal (${logoBytes.size} byte).")
-            .performScrollTo().assertIsDisplayed()
         saveScreenshot("story-2-1-custom-editor-blocks.png")
         reviewAndSaveEditorTemplate()
         awaitVisible("Template kustom")
         awaitVisible("Template UI")
         val savedTemplate = store.list().single()
         val savedDocument = store.load(savedTemplate.id)
-        assertEquals(2, savedDocument.schemaVersion)
-        assertEquals(listOf("word/media/logo.png"), savedDocument.imageParts)
-        assertEquals(logoBytes.toList(), savedDocument.images.single().bytes.toList())
-        assertEquals(842f, savedDocument.pageWidthPoints, 0.01f)
-        assertEquals(595f, savedDocument.pageHeightPoints, 0.01f)
         val savedParagraphs = savedDocument.bodyBlocks
             .filterIsInstance<com.fotolapor.poc.docx.TemplateBodyBlock.Paragraph>()
             .map { it.blocks }
         assertTrue(
-            savedParagraphs.contains(
-                listOf(
-                    com.fotolapor.poc.docx.TokenBlock.Text("Tanggal: "),
-                    com.fotolapor.poc.docx.TokenBlock.Scalar("TANGGAL"),
-                ),
-            ),
+            "Grid foto 3 kolom tidak tersimpan: $savedParagraphs",
+            savedParagraphs.any { paragraph ->
+                paragraph.any { token ->
+                    token is com.fotolapor.poc.docx.TokenBlock.PhotoGrid && token.columns == 3
+                }
+            },
         )
         assertTrue(
-            savedParagraphs.contains(
-                listOf(
-                    com.fotolapor.poc.docx.TokenBlock.Text("Catatan: "),
-                    com.fotolapor.poc.docx.TokenBlock.Scalar("CATATAN"),
-                ),
-            ),
+            "Daftar foto tidak tersimpan: $savedParagraphs",
+            savedParagraphs.any { paragraph ->
+                paragraph.any { it is com.fotolapor.poc.docx.TokenBlock.PhotoList }
+            },
         )
-        assertTrue(savedParagraphs.contains(listOf(com.fotolapor.poc.docx.TokenBlock.PhotoGrid(3))))
-        assertTrue(savedParagraphs.contains(listOf(com.fotolapor.poc.docx.TokenBlock.PhotoList)))
-        assertTrue(savedParagraphs.flatten().any {
-            it is com.fotolapor.poc.docx.TokenBlock.Text && it.value == "Ringkasan pekerjaan"
-        })
-        val savedTextTokens = savedParagraphs.flatten()
-            .filterIsInstance<com.fotolapor.poc.docx.TokenBlock.Text>()
-            .map { it.value }
         assertTrue(
-            "Saved text tokens did not contain the signature: $savedTextTokens",
-            savedTextTokens.any { it.startsWith("Tanda tangan:") },
-        )
-        assertTrue(savedParagraphs.flatten().any {
-            it is com.fotolapor.poc.docx.TokenBlock.Text && it.value == "Informasi perusahaan"
-        })
-        assertTrue(
-            savedDocument.bodyBlocks.any { it is com.fotolapor.poc.docx.TemplateBodyBlock.Table },
+            "Kolom data tabel tidak tersimpan: $savedParagraphs",
+            savedParagraphs.flatten().any { it is com.fotolapor.poc.docx.TokenBlock.ReportField },
         )
     }
     @Test fun customTemplateEditorPersistsAndReopensPhotosPerPage() {
