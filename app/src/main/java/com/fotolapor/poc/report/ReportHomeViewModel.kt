@@ -128,7 +128,7 @@ internal class ReportHomeViewModel(
     var savingImportedDocxTemplate by mutableStateOf(false)
         private set
 
-    var customTemplateEditorDraft: CustomTemplateEditorDraft? = null
+    var customTemplateEditorDraft: CustomTemplateEditorDraft? by mutableStateOf(null)
         private set
     private val templateDraftMutex = Mutex()
     private var templateDraftWrite: Job? = null

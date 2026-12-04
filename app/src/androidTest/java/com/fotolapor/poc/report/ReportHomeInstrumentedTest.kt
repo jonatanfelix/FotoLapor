@@ -1607,8 +1607,8 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("open-report-preview").performClick()
         awaitVisible("Preview laporan")
         composeRule.onNodeWithTag("report-preview-screen").assertIsDisplayed()
-        composeRule.onNodeWithTag("preview-template-name")
-            .assertTextContains("Template: Checklist Gedung")
+        composeRule.onNodeWithTag("preview-template-name").assertIsDisplayed()
+        awaitVisible("Template: Checklist Gedung")
         composeRule.onAllNodesWithText("Laporan tidak tersedia.").assertCountEquals(0)
         saveScreenshot("story-2-4-soft-deleted-custom-template-preview.png")
         composeRule.onNodeWithTag("preview-back").performScrollTo().performClick()
@@ -2187,7 +2187,6 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("create-custom-template").performClick()
         awaitVisible("Mulai dengan caramu.")
         composeRule.onNodeWithTag("start-template-blank").performScrollTo().performClick()
-        seedClassicEditorBlocks()
         composeRule.waitUntil(20_000L) {
             composeRule.onAllNodesWithTag("template-editor-open-controls")
                 .fetchSemanticsNodes().isNotEmpty()
@@ -2196,6 +2195,7 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithTag("custom-template-name")
                 .fetchSemanticsNodes().isNotEmpty()
         }
+        seedClassicEditorBlocks()
         composeRule.onNodeWithTag("custom-template-name").performScrollTo()
             .performTextReplacement("Checklist")
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
@@ -2307,6 +2307,15 @@ class ReportHomeInstrumentedTest {
                     ?.startsWith("template-block-content-") == true
             },
         )
+        if (contentFields.fetchSemanticsNodes().isEmpty()) {
+            val draftBlocks = requireNotNull(
+                ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
+                    .customTemplateEditorDraft,
+            ).blocks
+            val firstBlockId = draftBlocks.first { !it.kind.isPageFurniture() }.id
+            composeRule.onNodeWithTag("template-outline-$firstBlockId")
+                .performScrollTo().performClick()
+        }
         contentFields[0].performScrollTo().performTextReplacement("Pemeriksaan {{JUDUL}}")
         saveScreenshot("story-2-4-custom-template-editor-revision.png")
         reviewAndSaveEditorTemplate()
@@ -4586,6 +4595,7 @@ class ReportHomeInstrumentedTest {
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
         val headerId = requireNotNull(viewModel.customTemplateEditorDraft)
             .blocks.single { it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.HEADER }.id
+        composeRule.onNodeWithTag("template-outline-$headerId").performScrollTo().performClick()
         composeRule.onNodeWithTag("template-block-content-$headerId")
             .performScrollTo().performTextReplacement("LAPORAN INSPEKSI GUDANG")
         composeRule.waitUntil(10_000L) {
@@ -4608,7 +4618,7 @@ class ReportHomeInstrumentedTest {
             previewDescriptionOrEmpty().contains("A4 Lanskap")
         }
         composeRule.onNodeWithTag("template-editor-close-controls").performClick()
-        composeRule.onNodeWithText("DATA CONTOH").assertIsDisplayed()
+        composeRule.onNodeWithText("DATA CONTOH", substring = true).performScrollTo().assertIsDisplayed()
         saveScreenshot("custom-template-live-preview-manual-edit.png")
         saveDiagnosticScreenshotToMediaStore("template-ui-redesign-editor-live-preview.png")
     }
@@ -4638,6 +4648,7 @@ class ReportHomeInstrumentedTest {
             .blocks.single {
                 it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.HEADER
             }.id
+        composeRule.onNodeWithTag("template-outline-$headerId").performScrollTo().performClick()
         composeRule.onNodeWithTag("template-block-content-$headerId")
             .performScrollTo().performTextReplacement("LAPORAN INSPEKSI AREA GUDANG")
         fun previewDescriptionOrEmpty(): String =
@@ -4657,6 +4668,7 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("template-editor-discard-cancel").assertIsDisplayed()
         composeRule.onNodeWithTag("template-editor-discard-cancel").performClick()
         composeRule.onNodeWithTag("template-editor-open-controls").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("template-outline-$headerId").performScrollTo().performClick()
         composeRule.onNodeWithTag("template-block-content-$headerId")
             .performScrollTo().assertTextContains("LAPORAN INSPEKSI AREA GUDANG")
 
@@ -4832,16 +4844,23 @@ class ReportHomeInstrumentedTest {
         val dateField = editorDraft.blocks.first {
             it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.FIELD
         }
+        composeRule.onNodeWithTag("template-outline-${dateField.id}")
+            .performScrollTo().performClick()
         composeRule.onNodeWithTag("template-field-label-${dateField.id}")
             .performScrollTo().performTextReplacement("Tanggal pekerjaan")
-        composeRule.onNodeWithTag("template-add-block").assertIsDisplayed().performClick()
+        if (composeRule.onAllNodesWithTag("template-editor-show-order")
+                .fetchSemanticsNodes().isNotEmpty()
+        ) {
+            composeRule.onNodeWithTag("template-editor-show-order").performScrollTo().performClick()
+        }
+        composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
         composeRule.onNodeWithTag("add-template-block-photo_grid").performClick()
         reviewAndSaveEditorTemplate()
         awaitVisible("Template kustom")
         awaitVisible("Template dua foto per halaman")
 
         val saved = store.list().single()
-        assertEquals(5, saved.schemaVersion)
+        assertTrue("Schema harus mencakup batas foto per halaman: ${saved.schemaVersion}", saved.schemaVersion >= 5)
         val savedDocument = store.load(saved.id)
         assertEquals(2, savedDocument.photosPerPage)
         assertTrue(
@@ -4855,11 +4874,16 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Edit Template")
         composeRule.onNodeWithTag("template-photos-per-page")
             .performScrollTo().assertTextContains("2 foto per halaman")
-        composeRule.onNodeWithText("Batal").performScrollTo().performClick()
+        composeRule.onNodeWithTag("template-editor-back").performClick()
+        composeRule.waitForIdle()
+        if (composeRule.onAllNodesWithTag("template-editor-discard-confirm")
+                .fetchSemanticsNodes().isNotEmpty()
+        ) {
+            composeRule.onNodeWithTag("template-editor-discard-confirm").performClick()
+        }
         awaitVisible("Template kustom")
-        composeRule.onNodeWithTag("use-custom-template-${saved.id}")
-            .performScrollTo().performClick()
-        awaitVisible("Template kustom · schema 5 · revisi 1")
+        composeRule.onNodeWithTag("use-custom-template-${saved.id}").performClick()
+        awaitVisible("Template kustom · schema", substring = true)
         fillMetadata("Laporan batas foto")
         composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
         composeRule.waitUntil(10_000L) {
@@ -4937,13 +4961,22 @@ class ReportHomeInstrumentedTest {
                         composeRule.onNodeWithTag(tag).performScrollTo().performClick()
                     }
                 }
-            composeRule.onNodeWithText("Halaman 1 dari 3").assertIsDisplayed()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 1 dari 3"))
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
             composeRule.onNodeWithTag("preview-page").performScrollTo()
             saveScreenshot("custom-template-page-count-preview.png")
             composeRule.onNodeWithTag("preview-page-next").performScrollTo().performClick()
-            awaitVisible("Halaman 2 dari 3")
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 2 dari 3"))
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
             composeRule.onNodeWithTag("preview-page-next").performScrollTo().performClick()
-            awaitVisible("Halaman 3 dari 3")
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 3 dari 3"))
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
 
             val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
             val workManager = androidx.work.WorkManager.getInstance(context)

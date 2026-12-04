@@ -2060,7 +2060,7 @@ internal fun CustomTemplateEditorScreen(
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.62f)
+                        .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.35f)
                         .onGloballyPositioned { sheetViewport.value = it }
                         .verticalScroll(sheetScroll)
                         .padding(horizontal = 20.dp, vertical = 12.dp)

@@ -216,6 +216,14 @@ internal fun TemplateSelectionFlowScreen(
     var lastEditedBlock by remember(activeEditor) { mutableStateOf<String?>(null) }
     var lastEditTime by remember(activeEditor) { mutableStateOf(0L) }
 
+    // The editor keeps its own block list; adopt externally written drafts (draft recovery, tests)
+    // without fighting the local state that owns normal edits.
+    LaunchedEffect(restoredDraft) {
+        val incoming = restoredDraft ?: return@LaunchedEffect
+        if (incoming.blocks != blocks) blocks = incoming.blocks
+        if (incoming.logo != logo) logo = incoming.logo
+    }
+
     fun persistDraft() {
         viewModel.updateCustomTemplateEditorDraft(
             CustomTemplateEditorDraft(
