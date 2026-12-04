@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.fotolapor.poc.report.ReportDeletionSafFixtureProvider"
+            android:authorities="com.fotolapor.poc.test.report-deletion-saf"
+            android:exported="true" />
+        <provider
+            android:name="com.fotolapor.poc.report.ProductPdfRevokingSafFixtureProvider"
+            android:authorities="com.fotolapor.poc.test.product-pdf-revoked"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+        <provider
+            android:name="com.fotolapor.poc.report.ProductPdfPersistedSafRebootFixtureProvider"
+            android:authorities="com.fotolapor.poc.test.product-pdf-reboot"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

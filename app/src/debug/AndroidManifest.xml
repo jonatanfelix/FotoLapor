@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".report.ReportHomeTestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".report.DocxTemplatePreviewTestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".report.CanvasEditorTestActivity"
+            android:exported="false" />
+    </application>
+</manifest>

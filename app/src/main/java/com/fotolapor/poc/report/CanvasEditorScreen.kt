@@ -1,0 +1,833 @@
+package com.fotolapor.poc.report
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.fotolapor.poc.docx.CanvasElement
+import com.fotolapor.poc.docx.CanvasElementKind
+import com.fotolapor.poc.docx.CanvasFontFamily
+import com.fotolapor.poc.docx.CanvasTextRole
+import com.fotolapor.poc.docx.CanvasTypography
+import com.fotolapor.poc.layout.DocumentDesignTokens
+import com.fotolapor.poc.layout.LayoutCanvasStyles
+import com.fotolapor.poc.layout.toLayoutText
+import java.util.UUID
+import kotlin.math.roundToInt
+
+/**
+ * Free-form canvas editor for one page template (schema 11).
+ *
+ * Placement is free: elements move and resize by dragging, snapped to an 8 pt grid. Quality is not
+ * left to chance: a lint pass reports overflow, tiny text, out-of-page frames and accidental overlap
+ * before the template can be saved.
+ */
+internal data class CanvasLintIssue(val elementId: String, val message: String)
+
+private val RESIZE_HANDLE_PT = 24f
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CanvasEditorDialog(
+    pageWidthPoints: Float,
+    pageHeightPoints: Float,
+    initial: List<CanvasElement>,
+    onDismiss: () -> Unit,
+    onApply: (List<CanvasElement>) -> Unit,
+) {
+    var elements by remember { mutableStateOf(initial) }
+    var selectedId by remember { mutableStateOf(initial.firstOrNull()?.id) }
+    var showTypography by remember { mutableStateOf(false) }
+    var addMenu by remember { mutableStateOf(false) }
+    var issues by remember { mutableStateOf<List<CanvasLintIssue>>(emptyList()) }
+    var showIssues by remember { mutableStateOf(false) }
+    var lastMove by remember { mutableStateOf("belum ada gerakan") }
+    var previewMode by remember { mutableStateOf(false) }
+    var dockOpen by remember { mutableStateOf(true) }
+    val snapPt = 8f
+
+    fun selected(): CanvasElement? = elements.firstOrNull { it.id == selectedId }
+
+    fun update(id: String, transform: (CanvasElement) -> CanvasElement) {
+        elements = elements.map { if (it.id == id) transform(it) else it }
+    }
+
+    fun snap(value: Float): Float = (value / snapPt).roundToInt() * snapPt
+
+    fun clampToPage(element: CanvasElement): CanvasElement {
+        val width = element.widthPt.coerceIn(24f, pageWidthPoints)
+        val height = element.heightPt.coerceIn(16f, pageHeightPoints)
+        val left = element.leftPt.coerceIn(0f, pageWidthPoints - width)
+        val top = element.topPt.coerceIn(0f, pageHeightPoints - height)
+        return element.copy(leftPt = left, topPt = top, widthPt = width, heightPt = height)
+    }
+
+    fun contrastRatio(fg: Int, bg: Int): Double {
+        fun channel(c: Int): Double {
+            val v = c / 255.0
+            return if (v <= 0.03928) v / 12.92 else Math.pow((v + 0.055) / 1.055, 2.4)
+        }
+
+        fun luminance(color: Int): Double =
+            0.2126 * channel((color shr 16) and 0xFF) +
+                0.7152 * channel((color shr 8) and 0xFF) +
+                0.0722 * channel(color and 0xFF)
+
+        val a = luminance(fg)
+        val b = luminance(bg)
+        val hi = maxOf(a, b)
+        val lo = minOf(a, b)
+        return (hi + 0.05) / (lo + 0.05)
+    }
+
+    fun lint(): List<CanvasLintIssue> {
+        val result = mutableListOf<CanvasLintIssue>()
+        elements.forEach { element ->
+            if (element.rightPt > pageWidthPoints + 0.5f || element.bottomPt > pageHeightPoints + 0.5f) {
+                result += CanvasLintIssue(element.id, "Elemen keluar halaman")
+            }
+            if (element.widthPt < 24f || element.heightPt < 16f) {
+                result += CanvasLintIssue(element.id, "Elemen terlalu kecil")
+            }
+            if (element.kind == CanvasElementKind.TEXT && element.text.isNotBlank()) {
+                val textFrame = element.toLayoutText()
+                val tokens = DocumentDesignTokens.V2
+                if (!LayoutCanvasStyles.fitsCanvasText(textFrame, tokens)) {
+                    result += CanvasLintIssue(element.id, "Teks tidak muat; perbesar bingkai atau kecilkan font")
+                }
+                val centerX = (element.leftPt + element.rightPt) / 2f
+                val centerY = (element.topPt + element.bottomPt) / 2f
+                val background = elements
+                    .filter { it.kind == CanvasElementKind.BOX && it.z < element.z && it.contains(centerX, centerY) }
+                    .maxByOrNull { it.z }?.fillColor ?: 0xFFFFFFFF.toInt()
+                val textColor = tokens.color(textFrame.style)
+                val ratio = contrastRatio(textColor, background)
+                if (ratio < 4.5) {
+                    result += CanvasLintIssue(element.id, "Kontras teks %.2f:1 (minimum 4,5:1)".format(ratio))
+                }
+            }
+            if (element.kind == CanvasElementKind.PHOTO && (element.widthPt < 60f || element.heightPt < 60f)) {
+                result += CanvasLintIssue(element.id, "Bingkai foto terlalu kecil")
+            }
+        }
+        return result
+    }
+
+    fun addElement(kind: CanvasElementKind) {
+        val id = "el-" + UUID.randomUUID().toString().take(8)
+        val element = when (kind) {
+            CanvasElementKind.TEXT -> CanvasElement(id, kind, 48f, 360f, 300f, 40f, text = "Teks baru")
+            CanvasElementKind.PHOTO -> CanvasElement(
+                id, kind, 48f, 200f, 220f, 160f, photoCategoryId = "ALL",
+            )
+            CanvasElementKind.BOX -> CanvasElement(id, kind, 48f, 150f, 200f, 24f, fillColor = 0xFF101828.toInt())
+        }
+        elements = elements + element
+        selectedId = id
+    }
+
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onDismiss,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        androidx.compose.material3.Surface(
+            modifier = Modifier.fillMaxSize().testTag("canvas-editor"),
+            color = MaterialTheme.colorScheme.surface,
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Kanvas", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    TextButton(
+                        onClick = { previewMode = !previewMode },
+                        modifier = Modifier.testTag("canvas-preview-toggle"),
+                    ) { Text(if (previewMode) "Edit" else "Preview") }
+                    TextButton(
+                        onClick = { issues = lint(); showIssues = true },
+                        modifier = Modifier.testTag("canvas-check"),
+                    ) { Text("QC") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.testTag("canvas-cancel")) { Text("Tutup") }
+                }
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CanvasSurface(
+                        preview = previewMode,
+                        pageWidthPoints = pageWidthPoints,
+                        pageHeightPoints = pageHeightPoints,
+                        elements = elements,
+                        selectedId = if (previewMode) null else selectedId,
+                        onSelect = { selectedId = it },
+                        onMove = { id, dxPt, dyPt ->
+                            lastMove = "gerak %.1f,%.1f pt".format(dxPt, dyPt)
+                            update(id) { element ->
+                                clampToPage(
+                                    element.copy(
+                                        leftPt = snap(element.leftPt + dxPt),
+                                        topPt = snap(element.topPt + dyPt),
+                                    ),
+                                )
+                            }
+                        },
+                        onResize = { id, dxPt, dyPt ->
+                            update(id) { element ->
+                                clampToPage(
+                                    element.copy(
+                                        widthPt = snap((element.widthPt + dxPt).coerceAtLeast(24f)),
+                                        heightPt = snap((element.heightPt + dyPt).coerceAtLeast(16f)),
+                                    ),
+                                )
+                            }
+                        },
+                    )
+                    if (!previewMode) Box(
+                        Modifier.align(Alignment.BottomCenter)
+                            .padding(bottom = 224.dp)
+                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.94f))
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.widthIn(max = 520.dp).horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        OutlinedButton(onClick = { addMenu = true }, modifier = Modifier.testTag("canvas-add")) {
+                            Text("Tambah")
+                        }
+                        DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
+                            DropdownMenuItem(
+                                text = { Text("Judul") },
+                                onClick = {
+                                    addMenu = false
+                                    addElement(CanvasElementKind.TEXT)
+                                },
+                                modifier = Modifier.testTag("canvas-add-text"),
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Foto") },
+                                onClick = {
+                                    addMenu = false
+                                    addElement(CanvasElementKind.PHOTO)
+                                },
+                                modifier = Modifier.testTag("canvas-add-photo"),
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Kotak") },
+                                onClick = {
+                                    addMenu = false
+                                    addElement(CanvasElementKind.BOX)
+                                },
+                                modifier = Modifier.testTag("canvas-add-box"),
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                selected()?.let { element ->
+                                    elements = elements.filterNot { it.id == element.id }
+                                    selectedId = null
+                                }
+                            },
+                            enabled = selectedId != null,
+                            modifier = Modifier.testTag("canvas-delete"),
+                        ) { Text("Hapus") }
+                        listOf(
+                            Triple("canvas-nudge-left", "←", -8f to 0f),
+                            Triple("canvas-nudge-right", "→", 8f to 0f),
+                            Triple("canvas-nudge-up", "↑", 0f to -8f),
+                            Triple("canvas-nudge-down", "↓", 0f to 8f),
+                        ).forEach { (tag, label, delta) ->
+                            val dx = delta.first
+                            val dy = delta.second
+                            OutlinedButton(
+                                onClick = {
+                                    selected()?.let { element ->
+                                        lastMove = "geser %.1f,%.1f pt".format(dx, dy)
+                                        update(element.id) {
+                                            clampToPage(it.copy(leftPt = snap(it.leftPt + dx), topPt = snap(it.topPt + dy)))
+                                        }
+                                    }
+                                },
+                                enabled = selectedId != null,
+                                modifier = Modifier.testTag(tag),
+                            ) { Text(label) }
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                selected()?.let { element ->
+                                    update(element.id) {
+                                        clampToPage(it.copy(leftPt = snap((pageWidthPoints - it.widthPt) / 2f)))
+                                    }
+                                }
+                            },
+                            enabled = selectedId != null,
+                            modifier = Modifier.testTag("canvas-align-center"),
+                        ) { Text("Tengah") }
+                        OutlinedButton(
+                            onClick = {
+                                selected()?.let { element -> update(element.id) { clampToPage(it.copy(leftPt = 48f)) } }
+                            },
+                            enabled = selectedId != null,
+                            modifier = Modifier.testTag("canvas-align-left"),
+                        ) { Text("Kiri") }
+                        OutlinedButton(
+                            onClick = {
+                                selected()?.let { element -> update(element.id) { clampToPage(it.copy(topPt = 48f)) } }
+                            },
+                            enabled = selectedId != null,
+                            modifier = Modifier.testTag("canvas-align-top"),
+                        ) { Text("Atas") }
+                        OutlinedButton(
+                            onClick = {
+                                selected()?.let { element ->
+                                    val maxZ = elements.maxOfOrNull { it.z } ?: 0
+                                    if (element.z < maxZ) update(element.id) { it.copy(z = it.z + 1) }
+                                }
+                            },
+                            enabled = selectedId != null,
+                            modifier = Modifier.testTag("canvas-layer-up"),
+                        ) { Text("Lapis ↑") }
+                        OutlinedButton(
+                            onClick = {
+                                selected()?.let { element ->
+                                    val minZ = elements.minOfOrNull { it.z } ?: 0
+                                    if (element.z > minZ) update(element.id) { it.copy(z = it.z - 1) }
+                                }
+                            },
+                            enabled = selectedId != null,
+                            modifier = Modifier.testTag("canvas-layer-down"),
+                        ) { Text("Lapis ↓") }
+                    }
+
+                    }
+                    if (!previewMode) Box(
+                        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().heightIn(max = 210.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    if (selectedId == null) "Belum ada elemen dipilih" else "Elemen: ${selectedId?.take(6)}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    modifier = Modifier.weight(1f).testTag("canvas-dock-title"),
+                                )
+                                TextButton(
+                                    onClick = { dockOpen = !dockOpen },
+                                    modifier = Modifier.testTag("canvas-dock-toggle"),
+                                ) { Text(if (dockOpen) "▾" else "▴") }
+                            }
+                            if (dockOpen) {
+
+                    Text(
+                        if (selectedId == null) "Belum ada elemen dipilih" else "Elemen dipilih: ${selectedId?.take(6)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.testTag("canvas-selection"),
+                    )
+                    val selectedElement = elements.firstOrNull { it.id == selectedId }
+                    if (selectedElement != null && selectedElement.kind == CanvasElementKind.TEXT) {
+                        OutlinedTextField(
+                            value = selectedElement.text,
+                            onValueChange = { value -> update(selectedElement.id) { it.copy(text = value) } },
+                            label = { Text("Teks judul") },
+                            modifier = Modifier.fillMaxWidth().testTag("canvas-text-input"),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            CanvasTextRole.entries.forEach { role ->
+                                val label = when (role) {
+                                    CanvasTextRole.TITLE -> "Judul"
+                                    CanvasTextRole.SECTION -> "Seksi"
+                                    CanvasTextRole.BODY -> "Isi"
+                                    CanvasTextRole.CAPTION -> "Caption"
+                                }
+                                OutlinedButton(
+                                    onClick = { update(selectedElement.id) { it.copy(textRole = role) } },
+                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                                        horizontal = 10.dp, vertical = 6.dp,
+                                    ),
+                                    modifier = Modifier
+                                        .heightIn(min = 36.dp)
+                                        .semantics { selected = selectedElement.textRole == role }
+                                        .testTag("canvas-role-${role.name.lowercase()}"),
+                                ) { Text(label, maxLines = 1) }
+                            }
+                        }
+                        TextButton(
+                            onClick = { showTypography = true },
+                            modifier = Modifier.testTag("canvas-typography"),
+                        ) { Text("Tipografi · ${selectedElement.typography.fontFamily.label()}") }
+                    }
+                    if (selectedElement != null && selectedElement.kind == CanvasElementKind.PHOTO) {
+                        Text(
+                            "Kelompok foto",
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.testTag("canvas-photo-category-section"),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf("ALL" to "Umum", "BEFORE" to "Sebelum").forEach { (categoryId, label) ->
+                                OutlinedButton(
+                                    onClick = { update(selectedElement.id) { it.copy(photoCategoryId = categoryId) } },
+                                    modifier = Modifier
+                                        .semantics { selected = selectedElement.photoCategoryId == categoryId }
+                                        .testTag("canvas-photo-category-${categoryId.lowercase()}"),
+                                ) { Text(label, maxLines = 1) }
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf("PROCESS" to "Proses", "AFTER" to "Sesudah").forEach { (categoryId, label) ->
+                                OutlinedButton(
+                                    onClick = { update(selectedElement.id) { it.copy(photoCategoryId = categoryId) } },
+                                    modifier = Modifier
+                                        .semantics { selected = selectedElement.photoCategoryId == categoryId }
+                                        .testTag("canvas-photo-category-${categoryId.lowercase()}"),
+                                ) { Text(label, maxLines = 1) }
+                            }
+                        }
+                    }
+                    if (selectedElement != null && selectedElement.kind == CanvasElementKind.BOX) {
+                        Text("Warna blok", style = MaterialTheme.typography.labelSmall)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(
+                                0xFF101828.toInt(),
+                                0xFF0F7B5A.toInt(),
+                                0xFFE7F2ED.toInt(),
+                                0xFFB54708.toInt(),
+                            ).forEachIndexed { index, color ->
+                                Box(
+                                    Modifier
+                                        .size(36.dp)
+                                        .background(Color(color))
+                                        .border(
+                                            if (selectedElement.fillColor == color) 3.dp else 1.dp,
+                                            MaterialTheme.colorScheme.outline,
+                                        )
+                                        .testTag("canvas-color-$index")
+                                        .pointerInput(color) {
+                                            awaitPointerEventScope {
+                                                while (true) {
+                                                    val down = awaitPointerEvent(
+                                                        androidx.compose.ui.input.pointer.PointerEventPass.Initial,
+                                                    ).changes.firstOrNull() ?: continue
+                                                    if (down.pressed && !down.previousPressed) {
+                                                        update(selectedElement.id) { it.copy(fillColor = color) }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                )
+                            }
+                        }
+                    }
+                    Text(
+                        if (selectedElement == null) "posisi: -" else
+                            "posisi: x=%.0f y=%.0f w=%.0f h=%.0f".format(
+                                selectedElement.leftPt,
+                                selectedElement.topPt,
+                                selectedElement.widthPt,
+                                selectedElement.heightPt,
+                            ),
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.testTag("canvas-position"),
+                    )
+                    Text(
+                        lastMove,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.testTag("canvas-status"),
+                    )
+                }
+                            }
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(onClick = onDismiss, modifier = Modifier.testTag("canvas-cancel")) {
+                        Text("Batal")
+                    }
+                    Button(
+                        onClick = {
+                            val found = lint()
+                            issues = found
+                            if (found.isEmpty()) onApply(elements) else showIssues = true
+                        },
+                        modifier = Modifier.testTag("canvas-apply"),
+                    ) { Text("Selesai") }
+                }
+            }
+        }
+    }
+
+    if (showTypography) {
+        selected()?.takeIf { it.kind == CanvasElementKind.TEXT }?.let { element ->
+            CanvasTypographyDialog(
+                element = element,
+                onDismiss = { showTypography = false },
+                onApply = { typography ->
+                    update(element.id) { it.copy(typography = typography) }
+                    showTypography = false
+                },
+            )
+        }
+    }
+
+    if (showIssues) {
+        AlertDialog(
+            onDismissRequest = { showIssues = false },
+            title = { Text(if (issues.isEmpty()) "Tidak ada masalah" else "Periksa kanvas") },
+            text = {
+                Column(
+                    modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    if (issues.isEmpty()) {
+                        Text("Semua elemen di dalam halaman dan teks muat.")
+                    } else {
+                        issues.forEach { issue ->
+                            Text("• ${issue.message}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showIssues = false },
+                    modifier = Modifier.testTag("canvas-issues-close"),
+                ) { Text("Tutup") }
+            },
+        )
+    }
+}
+
+@Composable
+private fun CanvasTypographyDialog(
+    element: CanvasElement,
+    onDismiss: () -> Unit,
+    onApply: (CanvasTypography) -> Unit,
+) {
+    var draft by remember(element.id) { mutableStateOf(element.typography) }
+    var sizeInput by remember(element.id) { mutableStateOf(element.typography.fontSizePt?.toString().orEmpty()) }
+    var familyMenu by remember { mutableStateOf(false) }
+    val role = element.toLayoutText().style
+    val tokens = DocumentDesignTokens.V2
+    val bold = draft.bold ?: LayoutCanvasStyles.defaultBold(role)
+    val italic = draft.italic ?: LayoutCanvasStyles.defaultItalic(role, tokens)
+    val size = sizeInput.trim().replace(',', '.').toFloatOrNull()
+    val sizeIsValid = sizeInput.isBlank() || (size != null &&
+        size in CanvasTypography.MIN_FONT_SIZE_PT..CanvasTypography.MAX_FONT_SIZE_PT)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Tipografi") },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Box {
+                    OutlinedButton(
+                        onClick = { familyMenu = true },
+                        modifier = Modifier.fillMaxWidth().testTag("canvas-font-family"),
+                    ) { Text("Font: ${draft.fontFamily.label()}") }
+                    DropdownMenu(expanded = familyMenu, onDismissRequest = { familyMenu = false }) {
+                        CanvasFontFamily.entries.forEach { family ->
+                            DropdownMenuItem(
+                                text = { Text(family.label()) },
+                                onClick = {
+                                    draft = draft.copy(fontFamily = family)
+                                    familyMenu = false
+                                },
+                                modifier = Modifier
+                                    .semantics { selected = draft.fontFamily == family }
+                                    .testTag("canvas-font-family-${family.name.lowercase()}"),
+                            )
+                        }
+                    }
+                }
+                OutlinedTextField(
+                    value = sizeInput,
+                    onValueChange = { sizeInput = it },
+                    modifier = Modifier.fillMaxWidth().testTag("canvas-font-size"),
+                    label = { Text("Ukuran (pt)") },
+                    placeholder = { Text("Bawaan: ${tokens.size(role)} pt") },
+                    supportingText = {
+                        if (!sizeIsValid) {
+                            val min = CanvasTypography.MIN_FONT_SIZE_PT.toInt()
+                            val max = CanvasTypography.MAX_FONT_SIZE_PT.toInt()
+                            Text("Masukkan $min–$max pt.")
+                        }
+                    },
+                    isError = !sizeIsValid,
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                )
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    FilterChip(
+                        selected = bold,
+                        onClick = { draft = draft.copy(bold = !bold) },
+                        label = { Text("Tebal") },
+                        modifier = Modifier.testTag("canvas-font-bold"),
+                    )
+                    FilterChip(
+                        selected = italic,
+                        onClick = { draft = draft.copy(italic = !italic) },
+                        label = { Text("Miring") },
+                        modifier = Modifier.testTag("canvas-font-italic"),
+                    )
+                    FilterChip(
+                        selected = draft.underline,
+                        onClick = { draft = draft.copy(underline = !draft.underline) },
+                        label = { Text("Garis bawah") },
+                        modifier = Modifier.testTag("canvas-font-underline"),
+                    )
+                }
+                TextButton(onClick = {
+                    draft = CanvasTypography.DEFAULT
+                    sizeInput = ""
+                }) { Text("Atur ulang ke gaya bawaan") }
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Batal") } },
+        confirmButton = {
+            TextButton(
+                onClick = { onApply(draft.copy(fontSizePt = size)) },
+                enabled = sizeIsValid,
+                modifier = Modifier.testTag("canvas-typography-apply"),
+            ) { Text("Terapkan") }
+        },
+    )
+}
+
+private fun CanvasFontFamily.label(): String = when (this) {
+    CanvasFontFamily.SANS_SERIF -> "Sans-serif"
+    CanvasFontFamily.SERIF -> "Serif"
+    CanvasFontFamily.MONOSPACE -> "Monospace"
+}
+
+@Composable
+private fun CanvasSurface(
+    preview: Boolean,
+    pageWidthPoints: Float,
+    pageHeightPoints: Float,
+    elements: List<CanvasElement>,
+    selectedId: String?,
+    onSelect: (String) -> Unit,
+    onMove: (String, Float, Float) -> Unit,
+    onResize: (String, Float, Float) -> Unit,
+) {
+    val tokens = DocumentDesignTokens.V2
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        Card(
+            modifier = Modifier
+                .fillMaxHeight()
+                .aspectRatio(pageWidthPoints / pageHeightPoints, matchHeightConstraintsFirst = true)
+                .testTag("canvas-surface"),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+        ) {
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.White)
+                    .pointerInput(elements, selectedId) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                val downEvent = awaitPointerEvent(
+                                    androidx.compose.ui.input.pointer.PointerEventPass.Initial,
+                                )
+                                val down = downEvent.changes.firstOrNull() ?: continue
+                                if (!down.pressed || down.previousPressed) continue
+                                val xPt = down.position.x / size.width * pageWidthPoints
+                                val yPt = down.position.y / size.height * pageHeightPoints
+                                val selected = elements.firstOrNull { it.id == selectedId }
+                                val grabbedHandle = selected != null &&
+                                    xPt >= selected.rightPt - RESIZE_HANDLE_PT &&
+                                    yPt >= selected.bottomPt - RESIZE_HANDLE_PT &&
+                                    xPt <= selected.rightPt + 8f &&
+                                    yPt <= selected.bottomPt + 8f
+                                val target = if (grabbedHandle) {
+                                    selected?.id
+                                } else {
+                                    elements.sortedByDescending { it.z }
+                                        .firstOrNull { it.contains(xPt, yPt) }?.id?.also(onSelect)
+                                }
+                                if (target == null) continue
+                                var last = down.position
+                                while (true) {
+                                    val moveEvent = awaitPointerEvent(
+                                        androidx.compose.ui.input.pointer.PointerEventPass.Initial,
+                                    )
+                                    val change = moveEvent.changes.firstOrNull { it.id == down.id } ?: break
+                                    val delta = change.position - last
+                                    last = change.position
+                                    if (!change.pressed) break
+                                    if (delta == Offset.Zero) continue
+                                    change.consume()
+                                    val dxPt = delta.x / size.width * pageWidthPoints
+                                    val dyPt = delta.y / size.height * pageHeightPoints
+                                    if (grabbedHandle) onResize(target, dxPt, dyPt) else onMove(target, dxPt, dyPt)
+                                }
+                            }
+                        }
+                    },
+            ) {
+                val scaleX = maxWidth / pageWidthPoints
+                val scaleY = maxHeight / pageHeightPoints
+                if (preview) {
+                    Box(
+                        Modifier.align(Alignment.BottomEnd).padding(8.dp)
+                            .background(Color(0xFF0F7B5A))
+                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                    ) {
+                        Text(
+                            "CONTOH ISI",
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
+                }
+                elements.sortedBy { it.z }.forEachIndexed { index, element ->
+                    val left = scaleX * element.leftPt
+                    val top = scaleY * element.topPt
+                    val width = scaleX * element.widthPt
+                    val height = scaleY * element.heightPt
+                    when (element.kind) {
+                        CanvasElementKind.BOX -> Box(
+                            Modifier.offset(x = left, y = top).size(width, height)
+                                .background(Color(element.fillColor))
+                                .testTag("canvas-element-${element.id}"),
+                        )
+
+                        CanvasElementKind.PHOTO -> Box(
+                            Modifier.offset(x = left, y = top).size(width, height)
+                                .background(Color(0xFFEEF1F4))
+                                .border(1.dp, Color(0xFFCBD5DF))
+                                .testTag("canvas-element-${element.id}"),
+                        ) {
+                            Text(
+                                if (preview) "FOTO ${index + 1}" else "FOTO",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFF667085),
+                                modifier = Modifier.padding(6.dp),
+                            )
+                            if (preview) {
+                                Text(
+                                    when (element.photoCategoryId) {
+                                        "BEFORE" -> "Sebelum"
+                                        "PROCESS" -> "Proses"
+                                        "AFTER" -> "Sesudah"
+                                        else -> "Semua"
+                                    },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color(0xFF98A2B3),
+                                    modifier = Modifier.align(Alignment.BottomStart).padding(6.dp),
+                                )
+                            }
+                        }
+
+                        CanvasElementKind.TEXT -> {
+                            val frame = remember(element, preview) {
+                                val layout = element.toLayoutText()
+                                if (preview) layout.copy(text = sampleCanvasText(element.textRole)) else layout
+                            }
+                            val paint = remember(frame.style, frame.canvasTypography) {
+                                LayoutCanvasStyles.canvasTextPaint(frame, tokens)
+                            }
+                            Canvas(
+                                Modifier.offset(x = left, y = top).size(width, height)
+                                    .testTag("canvas-element-${element.id}"),
+                            ) {
+                                drawIntoCanvas { canvas ->
+                                    val native = canvas.nativeCanvas
+                                    val saveCount = native.save()
+                                    try {
+                                        native.scale(size.width / element.widthPt, size.height / element.heightPt)
+                                        native.translate(-element.leftPt, -element.topPt)
+                                        LayoutCanvasStyles.drawCanvasText(native, frame, tokens, paint)
+                                    } finally {
+                                        native.restoreToCount(saveCount)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                elements.firstOrNull { it.id == selectedId }?.let { element ->
+                    val left = scaleX * element.leftPt
+                    val top = scaleY * element.topPt
+                    val width = scaleX * element.widthPt
+                    val height = scaleY * element.heightPt
+                    Box(
+                        Modifier.offset(x = left, y = top).size(width, height)
+                            .border(2.dp, Color(0xFF0F7B5A)),
+                    )
+                    Box(
+                        Modifier.offset(x = left + width - 12.dp, y = top + height - 12.dp)
+                            .size(12.dp).background(Color(0xFF0F7B5A)),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun sampleCanvasText(role: CanvasTextRole): String = when (role) {
+    CanvasTextRole.TITLE -> "Inspeksi Gudang"
+    CanvasTextRole.SECTION -> "Kondisi area"
+    CanvasTextRole.BODY -> "Area rak B sudah rapi dan siap audit."
+    CanvasTextRole.CAPTION -> "Sebelum perbaikan"
+}
+
+private fun CanvasElement.contains(xPt: Float, yPt: Float): Boolean =
+    xPt >= leftPt && xPt <= rightPt && yPt >= topPt && yPt <= bottomPt

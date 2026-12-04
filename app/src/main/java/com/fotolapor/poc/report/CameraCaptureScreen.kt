@@ -1,0 +1,701 @@
+package com.fotolapor.poc.report
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.location.LocationManager
+import android.view.Surface
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.Camera
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.Observer
+import com.fotolapor.poc.report.data.PhotoRepository
+import com.fotolapor.poc.report.data.ReportDraft
+import java.io.File
+import com.fotolapor.poc.report.data.PhotoLocation
+import com.fotolapor.poc.report.data.PhotoLocationSource
+import com.fotolapor.poc.report.data.ReportPhotoWatermarkSettings
+import com.fotolapor.poc.watermark.PhotoWatermarkMetadata
+import com.fotolapor.poc.watermark.PhotoWatermarkCorner
+import com.fotolapor.poc.watermark.PhotoWatermarkStyle
+import com.fotolapor.poc.watermark.ReportWatermarkSnapshot
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.concurrent.Executor
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.delay
+
+private val cameraMainExecutor: Executor = Executor { command ->
+    Handler(Looper.getMainLooper()).post(command)
+}
+
+@Composable
+internal fun CameraCaptureScreen(
+    report: ReportDraft,
+    projectName: String?,
+    photoRepository: PhotoRepository,
+    lifecycleOwner: LifecycleOwner,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val locationManager = remember(context) { context.getSystemService(LocationManager::class.java) }
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val scope = rememberCoroutineScope()
+    var cameraPermissionGranted by remember {
+        mutableStateOf(context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+    }
+    var permissionDenied by rememberSaveable { mutableStateOf(false) }
+    var permissionRequestStarted by rememberSaveable { mutableStateOf(false) }
+    var camera by remember { mutableStateOf<Camera?>(null) }
+    var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
+    var previewView by remember { mutableStateOf<PreviewView?>(null) }
+    var previewStreaming by remember { mutableStateOf(false) }
+    var cameraError by remember { mutableStateOf<String?>(null) }
+    var captureInProgress by remember { mutableStateOf(false) }
+    var flashEnabled by remember { mutableStateOf(false) }
+    var photoCount by remember { mutableStateOf(0) }
+    var statusMessage by remember { mutableStateOf<String?>(null) }
+    var controlsHeightPx by remember { mutableStateOf(0) }
+    var latestPhotoPreview by remember { mutableStateOf<ImageBitmap?>(null) }
+    var watermarkSettings by remember { mutableStateOf<ReportPhotoWatermarkSettings?>(null) }
+    var currentLocation by remember { mutableStateOf<PhotoLocation?>(null) }
+    var previewTimestamp by remember { mutableStateOf(System.currentTimeMillis()) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        cameraPermissionGranted = granted
+        permissionDenied = !granted
+        if (granted) cameraError = null
+    }
+
+    LaunchedEffect(report.id) {
+        focusManager.clearFocus(force = true)
+        keyboardController?.hide()
+        photoCount = withContext(Dispatchers.IO) { photoRepository.countForReport(report.id) }
+        watermarkSettings = withContext(Dispatchers.IO) {
+            photoRepository.loadPhotoWatermarkSettings(report.id)
+        }
+        if (!cameraPermissionGranted && !permissionRequestStarted) {
+            permissionRequestStarted = true
+            permissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    LaunchedEffect(report.id) {
+        while (true) {
+            previewTimestamp = System.currentTimeMillis()
+            delay(1_000)
+        }
+    }
+
+    LaunchedEffect(report.id, cameraPermissionGranted, watermarkSettings?.allowDeviceGps, report.watermarkGps) {
+        val settings = watermarkSettings
+        currentLocation = if (
+            cameraPermissionGranted && report.watermarkGps && settings?.allowDeviceGps == true
+        ) {
+            locationManager?.let {
+                withContext(Dispatchers.IO) { photoRepository.latestAllowedDeviceLocation(report.id, it) }
+            }
+        } else {
+            null
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME &&
+                context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+            ) {
+                cameraPermissionGranted = true
+                permissionDenied = false
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val watermarkLines = remember(report, watermarkSettings, currentLocation, previewTimestamp) {
+        val config = watermarkSettings?.config ?: return@remember emptyList()
+        val gps = currentLocation
+            ?.takeIf {
+                report.watermarkGps && watermarkSettings?.allowDeviceGps == true &&
+                    it.source == PhotoLocationSource.DEVICE
+            }
+            ?.let { String.format(Locale.ROOT, "%.5f, %.5f", it.latitude, it.longitude) }
+        ReportWatermarkSnapshot.create(config.rendererConfig(report.watermarkGps)).linesFor(
+            PhotoWatermarkMetadata(
+                date = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date(previewTimestamp)),
+                time = SimpleDateFormat("HH:mm", Locale.ROOT).format(Date(previewTimestamp)),
+                location = report.locationText,
+                gps = gps,
+                staff = report.staffName,
+                job = report.title,
+                note = config.customNote,
+            ),
+        )
+    }
+
+    Box(
+        modifier = modifier.fillMaxSize().background(Color.Black).testTag("camera-screen"),
+    ) {
+        if (cameraPermissionGranted) {
+            CameraPreview(
+                modifier = Modifier.fillMaxSize(),
+                lifecycleOwner = lifecycleOwner,
+                isStreaming = previewStreaming,
+                onCameraBound = { boundCamera, capture, view ->
+                    camera = boundCamera
+                    imageCapture = capture
+                    previewView = view
+                },
+                onStreamingChanged = { previewStreaming = it },
+                onError = { cameraError = it },
+            )
+
+            CameraTopBar(
+                projectName = projectName,
+                reportTitle = report.title,
+                onBack = onBack,
+                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
+            )
+            val watermarkStyle = watermarkSettings?.config?.style ?: PhotoWatermarkStyle.DEFAULT
+            val watermarkAlignment = when (watermarkStyle.corner) {
+                PhotoWatermarkCorner.TOP_LEFT -> Alignment.TopStart
+                PhotoWatermarkCorner.TOP_RIGHT -> Alignment.TopEnd
+                PhotoWatermarkCorner.BOTTOM_LEFT -> Alignment.BottomStart
+                PhotoWatermarkCorner.BOTTOM_RIGHT -> Alignment.BottomEnd
+            }
+            CameraWatermarkOverlay(
+                lines = watermarkLines,
+                loading = watermarkSettings == null,
+                style = watermarkStyle,
+                modifier = Modifier.align(watermarkAlignment).padding(
+                    start = 16.dp, end = 16.dp,
+                    top = if (watermarkStyle.corner.isTop) 114.dp else 0.dp,
+                    bottom = if (watermarkStyle.corner.isTop) 0.dp
+                        else with(LocalDensity.current) { controlsHeightPx.toDp() } + 12.dp,
+                )
+                    .testTag("camera-watermark-overlay"),
+            )
+            if (previewStreaming) {
+                Text(
+                    "Kamera siap",
+                    color = Color.White,
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 82.dp)
+                        .background(Color.Black.copy(alpha = 0.48f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("camera-preview-streaming")
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else if (cameraError == null) {
+                CircularProgressIndicator(
+                    modifier = Modifier.align(Alignment.Center),
+                    color = Color.White,
+                )
+            }
+            cameraError?.let { message ->
+                Text(
+                    message,
+                    color = Color.White,
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                )
+            }
+
+            Column(
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .background(Color.Black.copy(alpha = 0.82f))
+                    .onSizeChanged { controlsHeightPx = it.height }
+                    .testTag("camera-control-bar"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                statusMessage?.let { message ->
+                    Text(
+                        message,
+                        color = if (message.contains("belum") || message.contains("gagal")) {
+                            Color(0xFFFFB4AB)
+                        } else {
+                            Color.White
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(8.dp))
+                            .background(Color(0xFF303030))
+                            .clickable(onClick = onBack)
+                            .semantics {
+                                contentDescription = "Lihat $photoCount foto laporan"
+                                role = Role.Button
+                            }
+                            .testTag("camera-review-photos"),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (latestPhotoPreview != null) {
+                            Image(
+                                bitmap = requireNotNull(latestPhotoPreview),
+                                contentDescription = "Foto terbaru laporan ${report.title}",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        } else {
+                            Text(
+                                "Foto",
+                                color = Color.White,
+                                textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                    Button(
+                        onClick = {
+                            val capture = imageCapture ?: return@Button
+                            if (captureInProgress) return@Button
+                            captureInProgress = true
+                            statusMessage = "Mengambil foto…"
+                            val captureTime = System.currentTimeMillis()
+                            scope.launch captureSetup@{
+                                val setupJob = requireNotNull(currentCoroutineContext()[Job])
+                                val temporaryFile = try {
+                                    withContext(NonCancellable + Dispatchers.IO) {
+                                        val file = photoRepository.createCaptureTempFile()
+                                        setupJob.invokeOnCompletion { failure ->
+                                            if (failure != null) photoRepository.deleteCaptureTempFile(file)
+                                        }
+                                        file
+                                    }
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (_: Exception) {
+                                    captureInProgress = false
+                                    statusMessage = "Foto belum tersimpan. Ruang privat tidak dapat disiapkan; coba lagi."
+                                    return@captureSetup
+                                }
+                                var cameraOwnsFile = false
+                                try {
+                                    currentCoroutineContext().ensureActive()
+                                    capture.targetRotation = previewView?.display?.rotation ?: Surface.ROTATION_0
+                                    val output = ImageCapture.OutputFileOptions.Builder(temporaryFile).build()
+                                    capture.takePicture(
+                                        output,
+                                        cameraMainExecutor,
+                                        object : ImageCapture.OnImageSavedCallback {
+                                            override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
+                                                val commitJob = scope.launch captureCommit@{
+                                                    try {
+                                                        val commit = try {
+                                                            withContext(Dispatchers.IO) {
+                                                                val deviceLocation = locationManager?.let {
+                                                                    photoRepository.latestAllowedDeviceLocation(report.id, it)
+                                                                }
+                                                                photoRepository.commitCapturedFile(
+                                                                    report.id,
+                                                                    temporaryFile,
+                                                                    captureTime,
+                                                                    deviceLocation = deviceLocation,
+                                                                )
+                                                            }
+                                                        } catch (cancelled: CancellationException) {
+                                                            throw cancelled
+                                                        } catch (_: Exception) {
+                                                            withContext(NonCancellable + Dispatchers.IO) {
+                                                                photoRepository.deleteCaptureTempFile(temporaryFile)
+                                                            }
+                                                            statusMessage =
+                                                                "Foto belum tersimpan. Laporan tetap aman; ambil ulang foto."
+                                                            return@captureCommit
+                                                        }
+                                                        val photo = commit.photo
+                                                        photoCount = maxOf(photoCount, photo.sortOrder + 1)
+                                                        var displayOrder: Int? = null
+                                                        try {
+                                                            val orderedPhotos = withContext(Dispatchers.IO) {
+                                                                photoRepository.photosForReport(report.id)
+                                                            }
+                                                            val displayIndex = orderedPhotos.indexOfFirst { it.id == photo.id }
+                                                            check(displayIndex >= 0) { "Committed photo missing from ordered report." }
+                                                            displayOrder = displayIndex + 1
+                                                            statusMessage = if (commit.isDuplicate) {
+                                                                "Foto $displayOrder tersimpan; foto identik tetap disimpan."
+                                                            } else {
+                                                                "Foto $displayOrder tersimpan dalam laporan ini."
+                                                            }
+                                                            photoCount = withContext(Dispatchers.IO) {
+                                                                photoRepository.countForReport(report.id)
+                                                            }
+                                                            val thumbnail = withContext(Dispatchers.IO) {
+                                                                photoRepository.thumbnail(photo)
+                                                            }
+                                                            latestPhotoPreview = thumbnail?.asImageBitmap()
+                                                        } catch (cancelled: CancellationException) {
+                                                            throw cancelled
+                                                        } catch (_: Exception) {
+                                                            val savedPhotoLabel =
+                                                                displayOrder?.let { "Foto $it" } ?: "Foto tersimpan"
+                                                            statusMessage = if (commit.isDuplicate) {
+                                                                "$savedPhotoLabel tersimpan; foto identik tetap disimpan, pratinjau tidak diperbarui."
+                                                            } else {
+                                                                "$savedPhotoLabel tersimpan; pratinjau tidak diperbarui."
+                                                            }
+                                                        }
+                                                    } finally {
+                                                        captureInProgress = false
+                                                    }
+                                                }
+                                                commitJob.invokeOnCompletion { failure ->
+                                                    if (failure != null) photoRepository.deleteCaptureTempFile(temporaryFile)
+                                                }
+                                            }
+
+                                            override fun onError(exception: ImageCaptureException) {
+                                                val cleanupJob = scope.launch captureError@{
+                                                    withContext(NonCancellable + Dispatchers.IO) {
+                                                        photoRepository.deleteCaptureTempFile(temporaryFile)
+                                                    }
+                                                    statusMessage = "Kamera gagal mengambil foto. Coba lagi."
+                                                    captureInProgress = false
+                                                }
+                                                cleanupJob.invokeOnCompletion { failure ->
+                                                    if (failure != null) photoRepository.deleteCaptureTempFile(temporaryFile)
+                                                }
+                                            }
+                                        },
+                                    )
+                                    cameraOwnsFile = true
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (_: RuntimeException) {
+                                    statusMessage = "Kamera belum siap. Tunggu pratinjau lalu coba lagi."
+                                    captureInProgress = false
+                                } finally {
+                                    if (!cameraOwnsFile) {
+                                        withContext(NonCancellable + Dispatchers.IO) {
+                                            photoRepository.deleteCaptureTempFile(temporaryFile)
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        enabled = previewStreaming && imageCapture != null && !captureInProgress,
+                        shape = CircleShape,
+                        contentPadding = PaddingValues(0.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = Color.Black,
+                            disabledContainerColor = Color.White.copy(alpha = 0.5f),
+                        ),
+                        modifier = Modifier.size(78.dp).semantics {
+                            contentDescription = if (captureInProgress) "Menyimpan foto" else "Ambil foto"
+                        }.testTag("camera-capture"),
+                    ) {
+                        Box(
+                            modifier = Modifier.size(60.dp).clip(CircleShape)
+                                .border(3.dp, Color.Black, CircleShape),
+                        )
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            "Foto: $photoCount",
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.testTag("camera-photo-count"),
+                        )
+                        if (camera?.cameraInfo?.hasFlashUnit() == true) {
+                            TextButton(
+                                onClick = {
+                                    flashEnabled = !flashEnabled
+                                    imageCapture?.flashMode =
+                                        if (flashEnabled) ImageCapture.FLASH_MODE_ON else ImageCapture.FLASH_MODE_OFF
+                                },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
+                                Text(if (flashEnabled) "Flash aktif" else "Flash", color = Color.White)
+                            }
+                    }
+                }
+                }
+                Text(
+                    "FOTO",
+                    color = Color.White,
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(bottom = 10.dp),
+                )
+            }
+        } else {
+            Column(
+                modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(report.title, color = Color.White, modifier = Modifier.testTag("camera-report-title"))
+                Text(
+                    if (permissionDenied) {
+                        "Izin kamera ditolak. Laporan tetap tersimpan; aktifkan izin untuk mengambil foto."
+                    } else {
+                        "Izin kamera diperlukan untuk mengambil foto. Laporan tetap tersimpan."
+                    },
+                    color = if (permissionDenied) Color(0xFFFFB4AB) else Color.White,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                Button(
+                    onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text("Coba lagi") }
+                OutlinedButton(
+                    onClick = {
+                        val settingsIntent = Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", context.packageName, null),
+                        )
+                        context.startActivity(settingsIntent)
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text("Buka setelan izin") }
+                TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Kembali ke laporan", color = Color.White)
+                }
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun CameraTopBar(
+    projectName: String?,
+    reportTitle: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.background(Color.Black.copy(alpha = 0.5f))
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier.size(48.dp).clip(CircleShape)
+                .clickable(onClick = onBack)
+                .semantics {
+                    contentDescription = "Kembali ke laporan"
+                    role = Role.Button
+                }
+                .testTag("camera-back"),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("←", color = Color.White, style = MaterialTheme.typography.headlineSmall)
+        }
+        Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+            Text(
+                projectName ?: "Proyek tidak tersedia",
+                color = Color.White.copy(alpha = 0.82f),
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("camera-project-title"),
+            )
+            Text(
+                reportTitle,
+                color = Color.White,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("camera-report-title"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CameraWatermarkOverlay(
+    lines: List<String>,
+    loading: Boolean,
+    style: PhotoWatermarkStyle,
+    modifier: Modifier = Modifier,
+) {
+    if (!loading && lines.isEmpty()) return
+    val opacity = style.opacityPercent / 100f
+    val textStyle = MaterialTheme.typography.labelMedium.copy(
+        fontWeight = FontWeight.Bold,
+        shadow = Shadow(color = Color.Black.copy(alpha = opacity * .43f), blurRadius = 2f),
+    )
+    Column(
+        modifier = modifier.widthIn(max = 240.dp),
+        horizontalAlignment = if (style.corner.isRight) Alignment.End else Alignment.Start,
+    ) {
+        if (loading) {
+            Text("Memuat watermark…", color = Color.White.copy(alpha = opacity), style = textStyle)
+        } else {
+            lines.forEachIndexed { index, line ->
+                Text(
+                    line,
+                    color = Color.White.copy(alpha = opacity),
+                    style = textStyle,
+                    textAlign = if (style.corner.isRight) TextAlign.End else TextAlign.Start,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("camera-watermark-line-$index"),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CameraPreview(
+    modifier: Modifier,
+    lifecycleOwner: LifecycleOwner,
+    isStreaming: Boolean,
+    onCameraBound: (Camera, ImageCapture, PreviewView) -> Unit,
+    onStreamingChanged: (Boolean) -> Unit,
+    onError: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val previewView = remember(context) {
+        PreviewView(context).apply {
+            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+            scaleType = PreviewView.ScaleType.FILL_CENTER
+        }
+    }
+    val currentOnCameraBound by rememberUpdatedState(onCameraBound)
+    val currentOnStreamingChanged by rememberUpdatedState(onStreamingChanged)
+    val currentOnError by rememberUpdatedState(onError)
+
+    Box(modifier.clipToBounds().testTag("camera-preview")) {
+        AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
+        if (!isStreaming) {
+            CircularProgressIndicator(Modifier.align(Alignment.Center))
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, previewView) {
+        var provider: ProcessCameraProvider? = null
+        var streamObserver: Observer<PreviewView.StreamState>? = null
+        var disposed = false
+        val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
+        cameraProviderFuture.addListener({
+            if (disposed) return@addListener
+            try {
+                val cameraProvider = cameraProviderFuture.get()
+                val preview = Preview.Builder().build().apply {
+                    setSurfaceProvider(previewView.surfaceProvider)
+                }
+                val capture = ImageCapture.Builder()
+                    .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                    .setTargetRotation(previewView.display?.rotation ?: Surface.ROTATION_0)
+                    .build()
+                val boundCamera = cameraProvider.bindToLifecycle(
+                    lifecycleOwner,
+                    CameraSelector.DEFAULT_BACK_CAMERA,
+                    preview,
+                    capture,
+                )
+                provider = cameraProvider
+                currentOnCameraBound(boundCamera, capture, previewView)
+                val observer = Observer<PreviewView.StreamState> { state: PreviewView.StreamState ->
+                    currentOnStreamingChanged(state == PreviewView.StreamState.STREAMING)
+                }
+                streamObserver = observer
+                previewView.previewStreamState.observe(lifecycleOwner, observer)
+            } catch (_: Exception) {
+                currentOnError("Kamera belakang tidak dapat dibuka. Periksa izin lalu coba lagi.")
+            }
+        }, cameraMainExecutor)
+
+        onDispose {
+            disposed = true
+            streamObserver?.let(previewView.previewStreamState::removeObserver)
+            provider?.unbindAll()
+        }
+    }
+}
