@@ -787,3 +787,185 @@ com.fotolapor.poc.report.ReportHomeInstrumentedTest > unsavedDraftMetadataSurviv
 	Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
 
 FotoLapor_API36(AVD) - 16 Tests 266/325 completed. (15 skipped) (87 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest > cameraCaptureStatusUsesSharedAutoOrderAfterCommit[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCaptureStatusUsesSharedAutoOrderAfterCommit(ReportHomeInstrumentedTest.kt:6281)
+
+FotoLapor_API36(AVD) - 16 Tests 267/325 completed. (15 skipped) (88 failed)
+FotoLapor_API36(AVD) - 16 Tests 268/325 completed. (15 skipped) (88 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest > importActionOpensOfficialPhotoPickerAndReturnsToReport[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+
+FotoLapor_API36(AVD) - 16 Tests 269/325 completed. (15 skipped) (89 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest > settingsExposeDefaultPhotoWatermarkPreferencesForNewReports[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Failed to inject touch input.
+	Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+FotoLapor_API36(AVD) - 16 Tests 270/325 completed. (15 skipped) (90 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest > wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.IllegalArgumentException: Run with the name of the synthetic DOCX staged in emulator Downloads.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:613)
+
+FotoLapor_API36(AVD) - 16 Tests 271/325 completed. (15 skipped) (91 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest > customTemplateEditorExplainsSetupAndShowsItsLivePage[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Action performScrollTo() failed.
+	Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-block-category-90014fb2-ee45-4cdd-9777-d89db74f86bd')
+
+FotoLapor_API36(AVD) - 16 Tests 272/325 completed. (15 skipped) (92 failed)
+FotoLapor_API36(AVD) - 16 Tests 273/325 completed. (15 skipped) (92 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest > templatePickerOffersProductDocxImportEntryPoint[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Failed to inject touch input.
+	Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+FotoLapor_API36(AVD) - 16 Tests 274/325 completed. (15 skipped) (93 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest > unreadableReportListShowsRetryInsteadOfFalseEmptyState[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+
+com.fotolapor.poc.report.ReportHomeProcessRestartTest > hostOrchestratedProcessRestartPreservesProductDraft[FotoLapor_API36(AVD) - 16] [33mSKIPPED [0m
+
+FotoLapor_API36(AVD) - 16 Tests 277/325 completed. (16 skipped) (94 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeProjectInstrumentedTest > selectingProjectShowsOnlyItsReportsWithoutChangingActiveReport[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 2000 ms
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.waitUntil(WindowCapture.android.kt:178)
+
+FotoLapor_API36(AVD) - 16 Tests 278/325 completed. (16 skipped) (95 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeProjectInstrumentedTest > changingTemplateAfterRejectedSaveReturnsToPicker[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Assert failed: The component with TestTag = 'report-action-error' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+
+FotoLapor_API36(AVD) - 16 Tests 279/325 completed. (16 skipped) (96 failed)
+FotoLapor_API36(AVD) - 16 Tests 280/325 completed. (16 skipped) (96 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeProjectInstrumentedTest > cameraLayoutBoundsDoNotOverlapAt200PercentFontScale[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Failed waiting for PixelCopy!
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.generateBitmapFromPixelCopy(WindowCapture.android.kt:157)
+
+FotoLapor_API36(AVD) - 16 Tests 282/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 283/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 284/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 285/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 286/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 287/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 288/325 completed. (16 skipped) (97 failed)
+FotoLapor_API36(AVD) - 16 Tests 289/325 completed. (16 skipped) (97 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeProjectInstrumentedTest > twoProjectsAndTenReportsKeepDraftCancellationAndEditsScoped[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: No node found that matches TestTag = 'report-row-94de548f-d3b9-4eb2-9eb6-ef91674ecb2a' in scrollable container
+	Semantics of the node:
+
+com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest > backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Failed to inject touch input.
+	Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+FotoLapor_API36(AVD) - 16 Tests 291/325 completed. (16 skipped) (99 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest > saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Failed to inject touch input.
+	Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+com.fotolapor.poc.report.ReportRepositoryInstrumentedTest > createsOnePinnedDraftAndExplicitSwitchPreservesBoth[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: expected:<1> but was:<2>
+	at org.junit.Assert.fail(Assert.java:89)
+
+com.fotolapor.poc.report.ReportRepositoryInstrumentedTest > allEightBuiltInsAreAvailableOfflineAndDefinitionsHaveStableHashes[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: expected:<{builtin.sales=1, builtin.ac=2, builtin.progress=1, builtin.inspection=1, builtin.cleaning=1, builtin.maintenance=1, builtin.installation=1, builtin.general=1}> but was:<{builtin.sales=2, builtin.ac=3, builtin.progress=2, builtin.inspection=2, builtin.cleaning=3, builtin.maintenance=2, builtin.installation=3, builtin.general=3}>
+	at org.junit.Assert.fail(Assert.java:89)
+
+com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest > rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+
+FotoLapor_API36(AVD) - 16 Tests 308/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 309/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 310/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 311/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 312/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 313/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 314/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 315/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 316/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 317/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 318/325 completed. (16 skipped) (103 failed)
+FotoLapor_API36(AVD) - 16 Tests 319/325 completed. (16 skipped) (103 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.TemplateLibraryInstrumentedTest > pendingLogoDoesNotHideTheDocument[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+	java.lang.AssertionError: Activity never becomes requested state "[DESTROYED]" (last lifecycle transition = "PAUSED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+
+FotoLapor_API36(AVD) - 16 Tests 320/325 completed. (16 skipped) (104 failed)
+
+> Task :app:connectedDebugAndroidTest
+
+com.fotolapor.poc.report.TemplateLibraryInstrumentedTest > reopenedRevisionDraftIsNotDiscardedByBack[FotoLapor_API36(AVD) - 16] [31mFAILED [0m
+
+
+FotoLapor_API36(AVD) - 16 Tests 321/325 completed. (16 skipped) (105 failed)
+Finished 321 tests on FotoLapor_API36(AVD) - 16
+
+> Task :app:connectedDebugAndroidTest
+Tests on FotoLapor_API36(AVD) - 16 failed: There was 105 failure(s).
+Test run failed to complete. Instrumentation run failed due to Process crashed.
+Test run failed to complete. Expected 325 tests, received 304. onError: commandError=false message=INSTRUMENTATION_ABORTED: System has crashed.
+Logcat of last crash: 
+Process: com.fotolapor.poc.test, PID: 11963
+java.util.concurrent.TimeoutException: ReferenceQueueDaemon timed out while targeting android.graphics.HardwareRenderer$DestroyContextRunnable@8fa0de2
+	at java.lang.Daemons$FinalizerWatchdogDaemon.refQueueTimeoutException(Daemons.java:688)
+	at java.lang.Daemons$FinalizerWatchdogDaemon.waitForProgress(Daemons.java:648)
+	at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:465)
+	at java.lang.Daemons$Daemon.run(Daemons.java:132)
+	at java.lang.Thread.run(Thread.java:1119)
+
+
+> Task :app:connectedDebugAndroidTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:connectedDebugAndroidTest'.
+> There were failing tests. See the report at: file:///C:/Users/jonatan/Documents/FotoLapor-overnight/app/build/reports/androidTests/connected/debug/index.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 49m 54s
+70 actionable tasks: 1 executed, 69 up-to-date

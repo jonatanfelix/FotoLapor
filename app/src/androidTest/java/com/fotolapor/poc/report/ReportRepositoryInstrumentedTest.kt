@@ -50,7 +50,7 @@ class ReportRepositoryInstrumentedTest {
         assertEquals(1, repository.allReports().size)
         assertEquals("DRAFT", first.status)
         assertEquals(1, first.templateSchemaVersion)
-        assertEquals(1, first.templateContentRevision)
+        assertEquals(BuiltInTemplates.all.first().contentRevision, first.templateContentRevision)
         assertTrue(first.templateDefinitionSha256.matches(Regex("[0-9a-f]{64}")))
         assertEquals(0, first.revision)
         assertEquals("ACTIVE", first.deleteState)
@@ -136,14 +136,14 @@ class ReportRepositoryInstrumentedTest {
         assertEquals(listOf("Kunjungan Sales", "Teknisi AC", "Progres Proyek", "Inspeksi Lokasi", "Cleaning Service", "Maintenance", "Instalasi Perangkat", "Dokumentasi Umum"), BuiltInTemplates.all.map { it.name })
         assertEquals(8, BuiltInTemplates.all.map { it.id }.toSet().size)
         val expectedRevisions = mapOf(
-            "builtin.sales" to 1,
-            "builtin.ac" to 2,
-            "builtin.progress" to 1,
-            "builtin.inspection" to 1,
-            "builtin.cleaning" to 1,
-            "builtin.maintenance" to 1,
-            "builtin.installation" to 1,
-            "builtin.general" to 1,
+            "builtin.sales" to 2,
+            "builtin.ac" to 3,
+            "builtin.progress" to 2,
+            "builtin.inspection" to 2,
+            "builtin.cleaning" to 3,
+            "builtin.maintenance" to 2,
+            "builtin.installation" to 3,
+            "builtin.general" to 3,
         )
         assertEquals(expectedRevisions, BuiltInTemplates.all.associate { it.id to it.contentRevision })
         assertTrue(BuiltInTemplates.all.all {
