@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "12 · Coba Isi dan pratinjau",
+    "output": ".archify/workflow-template-rinci-20261118/12.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Coba Isi"
+    },
+    {
+      "id": "scenario",
+      "col": 1,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Pilih contoh data"
+    },
+    {
+      "id": "qrender",
+      "col": 2,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Hasil bisa dirender?"
+    },
+    {
+      "id": "preview",
+      "col": 3,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Lihat halaman preview"
+    },
+    {
+      "id": "errorx",
+      "col": 3,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Lihat penyebab"
+    },
+    {
+      "id": "retry",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Ubah data contoh"
+    },
+    {
+      "id": "edit",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "08 · Kembali ke draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "scenario"
+    },
+    {
+      "from": "scenario",
+      "to": "qrender"
+    },
+    {
+      "from": "qrender",
+      "to": "preview",
+      "label": "Ya"
+    },
+    {
+      "from": "qrender",
+      "to": "errorx",
+      "label": "Tidak",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "preview",
+      "to": "retry",
+      "label": "Coba skenario lain"
+    },
+    {
+      "from": "preview",
+      "to": "edit",
+      "label": "Kembali",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "errorx",
+      "to": "retry",
+      "label": "Ubah contoh",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "errorx",
+      "to": "edit",
+      "label": "Perbaiki desain",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "retry",
+      "to": "scenario",
+      "label": "Ulangi",
+      "role": "return",
+      "variant": "dashed"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Sandbox menggunakan data contoh, tidak membuat laporan, tidak mengubah foto maupun template tersimpan.",
+        "Skenario: kosong, nama/caption panjang, kategori hilang dan foto banyak. Kalau kembali, nilai coba isi tidak ikut ke draft. Preview untuk desain, bukan bukti file PDF produk sudah diekspor."
+      ]
+    }
+  ]
+}

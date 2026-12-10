@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2f333d2b-7643-4a4b-b661-10027ffdee4a",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\room.erd.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\06-erd.html",
+  "specification": {
+    "sha256": "978f10cb7aaa76fb6bcf451de514f3cc689bc6290a418c18682e33e3d37c0c77",
+    "bytes": 5041
+  },
+  "artifact": {
+    "sha256": "d09d3233444d02eca031fd48f82a5e9a84131f1e9c316d331ee7cbcdcac9e35c",
+    "bytes": 858551
+  }
+}

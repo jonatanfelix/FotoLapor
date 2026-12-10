@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e3e63ba8-3052-4b01-bc3d-f12caa0d211e",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\canvas.workflow.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\02-canvas-flow.html",
+  "specification": {
+    "sha256": "d5e0a6de7a23b11d77b234174d0d4542230c1806da30e139447a08b82c94aff2",
+    "bytes": 3414
+  },
+  "artifact": {
+    "sha256": "6dc525e89208153f1289654b03d79dcc72259db206d5ea1b21167c661c71d71d",
+    "bytes": 841712
+  }
+}

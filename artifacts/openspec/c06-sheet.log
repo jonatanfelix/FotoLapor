@@ -1,0 +1,25 @@
+
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:.
+Error in settingsControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:862)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.settingsControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:219)
+.
+
+Time: 31.111
+There was 1 failure:
+1) settingsControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:862)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.settingsControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:219)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+

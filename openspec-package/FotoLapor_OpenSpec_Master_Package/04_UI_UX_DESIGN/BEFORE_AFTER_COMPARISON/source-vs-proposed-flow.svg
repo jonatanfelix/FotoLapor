@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680">
+<rect width="1080" height="680" fill="#F6F8F6"/>
+<g font-family="DejaVu Sans" fill="#172c25">
+<text x="32" y="46" font-size="26" font-weight="bold">From source-derived workflow to proposed experience</text>
+<text x="32" y="75" font-size="13" fill="#556a60">Schematic only. No existing app screenshot or measured tap count is represented.</text>
+<text x="32" y="122" font-size="19" font-weight="bold" fill="#556a60">EXISTING — SOURCE INFERRED</text><text x="32" y="148" font-size="12" fill="#556a60">Multiple entry routes and explicit capture guard</text>
+<rect x="32" y="169" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="57" cy="194" r="13" fill="#556a60"/><text x="57" y="198" fill="white" font-size="12" text-anchor="middle">1</text><text x="82" y="199" font-size="15">Home / Project</text>
+<path d="M270 219v15l-5 -5m5 5 5 -5" stroke="#556a60" fill="none" stroke-width="1.5"/>
+<rect x="32" y="239" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="57" cy="264" r="13" fill="#556a60"/><text x="57" y="268" fill="white" font-size="12" text-anchor="middle">2</text><text x="82" y="269" font-size="15">Template picker + sample</text>
+<path d="M270 289v15l-5 -5m5 5 5 -5" stroke="#556a60" fill="none" stroke-width="1.5"/>
+<rect x="32" y="309" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="57" cy="334" r="13" fill="#556a60"/><text x="57" y="338" fill="white" font-size="12" text-anchor="middle">3</text><text x="82" y="339" font-size="15">Report metadata + save</text>
+<path d="M270 359v15l-5 -5m5 5 5 -5" stroke="#556a60" fill="none" stroke-width="1.5"/>
+<rect x="32" y="379" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="57" cy="404" r="13" fill="#556a60"/><text x="57" y="408" fill="white" font-size="12" text-anchor="middle">4</text><text x="82" y="409" font-size="15">Camera / take photo</text>
+<path d="M270 429v15l-5 -5m5 5 5 -5" stroke="#556a60" fill="none" stroke-width="1.5"/>
+<rect x="32" y="449" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="57" cy="474" r="13" fill="#556a60"/><text x="57" y="478" fill="white" font-size="12" text-anchor="middle">5</text><text x="82" y="479" font-size="15">Report details: category / stamp</text>
+<path d="M270 499v15l-5 -5m5 5 5 -5" stroke="#556a60" fill="none" stroke-width="1.5"/>
+<rect x="32" y="519" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="57" cy="544" r="13" fill="#556a60"/><text x="57" y="548" fill="white" font-size="12" text-anchor="middle">6</text><text x="82" y="549" font-size="15">Preview → export</text>
+<text x="558" y="122" font-size="19" font-weight="bold" fill="#14634e">PROPOSED — OWNER REVIEW</text><text x="558" y="148" font-size="12" fill="#556a60">Reuse valid destination; automate behind the shutter</text>
+<rect x="558" y="169" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="583" cy="194" r="13" fill="#14634e"/><text x="583" y="198" fill="white" font-size="12" text-anchor="middle">1</text><text x="608" y="199" font-size="15">Home / active report</text>
+<path d="M796 219v15l-5 -5m5 5 5 -5" stroke="#14634e" fill="none" stroke-width="1.5"/>
+<rect x="558" y="239" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="583" cy="264" r="13" fill="#14634e"/><text x="583" y="268" fill="white" font-size="12" text-anchor="middle">2</text><text x="608" y="269" font-size="15">Camera (if report active)</text>
+<path d="M796 289v15l-5 -5m5 5 5 -5" stroke="#14634e" fill="none" stroke-width="1.5"/>
+<rect x="558" y="309" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="583" cy="334" r="13" fill="#14634e"/><text x="583" y="338" fill="white" font-size="12" text-anchor="middle">3</text><text x="608" y="339" font-size="15">Take photo with stamp</text>
+<path d="M796 359v15l-5 -5m5 5 5 -5" stroke="#14634e" fill="none" stroke-width="1.5"/>
+<rect x="558" y="379" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="583" cy="404" r="13" fill="#14634e"/><text x="583" y="408" fill="white" font-size="12" text-anchor="middle">4</text><text x="608" y="409" font-size="15">Hash + seal + automatic allocation</text>
+<path d="M796 429v15l-5 -5m5 5 5 -5" stroke="#14634e" fill="none" stroke-width="1.5"/>
+<rect x="558" y="449" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="583" cy="474" r="13" fill="#14634e"/><text x="583" y="478" fill="white" font-size="12" text-anchor="middle">5</text><text x="608" y="479" font-size="15">Report preview</text>
+<path d="M796 499v15l-5 -5m5 5 5 -5" stroke="#14634e" fill="none" stroke-width="1.5"/>
+<rect x="558" y="519" width="476" height="50" rx="8" fill="white" stroke="#DCE5DF"/><circle cx="583" cy="544" r="13" fill="#14634e"/><text x="583" y="548" fill="white" font-size="12" text-anchor="middle">6</text><text x="608" y="549" font-size="15">Share PDF</text>
+<text x="32" y="625" font-size="13" fill="#556a60">New reports still require template sample + valid Project/Report + approved required data.</text><text x="32" y="648" font-size="13" fill="#556a60">The proposed recurring flow removes repeat selection and manual placement; actual usability must be tested.</text></g></svg>

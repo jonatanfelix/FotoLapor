@@ -1,0 +1,40 @@
+{
+ "schema_version":2,"diagram_type":"workflow",
+ "meta":{"title":"FotoLapor — Alur keputusan pembuatan template (usulan)","locale":"id","output":".archify/workflow-template-decision-20261118/template-flow.html","quality_profile":"showcase"},
+ "lanes":[{"id":"pilih","label":"Mulai"},{"id":"utama","label":"Rute utama"},{"id":"bebas","label":"Mulai kosong"},{"id":"koreksi","label":"Uji & koreksi","variant":"exception"}],
+ "mainPath":["mulai","saring","editor","validasi","simpan","selesai"],
+ "nodes":[
+  {"id":"mulai","lane":"utama","col":0,"type":"frontend","icon":"decision","label":"Buat template","sublabel":"Pilih cara mulai"},
+  {"id":"saring","lane":"utama","col":1,"type":"frontend","label":"Desain siap pakai","sublabel":"Pilih kebutuhan A–E"},
+  {"id":"kosong","lane":"bebas","col":1,"type":"frontend","label":"Halaman kosong","sublabel":"Pilih elemen pertama"},
+  {"id":"editor","lane":"utama","col":2,"type":"frontend","label":"Edit draft","sublabel":"Isi • Tata • Gaya • Nama"},
+  {"id":"validasi","lane":"utama","col":3,"type":"backend","icon":"decision","label":"Periksa template","sublabel":"Cek isi dan tata letak"},
+  {"id":"simpan","lane":"utama","col":4,"type":"database","icon":"decision","label":"Simpan lokal","sublabel":"Cek kuota dan hasil simpan"},
+  {"id":"selesai","lane":"utama","col":5,"type":"frontend","icon":"success","label":"Template Saya","sublabel":"Pilih revisi saat buat laporan"},
+  {"id":"coba","lane":"pilih","col":2,"type":"frontend","label":"Coba Isi","sublabel":"Data contoh; tanpa simpan"},
+  {"id":"perbaiki","lane":"koreksi","col":3,"type":"frontend","label":"Perbaiki masalah","sublabel":"Buka elemen bermasalah"},
+  {"id":"gagalsimpan","lane":"koreksi","col":4,"type":"frontend","label":"Draft tetap utuh","sublabel":"Atasi kuota atau gagal simpan"}
+ ],
+ "edges":[
+  {"from":"mulai","to":"saring","label":"Siap pakai","variant":"emphasis"},
+  {"from":"mulai","to":"kosong","label":"Mulai kosong","role":"branch"},
+  {"from":"saring","to":"editor","label":"Salin desain","variant":"emphasis"},
+  {"from":"kosong","to":"editor","label":"Tambah elemen","role":"branch"},
+  {"from":"editor","to":"coba","label":"Coba Isi","role":"branch"},
+  {"from":"coba","to":"editor","label":"Kembali","role":"return"},
+  {"from":"editor","to":"validasi","label":"Minta simpan","variant":"emphasis"},
+  {"from":"validasi","to":"perbaiki","label":"Ada pemblokir","role":"error"},
+  {"from":"perbaiki","to":"editor","label":"Edit lagi","role":"return"},
+  {"from":"validasi","to":"simpan","label":"Lolos","variant":"emphasis"},
+  {"from":"simpan","to":"gagalsimpan","label":"Tidak berhasil","role":"error"},
+  {"from":"gagalsimpan","to":"simpan","label":"Coba lagi","role":"return"},
+  {"from":"simpan","to":"selesai","label":"Sudah tersimpan","variant":"emphasis"}
+ ],
+ "semanticChecks":{"allowedRoots":["mulai"],"allowedTerminals":["selesai"],"requiredPaths":[{"from":"kosong","to":"selesai"},{"from":"saring","to":"selesai"},{"from":"perbaiki","to":"validasi"},{"from":"gagalsimpan","to":"selesai"}]},
+ "cards":[
+  {"dot":"emerald","title":"Cabang 1 · Standar berarti titik awal, bukan syarat","items":["A — Kalau hanya ingin dokumentasi: pilih Foto Saja. Tambah foto tanpa judul, petugas, lokasi atau caption tercetak; footer sistem tetap ada.","B — Kalau ingin membandingkan hasil: pilih Sebelum–Sesudah. Tentukan sumber tiap kelompok; kalau salah satu kosong, jangan mengganti dengan kategori lain.","C — Kalau ingin menonjolkan satu temuan: pilih Editorial. Tentukan foto utama, lalu pilih apakah foto lain masuk galeri dan catatan ditampilkan.","D — Kalau banyak foto setara: pilih Grid. Pilih jumlah kolom; foto tambahan lanjut ke halaman berikutnya melalui blok foto berulang, bukan bingkai manual.","E — Kalau butuh ringkasan formal: pilih Ringkas. Pilih data dan catatan yang terlihat serta foto pendukung bila perlu.","Pengguna memilih, aplikasi tidak menebak. Kalau beberapa kriteria cocok, bandingkan contoh; kalau tidak ada yang cocok, kembali dan pilih Mulai Kosong. Pilihan belum menyimpan template."]},
+  {"dot":"cyan","title":"Cabang 2 · Mulai kosong","items":["Tidak ada judul, petugas, lokasi atau slot foto otomatis. Aplikasi hanya menyediakan halaman dan area footer sistem.","Kalau ingin tulisan tetap, tambah Teks. Kalau nilainya beda tiap laporan, tambah Kolom Data atau hubungkan kolom yang sudah ada. Kalau ingin dokumentasi, tambah Bingkai Foto tunggal atau Blok Foto Berulang. Kalau hanya dekorasi, tambah Bentuk.","Belum menambah elemen? Tetap di draft kosong. Kalau batal, kembali ke pilihan cara mulai. Kalau sudah memilih elemen, masuk ke editor yang sama dengan cabang siap pakai."]},
+  {"dot":"violet","title":"Di editor · Pilihan menentukan aksi berikutnya","items":["Isi: tampilkan, sembunyikan, urutkan, atau tambah data seperti Kode Aset (teks), Jumlah Unit (angka), atau Tanggal Periksa. Menyembunyikan kolom dari PDF tidak menghapus data laporan.","Tata: pilih teks → font, ukuran, bold/italic/underline, rata, warna; pilih bentuk → isi, garis, ukuran, posisi dan lapisan; pilih foto → kategori, crop/utuh, caption. Selesai mengatur → kembali ke draft yang sama.","Gaya dan Nama terpisah: palet mengubah tampilan dokumen; nama template hanya untuk galeri. Kalau mengganti preset setelah edit manual, pilih buat salinan atau batal; jangan timpa diam-diam.","Kalau Coba Isi: render nilai/foto contoh tanpa membuat laporan. Kembali ke editor membawa desain, bukan nilai contoh. Kalau keluar dengan perubahan, pilih lanjut edit atau buang draft secara eksplisit."]},
+  {"dot":"amber","title":"Simpan · Jalan balik harus jelas","items":["Kalau halaman kosong, teks terpotong, atau elemen melanggar area cetak: blokir simpan dan buka bagian yang harus diperbaiki. Kalau hanya peringatan kosmetik: boleh lanjut setelah ditinjau.","Kalau membuat template baru saat Free sudah 3/3: jangan timpa. Kembali dengan draft utuh, pilih kelola template atau edit template yang sudah ada secara eksplisit. Kalau simpan gagal, pertahankan draft dan tawarkan coba lagi.","Kalau tersimpan: muncul di Template Saya. Saat dipakai di proyek, isi laporan mengikuti revisi yang dipilih; pengeditan template berikutnya tidak mengubah laporan lama. Ini rancangan alur, bukan status implementasi Android."]}
+ ]
+}

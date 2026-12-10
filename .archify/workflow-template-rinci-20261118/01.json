@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "01 · Pilih dan bandingkan preset",
+    "output": ".archify/workflow-template-rinci-20261118/01.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Pilihan awal"
+    },
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    },
+    {
+      "id": "lane4",
+      "label": "Cabang tambahan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Galeri desain siap pakai"
+    },
+    {
+      "id": "qneed",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Kebutuhan laporan?"
+    },
+    {
+      "id": "a",
+      "col": 2,
+      "lane": "lane0",
+      "type": "frontend",
+      "label": "02 · Foto Saja"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "03 · Sebelum–Sesudah"
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "04 · Editorial"
+    },
+    {
+      "id": "d",
+      "col": 2,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "05 · Grid"
+    },
+    {
+      "id": "e",
+      "col": 2,
+      "lane": "lane4",
+      "type": "frontend",
+      "label": "06 · Ringkas"
+    },
+    {
+      "id": "qmatch",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Cocok setelah preview?"
+    },
+    {
+      "id": "blank",
+      "col": 3,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "07 · Mulai kosong"
+    },
+    {
+      "id": "edit",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit salinan"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qneed"
+    },
+    {
+      "from": "qneed",
+      "to": "a",
+      "label": "Foto saja",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qneed",
+      "to": "b",
+      "label": "Bandingkan",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qneed",
+      "to": "c",
+      "label": "Satu sorotan",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qneed",
+      "to": "d",
+      "label": "Semua setara",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qneed",
+      "to": "e",
+      "label": "Ringkasan",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "a",
+      "to": "qmatch"
+    },
+    {
+      "from": "b",
+      "to": "qmatch"
+    },
+    {
+      "from": "c",
+      "to": "qmatch"
+    },
+    {
+      "from": "d",
+      "to": "qmatch"
+    },
+    {
+      "from": "e",
+      "to": "qmatch"
+    },
+    {
+      "from": "qmatch",
+      "to": "edit",
+      "label": "Pakai desain"
+    },
+    {
+      "from": "qmatch",
+      "to": "qneed",
+      "label": "Bandingkan lagi",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "qmatch",
+      "to": "blank",
+      "label": "Tak ada yang cocok",
+      "role": "branch",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "blank",
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "blank"
+      },
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Satu pilihan ditetapkan oleh pengguna, bukan ditebak aplikasi.",
+        "02–06 merinci konfigurasi masing-masing sebelum masuk 08. Preview contoh tidak membuat laporan atau menyimpan template."
+      ]
+    }
+  ]
+}

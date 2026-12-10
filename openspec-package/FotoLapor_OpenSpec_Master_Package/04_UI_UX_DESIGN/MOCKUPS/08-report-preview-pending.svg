@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F7F9F7"/>
+<text x="22" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="start" letter-spacing="0">9:41</text>
+<text x="367" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="end" letter-spacing="0">5G  ▰</text>
+<g transform="translate(16,48) scale(1.0833333333333333)">
+<path d="M14 5L7 12 14 19" stroke="#172C25" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="56" y="68" fill="#172C25" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0">Laporan</text>
+<text x="20" y="109" fill="#172C25" font-family="DejaVu Sans" font-size="24" font-weight="700" text-anchor="start" letter-spacing="0">Inspeksi gudang A</text>
+<text x="20" y="134" fill="#556A60" font-family="DejaVu Sans" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0">8 foto • 2 halaman</text>
+<g transform="translate(20,151) scale(0.9583333333333334)">
+<path d="M12 3L20 6V13Q20 18 12 22Q4 18 4 13V6Z M8 12L11 15 16 9" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="50" y="168" fill="#14634E" font-family="DejaVu Sans" font-size="13" font-weight="600" text-anchor="start" letter-spacing="0">7 tersegel  ·  1 diamankan</text>
+<rect x="20" y="194" width="350" height="435" rx="10" fill="#E3EAE5"/>
+<rect x="58" y="208" width="274" height="388" rx="2" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="79.92" y="235.16" width="46.580000000000005" height="5.819999999999999" rx="0" fill="#14634E"/>
+<rect x="79.92" y="258.44" width="183.58" height="13.580000000000002" rx="0" fill="#172C25"/>
+<rect x="79.92" y="281.72" width="115.08" height="4.656" rx="0" fill="#A0B0A5"/>
+<g transform="translate(79.92,301.12) scale(0.7672,0.6984)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#ADBBAE"/>
+<path d="M0 0H300V45L0 83Z" stroke="none" fill="#D8DDD2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 200L45 128H255L300 200Z" stroke="none" fill="#AAA99D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="16" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="21" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="45" x2="50" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="79" x2="97" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="85" x2="50" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="119" x2="97" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="125" x2="50" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="159" x2="97" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="111" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="115" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="120" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="45" x2="149" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="79" x2="196" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="85" x2="149" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="119" x2="196" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="125" x2="149" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="159" x2="196" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="210" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="214" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="219" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="45" x2="248" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="79" x2="295" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="85" x2="248" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="119" x2="295" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="125" x2="248" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="159" x2="295" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(79.92,464.08) scale(0.36533333333333334,0.3492)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#B5C5BE"/>
+<rect x="0" y="111" width="300" height="89" rx="0" fill="#9EAA9D"/>
+<rect x="29" y="44" width="243" height="90" rx="5" fill="#637E6F"/>
+<rect x="43" y="57" width="210" height="56" rx="3" fill="#DBE0D6"/>
+<rect x="52" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="91" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="130" y="64" width="31" height="39" rx="2" fill="#C7B0A4"/>
+<rect x="169" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="208" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="43" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+<rect x="244" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+</g>
+<g transform="translate(200.48000000000002,464.08) scale(0.36533333333333334,0.3492)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#CBD3D5"/>
+<rect x="28" y="18" width="244" height="162" rx="4" fill="#AEBABC" stroke="#60737C" stroke-width="2"/>
+<rect x="56" y="35" width="188" height="130" rx="4" fill="#E6E9E8"/>
+<rect x="91" y="53" width="118" height="62" rx="3" fill="#5A686A"/>
+<rect x="106" y="66" width="88" height="33" rx="2" fill="#C6D4B8"/>
+<text x="150" y="89" fill="#314137" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">024.8</text>
+<rect x="95" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="135" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="175" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+</g>
+<line x1="79.92" y1="561.0799999999999" x2="310.08000000000004" y2="561.0799999999999" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="79.92" y="576.5999999999999" fill="#556A60" font-family="DejaVu Sans" font-size="9.590000000000002" font-weight="400" text-anchor="start" letter-spacing="0">FotoLapor</text>
+<text x="195" y="616" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">1 / 2</text>
+<rect x="20" y="650" width="171" height="50" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(36,663.0) scale(1.0)">
+<path d="M3 7H7L9 4H15L17 7H21V20H3Z M12 10a4 4 0 1 0 0 8a4 4 0 1 0 0 -8" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="115.5" y="680.0" fill="#14634E" font-family="DejaVu Sans" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="0">Tambah foto</text>
+<rect x="199" y="650" width="171" height="50" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(215,663.0) scale(1.0)">
+<path d="M4 17L17 4L20 7L7 20L4 20Z" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="294.5" y="680.0" fill="#14634E" font-family="DejaVu Sans" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="0">Edit informasi</text>
+<rect x="20" y="715" width="350" height="37" rx="7" fill="#FFF2DF"/>
+<text x="33" y="738" fill="#975517" font-family="DejaVu Sans" font-size="11" font-weight="600" text-anchor="start" letter-spacing="0">Tunggu 1 foto diamankan sebelum ekspor.</text>
+<rect x="20" y="765" width="350" height="53" rx="12" fill="#D1DCD4"/>
+<g transform="translate(36,779.5) scale(1.0)">
+<path d="M12 3V16 M7 8L12 3 17 8 M4 13V21H20V13" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="205.0" y="796.5" fill="#556A60" font-family="DejaVu Sans" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="0">Bagikan PDF</text>
+</svg>

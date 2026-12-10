@@ -1,0 +1,109 @@
+[
+  {
+    "id": "01-stabilize-report-composition",
+    "short": "C01",
+    "depends_on": [],
+    "gate": "APPROVAL: defect reproduction and compatibility strategy; no unapproved changes to historical visuals",
+    "requirements": [
+      "R01",
+      "R02",
+      "R03",
+      "R04"
+    ]
+  },
+  {
+    "id": "02-streamline-camera-workflow",
+    "short": "C02",
+    "depends_on": [],
+    "gate": "APPROVAL: screen direction and camera category interaction; owner has confirmed camera-first goal",
+    "requirements": [
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10"
+    ]
+  },
+  {
+    "id": "03-seal-captured-evidence",
+    "short": "C03",
+    "depends_on": [
+      "01-stabilize-report-composition",
+      "02-streamline-camera-workflow"
+    ],
+    "gate": "OWNER DECISION D03/D04/D05: capture snapshot, export/evidence trust policy and retention/migration; security review required",
+    "requirements": [
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16"
+    ]
+  },
+  {
+    "id": "04-professional-template-catalog",
+    "short": "C04",
+    "depends_on": [
+      "01-stabilize-report-composition"
+    ],
+    "gate": "OWNER DECISION D01/D06: approve four actual rendered PDF art directions, scope of optional fields and new renderer revisions",
+    "requirements": [
+      "R17",
+      "R18",
+      "R19",
+      "R20"
+    ]
+  },
+  {
+    "id": "05-smart-template-editor",
+    "short": "C05",
+    "depends_on": [
+      "01-stabilize-report-composition",
+      "04-professional-template-catalog"
+    ],
+    "gate": "OWNER DECISION D02/D06: default bounded editor and existing freeform compatibility; no advanced scope expansion without explicit approval",
+    "requirements": [
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25"
+    ]
+  },
+  {
+    "id": "06-simplify-app-navigation",
+    "short": "C06",
+    "depends_on": [
+      "02-streamline-camera-workflow",
+      "04-professional-template-catalog",
+      "05-smart-template-editor"
+    ],
+    "gate": "OWNER DECISION D01/D07: first-run fields and navigation visual approval; preserve required fields until confirmed",
+    "requirements": [
+      "R26",
+      "R27",
+      "R28",
+      "R29"
+    ]
+  },
+  {
+    "id": "07-streamline-report-review-export",
+    "short": "C07",
+    "depends_on": [
+      "01-stabilize-report-composition",
+      "03-seal-captured-evidence",
+      "04-professional-template-catalog",
+      "06-simplify-app-navigation"
+    ],
+    "gate": "OWNER DECISION D04/D05/D08: final evidence packaging and report change policy; baseline gates remain open",
+    "requirements": [
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34"
+    ]
+  }
+]

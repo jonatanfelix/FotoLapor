@@ -1,0 +1,131 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Cara Pakai FotoLapor — Versi Mudah",
+  "output": "diagrams/10-easy-cara-pakai.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "you",
+   "label": "Yang Anda lakukan"
+  },
+  {
+   "id": "app",
+   "label": "Yang dilakukan aplikasi"
+  }
+ ],
+ "mainPath": [
+  "start",
+  "project",
+  "report",
+  "photo",
+  "preview",
+  "pdf"
+ ],
+ "nodes": [
+  {
+   "id": "start",
+   "lane": "you",
+   "col": 0,
+   "type": "external",
+   "label": "Buka aplikasi"
+  },
+  {
+   "id": "project",
+   "lane": "you",
+   "col": 1,
+   "type": "frontend",
+   "label": "Buat proyek",
+   "sublabel": "satu pekerjaan"
+  },
+  {
+   "id": "report",
+   "lane": "you",
+   "col": 2,
+   "type": "frontend",
+   "label": "Buat laporan",
+   "sublabel": "pilih contoh laporan"
+  },
+  {
+   "id": "photo",
+   "lane": "you",
+   "col": 3,
+   "type": "frontend",
+   "label": "Ambil foto",
+   "sublabel": "bisa banyak"
+  },
+  {
+   "id": "preview",
+   "lane": "app",
+   "col": 4,
+   "type": "backend",
+   "label": "Aplikasi menyusun",
+   "sublabel": "foto + catatan jadi halaman"
+  },
+  {
+   "id": "pdf",
+   "lane": "app",
+   "col": 5,
+   "type": "cloud",
+   "label": "Simpan PDF",
+   "sublabel": "siap dibagikan"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "start",
+   "to": "project",
+   "label": "mulai"
+  },
+  {
+   "id": "e2",
+   "from": "project",
+   "to": "report",
+   "label": "ketuk Buat laporan",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "report",
+   "to": "photo",
+   "label": "buka kamera",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "photo",
+   "to": "preview",
+   "label": "selesai foto",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "preview",
+   "to": "pdf",
+   "label": "tekan Ekspor",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Tanpa internet",
+   "items": [
+    "Semua langkah bisa dilakukan offline",
+    "Foto dan laporan tersimpan di HP"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Kalau salah",
+   "items": [
+    "Laporan belum bisa disimpan tanpa proyek",
+    "Foto harus masuk ke satu laporan"
+   ]
+  }
+ ]
+}

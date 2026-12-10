@@ -1,0 +1,156 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "06 · E · Ringkas",
+    "output": ".archify/workflow-template-rinci-20261118/06.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Ringkas"
+    },
+    {
+      "id": "fields",
+      "col": 1,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Pilih kolom dan catatan"
+    },
+    {
+      "id": "qpic",
+      "col": 2,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Perlu foto pendukung?"
+    },
+    {
+      "id": "list",
+      "col": 3,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Pilih sumber foto"
+    },
+    {
+      "id": "none",
+      "col": 3,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Tanpa bagian foto"
+    },
+    {
+      "id": "qempty",
+      "col": 4,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Ada isi cetak?"
+    },
+    {
+      "id": "edit",
+      "col": 5,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit draft"
+    },
+    {
+      "id": "fix",
+      "col": 4,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "Tambah isi atau foto"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "fields"
+    },
+    {
+      "from": "fields",
+      "to": "qpic"
+    },
+    {
+      "from": "qpic",
+      "to": "list",
+      "label": "Ya"
+    },
+    {
+      "from": "qpic",
+      "to": "none",
+      "label": "Tidak",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "list",
+      "to": "qempty"
+    },
+    {
+      "from": "none",
+      "to": "qempty"
+    },
+    {
+      "from": "qempty",
+      "to": "edit",
+      "label": "Ya"
+    },
+    {
+      "from": "qempty",
+      "to": "fix",
+      "label": "Belum",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "fix",
+      "to": "fields",
+      "label": "Atur isi",
+      "role": "return",
+      "variant": "dashed"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Pilih informasi yang dicetak; foto bukan syarat bawaan.",
+        "Kolom awal bisa dihapus, disembunyikan atau ditambah. Bagian foto kosong tidak menghasilkan halaman kosong. Jika tidak membutuhkan metadata dan hanya ingin daftar foto, 02 lebih langsung."
+      ]
+    }
+  ]
+}

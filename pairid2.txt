@@ -1,0 +1,25 @@
+
+com.fotolapor.poc.report.InspectionBaselinePdfTest:
+Error in explicitPairIdsSurviveReorderRestartAndReachPdf(com.fotolapor.poc.report.InspectionBaselinePdfTest):
+java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.InspectionBaselinePdfTest.explicitPairIdsSurviveReorderRestartAndReachPdf(InspectionBaselinePdfTest.kt:1293)
+
+
+Time: 1.103
+There was 1 failure:
+1) explicitPairIdsSurviveReorderRestartAndReachPdf(com.fotolapor.poc.report.InspectionBaselinePdfTest)
+java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.InspectionBaselinePdfTest.explicitPairIdsSurviveReorderRestartAndReachPdf(InspectionBaselinePdfTest.kt:1293)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

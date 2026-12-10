@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "09 · Isi dokumen dan kolom sendiri",
+    "output": ".archify/workflow-template-rinci-20261118/09.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Pilihan awal"
+    },
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Atur isi"
+    },
+    {
+      "id": "qaction",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Ubah apa?"
+    },
+    {
+      "id": "show",
+      "col": 2,
+      "lane": "lane0",
+      "type": "frontend",
+      "label": "Tampil / sembunyi"
+    },
+    {
+      "id": "newx",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Buat / ubah kolom"
+    },
+    {
+      "id": "remove",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Hapus blok dari desain"
+    },
+    {
+      "id": "qvalid",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Nama dan tipe valid?"
+    },
+    {
+      "id": "fix",
+      "col": 3,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "Koreksi di kolom"
+    },
+    {
+      "id": "edit",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Kembali ke draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qaction"
+    },
+    {
+      "from": "qaction",
+      "to": "show",
+      "label": "Kolom standar",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "newx",
+      "label": "Kolom sendiri",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "remove",
+      "label": "Hapus elemen",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "show",
+      "to": "edit"
+    },
+    {
+      "from": "remove",
+      "to": "edit"
+    },
+    {
+      "from": "newx",
+      "to": "qvalid"
+    },
+    {
+      "from": "qvalid",
+      "to": "edit",
+      "label": "Valid"
+    },
+    {
+      "from": "qvalid",
+      "to": "fix",
+      "label": "Tidak",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "fix",
+      "to": "newx",
+      "label": "Perbaiki",
+      "role": "return",
+      "variant": "dashed"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Pisahkan apa yang dicetak dari data yang dikumpulkan saat membuat laporan.",
+        "Jenis contoh: teks, angka, tanggal, ya/tidak; tentukan wajib/opsional, label, dan posisi. Field punya identitas stabil; rename label tidak memindah isi laporan. Perubahan tipe yang tidak kompatibel dibuat sebagai field baru, bukan menimpa nilai lama.",
+        "Sembunyikan judul/petugas/lokasi dari PDF tanpa menyentuh metadata internal. Nama template ≠ judul cetak ≠ nama laporan di proyek."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Tasks: 05-smart-template-editor
+
+## 1. Preflight and baseline
+
+- [ ] 1.1 Verify pinned checkout and dependency changes are reviewed; record commit, AVD details, source diff, current failing/passing/skipped tests, and affected before screenshots. Gate: no destructive user-data operation and no unresolved owner decision for the work being started.
+- [ ] 1.2 Reproduce the relevant problem IDs (P15 P16 P17 P18) on an isolated fixture or explicitly record inability. Record raw output and add a failing regression test before touching production behavior.
+
+## 2. Behavior implementation and focused verification
+
+- [ ] 2.1 **R21: Visual personalization default.** Dependencies: C05/1.1-1.2; 01-stabilize-report-composition, 04-professional-template-catalog; owner gate D01 D02. Inspect `report/TemplateSelectionFlow.kt; report/CustomTemplateScreens.kt; report/CustomTemplateDraftPreview.kt`; implement only the behavior in the delta spec, following design.md and preserving baseline. Test T-R21: Compose hit-target tests for title/logo/gallery; usability trial; preview screenshot comparison. Acceptance: all R21-S01, R21-S02 outcomes hold. Evidence: raw unit/instrumentation output, relevant screen/PDF/manifest artifact and exact commit; no skipped mandatory case.
+
+- [ ] 2.2 **R22: Separate design and fill.** Dependencies: C05/1.1-1.2; 01-stabilize-report-composition, 04-professional-template-catalog; owner gate none. Inspect `report/TemplateSelectionFlow.kt; report/TemplateTryFillScreen.kt; report/data/ReportFieldValueCodec.kt; template/TemplateDocumentStore.kt`; implement only the behavior in the delta spec, following design.md and preserving baseline. Test T-R22: Template/report fill e2e; revision/hash assertions; stable field IDs. Acceptance: all R22-S01, R22-S02 outcomes hold. Evidence: raw unit/instrumentation output, relevant screen/PDF/manifest artifact and exact commit; no skipped mandatory case.
+
+- [ ] 2.3 **R23: Unified editing transaction and recovery.** Dependencies: C05/1.1-1.2; 01-stabilize-report-composition, 04-professional-template-catalog; owner gate D02. Inspect `report/TemplateDraftFile.kt; report/ReportHomeViewModel.kt; report/TemplateSelectionFlow.kt; report/CanvasEditorScreen.kt`; implement only the behavior in the delta spec, following design.md and preserving baseline. Test T-R23: Unit command history and persistence + process death instrumentation; revision conflict. Acceptance: all R23-S01, R23-S02, R23-S03 outcomes hold. Evidence: raw unit/instrumentation output, relevant screen/PDF/manifest artifact and exact commit; no skipped mandatory case.
+
+- [ ] 2.4 **R24: Reliable existing canvas interaction.** Dependencies: C05/1.1-1.2; 01-stabilize-report-composition, 04-professional-template-catalog; owner gate D02. Inspect `report/CanvasEditorScreen.kt; docx/CanvasPage.kt; layout/LayoutPlan.kt`; implement only the behavior in the delta spec, following design.md and preserving baseline. Test T-R24: Compose real touch injection; slow/fast drag; layer overlap; preview immutable state; geometry bounds. Acceptance: all R24-S01, R24-S02, R24-S03 outcomes hold. Evidence: raw unit/instrumentation output, relevant screen/PDF/manifest artifact and exact commit; no skipped mandatory case.
+
+- [ ] 2.5 **R25: Human-readable dynamic fields.** Dependencies: C05/1.1-1.2; 01-stabilize-report-composition, 04-professional-template-catalog; owner gate D02. Inspect `template/TemplateFormSchema.kt; template/CustomTemplateDocumentFactory.kt; report/CustomTemplateScreens.kt; report/data/ReportFieldValueCodec.kt`; implement only the behavior in the delta spec, following design.md and preserving baseline. Test T-R25: Compiler round-trip tests; label change; supported field and unsupported type handling. Acceptance: all R25-S01, R25-S02 outcomes hold. Evidence: raw unit/instrumentation output, relevant screen/PDF/manifest artifact and exact commit; no skipped mandatory case.
+
+## 3. Integration and release gates
+
+- [ ] 3.1 Run the affected existing suites plus new cases on API 36 and minimum-supported API 24 Android emulators. Run the screen-size and permission matrix, compare source/record hashes and report layout manifests where applicable. Record emulator configuration, exact commands, raw logs, screenshots and failures; fix/retest until mandatory cases pass.
+- [ ] 3.2 Run the dependency and regression gates listed in the master test plan, including unique photo workloads where relevant. Reconcile each case with the traceability matrix. Preserve Gate 2 status unless separately authorized and supported by complete evidence.
+- [ ] 3.3 Re-run OpenSpec strict validation and review delta/task coverage; collect owner-required visual/security decisions. Update task evidence only after actual verification. Archive only after implementation, approval and all required tasks pass; never archive during planning.

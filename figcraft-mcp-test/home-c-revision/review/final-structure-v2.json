@@ -1,0 +1,5256 @@
+{
+  "HOME_C_NO_PROJECT": {
+    "absoluteBounds": {
+      "height": 844.0,
+      "width": 390.0,
+      "x": 1290.0,
+      "y": 940.0
+    },
+    "children": [
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 60.0,
+          "x": 1314.0,
+          "y": 956.0
+        },
+        "characters": "9:41",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 536,
+        "name": "status time",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "TEXT",
+        "width": 60.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 20.0,
+          "width": 90.0,
+          "x": 1568.0,
+          "y": 952.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 14.0,
+              "width": 90.0,
+              "x": 1568.0,
+              "y": 952.0
+            },
+            "characters": "DATA CONTOH",
+            "fontSize": 10.5,
+            "height": 14.0,
+            "id": 538,
+            "name": "DATA CONTOH chip label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:16"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          }
+        ],
+        "height": 20.0,
+        "id": 537,
+        "name": "DATA CONTOH chip",
+        "type": "FRAME",
+        "width": 90.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 27.0,
+          "width": 220.0,
+          "x": 1314.0,
+          "y": 986.0
+        },
+        "characters": "FotoLapor",
+        "fontSize": 22.0,
+        "height": 27.0,
+        "id": 539,
+        "name": "brand",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 220.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 15.0,
+          "width": 320.0,
+          "x": 1314.0,
+          "y": 1016.0
+        },
+        "characters": "Alat kerja lapangan, di perangkat ini.",
+        "fontSize": 12.0,
+        "height": 15.0,
+        "id": 540,
+        "name": "tagline",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 320.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 1.0,
+          "width": 350.0,
+          "x": 1310.0,
+          "y": 1044.0
+        },
+        "height": 1.0,
+        "id": 541,
+        "name": "header rule",
+        "styles": {
+          "effect": null,
+          "fill": "S:7",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "RECTANGLE",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 220.0,
+          "x": 1314.0,
+          "y": 1072.0
+        },
+        "characters": "MULAI DARI SINI",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 542,
+        "name": "eyebrow",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 220.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 27.0,
+          "width": 330.0,
+          "x": 1314.0,
+          "y": 1092.0
+        },
+        "characters": "Mulai pekerjaan pertama",
+        "fontSize": 22.0,
+        "height": 27.0,
+        "id": 543,
+        "name": "headline",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 330.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 30.0,
+          "width": 332.0,
+          "x": 1314.0,
+          "y": 1168.0
+        },
+        "characters": "Buat proyek untuk mengelola laporan, foto, dan hasil PDF dalam satu tempat.",
+        "fontSize": 12.0,
+        "height": 30.0,
+        "id": 544,
+        "name": "body",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 332.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 52.0,
+          "width": 342.0,
+          "x": 1314.0,
+          "y": 1246.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 15.0,
+              "width": 342.0,
+              "x": 1314.0,
+              "y": 1262.0
+            },
+            "characters": "Buat proyek",
+            "fontSize": 12.0,
+            "height": 15.0,
+            "id": 546,
+            "name": "Buat proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:4",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 342.0
+          }
+        ],
+        "height": 52.0,
+        "id": 545,
+        "name": "Buat proyek",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 342.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 342.0,
+          "x": 1314.0,
+          "y": 1312.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 46.0,
+              "width": 342.0,
+              "x": 1314.0,
+              "y": 1312.0
+            },
+            "height": 46.0,
+            "id": 548,
+            "name": "outline",
+            "styles": {
+              "effect": null,
+              "fill": "S:4",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 342.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 342.0,
+              "x": 1314.0,
+              "y": 1325.0
+            },
+            "characters": "Jelajahi template",
+            "fontSize": 12.0,
+            "height": 20.0,
+            "id": 549,
+            "name": "Jelajahi template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 342.0
+          }
+        ],
+        "height": 48.0,
+        "id": 547,
+        "name": "Jelajahi template",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 342.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 15.0,
+          "width": 340.0,
+          "x": 1314.0,
+          "y": 1376.0
+        },
+        "characters": "Tanpa proyek, kamera belum memiliki laporan tujuan.",
+        "fontSize": 12.0,
+        "height": 15.0,
+        "id": 550,
+        "name": "camera safety note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 340.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 86.0,
+          "width": 390.0,
+          "x": 1290.0,
+          "y": 1698.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 390.0,
+              "x": 1290.0,
+              "y": 1698.0
+            },
+            "height": 1.0,
+            "id": 552,
+            "name": "nav rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 390.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1305.0,
+              "y": 1716.0
+            },
+            "characters": "\u2302",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 553,
+            "name": "nav Beranda",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1295.0,
+              "y": 1738.0
+            },
+            "characters": "Beranda",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 554,
+            "name": "nav Beranda label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1383.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a6",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 555,
+            "name": "nav Proyek",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1373.0,
+              "y": 1738.0
+            },
+            "characters": "Proyek",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 556,
+            "name": "nav Proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1461.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a4",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 557,
+            "name": "nav Laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1451.0,
+              "y": 1738.0
+            },
+            "characters": "Laporan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 558,
+            "name": "nav Laporan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1539.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a7",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 559,
+            "name": "nav Template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1529.0,
+              "y": 1738.0
+            },
+            "characters": "Template",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 560,
+            "name": "nav Template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1617.0,
+              "y": 1716.0
+            },
+            "characters": "\u2699",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 561,
+            "name": "nav Pengaturan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1607.0,
+              "y": 1738.0
+            },
+            "characters": "Pengaturan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 562,
+            "name": "nav Pengaturan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          }
+        ],
+        "height": 86.0,
+        "id": 551,
+        "name": "Bottom navigation",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 390.0
+      }
+    ],
+    "height": 844.0,
+    "id": 535,
+    "name": "HOME_C_NO_PROJECT",
+    "styles": {
+      "effect": null,
+      "fill": "S:6",
+      "grid": null,
+      "stroke": null,
+      "text": null
+    },
+    "type": "FRAME",
+    "width": 390.0
+  },
+  "HOME_C_EMPTY": {
+    "absoluteBounds": {
+      "height": 844.0,
+      "width": 390.0,
+      "x": 0.0,
+      "y": 940.0
+    },
+    "children": [
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 60.0,
+          "x": 24.0,
+          "y": 956.0
+        },
+        "characters": "9:41",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 322,
+        "name": "status time",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "TEXT",
+        "width": 60.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 20.0,
+          "width": 90.0,
+          "x": 278.0,
+          "y": 952.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 14.0,
+              "width": 90.0,
+              "x": 278.0,
+              "y": 952.0
+            },
+            "characters": "DATA CONTOH",
+            "fontSize": 10.5,
+            "height": 14.0,
+            "id": 324,
+            "name": "DATA CONTOH chip label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:16"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          }
+        ],
+        "height": 20.0,
+        "id": 323,
+        "name": "DATA CONTOH chip",
+        "type": "FRAME",
+        "width": 90.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 982.0
+        },
+        "characters": "RUANG KERJA \u00b7 PROYEK AKTIF",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 325,
+        "name": "eyebrow",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 27.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 996.0
+        },
+        "characters": "Gudang A",
+        "fontSize": 22.0,
+        "height": 27.0,
+        "id": 326,
+        "name": "project title",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 220.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 1022.0
+        },
+        "characters": "Palembang \u00b7 Belum ada laporan",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 327,
+        "name": "project meta",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:12"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 100.0,
+          "x": 266.0,
+          "y": 986.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 100.0,
+              "x": 266.0,
+              "y": 1000.0
+            },
+            "characters": "Ganti",
+            "fontSize": 12.0,
+            "height": 20.0,
+            "id": 329,
+            "name": "Ganti label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 100.0
+          }
+        ],
+        "height": 48.0,
+        "id": 328,
+        "name": "Ganti proyek",
+        "styles": {
+          "effect": null,
+          "fill": "S:5",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 100.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 1.0,
+          "width": 350.0,
+          "x": 20.0,
+          "y": 1034.0
+        },
+        "height": 1.0,
+        "id": 330,
+        "name": "header rule",
+        "styles": {
+          "effect": null,
+          "fill": "S:7",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "RECTANGLE",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 292.0,
+          "width": 350.0,
+          "x": 20.0,
+          "y": 1048.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 292.0,
+              "width": 4.0,
+              "x": 20.0,
+              "y": 1048.0
+            },
+            "height": 292.0,
+            "id": 332,
+            "name": "accent",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 4.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 200.0,
+              "x": 38.0,
+              "y": 1064.0
+            },
+            "characters": "BELUM ADA LAPORAN AKTIF",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 333,
+            "name": "eyebrow",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:10"
+            },
+            "type": "TEXT",
+            "width": 200.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 300.0,
+              "x": 38.0,
+              "y": 1086.0
+            },
+            "characters": "Buat laporan pertama",
+            "fontSize": 18.0,
+            "height": 20.0,
+            "id": 334,
+            "name": "title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:9"
+            },
+            "type": "TEXT",
+            "width": 300.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 30.0,
+              "width": 300.0,
+              "x": 38.0,
+              "y": 1144.0
+            },
+            "characters": "Pilih template dan isi detail pekerjaan sebelum mengambil foto.",
+            "fontSize": 12.0,
+            "height": 30.0,
+            "id": 335,
+            "name": "body",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:11"
+            },
+            "type": "TEXT",
+            "width": 300.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 314.0,
+              "x": 38.0,
+              "y": 1198.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 314.0,
+                  "x": 38.0,
+                  "y": 1212.0
+                },
+                "characters": "Buat laporan",
+                "fontSize": 12.0,
+                "height": 20.0,
+                "id": 337,
+                "name": "Buat label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:4",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 314.0
+              }
+            ],
+            "height": 48.0,
+            "id": 336,
+            "name": "Buat laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 15.0,
+              "width": 314.0,
+              "x": 38.0,
+              "y": 1308.0
+            },
+            "characters": "Kamera aktif setelah laporan dibuat.",
+            "fontSize": 12.0,
+            "height": 15.0,
+            "id": 338,
+            "name": "camera hint",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:11"
+            },
+            "type": "TEXT",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 314.0,
+              "x": 38.0,
+              "y": 1254.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 44.0,
+                  "width": 314.0,
+                  "x": 38.0,
+                  "y": 1254.0
+                },
+                "height": 44.0,
+                "id": 530,
+                "name": "outline",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:4",
+                  "grid": null,
+                  "stroke": null,
+                  "text": null
+                },
+                "type": "RECTANGLE",
+                "width": 314.0
+              },
+              {
+                "absoluteBounds": {
+                  "height": 15.0,
+                  "width": 314.0,
+                  "x": 38.0,
+                  "y": 1268.0
+                },
+                "characters": "Lihat template",
+                "fontSize": 12.0,
+                "height": 15.0,
+                "id": 531,
+                "name": "Lihat template label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 314.0
+              }
+            ],
+            "height": 48.0,
+            "id": 529,
+            "name": "Lihat template",
+            "styles": {
+              "effect": null,
+              "fill": "S:4",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 314.0
+          }
+        ],
+        "height": 292.0,
+        "id": 331,
+        "name": "Empty workspace",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 86.0,
+          "width": 390.0,
+          "x": 0.0,
+          "y": 1698.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 390.0,
+              "x": 0.0,
+              "y": 1698.0
+            },
+            "height": 1.0,
+            "id": 341,
+            "name": "nav rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 390.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 15.0,
+              "y": 1716.0
+            },
+            "characters": "\u2302",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 342,
+            "name": "nav Beranda",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 5.0,
+              "y": 1738.0
+            },
+            "characters": "Beranda",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 343,
+            "name": "nav Beranda label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 93.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a6",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 344,
+            "name": "nav Proyek",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 83.0,
+              "y": 1738.0
+            },
+            "characters": "Proyek",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 345,
+            "name": "nav Proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 171.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a4",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 346,
+            "name": "nav Laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 161.0,
+              "y": 1738.0
+            },
+            "characters": "Laporan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 347,
+            "name": "nav Laporan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 249.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a7",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 348,
+            "name": "nav Template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 239.0,
+              "y": 1738.0
+            },
+            "characters": "Template",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 349,
+            "name": "nav Template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 327.0,
+              "y": 1716.0
+            },
+            "characters": "\u2699",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 350,
+            "name": "nav Pengaturan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 317.0,
+              "y": 1738.0
+            },
+            "characters": "Pengaturan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 351,
+            "name": "nav Pengaturan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          }
+        ],
+        "height": 86.0,
+        "id": 340,
+        "name": "Bottom navigation",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 390.0
+      }
+    ],
+    "height": 844.0,
+    "id": 321,
+    "name": "HOME_C_EMPTY",
+    "styles": {
+      "effect": null,
+      "fill": "S:6",
+      "grid": null,
+      "stroke": null,
+      "text": null
+    },
+    "type": "FRAME",
+    "width": 390.0
+  },
+  "HOME_C_ACTIVE_SINGLE": {
+    "absoluteBounds": {
+      "height": 844.0,
+      "width": 390.0,
+      "x": 430.0,
+      "y": 940.0
+    },
+    "children": [
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 60.0,
+          "x": 454.0,
+          "y": 956.0
+        },
+        "characters": "9:41",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 353,
+        "name": "status time",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "TEXT",
+        "width": 60.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 20.0,
+          "width": 90.0,
+          "x": 708.0,
+          "y": 952.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 14.0,
+              "width": 90.0,
+              "x": 708.0,
+              "y": 952.0
+            },
+            "characters": "DATA CONTOH",
+            "fontSize": 10.5,
+            "height": 14.0,
+            "id": 355,
+            "name": "DATA CONTOH chip label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:16"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          }
+        ],
+        "height": 20.0,
+        "id": 354,
+        "name": "DATA CONTOH chip",
+        "type": "FRAME",
+        "width": 90.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 454.0,
+          "y": 982.0
+        },
+        "characters": "RUANG KERJA \u00b7 PROYEK AKTIF",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 356,
+        "name": "eyebrow",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 27.0,
+          "width": 220.0,
+          "x": 454.0,
+          "y": 996.0
+        },
+        "characters": "Gudang A",
+        "fontSize": 22.0,
+        "height": 27.0,
+        "id": 357,
+        "name": "project title",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 220.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 454.0,
+          "y": 1022.0
+        },
+        "characters": "Palembang \u00b7 1 laporan",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 358,
+        "name": "project meta",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:12"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 100.0,
+          "x": 696.0,
+          "y": 986.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 100.0,
+              "x": 696.0,
+              "y": 1000.0
+            },
+            "characters": "Ganti",
+            "fontSize": 12.0,
+            "height": 20.0,
+            "id": 360,
+            "name": "Ganti label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 100.0
+          }
+        ],
+        "height": 48.0,
+        "id": 359,
+        "name": "Ganti proyek",
+        "styles": {
+          "effect": null,
+          "fill": "S:5",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 100.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 1.0,
+          "width": 350.0,
+          "x": 450.0,
+          "y": 1034.0
+        },
+        "height": 1.0,
+        "id": 361,
+        "name": "header rule",
+        "styles": {
+          "effect": null,
+          "fill": "S:7",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "RECTANGLE",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 274.0,
+          "width": 350.0,
+          "x": 450.0,
+          "y": 1048.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 274.0,
+              "width": 4.0,
+              "x": 450.0,
+              "y": 1048.0
+            },
+            "height": 274.0,
+            "id": 363,
+            "name": "accent",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 4.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 160.0,
+              "x": 468.0,
+              "y": 1062.0
+            },
+            "characters": "LAPORAN AKTIF",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 364,
+            "name": "card eyebrow",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:10"
+            },
+            "type": "TEXT",
+            "width": 160.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 54.0,
+              "x": 722.0,
+              "y": 1060.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 13.0,
+                  "width": 54.0,
+                  "x": 722.0,
+                  "y": 1060.0
+                },
+                "characters": "DRAFT",
+                "fontSize": 10.5,
+                "height": 13.0,
+                "id": 366,
+                "name": "card draft label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:16"
+                },
+                "type": "TEXT",
+                "width": 54.0
+              }
+            ],
+            "height": 20.0,
+            "id": 365,
+            "name": "card draft",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 54.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 300.0,
+              "x": 468.0,
+              "y": 1082.0
+            },
+            "characters": "Inspeksi Gudang A",
+            "fontSize": 18.0,
+            "height": 20.0,
+            "id": 367,
+            "name": "card title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:9"
+            },
+            "type": "TEXT",
+            "width": 300.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 468.0,
+              "y": 1132.0
+            },
+            "characters": "Template",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 368,
+            "name": "card template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 230.0,
+              "x": 546.0,
+              "y": 1132.0
+            },
+            "characters": "Inspeksi Gudang",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 369,
+            "name": "card template value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 230.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 468.0,
+              "y": 1150.0
+            },
+            "characters": "Tanggal",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 370,
+            "name": "card when",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 230.0,
+              "x": 546.0,
+              "y": 1150.0
+            },
+            "characters": "29 Okt 2026",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 371,
+            "name": "card when value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 230.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 314.0,
+              "x": 468.0,
+              "y": 1190.0
+            },
+            "height": 1.0,
+            "id": 372,
+            "name": "card rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 314.0,
+              "x": 468.0,
+              "y": 1202.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 314.0,
+                  "x": 468.0,
+                  "y": 1216.0
+                },
+                "characters": "Lanjutkan laporan",
+                "fontSize": 12.0,
+                "height": 20.0,
+                "id": 374,
+                "name": "Lanjutkan label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:4",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 314.0
+              }
+            ],
+            "height": 48.0,
+            "id": 373,
+            "name": "Lanjutkan laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 314.0,
+              "x": 468.0,
+              "y": 1258.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 250.0,
+                  "x": 482.0,
+                  "y": 1272.0
+                },
+                "characters": "\u25c9  Ambil foto",
+                "fontSize": 12.0,
+                "height": 20.0,
+                "id": 376,
+                "name": "camera label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 250.0
+              }
+            ],
+            "height": 48.0,
+            "id": 375,
+            "name": "Ambil foto kontekstual",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 314.0,
+              "x": 468.0,
+              "y": 1312.0
+            },
+            "characters": "Foto akan ditambahkan ke Inspeksi Gudang A",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 377,
+            "name": "camera target",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:13"
+            },
+            "type": "TEXT",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 12.0,
+              "width": 90.0,
+              "x": 468.0,
+              "y": 1168.0
+            },
+            "characters": "Petugas",
+            "fontSize": 10.0,
+            "height": 12.0,
+            "id": 532,
+            "name": "card officer label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 230.0,
+              "x": 546.0,
+              "y": 1168.0
+            },
+            "characters": "Budi Santoso",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 533,
+            "name": "card officer value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 230.0
+          }
+        ],
+        "height": 274.0,
+        "id": 362,
+        "name": "Konteks laporan aktif",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 350.0,
+          "x": 450.0,
+          "y": 1632.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 350.0,
+              "x": 450.0,
+              "y": 1632.0
+            },
+            "height": 48.0,
+            "id": 392,
+            "name": "cta outline",
+            "styles": {
+              "effect": null,
+              "fill": "S:4",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 350.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 350.0,
+              "x": 450.0,
+              "y": 1646.0
+            },
+            "characters": "+  Buat laporan baru",
+            "fontSize": 12.0,
+            "height": 20.0,
+            "id": 393,
+            "name": "cta label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 350.0
+          }
+        ],
+        "height": 48.0,
+        "id": 391,
+        "name": "Buat laporan baru",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 342.0,
+          "x": 454.0,
+          "y": 1686.0
+        },
+        "characters": "Data lokal \u00b7 inti tetap offline.",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 394,
+        "name": "local note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:13"
+        },
+        "type": "TEXT",
+        "width": 342.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 86.0,
+          "width": 390.0,
+          "x": 430.0,
+          "y": 1698.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 390.0,
+              "x": 430.0,
+              "y": 1698.0
+            },
+            "height": 1.0,
+            "id": 396,
+            "name": "nav rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 390.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 445.0,
+              "y": 1716.0
+            },
+            "characters": "\u2302",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 397,
+            "name": "nav Beranda",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 435.0,
+              "y": 1738.0
+            },
+            "characters": "Beranda",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 398,
+            "name": "nav Beranda label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 523.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a6",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 399,
+            "name": "nav Proyek",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 513.0,
+              "y": 1738.0
+            },
+            "characters": "Proyek",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 400,
+            "name": "nav Proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 601.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a4",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 401,
+            "name": "nav Laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 591.0,
+              "y": 1738.0
+            },
+            "characters": "Laporan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 402,
+            "name": "nav Laporan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 679.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a7",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 403,
+            "name": "nav Template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 669.0,
+              "y": 1738.0
+            },
+            "characters": "Template",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 404,
+            "name": "nav Template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 757.0,
+              "y": 1716.0
+            },
+            "characters": "\u2699",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 405,
+            "name": "nav Pengaturan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 747.0,
+              "y": 1738.0
+            },
+            "characters": "Pengaturan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 406,
+            "name": "nav Pengaturan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          }
+        ],
+        "height": 86.0,
+        "id": 395,
+        "name": "Bottom navigation",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 390.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 30.0,
+          "width": 340.0,
+          "x": 454.0,
+          "y": 1340.0
+        },
+        "characters": "Laporan ini satu-satunya di proyek. Buat laporan baru jika pekerjaan lain dimulai.",
+        "fontSize": 12.0,
+        "height": 30.0,
+        "id": 534,
+        "name": "single note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 340.0
+      }
+    ],
+    "height": 844.0,
+    "id": 352,
+    "name": "HOME_C_ACTIVE_SINGLE",
+    "styles": {
+      "effect": null,
+      "fill": "S:6",
+      "grid": null,
+      "stroke": null,
+      "text": null
+    },
+    "type": "FRAME",
+    "width": 390.0
+  },
+  "HOME_C_MULTIPLE": {
+    "absoluteBounds": {
+      "height": 844.0,
+      "width": 390.0,
+      "x": 860.0,
+      "y": 940.0
+    },
+    "children": [
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 60.0,
+          "x": 884.0,
+          "y": 956.0
+        },
+        "characters": "9:41",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 470,
+        "name": "status time",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "TEXT",
+        "width": 60.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 20.0,
+          "width": 90.0,
+          "x": 1138.0,
+          "y": 952.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 14.0,
+              "width": 90.0,
+              "x": 1138.0,
+              "y": 952.0
+            },
+            "characters": "DATA CONTOH",
+            "fontSize": 10.5,
+            "height": 14.0,
+            "id": 472,
+            "name": "DATA CONTOH chip label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:16"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          }
+        ],
+        "height": 20.0,
+        "id": 471,
+        "name": "DATA CONTOH chip",
+        "type": "FRAME",
+        "width": 90.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 884.0,
+          "y": 982.0
+        },
+        "characters": "RUANG KERJA \u00b7 PROYEK AKTIF",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 473,
+        "name": "eyebrow",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 27.0,
+          "width": 220.0,
+          "x": 884.0,
+          "y": 996.0
+        },
+        "characters": "Gudang A",
+        "fontSize": 22.0,
+        "height": 27.0,
+        "id": 474,
+        "name": "project title",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 220.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 884.0,
+          "y": 1022.0
+        },
+        "characters": "Palembang \u00b7 3 laporan \u00b7 1 konteks aktif",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 475,
+        "name": "project meta",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:12"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 100.0,
+          "x": 1126.0,
+          "y": 986.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 100.0,
+              "x": 1126.0,
+              "y": 1000.0
+            },
+            "characters": "Ganti",
+            "fontSize": 12.0,
+            "height": 20.0,
+            "id": 477,
+            "name": "Ganti label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 100.0
+          }
+        ],
+        "height": 48.0,
+        "id": 476,
+        "name": "Ganti proyek",
+        "styles": {
+          "effect": null,
+          "fill": "S:5",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 100.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 1.0,
+          "width": 350.0,
+          "x": 880.0,
+          "y": 1034.0
+        },
+        "height": 1.0,
+        "id": 478,
+        "name": "header rule",
+        "styles": {
+          "effect": null,
+          "fill": "S:7",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "RECTANGLE",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 120.0,
+          "width": 350.0,
+          "x": 880.0,
+          "y": 1048.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 120.0,
+              "width": 4.0,
+              "x": 880.0,
+              "y": 1048.0
+            },
+            "height": 120.0,
+            "id": 480,
+            "name": "accent",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 4.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 180.0,
+              "x": 898.0,
+              "y": 1058.0
+            },
+            "characters": "LAPORAN AKTIF",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 481,
+            "name": "strip eyebrow",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:10"
+            },
+            "type": "TEXT",
+            "width": 180.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 240.0,
+              "x": 898.0,
+              "y": 1076.0
+            },
+            "characters": "Inspeksi Gudang A",
+            "fontSize": 18.0,
+            "height": 20.0,
+            "id": 482,
+            "name": "strip title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:9"
+            },
+            "type": "TEXT",
+            "width": 240.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 58.0,
+              "x": 1154.0,
+              "y": 1058.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 13.0,
+                  "width": 58.0,
+                  "x": 1154.0,
+                  "y": 1058.0
+                },
+                "characters": "DRAFT",
+                "fontSize": 10.5,
+                "height": 13.0,
+                "id": 484,
+                "name": "strip draft label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:16"
+                },
+                "type": "TEXT",
+                "width": 58.0
+              }
+            ],
+            "height": 20.0,
+            "id": 483,
+            "name": "strip draft",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 58.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 196.0,
+              "x": 898.0,
+              "y": 1100.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 196.0,
+                  "x": 898.0,
+                  "y": 1114.0
+                },
+                "characters": "Lanjutkan laporan",
+                "fontSize": 12.0,
+                "height": 20.0,
+                "id": 486,
+                "name": "Lanjutkan strip label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:4",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 196.0
+              }
+            ],
+            "height": 48.0,
+            "id": 485,
+            "name": "Lanjutkan strip",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 196.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 110.0,
+              "x": 1102.0,
+              "y": 1100.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 110.0,
+                  "x": 1102.0,
+                  "y": 1114.0
+                },
+                "characters": "Ambil foto",
+                "fontSize": 12.0,
+                "height": 20.0,
+                "id": 488,
+                "name": "camera strip label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 110.0
+              }
+            ],
+            "height": 48.0,
+            "id": 487,
+            "name": "Ambil foto strip",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 110.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 314.0,
+              "x": 898.0,
+              "y": 1152.0
+            },
+            "characters": "Kamera & lanjutan mengikuti laporan aktif ini.",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 489,
+            "name": "camera target strip",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:13"
+            },
+            "type": "TEXT",
+            "width": 314.0
+          }
+        ],
+        "height": 120.0,
+        "id": 479,
+        "name": "Active context strip",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 220.0,
+          "x": 884.0,
+          "y": 1186.0
+        },
+        "characters": "LAPORAN LAIN \u00b7 2",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 490,
+        "name": "section all reports",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 220.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 58.0,
+          "width": 350.0,
+          "x": 880.0,
+          "y": 1206.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 190.0,
+              "x": 894.0,
+              "y": 1215.0
+            },
+            "characters": "Inspeksi Area C",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 498,
+            "name": "title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:15"
+            },
+            "type": "TEXT",
+            "width": 190.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 190.0,
+              "x": 894.0,
+              "y": 1233.0
+            },
+            "characters": "29 Okt 2026 \u00b7 DRAFT",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 499,
+            "name": "meta",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 190.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 72.0,
+              "x": 1146.0,
+              "y": 1211.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 72.0,
+                  "x": 1146.0,
+                  "y": 1225.0
+                },
+                "characters": "Aktifkan",
+                "fontSize": 11.0,
+                "height": 20.0,
+                "id": 501,
+                "name": "Aktifkan label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:15"
+                },
+                "type": "TEXT",
+                "width": 72.0
+              }
+            ],
+            "height": 48.0,
+            "id": 500,
+            "name": "Aktifkan",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 72.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 17.0,
+              "width": 16.0,
+              "x": 1210.0,
+              "y": 1224.0
+            },
+            "characters": "\u203a",
+            "fontSize": 14.0,
+            "height": 17.0,
+            "id": 502,
+            "name": "chevron",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 16.0
+          }
+        ],
+        "height": 58.0,
+        "id": 497,
+        "name": "Baris laporan Inspeksi Area C",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 58.0,
+          "width": 350.0,
+          "x": 880.0,
+          "y": 1270.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 190.0,
+              "x": 894.0,
+              "y": 1279.0
+            },
+            "characters": "Servis AC Server",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 504,
+            "name": "title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:15"
+            },
+            "type": "TEXT",
+            "width": 190.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 190.0,
+              "x": 894.0,
+              "y": 1297.0
+            },
+            "characters": "28 Okt 2026 \u00b7 DRAFT",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 505,
+            "name": "meta",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 190.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 72.0,
+              "x": 1146.0,
+              "y": 1275.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 20.0,
+                  "width": 72.0,
+                  "x": 1146.0,
+                  "y": 1289.0
+                },
+                "characters": "Aktifkan",
+                "fontSize": 11.0,
+                "height": 20.0,
+                "id": 507,
+                "name": "Aktifkan label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:15"
+                },
+                "type": "TEXT",
+                "width": 72.0
+              }
+            ],
+            "height": 48.0,
+            "id": 506,
+            "name": "Aktifkan",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 72.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 17.0,
+              "width": 16.0,
+              "x": 1210.0,
+              "y": 1288.0
+            },
+            "characters": "\u203a",
+            "fontSize": 14.0,
+            "height": 17.0,
+            "id": 508,
+            "name": "chevron",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 16.0
+          }
+        ],
+        "height": 58.0,
+        "id": 503,
+        "name": "Baris laporan Servis AC Server",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 30.0,
+          "width": 342.0,
+          "x": 884.0,
+          "y": 1342.0
+        },
+        "characters": "Ketuk Aktifkan untuk mengganti konteks kamera dan lanjutan.",
+        "fontSize": 12.0,
+        "height": 30.0,
+        "id": 509,
+        "name": "activate hint",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 342.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 350.0,
+          "x": 880.0,
+          "y": 1632.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 350.0,
+              "x": 880.0,
+              "y": 1632.0
+            },
+            "height": 48.0,
+            "id": 511,
+            "name": "cta outline",
+            "styles": {
+              "effect": null,
+              "fill": "S:4",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 350.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 350.0,
+              "x": 880.0,
+              "y": 1646.0
+            },
+            "characters": "+  Buat laporan baru",
+            "fontSize": 12.0,
+            "height": 20.0,
+            "id": 512,
+            "name": "cta label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 350.0
+          }
+        ],
+        "height": 48.0,
+        "id": 510,
+        "name": "Buat laporan baru",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 342.0,
+          "x": 884.0,
+          "y": 1686.0
+        },
+        "characters": "Data lokal \u00b7 inti tetap offline.",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 513,
+        "name": "local note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:13"
+        },
+        "type": "TEXT",
+        "width": 342.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 86.0,
+          "width": 390.0,
+          "x": 860.0,
+          "y": 1698.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 390.0,
+              "x": 860.0,
+              "y": 1698.0
+            },
+            "height": 1.0,
+            "id": 515,
+            "name": "nav rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 390.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 875.0,
+              "y": 1716.0
+            },
+            "characters": "\u2302",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 516,
+            "name": "nav Beranda",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 865.0,
+              "y": 1738.0
+            },
+            "characters": "Beranda",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 517,
+            "name": "nav Beranda label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 953.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a6",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 518,
+            "name": "nav Proyek",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 943.0,
+              "y": 1738.0
+            },
+            "characters": "Proyek",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 519,
+            "name": "nav Proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1031.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a4",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 520,
+            "name": "nav Laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1021.0,
+              "y": 1738.0
+            },
+            "characters": "Laporan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 521,
+            "name": "nav Laporan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1109.0,
+              "y": 1716.0
+            },
+            "characters": "\u25a7",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 522,
+            "name": "nav Template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1099.0,
+              "y": 1738.0
+            },
+            "characters": "Template",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 523,
+            "name": "nav Template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1187.0,
+              "y": 1716.0
+            },
+            "characters": "\u2699",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 524,
+            "name": "nav Pengaturan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1177.0,
+              "y": 1738.0
+            },
+            "characters": "Pengaturan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 525,
+            "name": "nav Pengaturan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          }
+        ],
+        "height": 86.0,
+        "id": 514,
+        "name": "Bottom navigation",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 390.0
+      }
+    ],
+    "height": 844.0,
+    "id": 469,
+    "name": "HOME_C_MULTIPLE",
+    "styles": {
+      "effect": null,
+      "fill": "S:6",
+      "grid": null,
+      "stroke": null,
+      "text": null
+    },
+    "type": "FRAME",
+    "width": 390.0
+  },
+  "HOME_C_STRESS_LONG_TEXT": {
+    "absoluteBounds": {
+      "height": 844.0,
+      "width": 390.0,
+      "x": 1290.0,
+      "y": 1800.0
+    },
+    "children": [
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 60.0,
+          "x": 1314.0,
+          "y": 1816.0
+        },
+        "characters": "9:41",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 565,
+        "name": "status time",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "TEXT",
+        "width": 60.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 20.0,
+          "width": 90.0,
+          "x": 1568.0,
+          "y": 1812.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 14.0,
+              "width": 90.0,
+              "x": 1568.0,
+              "y": 1812.0
+            },
+            "characters": "DATA CONTOH",
+            "fontSize": 10.5,
+            "height": 14.0,
+            "id": 567,
+            "name": "DATA CONTOH chip label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:16"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          }
+        ],
+        "height": 20.0,
+        "id": 566,
+        "name": "DATA CONTOH chip",
+        "type": "FRAME",
+        "width": 90.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 1314.0,
+          "y": 1842.0
+        },
+        "characters": "RUANG KERJA \u00b7 PROYEK AKTIF",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 568,
+        "name": "eyebrow",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 54.0,
+          "width": 240.0,
+          "x": 1314.0,
+          "y": 1856.0
+        },
+        "characters": "Gudang A Distribusi\nRegional Palembang",
+        "fontSize": 22.0,
+        "height": 54.0,
+        "id": 569,
+        "name": "project title",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 240.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 260.0,
+          "x": 1314.0,
+          "y": 1912.0
+        },
+        "characters": "Palembang \u00b7 1 laporan",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 570,
+        "name": "project meta",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:12"
+        },
+        "type": "TEXT",
+        "width": 260.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 100.0,
+          "x": 1556.0,
+          "y": 1852.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 15.0,
+              "width": 100.0,
+              "x": 1556.0,
+              "y": 1866.0
+            },
+            "characters": "Ganti",
+            "fontSize": 12.0,
+            "height": 15.0,
+            "id": 572,
+            "name": "Ganti label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 100.0
+          }
+        ],
+        "height": 48.0,
+        "id": 571,
+        "name": "Ganti proyek",
+        "styles": {
+          "effect": null,
+          "fill": "S:5",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 100.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 1.0,
+          "width": 350.0,
+          "x": 1310.0,
+          "y": 1932.0
+        },
+        "height": 1.0,
+        "id": 573,
+        "name": "header rule",
+        "styles": {
+          "effect": null,
+          "fill": "S:7",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "RECTANGLE",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 322.0,
+          "width": 350.0,
+          "x": 1310.0,
+          "y": 1946.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 322.0,
+              "width": 4.0,
+              "x": 1310.0,
+              "y": 1946.0
+            },
+            "height": 322.0,
+            "id": 575,
+            "name": "accent",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 4.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 180.0,
+              "x": 1328.0,
+              "y": 1960.0
+            },
+            "characters": "LAPORAN AKTIF",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 576,
+            "name": "card eyebrow",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:10"
+            },
+            "type": "TEXT",
+            "width": 180.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 54.0,
+              "x": 1582.0,
+              "y": 1958.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 13.0,
+                  "width": 54.0,
+                  "x": 1582.0,
+                  "y": 1958.0
+                },
+                "characters": "DRAFT",
+                "fontSize": 10.5,
+                "height": 13.0,
+                "id": 578,
+                "name": "card draft label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:16"
+                },
+                "type": "TEXT",
+                "width": 54.0
+              }
+            ],
+            "height": 20.0,
+            "id": 577,
+            "name": "card draft",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 54.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 40.0,
+              "width": 306.0,
+              "x": 1328.0,
+              "y": 1980.0
+            },
+            "characters": "Inspeksi Gudang A \u2014 Pemeriksaan Rak Tinggi dan Jalur Evakuasi",
+            "fontSize": 18.0,
+            "height": 40.0,
+            "id": 579,
+            "name": "card title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:9"
+            },
+            "type": "TEXT",
+            "width": 306.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1328.0,
+              "y": 2058.0
+            },
+            "characters": "Template",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 580,
+            "name": "card template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 230.0,
+              "x": 1406.0,
+              "y": 2058.0
+            },
+            "characters": "Inspeksi Gudang",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 581,
+            "name": "card template value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 230.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1328.0,
+              "y": 2076.0
+            },
+            "characters": "Tanggal",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 582,
+            "name": "card when",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 230.0,
+              "x": 1406.0,
+              "y": 2076.0
+            },
+            "characters": "29 Okt 2026",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 583,
+            "name": "card when value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 230.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1328.0,
+              "y": 2094.0
+            },
+            "characters": "Petugas",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 584,
+            "name": "card officer",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 230.0,
+              "x": 1406.0,
+              "y": 2094.0
+            },
+            "characters": "Budi Santoso",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 585,
+            "name": "card officer value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 230.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 314.0,
+              "x": 1328.0,
+              "y": 2114.0
+            },
+            "height": 1.0,
+            "id": 586,
+            "name": "card rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 314.0,
+              "x": 1328.0,
+              "y": 2126.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 15.0,
+                  "width": 314.0,
+                  "x": 1328.0,
+                  "y": 2140.0
+                },
+                "characters": "Lanjutkan laporan",
+                "fontSize": 12.0,
+                "height": 15.0,
+                "id": 588,
+                "name": "Lanjutkan label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:4",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 314.0
+              }
+            ],
+            "height": 48.0,
+            "id": 587,
+            "name": "Lanjutkan laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 314.0,
+              "x": 1328.0,
+              "y": 2182.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 15.0,
+                  "width": 280.0,
+                  "x": 1342.0,
+                  "y": 2196.0
+                },
+                "characters": "\u25c9  Ambil foto",
+                "fontSize": 12.0,
+                "height": 15.0,
+                "id": 590,
+                "name": "camera label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 280.0
+              }
+            ],
+            "height": 48.0,
+            "id": 589,
+            "name": "Ambil foto kontekstual",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 314.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 26.0,
+              "width": 314.0,
+              "x": 1328.0,
+              "y": 2236.0
+            },
+            "characters": "Foto akan ditambahkan ke Inspeksi Gudang A \u2014 Pemeriksaan Rak Tinggi dan Jalur Evakuasi",
+            "fontSize": 11.0,
+            "height": 26.0,
+            "id": 591,
+            "name": "camera target",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:13"
+            },
+            "type": "TEXT",
+            "width": 314.0
+          }
+        ],
+        "height": 322.0,
+        "id": 574,
+        "name": "Konteks laporan aktif",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 350.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 30.0,
+          "width": 340.0,
+          "x": 1314.0,
+          "y": 2286.0
+        },
+        "characters": "Judul panjang membungkus; tidak ada tombol yang terpotong pada baseline ini.",
+        "fontSize": 12.0,
+        "height": 30.0,
+        "id": 592,
+        "name": "single note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 340.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 86.0,
+          "width": 390.0,
+          "x": 1290.0,
+          "y": 2558.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 390.0,
+              "x": 1290.0,
+              "y": 2558.0
+            },
+            "height": 1.0,
+            "id": 595,
+            "name": "nav rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 390.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1305.0,
+              "y": 2576.0
+            },
+            "characters": "\u2302",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 596,
+            "name": "nav Beranda",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1295.0,
+              "y": 2598.0
+            },
+            "characters": "Beranda",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 597,
+            "name": "nav Beranda label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1383.0,
+              "y": 2576.0
+            },
+            "characters": "\u25a6",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 598,
+            "name": "nav Proyek",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1373.0,
+              "y": 2598.0
+            },
+            "characters": "Proyek",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 599,
+            "name": "nav Proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1461.0,
+              "y": 2576.0
+            },
+            "characters": "\u25a4",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 600,
+            "name": "nav Laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1451.0,
+              "y": 2598.0
+            },
+            "characters": "Laporan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 601,
+            "name": "nav Laporan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1539.0,
+              "y": 2576.0
+            },
+            "characters": "\u25a7",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 602,
+            "name": "nav Template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1529.0,
+              "y": 2598.0
+            },
+            "characters": "Template",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 603,
+            "name": "nav Template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 19.0,
+              "width": 48.0,
+              "x": 1617.0,
+              "y": 2576.0
+            },
+            "characters": "\u2699",
+            "fontSize": 16.0,
+            "height": 19.0,
+            "id": 604,
+            "name": "nav Pengaturan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 48.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 68.0,
+              "x": 1607.0,
+              "y": 2598.0
+            },
+            "characters": "Pengaturan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 605,
+            "name": "nav Pengaturan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 68.0
+          }
+        ],
+        "height": 86.0,
+        "id": 594,
+        "name": "Bottom navigation",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 390.0
+      }
+    ],
+    "height": 844.0,
+    "id": 564,
+    "name": "HOME_C_STRESS_LONG_TEXT",
+    "styles": {
+      "effect": null,
+      "fill": "S:6",
+      "grid": null,
+      "stroke": null,
+      "text": null
+    },
+    "type": "FRAME",
+    "width": 390.0
+  },
+  "HOME_C_ACTIVE_360": {
+    "absoluteBounds": {
+      "height": 800.0,
+      "width": 360.0,
+      "x": 1720.0,
+      "y": 940.0
+    },
+    "children": [
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 60.0,
+          "x": 1736.0,
+          "y": 956.0
+        },
+        "characters": "9:41",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 607,
+        "name": "status time",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "TEXT",
+        "width": 60.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 20.0,
+          "width": 90.0,
+          "x": 1968.0,
+          "y": 952.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1968.0,
+              "y": 952.0
+            },
+            "characters": "DATA CONTOH",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 609,
+            "name": "DATA CONTOH chip label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:16"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          }
+        ],
+        "height": 20.0,
+        "id": 608,
+        "name": "DATA CONTOH chip",
+        "type": "FRAME",
+        "width": 90.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 240.0,
+          "x": 1736.0,
+          "y": 982.0
+        },
+        "characters": "RUANG KERJA \u00b7 PROYEK AKTIF",
+        "fontSize": 10.5,
+        "height": 13.0,
+        "id": 610,
+        "name": "eyebrow",
+        "styles": {
+          "effect": null,
+          "fill": "S:1",
+          "grid": null,
+          "stroke": null,
+          "text": "S:10"
+        },
+        "type": "TEXT",
+        "width": 240.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 27.0,
+          "width": 200.0,
+          "x": 1736.0,
+          "y": 996.0
+        },
+        "characters": "Gudang A",
+        "fontSize": 22.0,
+        "height": 27.0,
+        "id": 611,
+        "name": "project title",
+        "styles": {
+          "effect": null,
+          "fill": "S:2",
+          "grid": null,
+          "stroke": null,
+          "text": "S:8"
+        },
+        "type": "TEXT",
+        "width": 200.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 240.0,
+          "x": 1736.0,
+          "y": 1022.0
+        },
+        "characters": "Palembang \u00b7 1 laporan",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 612,
+        "name": "project meta",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:12"
+        },
+        "type": "TEXT",
+        "width": 240.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 100.0,
+          "x": 1960.0,
+          "y": 986.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 15.0,
+              "width": 100.0,
+              "x": 1960.0,
+              "y": 1000.0
+            },
+            "characters": "Ganti",
+            "fontSize": 12.0,
+            "height": 15.0,
+            "id": 614,
+            "name": "Ganti label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 100.0
+          }
+        ],
+        "height": 48.0,
+        "id": 613,
+        "name": "Ganti proyek",
+        "styles": {
+          "effect": null,
+          "fill": "S:5",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 100.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 1.0,
+          "width": 328.0,
+          "x": 1736.0,
+          "y": 1040.0
+        },
+        "height": 1.0,
+        "id": 615,
+        "name": "header rule",
+        "styles": {
+          "effect": null,
+          "fill": "S:7",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "RECTANGLE",
+        "width": 328.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 278.0,
+          "width": 328.0,
+          "x": 1736.0,
+          "y": 1054.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 278.0,
+              "width": 4.0,
+              "x": 1736.0,
+              "y": 1054.0
+            },
+            "height": 278.0,
+            "id": 617,
+            "name": "accent",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 4.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 160.0,
+              "x": 1752.0,
+              "y": 1068.0
+            },
+            "characters": "LAPORAN AKTIF",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 618,
+            "name": "card eyebrow",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:10"
+            },
+            "type": "TEXT",
+            "width": 160.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 54.0,
+              "x": 1988.0,
+              "y": 1066.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 13.0,
+                  "width": 54.0,
+                  "x": 1988.0,
+                  "y": 1066.0
+                },
+                "characters": "DRAFT",
+                "fontSize": 10.5,
+                "height": 13.0,
+                "id": 620,
+                "name": "card draft label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:16"
+                },
+                "type": "TEXT",
+                "width": 54.0
+              }
+            ],
+            "height": 20.0,
+            "id": 619,
+            "name": "card draft",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 54.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 20.0,
+              "width": 286.0,
+              "x": 1752.0,
+              "y": 1088.0
+            },
+            "characters": "Inspeksi Gudang A",
+            "fontSize": 18.0,
+            "height": 20.0,
+            "id": 621,
+            "name": "card title",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:9"
+            },
+            "type": "TEXT",
+            "width": 286.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1752.0,
+              "y": 1138.0
+            },
+            "characters": "Template",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 622,
+            "name": "card template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 210.0,
+              "x": 1830.0,
+              "y": 1138.0
+            },
+            "characters": "Inspeksi Gudang",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 623,
+            "name": "card template value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 210.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1752.0,
+              "y": 1156.0
+            },
+            "characters": "Tanggal",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 624,
+            "name": "card when",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 210.0,
+              "x": 1830.0,
+              "y": 1156.0
+            },
+            "characters": "29 Okt 2026",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 625,
+            "name": "card when value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 210.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 90.0,
+              "x": 1752.0,
+              "y": 1174.0
+            },
+            "characters": "Petugas",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 626,
+            "name": "card officer",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 90.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 210.0,
+              "x": 1830.0,
+              "y": 1174.0
+            },
+            "characters": "Budi Santoso",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 627,
+            "name": "card officer value",
+            "styles": {
+              "effect": null,
+              "fill": "S:2",
+              "grid": null,
+              "stroke": null,
+              "text": "S:12"
+            },
+            "type": "TEXT",
+            "width": 210.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 296.0,
+              "x": 1752.0,
+              "y": 1194.0
+            },
+            "height": 1.0,
+            "id": 628,
+            "name": "card rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 296.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 296.0,
+              "x": 1752.0,
+              "y": 1206.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 15.0,
+                  "width": 296.0,
+                  "x": 1752.0,
+                  "y": 1220.0
+                },
+                "characters": "Lanjutkan laporan",
+                "fontSize": 12.0,
+                "height": 15.0,
+                "id": 630,
+                "name": "Lanjutkan label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:4",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 296.0
+              }
+            ],
+            "height": 48.0,
+            "id": 629,
+            "name": "Lanjutkan laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 296.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 296.0,
+              "x": 1752.0,
+              "y": 1266.0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 15.0,
+                  "width": 260.0,
+                  "x": 1766.0,
+                  "y": 1280.0
+                },
+                "characters": "\u25c9  Ambil foto",
+                "fontSize": 12.0,
+                "height": 15.0,
+                "id": 632,
+                "name": "camera label",
+                "styles": {
+                  "effect": null,
+                  "fill": "S:1",
+                  "grid": null,
+                  "stroke": null,
+                  "text": "S:14"
+                },
+                "type": "TEXT",
+                "width": 260.0
+              }
+            ],
+            "height": 48.0,
+            "id": 631,
+            "name": "Ambil foto kontekstual",
+            "styles": {
+              "effect": null,
+              "fill": "S:5",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "FRAME",
+            "width": 296.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 296.0,
+              "x": 1752.0,
+              "y": 1320.0
+            },
+            "characters": "Foto akan ditambahkan ke Inspeksi Gudang A",
+            "fontSize": 11.0,
+            "height": 13.0,
+            "id": 633,
+            "name": "camera target",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:13"
+            },
+            "type": "TEXT",
+            "width": 296.0
+          }
+        ],
+        "height": 278.0,
+        "id": 616,
+        "name": "Konteks laporan aktif",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 328.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 15.0,
+          "width": 328.0,
+          "x": 1736.0,
+          "y": 1350.0
+        },
+        "characters": "Laporan ini satu-satunya di proyek.",
+        "fontSize": 12.0,
+        "height": 15.0,
+        "id": 634,
+        "name": "single note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:11"
+        },
+        "type": "TEXT",
+        "width": 328.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 48.0,
+          "width": 328.0,
+          "x": 1736.0,
+          "y": 1590.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 48.0,
+              "width": 328.0,
+              "x": 1736.0,
+              "y": 1590.0
+            },
+            "height": 48.0,
+            "id": 636,
+            "name": "cta outline",
+            "styles": {
+              "effect": null,
+              "fill": "S:4",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 328.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 15.0,
+              "width": 328.0,
+              "x": 1736.0,
+              "y": 1604.0
+            },
+            "characters": "+  Buat laporan baru",
+            "fontSize": 12.0,
+            "height": 15.0,
+            "id": 637,
+            "name": "cta label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:14"
+            },
+            "type": "TEXT",
+            "width": 328.0
+          }
+        ],
+        "height": 48.0,
+        "id": 635,
+        "name": "Buat laporan baru",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 328.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 13.0,
+          "width": 328.0,
+          "x": 1736.0,
+          "y": 1642.0
+        },
+        "characters": "Data lokal \u00b7 inti tetap offline.",
+        "fontSize": 11.0,
+        "height": 13.0,
+        "id": 638,
+        "name": "local note",
+        "styles": {
+          "effect": null,
+          "fill": "S:3",
+          "grid": null,
+          "stroke": null,
+          "text": "S:13"
+        },
+        "type": "TEXT",
+        "width": 328.0
+      },
+      {
+        "absoluteBounds": {
+          "height": 84.0,
+          "width": 360.0,
+          "x": 1720.0,
+          "y": 1656.0
+        },
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 1.0,
+              "width": 360.0,
+              "x": 1720.0,
+              "y": 1656.0
+            },
+            "height": 1.0,
+            "id": 640,
+            "name": "nav rule",
+            "styles": {
+              "effect": null,
+              "fill": "S:7",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "RECTANGLE",
+            "width": 360.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 18.0,
+              "width": 44.0,
+              "x": 1734.0,
+              "y": 1674.0
+            },
+            "characters": "\u2302",
+            "fontSize": 15.0,
+            "height": 18.0,
+            "id": 641,
+            "name": "nav Beranda",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 44.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 60.0,
+              "x": 1726.0,
+              "y": 1694.0
+            },
+            "characters": "Beranda",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 642,
+            "name": "nav Beranda label",
+            "styles": {
+              "effect": null,
+              "fill": "S:1",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 60.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 18.0,
+              "width": 44.0,
+              "x": 1806.0,
+              "y": 1674.0
+            },
+            "characters": "\u25a6",
+            "fontSize": 15.0,
+            "height": 18.0,
+            "id": 643,
+            "name": "nav Proyek",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 44.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 60.0,
+              "x": 1798.0,
+              "y": 1694.0
+            },
+            "characters": "Proyek",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 644,
+            "name": "nav Proyek label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 60.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 18.0,
+              "width": 44.0,
+              "x": 1878.0,
+              "y": 1674.0
+            },
+            "characters": "\u25a4",
+            "fontSize": 15.0,
+            "height": 18.0,
+            "id": 645,
+            "name": "nav Laporan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 44.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 60.0,
+              "x": 1870.0,
+              "y": 1694.0
+            },
+            "characters": "Laporan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 646,
+            "name": "nav Laporan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 60.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 18.0,
+              "width": 44.0,
+              "x": 1950.0,
+              "y": 1674.0
+            },
+            "characters": "\u25a7",
+            "fontSize": 15.0,
+            "height": 18.0,
+            "id": 647,
+            "name": "nav Template",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 44.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 60.0,
+              "x": 1942.0,
+              "y": 1694.0
+            },
+            "characters": "Template",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 648,
+            "name": "nav Template label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 60.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 18.0,
+              "width": 44.0,
+              "x": 2022.0,
+              "y": 1674.0
+            },
+            "characters": "\u2699",
+            "fontSize": 15.0,
+            "height": 18.0,
+            "id": 649,
+            "name": "nav Pengaturan",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": null
+            },
+            "type": "TEXT",
+            "width": 44.0
+          },
+          {
+            "absoluteBounds": {
+              "height": 13.0,
+              "width": 60.0,
+              "x": 2014.0,
+              "y": 1694.0
+            },
+            "characters": "Pengaturan",
+            "fontSize": 10.5,
+            "height": 13.0,
+            "id": 650,
+            "name": "nav Pengaturan label",
+            "styles": {
+              "effect": null,
+              "fill": "S:3",
+              "grid": null,
+              "stroke": null,
+              "text": "S:17"
+            },
+            "type": "TEXT",
+            "width": 60.0
+          }
+        ],
+        "height": 84.0,
+        "id": 639,
+        "name": "Bottom navigation",
+        "styles": {
+          "effect": null,
+          "fill": "S:4",
+          "grid": null,
+          "stroke": null,
+          "text": null
+        },
+        "type": "FRAME",
+        "width": 360.0
+      }
+    ],
+    "height": 800.0,
+    "id": 606,
+    "name": "HOME_C_ACTIVE_360",
+    "styles": {
+      "effect": null,
+      "fill": "S:6",
+      "grid": null,
+      "stroke": null,
+      "text": null
+    },
+    "type": "FRAME",
+    "width": 360.0
+  }
+}

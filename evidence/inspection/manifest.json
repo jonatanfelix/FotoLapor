@@ -1,0 +1,430 @@
+{
+  "story": "E01-S01 / milestone visual pertama: Inspeksi Gudang 3 foto",
+  "timestamp": "2026-11-18T01:01:45+0700",
+  "source": {
+    "revision": "05411087d4d045bf61b6ad76f21ee18447a71d60",
+    "snapshot": "C:/Users/jonatan/Documents/FotoLapor-snapshots/20261118-pre-milestone (70MB, tanpa build/test-results)"
+  },
+  "commands": [
+    {
+      "cmd": "gradlew :app:assembleDebug :app:assembleDebugAndroidTest",
+      "exit": 0
+    },
+    {
+      "cmd": "adb install -r -t app-debug.apk / app-debug-androidTest.apk",
+      "exit": 0
+    },
+    {
+      "cmd": "am instrument -w -e class com.fotolapor.poc.report.InspectionBaselinePdfTest",
+      "exit": 0,
+      "result": "OK (1 test)"
+    },
+    {
+      "cmd": "gradlew :app:testDebugUnitTest",
+      "exit": 0,
+      "result": "194 tests, 0 failures"
+    }
+  ],
+  "baseline": {
+    "pdf": "evidence/inspection/baseline/inspection-baseline.pdf",
+    "pdfSha256": "aeacc36cd74e1210b6f70716164146fb5eb4399a00a16d64b427ba3c6fdc87e8",
+    "bytes": 134784,
+    "pages": 2,
+    "raster": [
+      "evidence/inspection/baseline/page-1.png",
+      "evidence/inspection/baseline/page-2.png"
+    ]
+  },
+  "improved": {
+    "pdf": "evidence/inspection/improved/inspection-improved.pdf",
+    "pdfSha256": "bb7cd61611916d50d3e693bd17b0ae8dd94e3532f73ddc21fc7cb9447d9b4286",
+    "bytes": 144763,
+    "pages": 1,
+    "raster": [
+      "evidence/inspection/improved/page-1.png"
+    ]
+  },
+  "photos": {
+    "count": 3,
+    "captions": [
+      "Area rak A",
+      "Jalur evakuasi",
+      "Rak baris B — kaki rak longgar"
+    ],
+    "sha256": [
+      "56b8c37d45bf87a808eaf9bf7a9109fd61e0935c6cff833d097cf42d5162d442"
+    ]
+  },
+  "changes": [
+    {
+      "file": "app/src/main/java/com/fotolapor/poc/layout/LayoutPlan.kt",
+      "what": "paragraf pendek tidak dipecah ke halaman nyaris kosong; tinggi baris badan 17pt; jarak antar-baris dalam paragraf 0 (GAP hanya antar-paragraf)"
+    },
+    {
+      "file": "app/src/main/java/com/fotolapor/poc/report/ReportPreviewCompiler.kt",
+      "what": "layout warehouse-inspection-v2: checklist selalu tampil (UNANSWERED bila belum diisi); galeri foto 3 kolom"
+    },
+    {
+      "file": "app/src/main/java/com/fotolapor/poc/layout/LayoutPlan.kt",
+      "what": "tinggi foto 0,78x saat >=8 foto agar dua baris galeri muat per halaman; dukungan TemplateBodyBlock.HeroGallery (belum diaktifkan di compiler)"
+    },
+    {
+      "file": "app/src/main/java/com/fotolapor/poc/report/ReportPreviewCompiler.kt",
+      "what": "galeri adaptif: 3 kolom untuk <=4 foto, 2 kolom untuk banyak foto; checklist selalu tampil"
+    }
+  ],
+  "status": {
+    "E01-S01": "IMPLEMENTED",
+    "baseline_pdf": "VERIFIED_IN_SCOPE",
+    "visual_improvement": "VERIFIED_IN_SCOPE",
+    "hero_plus_two_column": "REVISE (HeroGallery diimplementasikan tetapi belum diaktifkan; hero menyisakan ruang kosong untuk 10 foto, sehingga galeri adaptif 3/2 kolom dipakai)",
+    "pdfme_poc": "VERIFIED_IN_SCOPE (POC Node desktop; Android WebView NOT_EXECUTED)",
+    "canva_blind_review": "NOT_EXECUTED",
+    "ten_photo_pagination": "VERIFIED_IN_SCOPE (2 halaman, ink 29%/29%)",
+    "long_caption_single_photo": "VERIFIED_IN_SCOPE (2 halaman; catatan di halaman 2 wajar karena caption panjang)",
+    "zero_photos": "VERIFIED_IN_SCOPE (1 halaman, tabel+checklist)",
+    "thirty_photos": "VERIFIED_IN_SCOPE (5 halaman, semua 30 foto ditempatkan)",
+    "preview_pdf_parity": "VERIFIED_IN_SCOPE (ink diff 0.031)",
+    "three_hundred_photos": "VERIFIED_IN_SCOPE (300 foto, 38 halaman, 2.9 s, 2.77 MB, semua foto ditempatkan)",
+    "hero_three_photos": "VERIFIED_IN_SCOPE (mosaic hero + pair, 1 halaman, notes muat)",
+    "ac_pair": "VERIFIED_IN_SCOPE (pair sebelum/sesudah + proses; diagnosis field belum ada → RF-AC parsial)",
+    "ac_empty_note_heading": "REVISE (heading CATATAN TEKNISI tampil walau catatan kosong; butuh aturan skip heading-kosong)",
+    "sales_visit": "VERIFIED_IN_SCOPE (hero+2 rail, tabel ringkasan)",
+    "construction_progress": "VERIFIED_IN_SCOPE (periode + timeline per tanggal capture + grid 2 kolom)",
+    "empty_note_heading": "VERIFIED_IN_SCOPE (heading dilewati saat blok berikut kosong)",
+    "blank_meta_rows": "VERIFIED_IN_SCOPE (baris tabel dengan nilai dinamis kosong dihilangkan)",
+    "pdf_preview_parity": "VERIFIED_IN_SCOPE (fill latar foto di PDF menyamakan preview; drift 0.004–0.008)",
+    "empty_pair": "VERIFIED_IN_SCOPE (dua sisi kosong → band ringkas 40pt, bukan 168pt)",
+    "zero_photo_sections": "VERIFIED_IN_SCOPE (heading bukti/timeline tidak tampil tanpa foto)",
+    "timeline_missing_date": "VERIFIED_IN_SCOPE (fallback \"TANGGAL TANPA TANGGAL\")",
+    "builder_timeline": "VERIFIED_IN_SCOPE (palet Timeline Foto + quick mode Per tanggal; screenshot)",
+    "custom_timeline_e2e": "VERIFIED_IN_SCOPE (quick template TIMELINE → report → PDF 2 grup tanggal)",
+    "template_schema_limit": "FIXED (schema 10/11 sebelumnya ditolak createDraft; max dinaikkan ke 11)",
+    "builder_pair": "VERIFIED_IN_SCOPE (quick builder preview pair + PDF custom pair; screenshot)",
+    "timeline_split_30": "VERIFIED_IN_SCOPE (heading tanggal selalu membawa minimal satu baris foto di halaman sama)",
+    "custom_pair_e2e": "VERIFIED_IN_SCOPE (quick BEFORE_AFTER → PDF pair 1 halaman)",
+    "ac_fields": "VERIFIED_IN_SCOPE (field terisi tampil di PDF halaman 1-2; UI detail memuat field built-in)",
+    "ac_fields_ui": "VERIFIED_IN_SCOPE (screenshot editor field AC di detail laporan)",
+    "ac_multi_pair": "VERIFIED_IN_SCOPE (PDF: PASANGAN 1/2, 5 foto, 2 halaman)",
+    "pdfme_poc_webview": "VERIFIED_IN_SCOPE (Android WebView offline, 468 ms, 157.563 B)",
+    "contrast_tokens": "VERIFIED_IN_SCOPE (unit: V1/V2 text & header contrast >= 4.5)",
+    "grayscale_proof": "PARTIAL (semua halaman 4 golden; bukan cetak fisik)",
+    "q0": "SELF_ASSESSED (bukan owner sign-off): 4 keluarga berbeda; deviasi severity/pairId/action table/timeline area terdokumentasi",
+    "sales_fields": "VERIFIED_IN_SCOPE (PDF menampilkan tujuan/hasil/tindak lanjut/tenggat)",
+    "progress_fields": "VERIFIED_IN_SCOPE (PDF menampilkan area/capaian/hambatan/rencana)",
+    "inspection_findings": "VERIFIED_IN_SCOPE (ID F-001/Area/Temuan/Tingkat Mayor/Tindakan tampil)",
+    "inspection_multi_findings": "VERIFIED_IN_SCOPE (tabel DAFTAR TEMUAN: F-001 Mayor, F-002 Kritis)",
+    "pair_id": "VERIFIED_IN_SCOPE (DB v10 additive; UI Pasangkan/Lepaskan; reorder+restart+unpair+PDF)",
+    "pairid_ui": "VERIFIED_IN_SCOPE (screenshot Pasangkan Foto, menu kandidat, Pasangan terhubung, Lepaskan Pasangan)",
+    "photo_category_heading": "VERIFIED_IN_SCOPE (heading kategori tanpa foto tidak dicetak)"
+  },
+  "defects_found": [
+    "Baseline memecah kalimat catatan ke halaman 2 yang nyaris kosong (satu kata 'bersih.')",
+    "Checklist tidak tampil pada template nyata (hanya di sampleData)",
+    "Foto 3 buah masih memakai grid 2 kolom sehingga menyisakan sel kosong"
+  ],
+  "defects_fixed": [
+    "Pagination menjaga paragraf pendek tetap satu halaman; line-height badan 17pt",
+    "Checklist selalu tampil dengan status UNANSWERED eksplisit",
+    "Galeri 3 kolom dengan caption di bawah setiap foto",
+    "Halaman pertama laporan 10 foto hanya berisi 2 foto dengan sisa ruang besar; kini 4 foto per halaman"
+  ],
+  "limits": [
+    "Belum hero + 2 kolom sesuai design brief; butuh dukungan grid campuran di LayoutPlanner",
+    "Belum uji 0/1/10/20/30 foto, long captions, save/reopen pada perubahan ini",
+    "Belum POC pdfme; belum blind review Canva; belum uji perangkat fisik",
+    "Hero gallery belum diaktifkan karena memboroskan ruang untuk laporan 10 foto; tersedia sebagai tipe blok untuk iterasi berikut"
+  ],
+  "photo_integrity": {
+    "verified": true,
+    "method": "sha256 file asli == sourceSha256 dan byteSize sama setelah ekspor",
+    "count": 3
+  },
+  "compare_image": "evidence/inspection/compare.png",
+  "many_photos": {
+    "pdf": "evidence/inspection/many/inspection-many.pdf",
+    "pdfSha256": "55c89ecbf8b2929dac8017349990b4521b4a742d9bced843166683d0cb8ef66c",
+    "bytes": 311331,
+    "pages": 2,
+    "inkPerPage": "0.291, 0.292",
+    "photos": 10,
+    "raster": [
+      "evidence/inspection/many/page-1.png",
+      "evidence/inspection/many/page-2.png"
+    ]
+  },
+  "long_caption": {
+    "pdf": "evidence/inspection/long/inspection-long.pdf",
+    "pdfSha256": "734a3d4e2b9689846ca20611a44284770782f0eec03d5af56175345e856c0992",
+    "bytes": 103113,
+    "pages": 2,
+    "photos": 1,
+    "captionChars": 194,
+    "notesChars": 278,
+    "inkPerPage": "0.153, 0.021",
+    "raster": [
+      "evidence/inspection/long/page-1.png",
+      "evidence/inspection/long/page-2.png"
+    ]
+  },
+  "bmad_delta": "_bmad-output/implementation-artifacts/bmad-delta-reconciliation-20261118.md",
+  "zero_photos": {
+    "pdf": "evidence/inspection/zero/inspection-zero.pdf",
+    "pdfSha256": "fed373d426e573e4295769fc73da750c5486460f312b8043b5ab37d63f80d0ac",
+    "bytes": 58339,
+    "raster": [
+      "evidence/inspection/zero/page-1.png"
+    ],
+    "photos": 0,
+    "pages": 1,
+    "inkPerPage": "0.102"
+  },
+  "thirty_photos": {
+    "pdf": "evidence/inspection/thirty/inspection-thirty.pdf",
+    "pdfSha256": "7c3e039be0eeaf7ce4684f396300c2fde3ced24714be925ac67681fcefdff050",
+    "bytes": 785933,
+    "raster": [
+      "evidence/inspection/thirty/page-1.png",
+      "evidence/inspection/thirty/page-2.png",
+      "evidence/inspection/thirty/page-3.png",
+      "evidence/inspection/thirty/page-4.png",
+      "evidence/inspection/thirty/page-5.png"
+    ],
+    "photos": 30,
+    "pages": 5,
+    "inkPerPage": "0.284, 0.373, 0.374, 0.374, 0.100"
+  },
+  "parity": {
+    "pdfRaster": "evidence/inspection/parity/pdf-page1.png",
+    "previewRaster": "evidence/inspection/parity/preview-page1.png",
+    "inkDiff": 0.031,
+    "compare": "evidence/inspection/parity/parity-compare.png"
+  },
+  "tests": {
+    "InspectionBaselinePdfTest": "OK (15 tests)",
+    "CanvasPdfExportTest": "OK (harus setelah CanvasTemplateUiTest yang membuat template \"Kanvas Bebas UI\")",
+    "ReportHomeProjectInstrumentedTest": "OK (12)",
+    "testDebugUnitTest": "210/0",
+    "DocxTemplateMappingScreenInstrumentedTest": "OK (1)",
+    "TemplateLibraryInstrumentedTest": "OK (3)",
+    "ReportDatabaseMigrationTest": "OK (3: 9→10 data, 1→10 chain, file backup restore)"
+  },
+  "three_hundred_photos": {
+    "pdf": "evidence/inspection/300/inspection-300.pdf",
+    "pdfSha256": "1e426e6f11d9fdac525a4c8bfc22337b7d0573fb103c6ed0d5d279403447365b",
+    "bytes": 2774558,
+    "pages": 38,
+    "photos": 300,
+    "seconds": 2.9,
+    "raster": [
+      "evidence/inspection/300/page-1.png",
+      "evidence/inspection/300/page-38.png"
+    ]
+  },
+  "hero_three_photos": {
+    "pdf": "evidence/inspection/hero/hero.pdf",
+    "pdfSha256": "c5951516639e5d66f1982edd6cc6653c18dd3c7b7ab825fbb1b4eb4ba8c2dfc9",
+    "bytes": 144765,
+    "pages": 1,
+    "photos": 3,
+    "layout": "hero(left 60%)+pair stack right, RF-WH",
+    "raster": [
+      "evidence/inspection/hero/page-1.png"
+    ]
+  },
+  "ac_pair": {
+    "pdf": "evidence/ac/ac-service/ac-service.pdf",
+    "pdfSha256": "a561aad1f52ab1a4203ed3a94014184041d68b0f760180199a59b248cb81ae41",
+    "bytes": 148087,
+    "pages": 2,
+    "photos": 3,
+    "layout": "SEBELUM/SESUDAH pair + proses",
+    "raster": [
+      "evidence/ac/ac-service/page-1.png",
+      "evidence/ac/ac-service/page-2.png"
+    ]
+  },
+  "sales_visit": {
+    "pdf": "evidence/sales/sales-visit/sales-visit.pdf",
+    "pdfSha256": "4f715807bd2991976d09e729b4248ed8003160f9f1f45b56760793d910915111",
+    "bytes": 135549,
+    "pages": 1,
+    "photos": 3
+  },
+  "construction_progress": {
+    "pdf": "evidence/progress/project-progress/project-progress.pdf",
+    "pdfSha256": "a4d03402d819877f66d001f7ba30cf174a2d076e1d260982d2fe53b5a36112ad",
+    "bytes": 136734,
+    "pages": 1,
+    "photos": 3
+  },
+  "golden": {
+    "summary": "evidence/inspection/golden-summary.txt",
+    "templates": {
+      "Inspection": "1 hal, ink 0.301, parity 0.005",
+      "Ac": "2 hal, ink 0.412/0.179, parity 0.000 (pair kosong dipadatkan)",
+      "Sales": "1 hal, ink 0.257, parity 0.006",
+      "Progress": "2 hal, ink 0.228/0.097, parity 0.004 (3 tanggal capture)"
+    },
+    "rasterRoot": "evidence/golden/"
+  },
+  "custom_timeline": {
+    "pdf": "evidence/custom-timeline/custom-timeline/custom-timeline.pdf",
+    "pdfSha256": "224bc136f3bd059653214198433abeec287bd19a5c479384b479de34afb8375a",
+    "bytes": 126939,
+    "pages": 2,
+    "photos": 3,
+    "captureGroups": [
+      "2026-10-26",
+      "2026-10-27"
+    ],
+    "raster": [
+      "evidence/custom-timeline/custom-timeline/page-1.png",
+      "evidence/custom-timeline/custom-timeline/page-2.png"
+    ]
+  },
+  "custom_pair": {
+    "pdf": "evidence/custom-pair/custom-pair/custom-pair.pdf",
+    "pdfSha256": "006c756dae7961cd1ed3287c4f6a2c1b26f4c39db9d188a0879cdc424bbdc048",
+    "bytes": 92232,
+    "pages": 1,
+    "photos": 2,
+    "layout": "SEBELUM|SESUDAH side-by-side",
+    "raster": [
+      "evidence/custom-pair/custom-pair/page-1.png"
+    ]
+  },
+  "quality_audit": "_bmad-output/implementation-artifacts/quality-gate-audit-20261118.md",
+  "ac_fields": {
+    "fields": [
+      "ac-keluhan",
+      "ac-tindakan",
+      "ac-hasil"
+    ],
+    "pdf": "evidence/ac/ac-service/ac-service.pdf",
+    "pages": 2,
+    "bytes": 148087,
+    "raster": [
+      "evidence/ac/ac-service/page-1.png",
+      "evidence/ac/ac-service/page-2.png"
+    ]
+  },
+  "ui": {
+    "ac_field_editor": "evidence/ui/ac-field-editor.png"
+  },
+  "ac_multi_pair": {
+    "pdf": "evidence/ac-multi-pair/ac-multi-pair/ac-multi-pair.pdf",
+    "pdfSha256": "6ca2221a6261c564f6f70db36f25635b54f94744cef9b39abad353e254dc22f4",
+    "bytes": 180281,
+    "pages": 2,
+    "photos": 5,
+    "pairs": [
+      "PASANGAN 1",
+      "PASANGAN 2"
+    ],
+    "raster": [
+      "evidence/ac-multi-pair/ac-multi-pair/page-1.png",
+      "evidence/ac-multi-pair/ac-multi-pair/page-2.png"
+    ]
+  },
+  "pdfme_poc": {
+    "pdf": "evidence/pdfme-poc/poc.pdf",
+    "pdfSha256": "b9fa1e5d25e03683a08464ea3f4968670900bd727fc115e966d86a2fcc988130",
+    "bytes": 163819,
+    "pages": 1,
+    "nodeMilliseconds": 127,
+    "photos": 3,
+    "raster": [
+      "evidence/pdfme-poc/poc-page-1.png"
+    ],
+    "fontNote": "Segoe UI hanya untuk POC lokal"
+  },
+  "pdfme_poc_webview": {
+    "pdf": "evidence/pdfme-poc-webview/out/pdfme-webview.pdf",
+    "pdfSha256": "d381fe8b73b4e2c6568b06d3aabbd85518f2fbf2e7dd35509648fbcf94b4fcc2",
+    "bytes": 157563,
+    "pages": 1,
+    "milliseconds": 468,
+    "raster": [
+      "evidence/pdfme-poc-webview/out/page-1.png"
+    ],
+    "nativeExportMilliseconds": 290,
+    "nativeBytes": 144806
+  },
+  "print_proof": {
+    "root": "evidence/print-proof/",
+    "files": [
+      "ac-grayscale.png",
+      "ac-page-1-grayscale.png",
+      "ac-page-2-grayscale.png",
+      "inspection-grayscale.png",
+      "inspection-page-1-grayscale.png",
+      "progress-grayscale.png",
+      "progress-page-1-grayscale.png",
+      "progress-page-2-grayscale.png",
+      "sales-grayscale.png",
+      "sales-page-1-grayscale.png"
+    ]
+  },
+  "q0_self_assessment": "_bmad-output/implementation-artifacts/q0-self-assessment-20261118.md",
+  "sales_fields": {
+    "fields": [
+      "sales-tujuan",
+      "sales-hasil",
+      "sales-tindak-lanjut",
+      "sales-tenggat"
+    ],
+    "pdf": "evidence/sales/sales-visit/sales-visit.pdf"
+  },
+  "progress_fields": {
+    "fields": [
+      "progress-area",
+      "progress-capaian",
+      "progress-kendala",
+      "progress-rencana"
+    ],
+    "pdf": "evidence/progress/project-progress/project-progress.pdf",
+    "pdfSha256": "fd301f945ff37293e0ea49f652bdfb4e02e95026d9e48fbef23337f179f3bb1f",
+    "bytes": 150872
+  },
+  "inspection_findings": {
+    "fields": [
+      "inspection-ref",
+      "inspection-area",
+      "inspection-temuan",
+      "inspection-severity",
+      "inspection-tindakan"
+    ],
+    "pdf": "evidence/inspection/findings/inspection-findings/inspection-findings.pdf",
+    "pdfSha256": "ea04b849cc5d94ccc384e714b8736ad4bed906b5a17573d1f509cae31536cd21",
+    "bytes": 143917,
+    "pages": 2,
+    "photos": 3,
+    "repeatableField": "inspection-findings"
+  },
+  "pairid_approval": "_bmad-output/implementation-artifacts/pairid-approval-request-20261118.md",
+  "pair_id": {
+    "pdf": "evidence/pairid/pairid/pairid.pdf",
+    "pdfSha256": "3db8d58fb43fc36dcb471852bc27116dc84dd03c600657fd12ff898a3a59bca9",
+    "bytes": 178942,
+    "pages": 2,
+    "photos": 5,
+    "pairs": 2,
+    "reorder": "reversed",
+    "restart": "verified",
+    "unpair": "verified",
+    "raster": [
+      "evidence/pairid/pairid/page-1.png",
+      "evidence/pairid/pairid/page-2.png"
+    ],
+    "processPhoto": true
+  },
+  "pairid_ui": {
+    "screenshots": [
+      "evidence/ui/pair-viewer-unpaired.png",
+      "evidence/ui/pair-viewer-menu.png",
+      "evidence/ui/pair-viewer-paired.png",
+      "evidence/ui/pair-viewer-unpaired-after.png"
+    ]
+  }
+}

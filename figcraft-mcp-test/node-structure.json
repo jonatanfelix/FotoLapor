@@ -1,0 +1,61 @@
+{
+  "colorProfile": "srgb",
+  "currentPage": 1,
+  "dirty": false,
+  "history": {
+    "redo": 0,
+    "undo": [
+      "Set properties",
+      "Create layer",
+      "Create layer",
+      "Create layer",
+      "Create layer"
+    ]
+  },
+  "id": 5,
+  "images": 0,
+  "kind": "design",
+  "name": "FotoLapor MCP Test",
+  "pages": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "characters": "FigCraft Live Connection",
+              "id": 3,
+              "name": "Judul",
+              "type": "TEXT"
+            },
+            {
+              "children": [
+                {
+                  "characters": "Mulai Laporan",
+                  "id": 5,
+                  "name": "Label Tombol",
+                  "type": "TEXT"
+                }
+              ],
+              "id": 4,
+              "name": "Tombol Buat Laporan",
+              "type": "FRAME"
+            }
+          ],
+          "id": 2,
+          "name": "FotoLapor MCP Test",
+          "type": "FRAME"
+        }
+      ],
+      "id": 1,
+      "name": "Page 1",
+      "type": "PAGE"
+    }
+  ],
+  "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\figcraft-mcp-test\\FotoLapor-MCP-Test.figcraft",
+  "selection": [
+    5
+  ],
+  "styles": [],
+  "textEdit": null,
+  "variables": 0
+}

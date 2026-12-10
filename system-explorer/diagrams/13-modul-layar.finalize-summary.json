@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\mod-layar.architecture.json",
+    "sha256": "5fe5b793a6f3ed3accf398e0c4100f57fd316fc1b4119f3b995d2b239af96efb",
+    "bytes": 2833
+  },
+  "artifact": {
+    "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\13-modul-layar.html",
+    "sha256": "5029128bebec3c2527a13227ea136fc4c6e66905334cb360d5340d995776d7bb",
+    "bytes": 836656
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\13-modul-layar.finalize.json",
+    "summaryReceipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\13-modul-layar.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\13-modul-layar.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-17T08:06:23.876Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5292,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

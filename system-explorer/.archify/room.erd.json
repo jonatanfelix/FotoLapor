@@ -1,0 +1,295 @@
+{
+ "schema_version": 1,
+ "diagram_type": "erd",
+ "meta": {
+  "title": "FotoLapor — Skema Room",
+  "output": "diagrams/06-erd.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "grid",
+  "gapX": 70,
+  "gapY": 40
+ },
+ "entities": [
+  {
+   "id": "projects",
+   "label": "projects",
+   "tag": "core",
+   "row": 0,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "key": "pk"
+    },
+    {
+     "name": "name",
+     "type": "TEXT"
+    },
+    {
+     "name": "createdAtEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "updatedAtEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "isArchived",
+     "type": "INTEGER"
+    }
+   ],
+   "width": 300
+  },
+  {
+   "id": "reports",
+   "label": "reports",
+   "tag": "core",
+   "row": 0,
+   "col": 1,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "key": "pk"
+    },
+    {
+     "name": "templateId",
+     "type": "TEXT"
+    },
+    {
+     "name": "templateSchemaVersion",
+     "type": "INTEGER"
+    },
+    {
+     "name": "templateContentRevision",
+     "type": "INTEGER"
+    },
+    {
+     "name": "templateDefinitionSha256",
+     "type": "TEXT"
+    },
+    {
+     "name": "templateName",
+     "type": "TEXT"
+    },
+    {
+     "name": "title",
+     "type": "TEXT"
+    },
+    {
+     "name": "jobDate",
+     "type": "TEXT"
+    },
+    {
+     "name": "staffName",
+     "type": "TEXT"
+    },
+    {
+     "name": "locationText",
+     "type": "TEXT"
+    },
+    {
+     "name": "createdAtEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "updatedAtEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "revision",
+     "type": "INTEGER"
+    },
+    {
+     "name": "status",
+     "type": "TEXT"
+    },
+    {
+     "name": "deleteState",
+     "type": "TEXT"
+    },
+    {
+     "name": "photoOrderMode",
+     "type": "TEXT"
+    },
+    {
+     "name": "photoWatermarkConfigVersion",
+     "type": "INTEGER"
+    },
+    {
+     "name": "photoWatermarkConfigJson",
+     "type": "TEXT"
+    },
+    {
+     "name": "allowDeviceGps",
+     "type": "INTEGER"
+    },
+    {
+     "name": "readExifGps",
+     "type": "INTEGER"
+    },
+    {
+     "name": "watermarkGps",
+     "type": "INTEGER"
+    },
+    {
+     "name": "locationPolicyVersion",
+     "type": "INTEGER"
+    },
+    {
+     "name": "notes",
+     "type": "TEXT"
+    },
+    {
+     "name": "projectId",
+     "type": "TEXT",
+     "key": "fk",
+     "references": "projects.id"
+    }
+   ],
+   "width": 300
+  },
+  {
+   "id": "photos",
+   "label": "photos",
+   "tag": "media",
+   "row": 0,
+   "col": 2,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "key": "pk"
+    },
+    {
+     "name": "reportId",
+     "type": "TEXT",
+     "key": "fk",
+     "references": "reports.id"
+    },
+    {
+     "name": "sourceRelativePath",
+     "type": "TEXT"
+    },
+    {
+     "name": "sourceKind",
+     "type": "TEXT"
+    },
+    {
+     "name": "sourceSha256",
+     "type": "TEXT"
+    },
+    {
+     "name": "mimeType",
+     "type": "TEXT"
+    },
+    {
+     "name": "byteSize",
+     "type": "INTEGER"
+    },
+    {
+     "name": "pixelWidth",
+     "type": "INTEGER"
+    },
+    {
+     "name": "pixelHeight",
+     "type": "INTEGER"
+    },
+    {
+     "name": "captureTimeUtcEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "importedAtEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "orientationDegrees",
+     "type": "INTEGER"
+    },
+    {
+     "name": "sortOrder",
+     "type": "INTEGER"
+    },
+    {
+     "name": "processingStatus",
+     "type": "TEXT"
+    },
+    {
+     "name": "categoryId",
+     "type": "TEXT"
+    },
+    {
+     "name": "caption",
+     "type": "TEXT"
+    },
+    {
+     "name": "layoutPlacementJson",
+     "type": "TEXT"
+    },
+    {
+     "name": "latitude",
+     "type": "REAL"
+    },
+    {
+     "name": "longitude",
+     "type": "REAL"
+    },
+    {
+     "name": "locationAccuracyMeters",
+     "type": "REAL"
+    },
+    {
+     "name": "locationCapturedAtEpochMs",
+     "type": "INTEGER"
+    },
+    {
+     "name": "locationSource",
+     "type": "TEXT"
+    },
+    {
+     "name": "derivativeRelativePath",
+     "type": "TEXT"
+    },
+    {
+     "name": "deleteState",
+     "type": "TEXT"
+    }
+   ],
+   "width": 300
+  }
+ ],
+ "relationships": [
+  {
+   "id": "r1",
+   "from": "projects",
+   "to": "reports",
+   "label": "1:N",
+   "fromCardinality": "one",
+   "toCardinality": "many"
+  },
+  {
+   "id": "r2",
+   "from": "reports",
+   "to": "photos",
+   "label": "1:N",
+   "fromCardinality": "one",
+   "toCardinality": "many"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Sumber",
+   "items": [
+    "ReportRepository.kt:50 (reports)",
+    "PhotoRepository.kt:75 (photos)",
+    "ProjectEntity.kt:9 (projects)"
+   ]
+  }
+ ]
+}

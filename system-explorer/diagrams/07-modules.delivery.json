@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2d866b9e-9bc6-4783-87ac-91754266631c",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\modules.tree.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\07-modules.html",
+  "specification": {
+    "sha256": "6d8c845dc79431d9794962b8b37e95fa522674016eaff36f64022a74fa1f4597",
+    "bytes": 1528
+  },
+  "artifact": {
+    "sha256": "1a5075dd193b27f3db84415f14c7e05f54384d1575743f199a6644e6fd303d10",
+    "bytes": 842431
+  }
+}

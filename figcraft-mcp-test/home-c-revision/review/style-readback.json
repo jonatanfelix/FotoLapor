@@ -1,0 +1,187 @@
+{
+  "styles": [
+    {
+      "id": "S:1",
+      "name": "Color/Emerald",
+      "type": "paint"
+    },
+    {
+      "id": "S:2",
+      "name": "Color/Navy",
+      "type": "paint"
+    },
+    {
+      "id": "S:3",
+      "name": "Color/Muted",
+      "type": "paint"
+    },
+    {
+      "id": "S:4",
+      "name": "Color/White",
+      "type": "paint"
+    },
+    {
+      "id": "S:5",
+      "name": "Color/EmeraldSoft",
+      "type": "paint"
+    },
+    {
+      "id": "S:6",
+      "name": "Color/Canvas",
+      "type": "paint"
+    },
+    {
+      "id": "S:7",
+      "name": "Color/Border",
+      "type": "paint"
+    },
+    {
+      "id": "S:8",
+      "name": "Type/ScreenTitle",
+      "type": "text"
+    },
+    {
+      "id": "S:9",
+      "name": "Type/ReportTitle",
+      "type": "text"
+    },
+    {
+      "id": "S:10",
+      "name": "Type/Section",
+      "type": "text"
+    },
+    {
+      "id": "S:11",
+      "name": "Type/Body",
+      "type": "text"
+    },
+    {
+      "id": "S:12",
+      "name": "Type/Metadata",
+      "type": "text"
+    },
+    {
+      "id": "S:13",
+      "name": "Type/Caption",
+      "type": "text"
+    },
+    {
+      "id": "S:14",
+      "name": "Type/Button",
+      "type": "text"
+    },
+    {
+      "id": "S:15",
+      "name": "Type/CompactButton",
+      "type": "text"
+    },
+    {
+      "id": "S:16",
+      "name": "Type/Status",
+      "type": "text"
+    },
+    {
+      "id": "S:17",
+      "name": "Type/Nav",
+      "type": "text"
+    }
+  ],
+  "samples": [
+    {
+      "id": 357,
+      "name": "project title",
+      "fontSize": 22.0,
+      "styles": {
+        "effect": null,
+        "fill": "S:2",
+        "grid": null,
+        "stroke": null,
+        "text": "S:8"
+      }
+    },
+    {
+      "id": 367,
+      "name": "card title",
+      "fontSize": 18.0,
+      "styles": {
+        "effect": null,
+        "fill": "S:2",
+        "grid": null,
+        "stroke": null,
+        "text": "S:9"
+      }
+    },
+    {
+      "id": 335,
+      "name": "body",
+      "fontSize": 12.0,
+      "styles": {
+        "effect": null,
+        "fill": "S:3",
+        "grid": null,
+        "stroke": null,
+        "text": "S:11"
+      }
+    },
+    {
+      "id": 368,
+      "name": "card template",
+      "fontSize": 11.0,
+      "styles": {
+        "effect": null,
+        "fill": "S:3",
+        "grid": null,
+        "stroke": null,
+        "text": "S:12"
+      }
+    },
+    {
+      "id": 377,
+      "name": "camera target",
+      "fontSize": 11.0,
+      "styles": {
+        "effect": null,
+        "fill": "S:3",
+        "grid": null,
+        "stroke": null,
+        "text": "S:13"
+      }
+    },
+    {
+      "id": 374,
+      "name": "Lanjutkan label",
+      "fontSize": 12.0,
+      "styles": {
+        "effect": null,
+        "fill": "S:4",
+        "grid": null,
+        "stroke": null,
+        "text": "S:14"
+      }
+    },
+    {
+      "id": 366,
+      "name": "card draft label",
+      "fontSize": 10.5,
+      "styles": {
+        "effect": null,
+        "fill": "S:1",
+        "grid": null,
+        "stroke": null,
+        "text": "S:16"
+      }
+    },
+    {
+      "id": 398,
+      "name": "nav Beranda label",
+      "fontSize": 10.5,
+      "styles": {
+        "effect": null,
+        "fill": "S:1",
+        "grid": null,
+        "stroke": null,
+        "text": "S:17"
+      }
+    }
+  ]
+}

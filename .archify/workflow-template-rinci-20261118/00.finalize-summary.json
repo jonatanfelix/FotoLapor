@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\00.json",
+    "sha256": "66e1adf472a6dd5c18ffacff53ceaca79103ba47efa2aeee9cfd4fbc005d52ee",
+    "bytes": 2321
+  },
+  "artifact": {
+    "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\00.html",
+    "sha256": "8d8d26fe64e8372f8a6d35c441475f7c5bc5aeddde05d8e30cbf893b508d27b4",
+    "bytes": 831387
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\00.finalize.json",
+    "summaryReceipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\00.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\00.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-17T08:06:23.876Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3173,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

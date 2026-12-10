@@ -5,9 +5,9 @@ purpose: build-substrate
 altitude: initiative
 paradigm: Offline-first layered architecture with ports at Android platform boundaries
 scope: FotoLapor native Android MVP, FR-1 through FR-18
-status: draft
+status: approved
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-11-06
 binds:
   - "FR-1–FR-18"
   - "NFR offline, memory, privacy, integrity, security, accessibility, and product-scope exclusions"
@@ -132,7 +132,7 @@ Stable-channel candidate stack checked 2026-10-24; versions are provisional and 
 
 | Name | Version |
 |---|---|
-| Kotlin Gradle Plugin / Kotlin | 2.4.21 |
+| Kotlin Gradle Plugin / Kotlin | 2.3.21 |
 | Android Gradle Plugin | 8.13.2 |
 | Gradle Wrapper | 8.13.0 |
 | JDK | 17 |
@@ -143,10 +143,10 @@ Stable-channel candidate stack checked 2026-10-24; versions are provisional and 
 | CameraX | 1.6.2 |
 | Room | 2.8.5 |
 | DataStore Preferences | 1.3.0 |
-| WorkManager | 2.12.0; implies minSdk 24 |
+| WorkManager | 2.12.0; minimum supported API24 (provisional pending device-fleet validation) |
 | PDF POC backend | Android `PdfDocument` (API 19+) |
 
-Compatibility caveat: KGP 2.4.21's published matrix includes AGP 8.13.x and Gradle 8.13; AGP 8.13 requires Gradle 8.13, JDK17, and supports stable API36. API37 is released as an OS version, but its SDK setup currently requires a Preview platform/Build-Tools 37 package; API36 is the latest stable SDK platform. Compose BOM 2026.06.01 resolves Compose 1.11.4, before the 1.12.0+ API37 requirement. This deliberately trades the newest Compose line for a stable SDK channel. The exact tuple still requires clean build/lint/tests; re-evaluate API37 when its SDK package is stable.
+Compatibility evidence: AGP8.13.2 + Gradle8.13 + JDK17 + API36 built and passed the project test suite with KGP2.3.21. KGP2.4.21 was tried and failed in D8/R8 Kotlin-metadata processing; it is not the selected baseline. Compose BOM2026.06.01 resolves Compose UI1.11.4 and Material3 1.4.0. API36 is the stable SDK baseline; API37 is not selected until its SDK channel is stable. Revalidate target API and release toolchain before distribution.
 
 ## Structural Seed
 
@@ -199,9 +199,15 @@ erDiagram
 
 ## Deferred
 
-- Gate 2 choice of DOCX parser and PDF backend after emulator testing of repeated photos, fidelity, memory, APK delta, and offline operation.
-- Exact DOCX version/feature support and security caps after malicious and valid fixtures are exercised.
-- Numeric export time/RAM/PDF-size budgets after baseline on a named emulator/device profile.
-- Final minSdk/targetSdk, Google Play target policy, device fleet, and Android backup/device-transfer behavior.
+- Gate 2 formal evidence for the approved bounded OOXML profile and `PdfDocument` baseline: adversarial media/package boundaries, candidate-library measurement where needed, template fidelity, and output recovery.
+- Exact DOCX structures beyond the demonstrated subset and representative user-template suitability; reject unsupported content clearly and validate before product/release compatibility claims.
+- Numeric export time/RAM/PDF-size budgets after measuring a named emulator/device profile; define limits before Gate 5 runs.
+- Final targetSdk/Play policy, device fleet, backup/data-extraction verification, and physical-device behavior.
 - Compression quality/dimensions, fonts, paper sizes beyond the POC's A4 portrait sample, advanced layout builder, Pro billing, and multi-user/team work.
 - CI, signing-key custody, release automation, and production distribution; no production deployment is in scope for this planning gate.
+
+## Gate 1 Approval Record
+
+Approved with conditions by the delegated Technical Project Lead after three independent Council reviews. The owner explicitly delegated autonomous decisions in this conversation. This approval covers the existing MVP architecture baseline only; it does not mark Gate 2, product implementation, quality, or release readiness complete.
+
+Conditions: use API24 as a provisional minimum because WorkManager 2.12.0 requires API24; validate the fleet before release. Keep the DOCX importer restricted to the documented semantic profile and reject unsupported Word features; representative templates must be checked before compatibility claims. Keep backup/device-transfer exclusion as the conservative default and verify concrete rules before product data is persisted. Complete Gate 2 security/fidelity evidence and Gate 5 resource budgets before claiming those behaviors.

@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "11 · Nama, palet, dan ganti preset",
+    "output": ".archify/workflow-template-rinci-20261118/11.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Pilihan awal"
+    },
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Atur template"
+    },
+    {
+      "id": "qaction",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Jenis perubahan?"
+    },
+    {
+      "id": "name",
+      "col": 2,
+      "lane": "lane0",
+      "type": "frontend",
+      "label": "Ubah nama galeri"
+    },
+    {
+      "id": "style",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Ubah palet dokumen"
+    },
+    {
+      "id": "qmodified",
+      "col": 2,
+      "lane": "lane2",
+      "type": "security",
+      "icon": "decision",
+      "label": "Draft sudah diedit?"
+    },
+    {
+      "id": "change",
+      "col": 3,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Terapkan preset baru"
+    },
+    {
+      "id": "qcopy",
+      "col": 3,
+      "lane": "lane2",
+      "type": "security",
+      "icon": "decision",
+      "label": "Buat salinan?"
+    },
+    {
+      "id": "copy",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "08 · Edit salinan draft"
+    },
+    {
+      "id": "edit",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Kembali ke draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qaction"
+    },
+    {
+      "from": "qaction",
+      "to": "name",
+      "label": "Nama",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "style",
+      "label": "Palet",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "qmodified",
+      "label": "Ganti preset",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "name",
+      "to": "edit"
+    },
+    {
+      "from": "style",
+      "to": "edit"
+    },
+    {
+      "from": "qmodified",
+      "to": "change",
+      "label": "Belum"
+    },
+    {
+      "from": "qmodified",
+      "to": "qcopy",
+      "label": "Sudah",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "change",
+      "to": "edit"
+    },
+    {
+      "from": "qcopy",
+      "to": "copy",
+      "label": "Ya"
+    },
+    {
+      "from": "qcopy",
+      "to": "edit",
+      "label": "Batal",
+      "role": "branch",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "copy",
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "copy"
+      },
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Nama dan palet punya panel terpisah. Ganti preset adalah perubahan struktur, bukan sekadar warna.",
+        "Salinan belum tersimpan; simpan identitas baru tetap melewati 13. Draft asal dipertahankan. Balik dari panel tanpa mengonfirmasi perubahan: nama/palet lama tetap."
+      ]
+    }
+  ]
+}

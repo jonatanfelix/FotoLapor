@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "00 · Masuk dan pilih jalur",
+    "output": ".archify/workflow-template-rinci-20261118/00.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Buat template"
+    },
+    {
+      "id": "qpath",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Mulai dari mana?"
+    },
+    {
+      "id": "ready",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "01 · Pilih preset"
+    },
+    {
+      "id": "blank",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "07 · Mulai kosong"
+    },
+    {
+      "id": "exit",
+      "col": 2,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "Kembali ke galeri"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qpath"
+    },
+    {
+      "from": "qpath",
+      "to": "ready",
+      "label": "Siap pakai",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qpath",
+      "to": "blank",
+      "label": "Kosong",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qpath",
+      "to": "exit",
+      "label": "Batal",
+      "role": "branch",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "ready",
+      "blank",
+      "exit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "ready"
+      },
+      {
+        "from": "start",
+        "to": "blank"
+      },
+      {
+        "from": "start",
+        "to": "exit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Masuk dari Template → Buat template. Semua pilihan masih draft.",
+        "Tidak perlu proyek saat mendesain template. DOCX tetap jalur impor terpisah. Kuota diperiksa saat menyimpan identitas baru, bukan saat melihat contoh."
+      ]
+    }
+  ]
+}

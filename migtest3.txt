@@ -1,0 +1,8 @@
+
+com.fotolapor.poc.report.data.ReportDatabaseMigrationTest:..
+
+Time: 0.283
+
+OK (2 tests)
+
+

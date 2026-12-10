@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "14 · Pakai revisi dalam laporan dan ekspor",
+    "output": ".archify/workflow-template-rinci-20261118/14.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Pilih template tersimpan"
+    },
+    {
+      "id": "qproject",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Proyek tersedia?"
+    },
+    {
+      "id": "selectx",
+      "col": 1,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Pilih atau buat proyek"
+    },
+    {
+      "id": "fill",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Isi laporan dan tambah foto"
+    },
+    {
+      "id": "qready",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Isi wajib lengkap?"
+    },
+    {
+      "id": "fix",
+      "col": 3,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Lengkapi data / kategori"
+    },
+    {
+      "id": "qexport",
+      "col": 4,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Ekspor PDF berhasil?"
+    },
+    {
+      "id": "retry",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Laporan tetap utuh"
+    },
+    {
+      "id": "end",
+      "col": 5,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "PDF siap dibagikan"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qproject"
+    },
+    {
+      "from": "qproject",
+      "to": "fill",
+      "label": "Ya"
+    },
+    {
+      "from": "qproject",
+      "to": "selectx",
+      "label": "Belum",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "selectx",
+      "to": "fill",
+      "label": "Pilih proyek"
+    },
+    {
+      "from": "fill",
+      "to": "qready"
+    },
+    {
+      "from": "qready",
+      "to": "qexport",
+      "label": "Ya"
+    },
+    {
+      "from": "qready",
+      "to": "fix",
+      "label": "Tidak",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "fix",
+      "to": "fill",
+      "label": "Perbaiki",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "qexport",
+      "to": "end",
+      "label": "Ya"
+    },
+    {
+      "from": "qexport",
+      "to": "retry",
+      "label": "Tidak",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "retry",
+      "to": "qexport",
+      "label": "Ulangi",
+      "role": "return",
+      "variant": "dashed"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "end"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "end"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Laporan selalu berada di proyek dan terikat pada revisi template yang dipilih.",
+        "Simpan laporan sebelum foto kamera dikaitkan. Preview memakai data laporan sebenarnya dan revisi yang dipin. Jika laporan Foto Saja belum memiliki foto atau kategori wajib kosong, jangan ekspor diam-diam. Kategori opsional mengikuti kebijakan template. Jika pengguna membatalkan, kembali ke laporan. Footer sistem selalu ada; foto asli tidak diubah."
+      ]
+    }
+  ]
+}

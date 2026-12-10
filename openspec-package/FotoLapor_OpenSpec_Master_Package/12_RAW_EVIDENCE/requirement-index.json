@@ -1,0 +1,1421 @@
+{
+  "baseline": [
+    {
+      "cap": "project-report",
+      "id": "B01",
+      "title": "Report ownership and template pinning",
+      "statement": "A Report SHALL belong to one Project and use one pinned template revision identified by template ID, schema version, content revision and definition hash. A Photo SHALL belong to one Report.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a report is created and a photo is captured",
+          "the stored report refers to its project and selected revision; the stored photo refers to that report"
+        ]
+      ],
+      "owner": "V2-CONTRACT-02",
+      "source": "ReportRepository.kt; PhotoRepository.kt; schema/10.json",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "project-report",
+      "id": "B02",
+      "title": "Explicit active report",
+      "statement": "The application SHALL require an explicitly selected active Report before storing a captured photo and SHALL not silently redirect to another report.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the camera is requested with no valid active report",
+          "the application requests selection or creation and does not capture into a different report"
+        ]
+      ],
+      "owner": "V2-CONTRACT-03/04",
+      "source": "report/ReportHomeActivity.kt:968-990,1370-1425; report/data/ReportRepository.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "project-report",
+      "id": "B03",
+      "title": "Project reuse",
+      "statement": "The application SHALL allow creating multiple Reports under an existing active Project and SHALL preserve existing report ownership when navigating.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a user selects an existing project and starts a new report",
+          "the new report belongs to the selected project without creating another project"
+        ]
+      ],
+      "owner": "V2-CONTRACT-02/03",
+      "source": "report/data/ReportRepository.kt; report/ReportHomeActivity.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "project-report",
+      "id": "B04",
+      "title": "Report data and template separation",
+      "statement": "The application SHALL keep report field values, captions and report metadata separate from the reusable template definition.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a user saves a report field value",
+          "only that report changes and other reports and the template revision remain unchanged"
+        ]
+      ],
+      "owner": "V2-CONTRACT-05",
+      "source": "report/data/ReportFieldValueCodec.kt; report/data/ReportRepository.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "camera-capture",
+      "id": "B05",
+      "title": "Camera lifecycle and capture guard",
+      "statement": "The camera SHALL require camera permission and a valid active report and SHALL prevent concurrent shutter commits from creating ambiguous photo ownership.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "camera permission is denied or capture is in progress",
+          "the camera provides feedback and no invalid record is created"
+        ]
+      ],
+      "owner": "V2-CONTRACT-04/09",
+      "source": "report/CameraCaptureScreen.kt:128-163,342-470",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "camera-capture",
+      "id": "B06",
+      "title": "Report-owned watermark settings",
+      "statement": "The application SHALL support a configurable photo metadata watermark with independent report settings and authorized location values.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the user enables selected metadata and captures photos in a report",
+          "the watermark derives from the report configuration and available permitted metadata"
+        ]
+      ],
+      "owner": "V2-CONTRACT-15",
+      "source": "watermark/ReportPhotoWatermarkConfig.kt; report/CameraCaptureScreen.kt; watermark/PhotoWatermarkRenderer.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "photo-management",
+      "id": "B07",
+      "title": "Original preservation",
+      "statement": "The application SHALL retain the original photo bytes in app-private storage and SHALL NOT silently overwrite those bytes when cropping, watermarking or rendering.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the user changes crop or watermark",
+          "the original file hash remains unchanged"
+        ]
+      ],
+      "owner": "V2-CONTRACT-16",
+      "source": "report/data/PhotoRepository.kt:456-582,936-1134",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "photo-management",
+      "id": "B08",
+      "title": "Consent for location",
+      "statement": "The application SHALL use device GPS and imported EXIF GPS only according to their separate consent policies and SHALL not silently substitute one for the other.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "device location permission is denied or EXIF consent is disabled",
+          "the disallowed source is not used for the report or watermark"
+        ]
+      ],
+      "owner": "V2-CONTRACT-15",
+      "source": "report/data/PhotoRepository.kt; report/data/ReportRepository.kt; AndroidManifest.xml",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "photo-management",
+      "id": "B09",
+      "title": "Non-destructive placement and ordering",
+      "statement": "The application SHALL support photo ordering, captions, orientation-aware placement and non-destructive crop. It SHALL distinguish imported photos from camera captures.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a portrait photo is imported and its crop is changed",
+          "orientation and placement are respected and the original is preserved"
+        ]
+      ],
+      "owner": "V2-CONTRACT-04/16",
+      "source": "report/data/PhotoPlacement.kt; report/data/PhotoOrdering.kt; report/data/PhotoRepository.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "photo-evidence",
+      "id": "B10",
+      "title": "Source digest",
+      "statement": "The application SHALL compute and persist a SHA-256 digest of the original file and SHALL refuse to export a source whose stored size or digest does not match.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the source file bytes are modified after capture",
+          "PDF source decoding fails instead of accepting the changed bytes"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; V2-CONTRACT-16",
+      "source": "report/data/PhotoRepository.kt:456-582,936-1003",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "photo-evidence",
+      "id": "B11",
+      "title": "Explicit photo seal verification",
+      "statement": "The application SHALL support explicit signing of a distributed JPEG and verification of its signature, distinguishing a valid trusted key, an unknown key, and invalid evidence.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a recipient opens a signed photo package",
+          "a valid signature with a trusted fingerprint is verified; an unknown key is distinguished from invalid content"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY",
+      "source": "watermark/PhotoSeal.kt; report/PhotoSealUi.kt; PhotoSealTest.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "template-management",
+      "id": "B12",
+      "title": "Template preview before report creation",
+      "statement": "The application SHALL allow the user to view a labeled sample of a template before creating a report.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the user selects a template in the library",
+          "a sample preview is available before the report metadata is entered"
+        ]
+      ],
+      "owner": "V2-CONTRACT-01/06",
+      "source": "report/TemplateSelectionFlow.kt:568-596,981-1005; report/TemplateCatalogPreview.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "template-management",
+      "id": "B13",
+      "title": "Immutable template revisions",
+      "statement": "The application SHALL preserve template revisions referenced by reports and reject a conflicting save against a stale revision.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a template is edited while an older report uses its previous revision",
+          "the report retains its pinned revision and stale editor saves are rejected"
+        ]
+      ],
+      "owner": "V2-CONTRACT-02",
+      "source": "template/TemplateDocumentStore.kt:181-250; report/data/ReportRepository.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "template-management",
+      "id": "B14",
+      "title": "Custom template entitlement",
+      "statement": "The Free experience SHALL allow at most three selectable saved custom template identities; built-ins and historical revisions SHALL not consume additional slots.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the user attempts to save a fourth distinct custom identity in Free",
+          "the app rejects the save without deleting the draft or other templates"
+        ]
+      ],
+      "owner": "V2-CONTRACT-12",
+      "source": "report/TemplateSelectionFlow.kt; template/TemplateDocumentStore.kt; todo-v2.md",
+      "status": "LOCKED_CONTRACT_RUNTIME_UNVERIFIED"
+    },
+    {
+      "cap": "template-management",
+      "id": "B15",
+      "title": "Bounded document import",
+      "statement": "The application SHALL keep existing bounded DOCX import as an optional path and SHALL reject unsupported or malformed input without damaging saved templates.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a malformed or unsupported DOCX is selected",
+          "import fails with an explanation and existing templates remain unchanged"
+        ]
+      ],
+      "owner": "V2-CONTRACT-07",
+      "source": "docx/DocxImporter.kt; report/DocxTemplateCandidatePreview.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "template-editor",
+      "id": "B16",
+      "title": "Reusable design and report fill modes",
+      "statement": "The application SHALL distinguish reusable template editing from report filling and SHALL allow custom templates to be created within the application.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a user changes template structure versus a report value",
+          "the template editor saves a reusable definition while report fill saves only report data"
+        ]
+      ],
+      "owner": "V2-CONTRACT-05/07",
+      "source": "report/TemplateSelectionFlow.kt; report/CustomTemplateScreens.kt; report/TemplateTryFillScreen.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "template-editor",
+      "id": "B17",
+      "title": "Editor draft recovery",
+      "statement": "The template builder SHALL preserve a local draft according to its existing draft recovery behavior and SHALL warn before replacing the draft.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a new template draft is opened while one exists",
+          "the user can keep or explicitly replace the previous draft"
+        ]
+      ],
+      "owner": "V2-CONTRACT-07",
+      "source": "report/TemplateDraftFile.kt; report/ReportHomeViewModel.kt; report/TemplateSelectionFlow.kt:1008-1034",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "template-editor",
+      "id": "B18",
+      "title": "Existing fixed canvas editing",
+      "statement": "The application SHALL retain the existing fixed page editing path for supported text, photo and box elements, with validation before saving.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a supported canvas page is saved",
+          "the page is stored with its supported objects and bounds validated"
+        ]
+      ],
+      "owner": "V2-CONTRACT-07; OWNER-SIMPLE",
+      "source": "docx/CanvasPage.kt; report/CanvasEditorScreen.kt; template/TemplateDocumentStore.kt",
+      "status": "SOURCE_INFERRED_KNOWN_RISKS"
+    },
+    {
+      "cap": "report-composition",
+      "id": "B19",
+      "title": "Report composition and coverage",
+      "statement": "The application SHALL compose reports from the selected template and report data, and SHALL detect missing photo coverage before final export.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the report has a photo not placed in its layout",
+          "export is rejected or an explicit mapped fallback places the photo; no successful incomplete output is presented"
+        ]
+      ],
+      "owner": "V2-CONTRACT-04/08",
+      "source": "layout/LayoutPlan.kt; report/ReportPreviewCompiler.kt; report/ProductPdfExport.kt",
+      "status": "SOURCE_INFERRED_KNOWN_RISKS"
+    },
+    {
+      "cap": "report-composition",
+      "id": "B20",
+      "title": "Shared layout and document furniture",
+      "statement": "The application SHALL use shared layout geometry for report preview and export and SHALL reserve page bounds for text, photos and mandatory footer furniture.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a report with multiple pages is previewed and exported",
+          "pages have consistent geometry and branding does not overlap content"
+        ]
+      ],
+      "owner": "V2-CONTRACT-08/14",
+      "source": "TemplatePagePreviewRenderer.kt; layout/LayoutPlan.kt; layout/DocumentFooter.kt; pdf/PdfExport.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "report-composition",
+      "id": "B21",
+      "title": "Photo orientation and template content",
+      "statement": "The application SHALL honor source orientation, report fields, category mapping and the available template layout rules.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a report contains mixed photo orientations and categories",
+          "the planned layout represents those items with their corresponding metadata"
+        ]
+      ],
+      "owner": "V2-CONTRACT-08/09",
+      "source": "report/ReportPreviewCompiler.kt; docx/PhotoFlowMapping.kt; layout/LayoutPlan.kt",
+      "status": "SOURCE_INFERRED_KNOWN_RISKS"
+    },
+    {
+      "cap": "pdf-export",
+      "id": "B22",
+      "title": "Snapshot export and recovery",
+      "statement": "The application SHALL generate PDF from a validated report snapshot and SHALL support failure recovery without discarding report data.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a PDF export is interrupted or the underlying report revision changes",
+          "the app recovers or rejects stale work and preserves the report"
+        ]
+      ],
+      "owner": "V2-CONTRACT-08/16",
+      "source": "report/ProductPdfExport.kt; report/ProductPdfExportJob.kt; report/ProductPdfDestination.kt",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "pdf-export",
+      "id": "B23",
+      "title": "Local share and mandatory branding",
+      "statement": "The application SHALL support local PDF export and sharing, and each page SHALL display the mandatory FotoLapor branding footer.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a report is exported with a custom template",
+          "every page includes Generated with FotoLapor and the file is available for authorized local sharing"
+        ]
+      ],
+      "owner": "V2-CONTRACT-11/14",
+      "source": "layout/DocumentFooter.kt; report/ReportPreviewScreen.kt; AndroidManifest.xml",
+      "status": "SOURCE_INFERRED"
+    },
+    {
+      "cap": "app-experience",
+      "id": "B24",
+      "title": "Offline local core",
+      "statement": "The core photo, project, report, template and PDF workflow SHALL operate offline without mandatory login, cloud, paid API or embedded AI.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the device is in airplane mode",
+          "the user can use built-in templates, capture supported photos and export local PDF"
+        ]
+      ],
+      "owner": "V2-CONTRACT-11/13",
+      "source": "README.md; AndroidManifest.xml; todo-v2.md",
+      "status": "LOCKED_CONTRACT_RUNTIME_UNVERIFIED"
+    },
+    {
+      "cap": "app-experience",
+      "id": "B25",
+      "title": "Local storage and no report quotas",
+      "statement": "The application SHALL NOT impose an application quota on locally stored photos, projects, reports or PDF exports; physical storage and safe workload constraints still apply.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "a user has many existing reports and sufficient storage",
+          "the app does not require an account or payment to create another local report"
+        ]
+      ],
+      "owner": "V2-CONTRACT-11/12",
+      "source": "todo-v2.md; report/data/ReportRepository.kt",
+      "status": "LOCKED_CONTRACT_RUNTIME_UNVERIFIED"
+    },
+    {
+      "cap": "app-experience",
+      "id": "B26",
+      "title": "Preserve settings and privacy",
+      "statement": "The application SHALL preserve existing local settings, keep photo data app-private and request permissions in context.",
+      "scenarios": [
+        [
+          "Existing contract",
+          "the app is installed or upgraded and a user has not enabled GPS",
+          "no location access is required for the core workflow; existing settings and backup exclusion remain respected"
+        ]
+      ],
+      "owner": "V2-CONTRACT-10/13/15",
+      "source": "report/AppSettingsScreen.kt; report/data/AppSettingsStore.kt; AndroidManifest.xml; res/xml/data_extraction_rules.xml",
+      "status": "SOURCE_INFERRED"
+    }
+  ],
+  "deltas": [
+    {
+      "change": "01-stabilize-report-composition",
+      "cap": "report-composition",
+      "id": "R01",
+      "title": "Palette isolation",
+      "statement": "A rendered template SHALL use its selected palette independent of other templates rendered earlier or concurrently.",
+      "scenarios": [
+        [
+          "Render alternating palettes",
+          "the same document is rendered green, blue, monochrome and green again in one process",
+          "the section and accent colors match each selected palette; the first and last green renders have equivalent content pixels"
+        ],
+        [
+          "Concurrent preview and export",
+          "two palette variants render concurrently",
+          "neither output adopts colors of the other"
+        ]
+      ],
+      "owner": "OWNER-PREMIUM; V2-CONTRACT-08",
+      "problems": "P01",
+      "locations": "layout/LayoutCanvasStyles.kt; layout/DocumentDesignTokens.kt",
+      "test": "JVM token/identity + instrumented pixel sampling on actual Canvas; alternating and concurrent order",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "01-stabilize-report-composition",
+      "cap": "report-composition",
+      "id": "R02",
+      "title": "Explicit photo allocation",
+      "statement": "The application SHALL assign each eligible photo by stable identity, category and explicit repeat policy. A photo SHALL appear exactly once unless a defined intentional repeat rule applies; unallocated photos SHALL be clearly surfaced and never silently discarded.",
+      "scenarios": [
+        [
+          "Canvas category matching",
+          "a canvas-only template has BEFORE and AFTER frames and matching photos",
+          "each frame receives the intended eligible category and the remaining photos are surfaced in a clearly labeled continuation"
+        ],
+        [
+          "Mixed fixed and flow",
+          "a report has 17 photos in a template with canvas and flow blocks",
+          "the emitted placement manifest accounts for all 17 IDs with no unapproved duplicate"
+        ],
+        [
+          "Unmapped category",
+          "a required category has no matching slot",
+          "the report lists the affected photos and blocks final export or uses an explicit appendix policy approved for the template"
+        ]
+      ],
+      "owner": "V2-CONTRACT-04/08; OWNER-AUTO",
+      "problems": "P02",
+      "locations": "docx/PhotoFlowMapping.kt; layout/LayoutPlan.kt; report/ReportPreviewCompiler.kt",
+      "test": "JVM allocation fixtures plus instrumented PDF unique ID fixture; order and category assertions",
+      "gate": "D06",
+      "op": "ADDED"
+    },
+    {
+      "change": "01-stabilize-report-composition",
+      "cap": "report-composition",
+      "id": "R03",
+      "title": "Shared geometry validation",
+      "statement": "The application SHALL apply consistent page, margin, reserved footer and text-fit constraints when editing, saving, previewing and exporting a template. Intentional overlap of background or decoration is permitted; obstructive content overlap SHALL be rejected or explicitly resolved.",
+      "scenarios": [
+        [
+          "Invalid bounds",
+          "a photo element crosses the reserved footer or content text cannot fit",
+          "the editor identifies the affected element and prevents saving an invalid definition"
+        ],
+        [
+          "Allowed decoration",
+          "a permitted background overlaps a content area without obscuring it",
+          "the preview and export accept it and place the content above it"
+        ]
+      ],
+      "owner": "V2-CONTRACT-08/14; OWNER-PREMIUM",
+      "problems": "P03",
+      "locations": "report/CanvasEditorScreen.kt; template/TemplateDocumentStore.kt; layout/LayoutPlan.kt; layout/LayoutCanvasStyles.kt",
+      "test": "Boundary tests across portrait/landscape; long strings; intentional/obstructive overlap; preview and PDF assertions",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "01-stabilize-report-composition",
+      "cap": "report-composition",
+      "id": "R04",
+      "title": "Deterministic continuation and parity",
+      "statement": "The application SHALL use one version-aware layout contract for preview and export, include every eligible photo and preserve the pinned historical template behavior unless an explicitly approved correction is applied.",
+      "scenarios": [
+        [
+          "Variable photo counts",
+          "0, 1, 4, 5, 17, 100 and 300 eligible photos are composed under each applicable layout",
+          "page count, ordered IDs, geometry and footer placement are deterministic and no photos disappear"
+        ],
+        [
+          "Historical revision",
+          "a stored report using an older definition is rendered after installing new template code",
+          "its pinned definition remains readable and historical layout behavior is retained or the approved correction is explicitly recorded"
+        ]
+      ],
+      "owner": "V2-CONTRACT-02/08/14; OWNER-AUTO",
+      "problems": "P02 P03 P04",
+      "locations": "layout/LayoutPlan.kt; report/ReportPreviewCompiler.kt; TemplatePagePreviewRenderer.kt; pdf/PdfExport.kt",
+      "test": "Unit layout golden manifest; emulator PDF raster comparison; old version fixtures; no byte-identical promise for PDF metadata",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "02-streamline-camera-workflow",
+      "cap": "camera-capture",
+      "id": "R05",
+      "title": "Clear camera destination",
+      "statement": "The camera SHALL display the active report title and SHALL bind every accepted capture to the report ID selected at shutter time, even if navigation or the active selection changes while processing.",
+      "scenarios": [
+        [
+          "Existing report",
+          "a user opens camera for a report and takes three photos",
+          "all accepted photos belong to that report and no repeated report selection is required"
+        ],
+        [
+          "Destination changes",
+          "report B becomes active while a capture for report A commits",
+          "the accepted photo remains owned by A; a deleted or invalid A is handled explicitly"
+        ]
+      ],
+      "owner": "V2-CONTRACT-03/04; OWNER-SIMPLE",
+      "problems": "P05 P19",
+      "locations": "report/ReportHomeActivity.kt; report/CameraCaptureScreen.kt; report/data/PhotoRepository.kt",
+      "test": "CameraMultiReportRestartInstrumentedTest extension; 2 reports same title, rapid switch",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "02-streamline-camera-workflow",
+      "cap": "camera-capture",
+      "id": "R06",
+      "title": "Familiar capture controls",
+      "statement": "The camera SHALL provide a large labeled shutter, a clear report action and accessible last-photo review. Flash, focus and zoom SHALL be available only where supported and SHALL not cause overlapping controls or change photo ownership.",
+      "scenarios": [
+        [
+          "Normal capture",
+          "the camera preview becomes ready on a supported device",
+          "the shutter is available; the report and last-photo actions are distinct and labeled"
+        ],
+        [
+          "Unsupported hardware",
+          "a device lacks flash or a camera capability",
+          "the unavailable control is hidden or disabled with a clear explanation"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-09",
+      "problems": "P05 P06",
+      "locations": "report/CameraCaptureScreen.kt; report/ReportHomeActivity.kt",
+      "test": "Compose semantics + ADB screenshot small screen, supported/unsupported capabilities; physical camera verification",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "02-streamline-camera-workflow",
+      "cap": "camera-capture",
+      "id": "R07",
+      "title": "Live watermark settings",
+      "statement": "The application SHALL expose watermark settings from the camera, display a live sample of the selected settings, and clearly communicate the scope of changes. For new evidence-enabled photos the selected settings SHALL be frozen at shutter; existing sealed derivatives SHALL not be silently modified.",
+      "scenarios": [
+        [
+          "Edit before capture",
+          "the user opens the watermark control, selects date/time and changes its corner",
+          "the viewfinder sample updates and the next captured photo uses the selected version"
+        ],
+        [
+          "Location denied",
+          "the user selects GPS but permission is denied",
+          "the app shows location unavailable and captures without fabricating coordinates"
+        ]
+      ],
+      "owner": "OWNER-WATERMARK; V2-CONTRACT-15/16",
+      "problems": "P06 P10",
+      "locations": "report/CameraCaptureScreen.kt; report/ReportHomeActivity.kt; watermark/ReportPhotoWatermarkConfig.kt; watermark/PhotoWatermarkRenderer.kt",
+      "test": "Compose watermark sheet tests; pixel/text checks; GPS consent cases",
+      "gate": "D03",
+      "op": "ADDED"
+    },
+    {
+      "change": "02-streamline-camera-workflow",
+      "cap": "camera-capture",
+      "id": "R08",
+      "title": "Template-aware photo category",
+      "statement": "A template requiring multiple photo categories SHALL allow the user to select a clearly labeled active category before capture; a general template SHALL not require category selection. Capture SHALL store the selected category without asking again for each photo.",
+      "scenarios": [
+        [
+          "General report",
+          "the selected template has only ALL photos",
+          "no category selector is required and photos enter the general flow"
+        ],
+        [
+          "Before after",
+          "the user selects Before then After while photographing two distinct assets",
+          "each photo records its selected category; no pairing is inferred solely from arrival order"
+        ]
+      ],
+      "owner": "OWNER-AUTO; V2-CONTRACT-04",
+      "problems": "P07 P02",
+      "locations": "report/CameraCaptureScreen.kt; report/data/PhotoRepository.kt; report/ReportPreviewCompiler.kt",
+      "test": "Instrumented capture for general and category templates; stable ID and pair tests",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "02-streamline-camera-workflow",
+      "cap": "camera-capture",
+      "id": "R09",
+      "title": "Capture framing and orientation",
+      "statement": "The camera SHALL provide a viewfinder whose documented visible framing matches the captured content and SHALL honor rotation and EXIF orientation without stretching or undisclosed cropping.",
+      "scenarios": [
+        [
+          "Orientation and crop",
+          "the same test scene is framed on portrait and landscape source fixtures",
+          "the preserved capture and derivative orientation are correct and intended viewfinder content is retained"
+        ],
+        [
+          "Rotation during capture",
+          "the device orientation changes while capturing",
+          "the captured orientation is recorded consistently or capture fails safely"
+        ]
+      ],
+      "owner": "V2-CONTRACT-09/16; OWNER-WATERMARK",
+      "problems": "P08",
+      "locations": "report/CameraCaptureScreen.kt:639-702; report/data/PhotoRepository.kt",
+      "test": "Emulator camera virtual scene markers, EXIF, rotation; physical device parity; document preview crop policy",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "02-streamline-camera-workflow",
+      "cap": "camera-capture",
+      "id": "R10",
+      "title": "Reliable shutter and recovery",
+      "statement": "The application SHALL acknowledge a committed source without waiting for nonessential preview rendering, prevent duplicate commits, and retain recoverable source data after interruption. It SHALL provide explicit failure and retry when capture, storage or permission fails.",
+      "scenarios": [
+        [
+          "Rapid capture",
+          "the user repeatedly taps shutter while storage and thumbnail jobs are delayed",
+          "each accepted capture is counted once; rejected taps are clear; preview work cannot corrupt source ownership"
+        ],
+        [
+          "Interrupted or full storage",
+          "the app is killed during commit or cannot write a complete source",
+          "the restored report has only durable records or recoverable pending work, and no corrupt photo is reported ready"
+        ],
+        [
+          "Permission revoked",
+          "camera permission is revoked on resume",
+          "capture is disabled and the existing report remains intact"
+        ]
+      ],
+      "owner": "V2-CONTRACT-04/16; OWNER-SIMPLE",
+      "problems": "P05 P08 P23",
+      "locations": "report/CameraCaptureScreen.kt; report/data/PhotoRepository.kt",
+      "test": "Fault injection + repeated capture, process death, temp cleanup, permission denial, low storage",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "03-seal-captured-evidence",
+      "cap": "photo-evidence",
+      "id": "R11",
+      "title": "Capture evidence before readiness",
+      "statement": "For a new camera capture in the evidence-enabled workflow, the application SHALL preserve original bytes, compute SHA-256, persist the selected watermarked derivative and its SHA-256, and produce a valid signature binding the capture record before marking the photo eligible for report layout. A pending or failed seal SHALL remain visible as a recoverable item, not a ready photo.",
+      "scenarios": [
+        [
+          "Successful capture",
+          "the camera returns a valid image and signing succeeds",
+          "the original and derivative hashes and signature verify and the photo becomes report-ready exactly once"
+        ],
+        [
+          "Seal failure",
+          "the original is committed but Keystore or derivative generation fails",
+          "the photo is shown as pending or failed; original bytes are preserved and final new-evidence export cannot silently omit or mislabel it"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; OWNER-AUTO; V2-CONTRACT-16",
+      "problems": "P09 P10",
+      "locations": "report/data/PhotoRepository.kt; watermark/PhotoSeal.kt; report/PhotoSealUi.kt; report/ReportPreviewCompiler.kt",
+      "test": "Real Keystore instrumentation + injected failure + original/derivative hash comparison",
+      "gate": "D03 D04 D05",
+      "op": "ADDED"
+    },
+    {
+      "change": "03-seal-captured-evidence",
+      "cap": "photo-evidence",
+      "id": "R12",
+      "title": "Immutable signed capture record",
+      "statement": "A signed evidence record SHALL bind a format version, origin, photo ID, report ID, capture time and its source, permitted metadata, watermark configuration identity, original hash, derivative hash and signer identity using an unambiguous canonical encoding. Verification SHALL fail if any signed field or referenced asset bytes change.",
+      "scenarios": [
+        [
+          "Metadata tamper",
+          "a valid evidence record is copied and report ID, timestamp or location is changed",
+          "the signature no longer verifies"
+        ],
+        [
+          "Asset tamper",
+          "a source or derivative byte changes after signing",
+          "the verifier identifies the mismatching asset and does not present it as intact"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; V2-CONTRACT-15/16",
+      "problems": "P09 P10",
+      "locations": "watermark/PhotoSeal.kt; report/data/PhotoRepository.kt; report/data/ReportRepository.kt",
+      "test": "Fixed cross-run signature-input vectors, independent verifier, mutation tests, malformed records",
+      "gate": "D03 D05",
+      "op": "ADDED"
+    },
+    {
+      "change": "03-seal-captured-evidence",
+      "cap": "photo-evidence",
+      "id": "R13",
+      "title": "Honest signer trust",
+      "statement": "The verifier SHALL distinguish intact signature from trusted signer status, unknown signer, invalid signature or missing asset. Local signing SHALL NOT imply verified location, verified time, real-world truth or hardware-backed attestation.",
+      "scenarios": [
+        [
+          "Unknown key",
+          "a valid package contains a public key not in the trusted set",
+          "the verifier reports intact signature but untrusted signer and does not auto-trust the key"
+        ],
+        [
+          "Trusted key",
+          "a recipient explicitly confirms the signer fingerprint through an independent trusted channel",
+          "the verifier may mark an intact package trusted for that key only"
+        ],
+        [
+          "Invalid proof",
+          "an asset is changed or proof is malformed",
+          "the verifier reports invalid evidence, not trusted"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; V2-CONTRACT-13/15",
+      "problems": "P11",
+      "locations": "watermark/PhotoSeal.kt; report/PhotoSealUi.kt",
+      "test": "JVM sign/verify with two distinct keys; unknown, wrong key, malformed/truncated/replay-context; UI strings",
+      "gate": "D04",
+      "op": "ADDED"
+    },
+    {
+      "change": "03-seal-captured-evidence",
+      "cap": "photo-evidence",
+      "id": "R14",
+      "title": "Versioned watermark derivatives",
+      "statement": "The application SHALL preserve signed capture evidence when report watermark settings or non-destructive crop change. A new derivative SHALL have its own hash and proof linked to the earlier source and SHALL NOT be represented as the original sealed capture derivative.",
+      "scenarios": [
+        [
+          "Change watermark",
+          "the user changes watermark settings after photo A was sealed and captures B",
+          "A retains its signed snapshot; B uses the new settings"
+        ],
+        [
+          "Crop or restamp",
+          "the user explicitly creates a derivative of A",
+          "the new derivative is labeled as derived and linked to A, whose proof remains verifiable"
+        ]
+      ],
+      "owner": "OWNER-WATERMARK; OWNER-INTEGRITY; V2-CONTRACT-16",
+      "problems": "P10",
+      "locations": "report/data/PhotoRepository.kt:936-1134; watermark/ReportPhotoWatermarkConfig.kt",
+      "test": "Hash exact signed files before/after settings change; derivative ancestry and report render policy",
+      "gate": "D03 D05",
+      "op": "ADDED"
+    },
+    {
+      "change": "03-seal-captured-evidence",
+      "cap": "photo-evidence",
+      "id": "R15",
+      "title": "Origin and historical integrity status",
+      "statement": "Imported photos and legacy captures SHALL retain their true source origin and SHALL NOT be presented as signed at capture when evidence did not exist. Existing report data SHALL remain readable after upgrade.",
+      "scenarios": [
+        [
+          "Import",
+          "a gallery photo is added to a new report",
+          "the app labels it as imported and any signing is described as import-time proof, not camera capture"
+        ],
+        [
+          "Upgrade",
+          "a v10 report contains source-hashed photos with no capture signatures",
+          "the app labels them as legacy/unsealed and preserves access; it does not fabricate capture-time signatures"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; V2-CONTRACT-02/16",
+      "problems": "P09 P11",
+      "locations": "report/data/PhotoRepository.kt; report/data/ReportRepository.kt; report/PhotoSealUi.kt",
+      "test": "Room migration from each supported historical schema; compare rows and source hashes; v1 seal compatibility",
+      "gate": "D04 D05",
+      "op": "ADDED"
+    },
+    {
+      "change": "03-seal-captured-evidence",
+      "cap": "photo-evidence",
+      "id": "R16",
+      "title": "Durable seal processing",
+      "statement": "The application SHALL use recoverable, bounded evidence processing with idempotent state transitions, explicit retry, and safe handling of missing keys, corruption and low storage. It SHALL never mark a half-written package as sealed.",
+      "scenarios": [
+        [
+          "Process death",
+          "the process is killed between source commit, derivative write and evidence commit in separate runs",
+          "restart reconciles complete artifacts or retries pending items without duplicate photo IDs"
+        ],
+        [
+          "Key unavailable",
+          "the key is invalidated or lost before pending work can be signed",
+          "the app preserves original data, reports failure, and never rewrites proof with a replacement key without a new version"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; V2-CONTRACT-16",
+      "problems": "P09 P12 P23",
+      "locations": "report/data/PhotoRepository.kt; report/data/ReportRepository.kt; report/ProductPdfExportJob.kt; watermark/PhotoSeal.kt",
+      "test": "State-transition tests + fault injection; fsync/rename and DB transaction reconciliation; process restart",
+      "gate": "D05",
+      "op": "ADDED"
+    },
+    {
+      "change": "04-professional-template-catalog",
+      "cap": "template-management",
+      "id": "R17",
+      "title": "Visual template discovery",
+      "statement": "The template library SHALL offer clear preview thumbnails of the actual template structure, grouped by purpose, with search and access to personal templates; the user SHALL be able to choose a built-in without entering an editor.",
+      "scenarios": [
+        [
+          "Find a maintenance template",
+          "a new user searches or browses by work purpose",
+          "the matching template displays a representative sample and a clear Use action"
+        ],
+        [
+          "Sample not report",
+          "the user previews a template",
+          "dummy values are clearly labeled and are not saved into a real report"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; OWNER-PREMIUM; V2-CONTRACT-06/07",
+      "problems": "P13 P14",
+      "locations": "report/TemplateSelectionFlow.kt; report/TemplateCatalogPreview.kt; report/BuiltInTemplates.kt",
+      "test": "Compose gallery search/filter and preview tests; thumbnail vs generated sample PDF visual check",
+      "gate": "D01",
+      "op": "ADDED"
+    },
+    {
+      "change": "04-professional-template-catalog",
+      "cap": "report-composition",
+      "id": "R18",
+      "title": "Professional document families",
+      "statement": "New built-in revisions SHALL implement distinct photo-centric document structures appropriate to their purposes, with readable type, balanced spacing, visual hierarchy, print-safe accents and mandatory branding; style SHALL not be limited to recoloring the same generic layout.",
+      "scenarios": [
+        [
+          "Compare families",
+          "the owner reviews sample Editorial, Comparison, Timeline and Structured Inspection PDFs",
+          "each family has a distinct composition and supports its work information without decorative clutter"
+        ],
+        [
+          "Printing and pagination",
+          "each template is rendered with multiple pages, mixed aspect ratios and long captions",
+          "the first and continuation pages remain readable and printable without clipped required text or photo distortion"
+        ]
+      ],
+      "owner": "OWNER-PREMIUM; V2-CONTRACT-08/14",
+      "problems": "P13 P14",
+      "locations": "report/BuiltInTemplates.kt; report/ReportPreviewCompiler.kt; layout/DocumentDesignTokens.kt; layout/LayoutPlan.kt",
+      "test": "Golden fixture PDFs for all eight; owner review 4 families; actual 100% zoom/print proof; pagination matrix",
+      "gate": "D01 D06",
+      "op": "ADDED"
+    },
+    {
+      "change": "04-professional-template-catalog",
+      "cap": "template-management",
+      "id": "R19",
+      "title": "Revisions for redesigned templates",
+      "statement": "The library SHALL publish redesigned templates as new content revisions without replacing the definition or renderer semantics required by older reports. Existing custom entitlement, archived revisions and import behavior SHALL be preserved.",
+      "scenarios": [
+        [
+          "Catalog update",
+          "an existing report pins built-in revision 2 and revision 3 becomes available",
+          "the old report resolves revision 2 while a newly created report can select revision 3"
+        ],
+        [
+          "Custom limit",
+          "a Free user with three saved custom identities chooses a new built-in",
+          "the built-in is usable without consuming a slot"
+        ]
+      ],
+      "owner": "V2-CONTRACT-02/07/12; OWNER-PREMIUM",
+      "problems": "P04 P13",
+      "locations": "report/BuiltInTemplates.kt; template/TemplateDocumentStore.kt; report/TemplateSelectionFlow.kt",
+      "test": "BuiltInTemplatesTest, TemplateDocumentStoreTest, legacy/new report parity and entitlement instrumentation",
+      "gate": "D06",
+      "op": "ADDED"
+    },
+    {
+      "change": "04-professional-template-catalog",
+      "cap": "report-composition",
+      "id": "R20",
+      "title": "Adaptable photo layout and optional fields",
+      "statement": "New template designs SHALL support mixed image orientation, optional field omission, caption wrapping, and continuation rules. Evidence images SHALL default to contain or an explicitly shown crop, with no stretching or loss of mandatory content.",
+      "scenarios": [
+        [
+          "Long and empty values",
+          "a required long note and several empty optional fields are rendered",
+          "the note wraps or continues visibly and optional empty elements do not create meaningless sections"
+        ],
+        [
+          "Last page incomplete",
+          "a grid receives 5 photos for 4-photo pages",
+          "the fifth appears on the next page; unused slots are handled by the template rule without invented photos"
+        ]
+      ],
+      "owner": "OWNER-AUTO; OWNER-PREMIUM; V2-CONTRACT-08/09",
+      "problems": "P13 P02",
+      "locations": "layout/LayoutPlan.kt; report/ReportPreviewCompiler.kt; docx/PhotoGridStyle.kt",
+      "test": "0/1/2/3/4/5/17 fixtures; long text, Unicode, mixed dimensions; actual PDF visual & content assertions",
+      "gate": "D06",
+      "op": "ADDED"
+    },
+    {
+      "change": "05-smart-template-editor",
+      "cap": "template-editor",
+      "id": "R21",
+      "title": "Visual personalization default",
+      "statement": "The application SHALL make bounded, visual, context-specific personalization the default for editing a template: the user can select a visible title, logo, metadata section or photo layout and change relevant supported properties without needing coordinates or placeholder syntax.",
+      "scenarios": [
+        [
+          "Simple edit",
+          "a user chooses Edit on a template and taps its title or photo layout",
+          "the appropriate controls appear and live sample layout updates"
+        ],
+        [
+          "No selected object",
+          "the user dismisses contextual controls",
+          "the canvas is visible and unrelated advanced settings are not displayed"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-05/06/07",
+      "problems": "P15 P16",
+      "locations": "report/TemplateSelectionFlow.kt; report/CustomTemplateScreens.kt; report/CustomTemplateDraftPreview.kt",
+      "test": "Compose hit-target tests for title/logo/gallery; usability trial; preview screenshot comparison",
+      "gate": "D01 D02",
+      "op": "ADDED"
+    },
+    {
+      "change": "05-smart-template-editor",
+      "cap": "template-editor",
+      "id": "R22",
+      "title": "Separate design and fill",
+      "statement": "The application SHALL label Template Design Mode and Report Fill Mode clearly and SHALL persist edits to the correct entity. It SHALL NOT change a reusable template when entering report values or alter historical reports when saving a new template revision.",
+      "scenarios": [
+        [
+          "Fill report",
+          "a user changes the actual report title or caption",
+          "only that report changes"
+        ],
+        [
+          "Edit template",
+          "a user changes reusable field label or layout and saves",
+          "a new template revision is written and existing report field values remain unchanged"
+        ]
+      ],
+      "owner": "V2-CONTRACT-02/05; OWNER-SIMPLE",
+      "problems": "P15",
+      "locations": "report/TemplateSelectionFlow.kt; report/TemplateTryFillScreen.kt; report/data/ReportFieldValueCodec.kt; template/TemplateDocumentStore.kt",
+      "test": "Template/report fill e2e; revision/hash assertions; stable field IDs",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "05-smart-template-editor",
+      "cap": "template-editor",
+      "id": "R23",
+      "title": "Unified editing transaction and recovery",
+      "statement": "The application SHALL provide undo/redo for completed editor transactions and shall preserve a recoverable draft for supported edits, including canvas changes. It SHALL distinguish cancel, discard, and save; replacement of an existing draft SHALL require confirmation.",
+      "scenarios": [
+        [
+          "Undo and redo",
+          "a user changes layout, edits a title and drags a canvas element",
+          "undo restores each committed transaction and redo restores the exact resulting model"
+        ],
+        [
+          "Interrupted edit",
+          "the process is killed after an acknowledged draft update inside canvas editing",
+          "the last durable draft reopens without losing previously acknowledged edits"
+        ],
+        [
+          "Stale revision",
+          "another editor saves a newer revision",
+          "the stale save is blocked and the local draft is not destroyed"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-07/16",
+      "problems": "P17 P18",
+      "locations": "report/TemplateDraftFile.kt; report/ReportHomeViewModel.kt; report/TemplateSelectionFlow.kt; report/CanvasEditorScreen.kt",
+      "test": "Unit command history and persistence + process death instrumentation; revision conflict",
+      "gate": "D02",
+      "op": "ADDED"
+    },
+    {
+      "change": "05-smart-template-editor",
+      "cap": "template-editor",
+      "id": "R24",
+      "title": "Reliable existing canvas interaction",
+      "statement": "The existing advanced canvas SHALL support stable drag, resize, selection and layer order within supported elements, without changing document geometry during preview-only interaction. Advanced editing SHALL remain optional.",
+      "scenarios": [
+        [
+          "Fine drag",
+          "the user drags an element in several sub-grid movements",
+          "total displacement accumulates and the resulting position matches the defined snap policy"
+        ],
+        [
+          "Layer order",
+          "two overlapping elements with the same initial layer are reordered",
+          "display and hit testing reflect the new deterministic order"
+        ],
+        [
+          "Read-only preview",
+          "the user swipes or zooms sample preview",
+          "no document object is mutated"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-07",
+      "problems": "P16 P17",
+      "locations": "report/CanvasEditorScreen.kt; docx/CanvasPage.kt; layout/LayoutPlan.kt",
+      "test": "Compose real touch injection; slow/fast drag; layer overlap; preview immutable state; geometry bounds",
+      "gate": "D02",
+      "op": "ADDED"
+    },
+    {
+      "change": "05-smart-template-editor",
+      "cap": "template-editor",
+      "id": "R25",
+      "title": "Human-readable dynamic fields",
+      "statement": "The editor SHALL let the user add supported automatic information and photo layout components by human-readable names without entering implementation tokens. Stable field identifiers SHALL be preserved across supported label edits.",
+      "scenarios": [
+        [
+          "Add field",
+          "the user chooses Nama proyek or Tanggal from the field picker",
+          "a bound field appears in sample preview and resolves actual report data after use"
+        ],
+        [
+          "Rename label",
+          "an existing custom field label is changed",
+          "the stable field identity remains unchanged and existing data is not silently remapped"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; OWNER-AUTO; V2-CONTRACT-05/07",
+      "problems": "P15",
+      "locations": "template/TemplateFormSchema.kt; template/CustomTemplateDocumentFactory.kt; report/CustomTemplateScreens.kt; report/data/ReportFieldValueCodec.kt",
+      "test": "Compiler round-trip tests; label change; supported field and unsupported type handling",
+      "gate": "D02",
+      "op": "ADDED"
+    },
+    {
+      "change": "06-simplify-app-navigation",
+      "cap": "project-report",
+      "id": "R26",
+      "title": "Resume existing work",
+      "statement": "The application SHALL expose the active report and recent reports with unambiguous project context and permit one-action camera entry for an already active valid report.",
+      "scenarios": [
+        [
+          "Continue work",
+          "a report has been selected as active and the user returns to Home",
+          "the primary Continue photo action opens the camera for that report"
+        ],
+        [
+          "Archived or deleted report",
+          "the stored active report ID is no longer valid",
+          "the app explains the issue and requests an explicit replacement destination"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-03/04",
+      "problems": "P19",
+      "locations": "report/ReportHomeActivity.kt; report/data/ReportRepository.kt; report/ReportHomeViewModel.kt",
+      "test": "UI navigation + corrupt active preference, same-name reports, restart, archive/delete cases",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "06-simplify-app-navigation",
+      "cap": "project-report",
+      "id": "R27",
+      "title": "Guided first report creation",
+      "statement": "The application SHALL offer a template sample before collecting report details, reuse a selected project when valid, prefill only safe defaults, and SHALL enforce required fields at the approved stage without requiring irrelevant optional data.",
+      "scenarios": [
+        [
+          "New user",
+          "the user starts a first report from a simple built-in",
+          "the user sees sample, selects project, confirms required metadata and proceeds to camera without opening design editor"
+        ],
+        [
+          "Existing project",
+          "the user creates a report from a selected active project",
+          "the project is reused and the user is not asked to create a duplicate"
+        ],
+        [
+          "Required details missing",
+          "a template requires a field that has not been provided at its approved validation stage",
+          "the app identifies the field and allows correction without losing the draft"
+        ]
+      ],
+      "owner": "V2-CONTRACT-01/03/06; OWNER-SIMPLE",
+      "problems": "P19 P20",
+      "locations": "report/ReportHomeActivity.kt:3303-3350; report/TemplateSelectionFlow.kt; report/OnboardingScreen.kt",
+      "test": "UI first-run/reset in isolated DB, existing project and required field fixture; count interactions",
+      "gate": "D07",
+      "op": "ADDED"
+    },
+    {
+      "change": "06-simplify-app-navigation",
+      "cap": "app-experience",
+      "id": "R28",
+      "title": "Clear navigation and actions",
+      "statement": "The application SHALL provide consistent Home, Projects, Camera, Templates and Settings destinations, recognizable controls with labels or accessibility names, one dominant task action per screen, and predictable Back behavior without discarding unsaved data.",
+      "scenarios": [
+        [
+          "Primary action",
+          "a user opens Home, camera, template gallery, editor or report preview",
+          "the relevant primary action is visually distinct and accessible"
+        ],
+        [
+          "Back with unsaved changes",
+          "the user attempts to leave a dirty editor or report form",
+          "the app preserves or explicitly confirms discarding changes"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-05/10",
+      "problems": "P19 P20 P21",
+      "locations": "report/ReportHomeActivity.kt:3587-3643; report/TemplateSelectionFlow.kt; report/AppSettingsScreen.kt",
+      "test": "Compose UI route tests; screen walkthrough; TalkBack semantics; process restoration",
+      "gate": "D01",
+      "op": "ADDED"
+    },
+    {
+      "change": "06-simplify-app-navigation",
+      "cap": "app-experience",
+      "id": "R29",
+      "title": "Accessible responsive states",
+      "statement": "Interactive controls SHALL have a reachable 48dp target or equivalent accessible alternative; primary content and actions SHALL remain usable on supported small screens, large font scales, dark/light settings and system insets. Loading, empty, error and success states SHALL have clear feedback.",
+      "scenarios": [
+        [
+          "Small screen large font",
+          "the app runs on a 320dp-wide test profile at 2.0 font scale",
+          "primary controls are reachable without overlapping and text is not silently clipped"
+        ],
+        [
+          "Permission or empty state",
+          "a user opens a screen with no data or denied permission",
+          "the app provides a meaningful next action and understandable status without relying only on color"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-09/10",
+      "problems": "P20 P21",
+      "locations": "report/ReportHomeActivity.kt; report/CameraCaptureScreen.kt; report/CustomTemplateScreens.kt; report/ReportPreviewScreen.kt",
+      "test": "ReportHomeFontScaleInstrumentedTest + screenshots API24/36, light/dark, TalkBack; check 48dp semantics bounds",
+      "gate": "D01",
+      "op": "ADDED"
+    },
+    {
+      "change": "07-streamline-report-review-export",
+      "cap": "report-composition",
+      "id": "R30",
+      "title": "Continuously available report preview",
+      "statement": "The application SHALL present an up-to-date report preview from the current committed eligible photo and field data without requiring manual photo placement or PDF regeneration after every capture.",
+      "scenarios": [
+        [
+          "Capture sequence",
+          "the user adds 1, then 4, then 17 eligible photos",
+          "the preview automatically reflects the current ordered content and page count; no manual placement is required"
+        ],
+        [
+          "Pending evidence",
+          "a new source exists but signing has not completed",
+          "the preview clearly displays the pending count separately and does not describe the report as complete"
+        ]
+      ],
+      "owner": "OWNER-AUTO; OWNER-INTEGRITY; V2-CONTRACT-04",
+      "problems": "P09 P22",
+      "locations": "report/ReportPreviewCompiler.kt; report/ReportPreviewScreen.kt; report/data/PhotoRepository.kt",
+      "test": "End-to-end capture-to-preview fixture; layout IDs and pending counts; no repeated generate action",
+      "gate": "D04",
+      "op": "ADDED"
+    },
+    {
+      "change": "07-streamline-report-review-export",
+      "cap": "photo-management",
+      "id": "R31",
+      "title": "Simple photo review and organization",
+      "statement": "The application SHALL allow the user to review recent photos, reorder, caption, categorize, pair and explicitly delete where supported without altering original bytes for non-destructive edits or moving a photo to another report silently.",
+      "scenarios": [
+        [
+          "Photo corrections",
+          "the user reorders and captions existing photos then crops one",
+          "the preview reflects order and metadata, and source hashes remain unchanged"
+        ],
+        [
+          "Delete and import",
+          "a user explicitly deletes one photo or imports multiple photos",
+          "ownership and counts are accurate, pending deletion/recovery states are handled, and import origin remains distinct"
+        ]
+      ],
+      "owner": "V2-CONTRACT-04/16; OWNER-SIMPLE",
+      "problems": "P07 P22 P23",
+      "locations": "report/ReportHomeActivity.kt; report/data/PhotoRepository.kt; report/data/PhotoOrdering.kt; report/ReportDeletion.kt",
+      "test": "Photo ordering, process restart, deletion and import instrumented tests; hash and ownership assertions",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "07-streamline-report-review-export",
+      "cap": "pdf-export",
+      "id": "R32",
+      "title": "Single clear export action",
+      "statement": "The application SHALL expose a clear local PDF export/share workflow with visible progress, cancel or retry where appropriate, and no partial file reported as a completed PDF. A completed output SHALL correspond to the displayed validated snapshot.",
+      "scenarios": [
+        [
+          "Export successful report",
+          "a user selects Share PDF or Export PDF from a valid preview",
+          "the validated document is generated and made available through an authorized destination or share action"
+        ],
+        [
+          "Stale or cancelled job",
+          "report contents change during export or the user cancels",
+          "the application rejects stale output as current, retains report data, and provides recovery or re-export"
+        ]
+      ],
+      "owner": "OWNER-SIMPLE; V2-CONTRACT-08/11/14",
+      "problems": "P22 P23",
+      "locations": "report/ReportPreviewScreen.kt; report/ProductPdfExport.kt; report/ProductPdfExportJob.kt; report/ProductPdfDestination.kt",
+      "test": "WorkManager/SAF/FileProvider actual instrumentation, stale snapshot, cancel, revoked destination and process restart",
+      "gate": "none",
+      "op": "ADDED"
+    },
+    {
+      "change": "07-streamline-report-review-export",
+      "cap": "pdf-export",
+      "id": "R33",
+      "title": "Final document evidence status",
+      "statement": "The application SHALL distinguish an ordinary exported PDF from a separately verifiable evidence package. If evidence-package export is enabled after owner approval, it SHALL include the exact final PDF digest and a signed manifest binding the report revision, template revision, ordered eligible evidence IDs and relevant render/placement data; modification SHALL be detectable.",
+      "scenarios": [
+        [
+          "Ordinary share",
+          "a user exports a normal report",
+          "the PDF is usable and no unverified final-document signature is claimed"
+        ],
+        [
+          "Evidence package",
+          "the user selects the approved proof export and a recipient verifies the unchanged package",
+          "the PDF digest and signature validate and the referenced evidence status is reported"
+        ],
+        [
+          "Altered PDF",
+          "a recipient changes one PDF byte or substitutes a referenced proof",
+          "the verification fails or identifies missing evidence and never reports trusted complete evidence"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; V2-CONTRACT-13/14",
+      "problems": "P11 P12",
+      "locations": "report/ProductPdfExport.kt; report/ProductPdfExportJob.kt; watermark/PhotoSeal.kt; report/PhotoSealUi.kt",
+      "test": "Independent verifier fixture; tampered PDF/manifest/asset; full vs derivative-only sharing; owner-approved threat model",
+      "gate": "D04 D05 D08",
+      "op": "ADDED"
+    },
+    {
+      "change": "07-streamline-report-review-export",
+      "cap": "pdf-export",
+      "id": "R34",
+      "title": "Export completeness and pending evidence",
+      "statement": "A final evidence-enabled report export SHALL account for every report photo, refuse a silent omission of pending, failed or corrupted required evidence, and identify any imported or legacy records according to their actual status. It SHALL preserve mandatory branding on each page.",
+      "scenarios": [
+        [
+          "Pending seal",
+          "one newly captured required photo is still pending",
+          "the user sees the blocked final export and can retry sealing; no apparently complete PDF silently excludes it"
+        ],
+        [
+          "Legacy and imported items",
+          "a report contains legacy and imported photos",
+          "the export follows the approved legacy/import policy and never labels them signed at capture"
+        ],
+        [
+          "Missing original",
+          "a source hash or file fails verification",
+          "the export fails with a meaningful error and existing successful outputs remain protected"
+        ]
+      ],
+      "owner": "OWNER-INTEGRITY; OWNER-AUTO; V2-CONTRACT-08/14/16",
+      "problems": "P09 P11 P23",
+      "locations": "report/ProductPdfExport.kt; report/ReportPreviewCompiler.kt; report/data/PhotoRepository.kt; layout/DocumentFooter.kt",
+      "test": "Source tamper and pending failure, page and ID coverage, old report regression, actual PDF open and footer",
+      "gate": "D04 D05",
+      "op": "ADDED"
+    }
+  ],
+  "changes": [
+    {
+      "id": "01-stabilize-report-composition",
+      "short": "C01",
+      "depends_on": [],
+      "gate": "APPROVAL: defect reproduction and compatibility strategy; no unapproved changes to historical visuals",
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ]
+    },
+    {
+      "id": "02-streamline-camera-workflow",
+      "short": "C02",
+      "depends_on": [],
+      "gate": "APPROVAL: screen direction and camera category interaction; owner has confirmed camera-first goal",
+      "requirements": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "03-seal-captured-evidence",
+      "short": "C03",
+      "depends_on": [
+        "01-stabilize-report-composition",
+        "02-streamline-camera-workflow"
+      ],
+      "gate": "OWNER DECISION D03/D04/D05: capture snapshot, export/evidence trust policy and retention/migration; security review required",
+      "requirements": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "04-professional-template-catalog",
+      "short": "C04",
+      "depends_on": [
+        "01-stabilize-report-composition"
+      ],
+      "gate": "OWNER DECISION D01/D06: approve four actual rendered PDF art directions, scope of optional fields and new renderer revisions",
+      "requirements": [
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ]
+    },
+    {
+      "id": "05-smart-template-editor",
+      "short": "C05",
+      "depends_on": [
+        "01-stabilize-report-composition",
+        "04-professional-template-catalog"
+      ],
+      "gate": "OWNER DECISION D02/D06: default bounded editor and existing freeform compatibility; no advanced scope expansion without explicit approval",
+      "requirements": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ]
+    },
+    {
+      "id": "06-simplify-app-navigation",
+      "short": "C06",
+      "depends_on": [
+        "02-streamline-camera-workflow",
+        "04-professional-template-catalog",
+        "05-smart-template-editor"
+      ],
+      "gate": "OWNER DECISION D01/D07: first-run fields and navigation visual approval; preserve required fields until confirmed",
+      "requirements": [
+        "R26",
+        "R27",
+        "R28",
+        "R29"
+      ]
+    },
+    {
+      "id": "07-streamline-report-review-export",
+      "short": "C07",
+      "depends_on": [
+        "01-stabilize-report-composition",
+        "03-seal-captured-evidence",
+        "04-professional-template-catalog",
+        "06-simplify-app-navigation"
+      ],
+      "gate": "OWNER DECISION D04/D05/D08: final evidence packaging and report change policy; baseline gates remain open",
+      "requirements": [
+        "R30",
+        "R31",
+        "R32",
+        "R33",
+        "R34"
+      ]
+    }
+  ]
+}

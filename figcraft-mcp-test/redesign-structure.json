@@ -1,0 +1,2054 @@
+{
+  "colorProfile": "srgb",
+  "currentPage": 1,
+  "dirty": false,
+  "history": {
+    "redo": 0,
+    "undo": [
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Set properties",
+      "Create layer",
+      "Create layer",
+      "Create layer"
+    ]
+  },
+  "id": 6,
+  "images": 0,
+  "kind": "design",
+  "name": "FotoLapor Full App Redesign",
+  "pages": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "height": 13.0,
+              "id": 3,
+              "name": "status time",
+              "type": "TEXT",
+              "width": 60.0
+            },
+            {
+              "children": [
+                {
+                  "height": 11.0,
+                  "id": 5,
+                  "name": "offline chip label",
+                  "type": "TEXT",
+                  "width": 108.0
+                }
+              ],
+              "height": 24.0,
+              "id": 4,
+              "name": "offline chip",
+              "type": "FRAME",
+              "width": 108.0
+            },
+            {
+              "height": 23.0,
+              "id": 6,
+              "name": "brand",
+              "type": "TEXT",
+              "width": 200.0
+            },
+            {
+              "height": 13.0,
+              "id": 7,
+              "name": "tagline",
+              "type": "TEXT",
+              "width": 330.0
+            },
+            {
+              "children": [
+                {
+                  "height": 11.0,
+                  "id": 9,
+                  "name": "hero eyebrow",
+                  "type": "TEXT",
+                  "width": 200.0
+                },
+                {
+                  "height": 48.0,
+                  "id": 10,
+                  "name": "hero title",
+                  "type": "TEXT",
+                  "width": 300.0
+                },
+                {
+                  "height": 26.0,
+                  "id": 11,
+                  "name": "hero body",
+                  "type": "TEXT",
+                  "width": 290.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 13.0,
+                      "id": 13,
+                      "name": "CTA Buat laporan label",
+                      "type": "TEXT",
+                      "width": 148.0
+                    }
+                  ],
+                  "height": 34.0,
+                  "id": 12,
+                  "name": "CTA Buat laporan",
+                  "type": "FRAME",
+                  "width": 148.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 13.0,
+                      "id": 15,
+                      "name": "CTA Ambil foto label",
+                      "type": "TEXT",
+                      "width": 152.0
+                    }
+                  ],
+                  "height": 34.0,
+                  "id": 14,
+                  "name": "CTA Ambil foto",
+                  "type": "FRAME",
+                  "width": 152.0
+                }
+              ],
+              "height": 192.0,
+              "id": 8,
+              "name": "Hero \u2014 mulai pekerjaan",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 11.0,
+              "id": 16,
+              "name": "section pekerjaan",
+              "type": "TEXT",
+              "width": 200.0
+            },
+            {
+              "children": [
+                {
+                  "height": 17.0,
+                  "id": 18,
+                  "name": "judul laporan",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 19,
+                  "name": "meta laporan",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 10.0,
+                      "id": 21,
+                      "name": "draft chip label",
+                      "type": "TEXT",
+                      "width": 62.0
+                    }
+                  ],
+                  "height": 20.0,
+                  "id": 20,
+                  "name": "draft chip",
+                  "type": "FRAME",
+                  "width": 62.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 20.0,
+                      "id": 23,
+                      "name": "Lanjutkan label",
+                      "type": "TEXT",
+                      "width": 108.0
+                    }
+                  ],
+                  "height": 30.0,
+                  "id": 22,
+                  "name": "Lanjutkan",
+                  "type": "FRAME",
+                  "width": 108.0
+                }
+              ],
+              "height": 96.0,
+              "id": 17,
+              "name": "Kartu laporan terakhir",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 17.0,
+                  "id": 25,
+                  "name": "Proyek icon",
+                  "type": "TEXT",
+                  "width": 24.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 26,
+                  "name": "Proyek label",
+                  "type": "TEXT",
+                  "width": 82.0
+                }
+              ],
+              "height": 76.0,
+              "id": 24,
+              "name": "Aksi Proyek",
+              "type": "FRAME",
+              "width": 110.0
+            },
+            {
+              "children": [
+                {
+                  "height": 17.0,
+                  "id": 28,
+                  "name": "Template icon",
+                  "type": "TEXT",
+                  "width": 24.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 29,
+                  "name": "Template label",
+                  "type": "TEXT",
+                  "width": 82.0
+                }
+              ],
+              "height": 76.0,
+              "id": 27,
+              "name": "Aksi Template",
+              "type": "FRAME",
+              "width": 110.0
+            },
+            {
+              "children": [
+                {
+                  "height": 17.0,
+                  "id": 31,
+                  "name": "Kamera icon",
+                  "type": "TEXT",
+                  "width": 24.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 32,
+                  "name": "Kamera label",
+                  "type": "TEXT",
+                  "width": 82.0
+                }
+              ],
+              "height": 76.0,
+              "id": 30,
+              "name": "Aksi Kamera",
+              "type": "FRAME",
+              "width": 110.0
+            },
+            {
+              "children": [
+                {
+                  "height": 1.0,
+                  "id": 34,
+                  "name": "nav top line",
+                  "type": "RECTANGLE",
+                  "width": 390.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 35,
+                  "name": "nav Beranda",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 36,
+                  "name": "nav Beranda label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 37,
+                  "name": "nav Proyek",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 38,
+                  "name": "nav Proyek label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 39,
+                  "name": "nav Template",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 40,
+                  "name": "nav Template label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 41,
+                  "name": "nav Pengaturan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 42,
+                  "name": "nav Pengaturan label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 19.0,
+                      "id": 44,
+                      "name": "kamera glyph",
+                      "type": "TEXT",
+                      "width": 38.0
+                    }
+                  ],
+                  "height": 38.0,
+                  "id": 43,
+                  "name": "nav kamera",
+                  "type": "FRAME",
+                  "width": 38.0
+                }
+              ],
+              "height": 86.0,
+              "id": 33,
+              "name": "Bottom navigation",
+              "type": "FRAME",
+              "width": 390.0
+            },
+            {
+              "height": 11.0,
+              "id": 45,
+              "name": "section aktivitas",
+              "type": "TEXT",
+              "width": 220.0
+            },
+            {
+              "height": 11.0,
+              "id": 46,
+              "name": "lihat semua",
+              "type": "TEXT",
+              "width": 96.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 48,
+                  "name": "judul 1",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 49,
+                  "name": "meta 1",
+                  "type": "TEXT",
+                  "width": 200.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 50,
+                  "name": "status 1",
+                  "type": "TEXT",
+                  "width": 50.0
+                }
+              ],
+              "height": 54.0,
+              "id": 47,
+              "name": "Aktivitas 1",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 52,
+                  "name": "judul 2",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 53,
+                  "name": "meta 2",
+                  "type": "TEXT",
+                  "width": 200.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 54,
+                  "name": "status 2",
+                  "type": "TEXT",
+                  "width": 50.0
+                }
+              ],
+              "height": 54.0,
+              "id": 51,
+              "name": "Aktivitas 2",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 10.0,
+              "id": 55,
+              "name": "storage note",
+              "type": "TEXT",
+              "width": 340.0
+            }
+          ],
+          "height": 844.0,
+          "id": 2,
+          "name": "HOME_A \u2014 Field Operations First",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "children": [
+            {
+              "height": 13.0,
+              "id": 57,
+              "name": "status time",
+              "type": "TEXT",
+              "width": 60.0
+            },
+            {
+              "children": [
+                {
+                  "height": 11.0,
+                  "id": 59,
+                  "name": "offline chip label",
+                  "type": "TEXT",
+                  "width": 108.0
+                }
+              ],
+              "height": 24.0,
+              "id": 58,
+              "name": "offline chip",
+              "type": "FRAME",
+              "width": 108.0
+            },
+            {
+              "height": 27.0,
+              "id": 60,
+              "name": "workspace title",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "height": 13.0,
+              "id": 61,
+              "name": "workspace sub",
+              "type": "TEXT",
+              "width": 330.0
+            },
+            {
+              "children": [
+                {
+                  "height": 60.0,
+                  "id": 63,
+                  "name": "accent",
+                  "type": "RECTANGLE",
+                  "width": 4.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 64,
+                  "name": "project eyebrow",
+                  "type": "TEXT",
+                  "width": 160.0
+                },
+                {
+                  "height": 16.0,
+                  "id": 65,
+                  "name": "project value",
+                  "type": "TEXT",
+                  "width": 250.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 66,
+                  "name": "project switch",
+                  "type": "TEXT",
+                  "width": 52.0
+                }
+              ],
+              "height": 60.0,
+              "id": 62,
+              "name": "Project switcher",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 10.0,
+                  "id": 68,
+                  "name": "active eyebrow",
+                  "type": "TEXT",
+                  "width": 180.0
+                },
+                {
+                  "height": 19.0,
+                  "id": 69,
+                  "name": "active title",
+                  "type": "TEXT",
+                  "width": 260.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 70,
+                  "name": "active meta",
+                  "type": "TEXT",
+                  "width": 250.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 10.0,
+                      "id": 72,
+                      "name": "active draft label",
+                      "type": "TEXT",
+                      "width": 62.0
+                    }
+                  ],
+                  "height": 20.0,
+                  "id": 71,
+                  "name": "active draft",
+                  "type": "FRAME",
+                  "width": 62.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 73,
+                  "name": "active template label",
+                  "type": "TEXT",
+                  "width": 70.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 74,
+                  "name": "active template value",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 75,
+                  "name": "active status label",
+                  "type": "TEXT",
+                  "width": 70.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 76,
+                  "name": "active status value",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 13.0,
+                      "id": 78,
+                      "name": "continue label",
+                      "type": "TEXT",
+                      "width": 318.0
+                    }
+                  ],
+                  "height": 32.0,
+                  "id": 77,
+                  "name": "Continue primary",
+                  "type": "FRAME",
+                  "width": 318.0
+                }
+              ],
+              "height": 188.0,
+              "id": 67,
+              "name": "Active report workspace",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 20.0,
+                  "id": 80,
+                  "name": "camera label",
+                  "type": "TEXT",
+                  "width": 170.0
+                }
+              ],
+              "height": 34.0,
+              "id": 79,
+              "name": "Secondary Ambil foto",
+              "type": "FRAME",
+              "width": 170.0
+            },
+            {
+              "children": [
+                {
+                  "height": 34.0,
+                  "id": 82,
+                  "name": "outline",
+                  "type": "RECTANGLE",
+                  "width": 170.0
+                },
+                {
+                  "height": 12.0,
+                  "id": 83,
+                  "name": "pdf label",
+                  "type": "TEXT",
+                  "width": 170.0
+                }
+              ],
+              "height": 34.0,
+              "id": 81,
+              "name": "Secondary Lihat PDF",
+              "type": "FRAME",
+              "width": 170.0
+            },
+            {
+              "height": 11.0,
+              "id": 84,
+              "name": "reports section",
+              "type": "TEXT",
+              "width": 180.0
+            },
+            {
+              "height": 11.0,
+              "id": 85,
+              "name": "reports sort",
+              "type": "TEXT",
+              "width": 86.0
+            },
+            {
+              "height": 10.0,
+              "id": 86,
+              "name": "date band 1",
+              "type": "TEXT",
+              "width": 200.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 88,
+                  "name": "row title 1",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 89,
+                  "name": "row meta 1",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 90,
+                  "name": "row status 1",
+                  "type": "TEXT",
+                  "width": 50.0
+                }
+              ],
+              "height": 60.0,
+              "id": 87,
+              "name": "Report row 1",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 92,
+                  "name": "row title 2",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 93,
+                  "name": "row meta 2",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 94,
+                  "name": "row status 2",
+                  "type": "TEXT",
+                  "width": 50.0
+                }
+              ],
+              "height": 60.0,
+              "id": 91,
+              "name": "Report row 2",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 10.0,
+              "id": 95,
+              "name": "date band 2",
+              "type": "TEXT",
+              "width": 200.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 97,
+                  "name": "row title 3",
+                  "type": "TEXT",
+                  "width": 220.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 98,
+                  "name": "row meta 3",
+                  "type": "TEXT",
+                  "width": 240.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 99,
+                  "name": "row status 3",
+                  "type": "TEXT",
+                  "width": 50.0
+                }
+              ],
+              "height": 60.0,
+              "id": 96,
+              "name": "Report row 3",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 42.0,
+                  "id": 101,
+                  "name": "cta outline",
+                  "type": "RECTANGLE",
+                  "width": 350.0
+                },
+                {
+                  "height": 20.0,
+                  "id": 102,
+                  "name": "cta label",
+                  "type": "TEXT",
+                  "width": 350.0
+                }
+              ],
+              "height": 42.0,
+              "id": 100,
+              "name": "Buat laporan baru CTA",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 8.0,
+                  "id": 104,
+                  "name": "sample marker label",
+                  "type": "TEXT",
+                  "width": 86.0
+                }
+              ],
+              "height": 14.0,
+              "id": 103,
+              "name": "sample marker",
+              "type": "FRAME",
+              "width": 86.0
+            },
+            {
+              "children": [
+                {
+                  "height": 1.0,
+                  "id": 106,
+                  "name": "nav top line",
+                  "type": "RECTANGLE",
+                  "width": 390.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 107,
+                  "name": "nav Beranda",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 108,
+                  "name": "nav Beranda label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 109,
+                  "name": "nav Proyek",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 110,
+                  "name": "nav Proyek label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 111,
+                  "name": "nav Template",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 112,
+                  "name": "nav Template label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 113,
+                  "name": "nav Pengaturan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 114,
+                  "name": "nav Pengaturan label",
+                  "type": "TEXT",
+                  "width": 60.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 19.0,
+                      "id": 116,
+                      "name": "kamera glyph",
+                      "type": "TEXT",
+                      "width": 38.0
+                    }
+                  ],
+                  "height": 38.0,
+                  "id": 115,
+                  "name": "nav kamera",
+                  "type": "FRAME",
+                  "width": 38.0
+                }
+              ],
+              "height": 86.0,
+              "id": 105,
+              "name": "Bottom navigation",
+              "type": "FRAME",
+              "width": 390.0
+            }
+          ],
+          "height": 844.0,
+          "id": 56,
+          "name": "HOME_B \u2014 Report Workspace First",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "height": 11.0,
+          "id": 117,
+          "name": "annotation A",
+          "type": "TEXT",
+          "width": 390.0
+        },
+        {
+          "height": 11.0,
+          "id": 118,
+          "name": "annotation B",
+          "type": "TEXT",
+          "width": 390.0
+        },
+        {
+          "children": [
+            {
+              "height": 13.0,
+              "id": 322,
+              "name": "status time",
+              "type": "TEXT",
+              "width": 60.0
+            },
+            {
+              "children": [
+                {
+                  "height": 11.0,
+                  "id": 324,
+                  "name": "DATA CONTOH chip label",
+                  "type": "TEXT",
+                  "width": 74.0
+                }
+              ],
+              "height": 20.0,
+              "id": 323,
+              "name": "DATA CONTOH chip",
+              "type": "FRAME",
+              "width": 74.0
+            },
+            {
+              "height": 11.0,
+              "id": 325,
+              "name": "eyebrow",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "height": 24.0,
+              "id": 326,
+              "name": "project title",
+              "type": "TEXT",
+              "width": 220.0
+            },
+            {
+              "height": 13.0,
+              "id": 327,
+              "name": "project meta",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "children": [
+                {
+                  "height": 20.0,
+                  "id": 329,
+                  "name": "Ganti label",
+                  "type": "TEXT",
+                  "width": 100.0
+                }
+              ],
+              "height": 48.0,
+              "id": 328,
+              "name": "Ganti proyek",
+              "type": "FRAME",
+              "width": 100.0
+            },
+            {
+              "height": 1.0,
+              "id": 330,
+              "name": "header rule",
+              "type": "RECTANGLE",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 224.0,
+                  "id": 332,
+                  "name": "accent",
+                  "type": "RECTANGLE",
+                  "width": 4.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 333,
+                  "name": "eyebrow",
+                  "type": "TEXT",
+                  "width": 200.0
+                },
+                {
+                  "height": 40.0,
+                  "id": 334,
+                  "name": "title",
+                  "type": "TEXT",
+                  "width": 300.0
+                },
+                {
+                  "height": 26.0,
+                  "id": 335,
+                  "name": "body",
+                  "type": "TEXT",
+                  "width": 300.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 20.0,
+                      "id": 337,
+                      "name": "Buat label",
+                      "type": "TEXT",
+                      "width": 314.0
+                    }
+                  ],
+                  "height": 48.0,
+                  "id": 336,
+                  "name": "Buat laporan",
+                  "type": "FRAME",
+                  "width": 314.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 338,
+                  "name": "camera hint",
+                  "type": "TEXT",
+                  "width": 314.0
+                }
+              ],
+              "height": 224.0,
+              "id": 331,
+              "name": "Empty workspace",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 13.0,
+              "id": 339,
+              "name": "template hint",
+              "type": "TEXT",
+              "width": 340.0
+            },
+            {
+              "children": [
+                {
+                  "height": 1.0,
+                  "id": 341,
+                  "name": "nav rule",
+                  "type": "RECTANGLE",
+                  "width": 390.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 342,
+                  "name": "nav Beranda",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 343,
+                  "name": "nav Beranda label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 344,
+                  "name": "nav Proyek",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 345,
+                  "name": "nav Proyek label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 346,
+                  "name": "nav Laporan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 347,
+                  "name": "nav Laporan label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 348,
+                  "name": "nav Template",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 349,
+                  "name": "nav Template label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 350,
+                  "name": "nav Pengaturan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 351,
+                  "name": "nav Pengaturan label",
+                  "type": "TEXT",
+                  "width": 68.0
+                }
+              ],
+              "height": 86.0,
+              "id": 340,
+              "name": "Bottom navigation",
+              "type": "FRAME",
+              "width": 390.0
+            },
+            {
+              "height": 13.0,
+              "id": 468,
+              "name": "empty steps",
+              "type": "TEXT",
+              "width": 340.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 527,
+                  "name": "template shortcut label",
+                  "type": "TEXT",
+                  "width": 280.0
+                },
+                {
+                  "height": 16.0,
+                  "id": 528,
+                  "name": "template shortcut arrow",
+                  "type": "TEXT",
+                  "width": 16.0
+                }
+              ],
+              "height": 44.0,
+              "id": 526,
+              "name": "Template shortcut",
+              "type": "FRAME",
+              "width": 350.0
+            }
+          ],
+          "height": 844.0,
+          "id": 321,
+          "name": "HOME_C_EMPTY",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "children": [
+            {
+              "height": 13.0,
+              "id": 353,
+              "name": "status time",
+              "type": "TEXT",
+              "width": 60.0
+            },
+            {
+              "children": [
+                {
+                  "height": 11.0,
+                  "id": 355,
+                  "name": "DATA CONTOH chip label",
+                  "type": "TEXT",
+                  "width": 74.0
+                }
+              ],
+              "height": 20.0,
+              "id": 354,
+              "name": "DATA CONTOH chip",
+              "type": "FRAME",
+              "width": 74.0
+            },
+            {
+              "height": 11.0,
+              "id": 356,
+              "name": "eyebrow",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "height": 24.0,
+              "id": 357,
+              "name": "project title",
+              "type": "TEXT",
+              "width": 220.0
+            },
+            {
+              "height": 13.0,
+              "id": 358,
+              "name": "project meta",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "children": [
+                {
+                  "height": 20.0,
+                  "id": 360,
+                  "name": "Ganti label",
+                  "type": "TEXT",
+                  "width": 100.0
+                }
+              ],
+              "height": 48.0,
+              "id": 359,
+              "name": "Ganti proyek",
+              "type": "FRAME",
+              "width": 100.0
+            },
+            {
+              "height": 1.0,
+              "id": 361,
+              "name": "header rule",
+              "type": "RECTANGLE",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 256.0,
+                  "id": 363,
+                  "name": "accent",
+                  "type": "RECTANGLE",
+                  "width": 4.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 364,
+                  "name": "card eyebrow",
+                  "type": "TEXT",
+                  "width": 160.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 11.0,
+                      "id": 366,
+                      "name": "card draft label",
+                      "type": "TEXT",
+                      "width": 54.0
+                    }
+                  ],
+                  "height": 20.0,
+                  "id": 365,
+                  "name": "card draft",
+                  "type": "FRAME",
+                  "width": 54.0
+                },
+                {
+                  "height": 20.0,
+                  "id": 367,
+                  "name": "card title",
+                  "type": "TEXT",
+                  "width": 300.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 368,
+                  "name": "card template",
+                  "type": "TEXT",
+                  "width": 90.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 369,
+                  "name": "card template value",
+                  "type": "TEXT",
+                  "width": 230.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 370,
+                  "name": "card when",
+                  "type": "TEXT",
+                  "width": 90.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 371,
+                  "name": "card when value",
+                  "type": "TEXT",
+                  "width": 230.0
+                },
+                {
+                  "height": 1.0,
+                  "id": 372,
+                  "name": "card rule",
+                  "type": "RECTANGLE",
+                  "width": 314.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 20.0,
+                      "id": 374,
+                      "name": "Lanjutkan label",
+                      "type": "TEXT",
+                      "width": 314.0
+                    }
+                  ],
+                  "height": 48.0,
+                  "id": 373,
+                  "name": "Lanjutkan laporan",
+                  "type": "FRAME",
+                  "width": 314.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 20.0,
+                      "id": 376,
+                      "name": "camera label",
+                      "type": "TEXT",
+                      "width": 250.0
+                    }
+                  ],
+                  "height": 48.0,
+                  "id": 375,
+                  "name": "Ambil foto kontekstual",
+                  "type": "FRAME",
+                  "width": 314.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 377,
+                  "name": "camera target",
+                  "type": "TEXT",
+                  "width": 314.0
+                }
+              ],
+              "height": 256.0,
+              "id": 362,
+              "name": "Konteks laporan aktif",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 11.0,
+              "id": 378,
+              "name": "section other",
+              "type": "TEXT",
+              "width": 220.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 380,
+                  "name": "title",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 381,
+                  "name": "meta",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 14.0,
+                      "id": 383,
+                      "name": "Aktifkan label",
+                      "type": "TEXT",
+                      "width": 64.0
+                    }
+                  ],
+                  "height": 26.0,
+                  "id": 382,
+                  "name": "Aktifkan",
+                  "type": "FRAME",
+                  "width": 64.0
+                },
+                {
+                  "height": 16.0,
+                  "id": 384,
+                  "name": "chevron",
+                  "type": "TEXT",
+                  "width": 16.0
+                }
+              ],
+              "height": 58.0,
+              "id": 379,
+              "name": "Baris laporan Inspeksi Area C",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 386,
+                  "name": "title",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 387,
+                  "name": "meta",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 14.0,
+                      "id": 389,
+                      "name": "Aktifkan label",
+                      "type": "TEXT",
+                      "width": 64.0
+                    }
+                  ],
+                  "height": 26.0,
+                  "id": 388,
+                  "name": "Aktifkan",
+                  "type": "FRAME",
+                  "width": 64.0
+                },
+                {
+                  "height": 16.0,
+                  "id": 390,
+                  "name": "chevron",
+                  "type": "TEXT",
+                  "width": 16.0
+                }
+              ],
+              "height": 58.0,
+              "id": 385,
+              "name": "Baris laporan Servis AC Server",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 48.0,
+                  "id": 392,
+                  "name": "cta outline",
+                  "type": "RECTANGLE",
+                  "width": 350.0
+                },
+                {
+                  "height": 20.0,
+                  "id": 393,
+                  "name": "cta label",
+                  "type": "TEXT",
+                  "width": 350.0
+                }
+              ],
+              "height": 48.0,
+              "id": 391,
+              "name": "Buat laporan baru",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 11.0,
+              "id": 394,
+              "name": "local note",
+              "type": "TEXT",
+              "width": 342.0
+            },
+            {
+              "children": [
+                {
+                  "height": 1.0,
+                  "id": 396,
+                  "name": "nav rule",
+                  "type": "RECTANGLE",
+                  "width": 390.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 397,
+                  "name": "nav Beranda",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 398,
+                  "name": "nav Beranda label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 399,
+                  "name": "nav Proyek",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 400,
+                  "name": "nav Proyek label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 401,
+                  "name": "nav Laporan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 402,
+                  "name": "nav Laporan label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 403,
+                  "name": "nav Template",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 404,
+                  "name": "nav Template label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 405,
+                  "name": "nav Pengaturan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 13.0,
+                  "id": 406,
+                  "name": "nav Pengaturan label",
+                  "type": "TEXT",
+                  "width": 68.0
+                }
+              ],
+              "height": 86.0,
+              "id": 395,
+              "name": "Bottom navigation",
+              "type": "FRAME",
+              "width": 390.0
+            },
+            {
+              "height": 13.0,
+              "id": 467,
+              "name": "all reports link",
+              "type": "TEXT",
+              "width": 102.0
+            }
+          ],
+          "height": 844.0,
+          "id": 352,
+          "name": "HOME_C_ACTIVE",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "height": 11.0,
+          "id": 464,
+          "name": "annotation C empty",
+          "type": "TEXT",
+          "width": 390.0
+        },
+        {
+          "height": 11.0,
+          "id": 465,
+          "name": "annotation C active",
+          "type": "TEXT",
+          "width": 390.0
+        },
+        {
+          "height": 11.0,
+          "id": 466,
+          "name": "annotation C multiple",
+          "type": "TEXT",
+          "width": 390.0
+        },
+        {
+          "children": [
+            {
+              "height": 13.0,
+              "id": 470,
+              "name": "status time",
+              "type": "TEXT",
+              "width": 60.0
+            },
+            {
+              "children": [
+                {
+                  "height": 8.0,
+                  "id": 472,
+                  "name": "DATA CONTOH chip label",
+                  "type": "TEXT",
+                  "width": 74.0
+                }
+              ],
+              "height": 20.0,
+              "id": 471,
+              "name": "DATA CONTOH chip",
+              "type": "FRAME",
+              "width": 74.0
+            },
+            {
+              "height": 10.0,
+              "id": 473,
+              "name": "eyebrow",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "height": 24.0,
+              "id": 474,
+              "name": "project title",
+              "type": "TEXT",
+              "width": 220.0
+            },
+            {
+              "height": 11.0,
+              "id": 475,
+              "name": "project meta",
+              "type": "TEXT",
+              "width": 260.0
+            },
+            {
+              "children": [
+                {
+                  "height": 20.0,
+                  "id": 477,
+                  "name": "Ganti label",
+                  "type": "TEXT",
+                  "width": 100.0
+                }
+              ],
+              "height": 44.0,
+              "id": 476,
+              "name": "Ganti proyek",
+              "type": "FRAME",
+              "width": 100.0
+            },
+            {
+              "height": 1.0,
+              "id": 478,
+              "name": "header rule",
+              "type": "RECTANGLE",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 120.0,
+                  "id": 480,
+                  "name": "accent",
+                  "type": "RECTANGLE",
+                  "width": 4.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 481,
+                  "name": "strip eyebrow",
+                  "type": "TEXT",
+                  "width": 180.0
+                },
+                {
+                  "height": 18.0,
+                  "id": 482,
+                  "name": "strip title",
+                  "type": "TEXT",
+                  "width": 240.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 10.0,
+                      "id": 484,
+                      "name": "strip draft label",
+                      "type": "TEXT",
+                      "width": 58.0
+                    }
+                  ],
+                  "height": 20.0,
+                  "id": 483,
+                  "name": "strip draft",
+                  "type": "FRAME",
+                  "width": 58.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 20.0,
+                      "id": 486,
+                      "name": "Lanjutkan strip label",
+                      "type": "TEXT",
+                      "width": 196.0
+                    }
+                  ],
+                  "height": 48.0,
+                  "id": 485,
+                  "name": "Lanjutkan strip",
+                  "type": "FRAME",
+                  "width": 196.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 20.0,
+                      "id": 488,
+                      "name": "camera strip label",
+                      "type": "TEXT",
+                      "width": 110.0
+                    }
+                  ],
+                  "height": 48.0,
+                  "id": 487,
+                  "name": "Ambil foto strip",
+                  "type": "FRAME",
+                  "width": 110.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 489,
+                  "name": "camera target strip",
+                  "type": "TEXT",
+                  "width": 314.0
+                }
+              ],
+              "height": 120.0,
+              "id": 479,
+              "name": "Active context strip",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 11.0,
+              "id": 490,
+              "name": "section all reports",
+              "type": "TEXT",
+              "width": 220.0
+            },
+            {
+              "height": 11.0,
+              "id": 491,
+              "name": "status summary",
+              "type": "TEXT",
+              "width": 136.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 493,
+                  "name": "title",
+                  "type": "TEXT",
+                  "width": 200.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 494,
+                  "name": "meta",
+                  "type": "TEXT",
+                  "width": 200.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 10.0,
+                      "id": 496,
+                      "name": "aktif chip label",
+                      "type": "TEXT",
+                      "width": 58.0
+                    }
+                  ],
+                  "height": 18.0,
+                  "id": 495,
+                  "name": "aktif chip",
+                  "type": "FRAME",
+                  "width": 58.0
+                }
+              ],
+              "height": 58.0,
+              "id": 492,
+              "name": "Baris aktif",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 498,
+                  "name": "title",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 499,
+                  "name": "meta",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 14.0,
+                      "id": 501,
+                      "name": "Aktifkan label",
+                      "type": "TEXT",
+                      "width": 64.0
+                    }
+                  ],
+                  "height": 26.0,
+                  "id": 500,
+                  "name": "Aktifkan",
+                  "type": "FRAME",
+                  "width": 64.0
+                },
+                {
+                  "height": 16.0,
+                  "id": 502,
+                  "name": "chevron",
+                  "type": "TEXT",
+                  "width": 16.0
+                }
+              ],
+              "height": 58.0,
+              "id": 497,
+              "name": "Baris laporan Inspeksi Area C",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "children": [
+                {
+                  "height": 13.0,
+                  "id": 504,
+                  "name": "title",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "height": 10.0,
+                  "id": 505,
+                  "name": "meta",
+                  "type": "TEXT",
+                  "width": 190.0
+                },
+                {
+                  "children": [
+                    {
+                      "height": 14.0,
+                      "id": 507,
+                      "name": "Aktifkan label",
+                      "type": "TEXT",
+                      "width": 64.0
+                    }
+                  ],
+                  "height": 26.0,
+                  "id": 506,
+                  "name": "Aktifkan",
+                  "type": "FRAME",
+                  "width": 64.0
+                },
+                {
+                  "height": 16.0,
+                  "id": 508,
+                  "name": "chevron",
+                  "type": "TEXT",
+                  "width": 16.0
+                }
+              ],
+              "height": 58.0,
+              "id": 503,
+              "name": "Baris laporan Servis AC Server",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 11.0,
+              "id": 509,
+              "name": "activate hint",
+              "type": "TEXT",
+              "width": 342.0
+            },
+            {
+              "children": [
+                {
+                  "height": 48.0,
+                  "id": 511,
+                  "name": "cta outline",
+                  "type": "RECTANGLE",
+                  "width": 350.0
+                },
+                {
+                  "height": 20.0,
+                  "id": 512,
+                  "name": "cta label",
+                  "type": "TEXT",
+                  "width": 350.0
+                }
+              ],
+              "height": 48.0,
+              "id": 510,
+              "name": "Buat laporan baru",
+              "type": "FRAME",
+              "width": 350.0
+            },
+            {
+              "height": 10.0,
+              "id": 513,
+              "name": "local note",
+              "type": "TEXT",
+              "width": 342.0
+            },
+            {
+              "children": [
+                {
+                  "height": 1.0,
+                  "id": 515,
+                  "name": "nav rule",
+                  "type": "RECTANGLE",
+                  "width": 390.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 516,
+                  "name": "nav Beranda",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 517,
+                  "name": "nav Beranda label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 518,
+                  "name": "nav Proyek",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 519,
+                  "name": "nav Proyek label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 520,
+                  "name": "nav Laporan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 521,
+                  "name": "nav Laporan label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 522,
+                  "name": "nav Template",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 523,
+                  "name": "nav Template label",
+                  "type": "TEXT",
+                  "width": 68.0
+                },
+                {
+                  "height": 17.0,
+                  "id": 524,
+                  "name": "nav Pengaturan",
+                  "type": "TEXT",
+                  "width": 48.0
+                },
+                {
+                  "height": 11.0,
+                  "id": 525,
+                  "name": "nav Pengaturan label",
+                  "type": "TEXT",
+                  "width": 68.0
+                }
+              ],
+              "height": 86.0,
+              "id": 514,
+              "name": "Bottom navigation",
+              "type": "FRAME",
+              "width": 390.0
+            }
+          ],
+          "height": 844.0,
+          "id": 469,
+          "name": "HOME_C_MULTIPLE",
+          "type": "FRAME",
+          "width": 390.0
+        }
+      ],
+      "id": 1,
+      "name": "Page 1",
+      "type": "PAGE"
+    }
+  ],
+  "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\figcraft-mcp-test\\FotoLapor-Full-App-Redesign.figcraft",
+  "selection": [],
+  "styles": [],
+  "textEdit": null,
+  "variables": 0
+}

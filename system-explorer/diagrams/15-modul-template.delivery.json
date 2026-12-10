@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ec143a35-a3cd-4369-b6e3-b67d59ac639a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\mod-template.architecture.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\15-modul-template.html",
+  "specification": {
+    "sha256": "8c4c58a7e80f87f68a24474601c972d0655e0872ee6b98320c6b73f791768424",
+    "bytes": 3204
+  },
+  "artifact": {
+    "sha256": "961f0577e4d25c8691888cff3dae99c72504165db3c5ed8a4b3320d9e890b644",
+    "bytes": 839013
+  }
+}

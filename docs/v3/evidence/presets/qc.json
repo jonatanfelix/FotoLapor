@@ -1,0 +1,98 @@
+{
+  "presets": [
+    {
+      "template": "builtin.sales",
+      "layout": "sales-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "25.34",
+      "footerInk": "2.57",
+      "parity": "1.933",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_sales-page1.png"
+    },
+    {
+      "template": "builtin.ac",
+      "layout": "ac-service-v2",
+      "revision": 3,
+      "pages": 2,
+      "ink": "19.15",
+      "footerInk": "2.57",
+      "parity": "1.485",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_ac-page1.png"
+    },
+    {
+      "template": "builtin.progress",
+      "layout": "construction-progress-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "25.31",
+      "footerInk": "2.57",
+      "parity": "1.876",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_progress-page1.png"
+    },
+    {
+      "template": "builtin.inspection",
+      "layout": "warehouse-inspection-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "25.17",
+      "footerInk": "2.57",
+      "parity": "1.768",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_inspection-page1.png"
+    },
+    {
+      "template": "builtin.cleaning",
+      "layout": "cleaning-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "21.65",
+      "footerInk": "2.57",
+      "parity": "2.904",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_cleaning-page1.png"
+    },
+    {
+      "template": "builtin.maintenance",
+      "layout": "maintenance-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "25.01",
+      "footerInk": "2.57",
+      "parity": "1.586",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_maintenance-page1.png"
+    },
+    {
+      "template": "builtin.installation",
+      "layout": "installation-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "25.20",
+      "footerInk": "2.57",
+      "parity": "1.765",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_installation-page1.png"
+    },
+    {
+      "template": "builtin.general",
+      "layout": "general-v2",
+      "revision": 2,
+      "pages": 2,
+      "ink": "24.92",
+      "footerInk": "2.57",
+      "parity": "1.465",
+      "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-builtin_general-page1.png"
+    }
+  ],
+  "noPhotos": {
+    "pages": 1,
+    "png": "\/storage\/emulated\/0\/Android\/data\/com.fotolapor.poc\/files\/qc-adversarial_no_photos-page1.png"
+  },
+  "manyPhotos": {
+    "photos": 300,
+    "pages": 51,
+    "emptyPages": 0
+  },
+  "longText": {
+    "pagesOrError": "9"
+  },
+  "legacyTokens": 1,
+  "legacyDecorations": 0
+}

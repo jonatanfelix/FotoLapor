@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "04 · C · Editorial",
+    "output": ".archify/workflow-template-rinci-20261118/04.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Editorial"
+    },
+    {
+      "id": "qhero",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Sumber foto utama?"
+    },
+    {
+      "id": "first",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Foto pertama terurut"
+    },
+    {
+      "id": "category",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Foto pertama kategori"
+    },
+    {
+      "id": "qrest",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Cetak foto lainnya?"
+    },
+    {
+      "id": "list",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Galeri foto berulang"
+    },
+    {
+      "id": "none",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Hanya foto utama"
+    },
+    {
+      "id": "edit",
+      "col": 5,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qhero"
+    },
+    {
+      "from": "qhero",
+      "to": "first",
+      "label": "Semua foto"
+    },
+    {
+      "from": "qhero",
+      "to": "category",
+      "label": "Kategori",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "first",
+      "to": "qrest"
+    },
+    {
+      "from": "category",
+      "to": "qrest"
+    },
+    {
+      "from": "qrest",
+      "to": "list",
+      "label": "Ya"
+    },
+    {
+      "from": "qrest",
+      "to": "none",
+      "label": "Tidak",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "list",
+      "to": "edit"
+    },
+    {
+      "from": "none",
+      "to": "edit"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Atur foto utama dan perlakuan terhadap galeri tambahan secara terpisah.",
+        "Galeri mengecualikan foto utama agar tidak tercetak dua kali. Kalau kategori utama kosong, jangan ambil dari kategori lain; pakai placeholder atau tandai wajib di 14. Catatan dan metadata bisa disembunyikan via 09."
+      ]
+    }
+  ]
+}

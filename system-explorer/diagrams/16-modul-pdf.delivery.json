@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "465a7846-e96e-4b69-a882-d1475fd7469b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\mod-pdf.architecture.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\16-modul-pdf.html",
+  "specification": {
+    "sha256": "22eca131955ddb41343c1d5271eec9c1359efaf1496d966ae19e88923f50ae0f",
+    "bytes": 3276
+  },
+  "artifact": {
+    "sha256": "40a4fb2a280fc88c41b0d7c6293f54b12b00d00400fc64b753248dfebf350de7",
+    "bytes": 838415
+  }
+}

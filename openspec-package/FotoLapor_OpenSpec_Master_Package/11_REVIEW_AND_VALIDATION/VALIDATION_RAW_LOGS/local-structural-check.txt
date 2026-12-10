@@ -1,0 +1,15 @@
+PASS official validation input archive hash
+PASS every OpenSpec file byte-identical to archive validated officially
+PASS retrieved official CLI result 16/16 valid, 0 issues
+PASS 9 baseline capabilities / 7 active changes
+PASS 26 baseline + 34 delta requirements; 102 unique scenarios with normative behavior
+PASS complete scenario trace and test coverage
+PASS unique test IDs and no fabricated runtime PASS
+PASS scenario -> requirement -> task -> evidence trace
+PASS acyclic dependency order and 34 delta requirements mapped to unchecked implementation tasks
+PASS no archived unfinished changes
+PASS 20 editable visual assets
+PASS SVG XML parses and paired PNG previews exist
+PASS offline visual index relative links resolve
+PASS root Markdown navigation links resolve
+LOCAL PACKAGE CHECK PASS — not an app runtime test

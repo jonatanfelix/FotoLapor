@@ -1,0 +1,43 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(ReportHomeInstrumentedTest.kt:5862)
+
+Error in cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5800)
+
+Error in cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(ReportHomeInstrumentedTest.kt:5903)
+
+
+Time: 75.501
+There were 3 failures:
+1) cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(ReportHomeInstrumentedTest.kt:5862)
+2) cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5800)
+3) cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(ReportHomeInstrumentedTest.kt:5903)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+

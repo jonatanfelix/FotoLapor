@@ -1,0 +1,4 @@
+pages=1
+bytes=157563
+milliseconds=468
+runtime=Android WebView

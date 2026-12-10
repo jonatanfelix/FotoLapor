@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "FotoLapor — Sequence Preview → PDF",
+  "output": "diagrams/03-export-sequence.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "user",
+   "type": "external",
+   "label": "Petugas"
+  },
+  {
+   "id": "ui",
+   "type": "frontend",
+   "label": "ReportPreviewScreen",
+   "sublabel": "Compose"
+  },
+  {
+   "id": "planner",
+   "type": "backend",
+   "label": "LayoutPlanner",
+   "sublabel": "halaman"
+  },
+  {
+   "id": "wm",
+   "type": "backend",
+   "label": "WorkManager",
+   "sublabel": "export worker"
+  },
+  {
+   "id": "pdf",
+   "type": "backend",
+   "label": "PdfExportEngine",
+   "sublabel": "PdfDocument"
+  },
+  {
+   "id": "saf",
+   "type": "cloud",
+   "label": "SAF / Downloads"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m1",
+   "from": "user",
+   "to": "ui",
+   "y": 180,
+   "label": "buka preview",
+   "variant": "default"
+  },
+  {
+   "id": "m2",
+   "from": "ui",
+   "to": "planner",
+   "y": 210,
+   "label": "susun halaman",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m3",
+   "from": "planner",
+   "to": "ui",
+   "y": 240,
+   "label": "LayoutPlan",
+   "variant": "return"
+  },
+  {
+   "id": "m4",
+   "from": "ui",
+   "to": "wm",
+   "y": 275,
+   "label": "minta ekspor",
+   "variant": "dashed"
+  },
+  {
+   "id": "m5",
+   "from": "wm",
+   "to": "pdf",
+   "y": 305,
+   "label": "render",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m6",
+   "from": "pdf",
+   "to": "wm",
+   "y": 335,
+   "label": "file PDF",
+   "variant": "return"
+  },
+  {
+   "id": "m7",
+   "from": "wm",
+   "to": "saf",
+   "y": 370,
+   "label": "salin ke tujuan",
+   "variant": "dashed"
+  },
+  {
+   "id": "m8",
+   "from": "ui",
+   "to": "user",
+   "y": 405,
+   "label": "status siap",
+   "variant": "return"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Kegagalan",
+   "items": [
+    "Peringatan belum diterima → ekspor terkunci",
+    "Worker gagal → status tersimpan, bisa ulang"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+pages=2
+bytes=146187
+pdfSha256=a98ba21de9470146b79ec4563232a4bae55877187838ef4b06cef67ca1044c3c
+template=builtin.inspection rev=2
+photos=3

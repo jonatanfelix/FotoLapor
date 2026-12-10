@@ -1,6 +1,6 @@
 # ADR-003: Offline Local Data and Export Jobs
 
-- **Status:** Local-only boundary adopted from product requirements; backup/GPS details are conservative proposals, implementation unverified
+- **Status:** Approved local-first persistence/export architecture; implementation, backup rules, GPS handling, and recovery behavior remain unverified
 - **Date:** 2026-10-24
 - **Scope:** Report, template, photo, and export persistence
 

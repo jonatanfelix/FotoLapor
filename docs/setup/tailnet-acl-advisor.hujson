@@ -1,0 +1,55 @@
+// FotoLapor tailnet policy — advisor isolation draft (2026-10-29)
+//
+// Paste into https://login.tailscale.com/admin/acls and use "Preview rules" before
+// saving. This policy is deny-by-default: anything not granted below is dropped.
+//
+// Goal: the Muse VM node may observe the emulator on tcp:443 and file defect
+// reports on tcp:8443, and nothing else.
+// In particular it loses SSH on 22, which the current default policy (accept *:*)
+// still allows today.
+//
+// Requires one prior action outside this file: give the Muse node the tag below.
+// A tagged node is owned by the tag rather than by the user, which is what removes
+// it from autogroup:member — tagging is the mechanism, not cosmetics.
+//   admin console -> Machines -> muse -> Edit ACL tags -> tag:advisor
+//   or, on that node: tailscale up --advertise-tags=tag:advisor --force-reauth
+//
+// Verify after saving, from the advisor node:
+//   curl -sS https://fotolapor-ws.taile1e97b.ts.net/health          -> 200
+//   curl -sS "https://fotolapor-ws.taile1e97b.ts.net/watch?view=…"  -> 200
+//   nc -z -w5 100.94.87.56 22                                       -> must fail
+
+{
+	"tagOwners": {
+		"tag:advisor": ["autogroup:admin"],
+	},
+
+	"hosts": {
+		"fotolapor-ws": "100.94.87.56",
+	},
+
+	"grants": [
+		// The advisor observes the inspector's HTTPS endpoint.
+		{
+			"src": ["tag:advisor"],
+			"dst": ["host:fotolapor-ws"],
+			"ip": ["tcp:443", "tcp:8443"],
+		},
+
+		// The owner keeps full access from their own, untagged devices.
+		// Every additional owner device (phone, laptop) must be added here explicitly:
+		// either by tag, or by adding its own host entry above and naming it in src.
+		{
+			"src": ["autogroup:member"],
+			"dst": ["host:fotolapor-ws"],
+			"ip": ["*"],
+		},
+
+		// The workstation may reach the advisor (for debugging it), but not the reverse.
+		{
+			"src": ["autogroup:member"],
+			"dst": ["tag:advisor"],
+			"ip": ["*"],
+		},
+	],
+}

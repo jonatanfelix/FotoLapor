@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5c940cf3-a49d-43b7-b5bb-9c2b7afa5c74",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\10.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-rinci-20261118\\10.html",
+  "specification": {
+    "sha256": "335c2fb987e99794652e5c450283efa73570f614eb1cff851ab61f3e2c4b283d",
+    "bytes": 3761
+  },
+  "artifact": {
+    "sha256": "c4ba30eeb4cf3c13a3deb36268184a3cff0273f34ab1ebcd590e9f861e6ae637",
+    "bytes": 839928
+  }
+}

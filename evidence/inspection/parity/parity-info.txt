@@ -1,0 +1,4 @@
+pages=1
+pdfInk=0.231
+previewInk=0.262
+diff=0.031

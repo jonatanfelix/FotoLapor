@@ -1,0 +1,7 @@
+pages=2
+bytes=178942
+pairs=2
+photos=5
+reorder=reversed
+restart=verified
+unpair=verified

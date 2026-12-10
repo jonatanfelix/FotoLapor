@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Modul: Template & Kanvas",
+  "subtitle": "Contoh laporan, template buatan sendiri, impor Word",
+  "output": "diagrams/15-modul-template.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "builtin",
+   "type": "frontend",
+   "label": "BuiltInTemplates",
+   "sublabel": "8 contoh siap pakai",
+   "pos": [
+    40,
+    110
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "pick",
+   "type": "frontend",
+   "label": "TemplateSelectionFlow",
+   "sublabel": "pilih + pratinjau",
+   "pos": [
+    250,
+    110
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "custom",
+   "type": "frontend",
+   "label": "CustomTemplateScreens",
+   "sublabel": "buat/ubah template",
+   "pos": [
+    460,
+    110
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "canvas",
+   "type": "frontend",
+   "label": "CanvasEditorScreen",
+   "sublabel": "atur letak bebas",
+   "pos": [
+    460,
+    240
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "docx",
+   "type": "backend",
+   "label": "DocxImporter + Validator",
+   "sublabel": "baca file Word",
+   "pos": [
+    250,
+    240
+   ],
+   "size": [
+    180,
+    62
+   ]
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "TemplateDocumentStore",
+   "sublabel": "simpan + revisi",
+   "pos": [
+    670,
+    170
+   ],
+   "size": [
+    170,
+    62
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "c1",
+   "from": "builtin",
+   "to": "pick",
+   "label": "pakai"
+  },
+  {
+   "id": "c2",
+   "from": "pick",
+   "to": "custom",
+   "label": "Edit / Buat",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c3",
+   "from": "custom",
+   "to": "canvas",
+   "label": "Buka kanvas",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c4",
+   "from": "docx",
+   "to": "store",
+   "label": "simpan hasil",
+   "variant": "dashed"
+  },
+  {
+   "id": "c5",
+   "from": "canvas",
+   "to": "store",
+   "label": "simpan kanvas",
+   "variant": "dashed"
+  },
+  {
+   "id": "c6",
+   "from": "custom",
+   "to": "store",
+   "label": "simpan blok",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "TemplateSelectionFlow — ngapain",
+   "items": [
+    "Menampilkan galeri bawaan + template sendiri",
+    "Menampilkan pratinjau sebelum dipakai"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "CustomTemplateScreens — ngapain",
+   "items": [
+    "Menambah blok: judul, foto, tabel, tanda tangan, kanvas",
+    "Mengatur urutan dan properti blok",
+    "Menyimpan sebagai revisi baru"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "CanvasEditorScreen — ngapain",
+   "items": [
+    "Menggeser & mengubah ukuran elemen bebas",
+    "Mengatur teks, kelompok foto, warna",
+    "QC: keluar halaman, teks kecil, kontras",
+    "Mode Preview dengan data contoh"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "DocxImporter — ngapain",
+   "items": [
+    "Membaca .docx sebagai ZIP/XML tak tepercaya",
+    "Mengenali placeholder; menolak yang asing"
+   ]
+  }
+ ]
+}

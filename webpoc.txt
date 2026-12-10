@@ -1,0 +1,8 @@
+
+com.fotolapor.poc.report.PdfmeWebViewPocTest:.
+
+Time: 2.593
+
+OK (1 test)
+
+

@@ -1,12 +1,12 @@
-# FotoLapor Architecture Proposal — Gate 1 Draft
+# FotoLapor Architecture Proposal — Approved Baseline with Conditions
 
-**Status:** provisional proposal; Gate 1 is not approved, and Gate 2 is blocked on Android tooling.  
+**Status:** Gate 1 approved with conditions by delegated authority after Council review; technical claims remain limited to the evidence recorded below.  
 **Date:** 2026-10-24  
 **Decision baseline:** [Architecture Spine](ARCHITECTURE-SPINE.md), [ADR-001](ADR-001-docx-import.md), [DOCX Compatibility](DOCX-COMPATIBILITY.md).
 
 ## Executive Decision
 
-Build a native offline-first Android app around a schema-versioned internal template model and one shared layout/pagination plan. For the feasibility experiment, test a bounded OOXML importer plus Android `PdfDocument`; do **not** treat that as a proven final DOCX/PDF engine. It minimizes dependency burden and allows explicit support boundaries, but carries high engineering, validation, and Word-layout-fidelity risk. Gate 2 remains blocked until a real APK runs on the official emulator with the required fixture.
+Use native offline-first Android with a schema-versioned internal template model and shared layout/pagination plan. The approved MVP baseline uses the emulator-proven bounded OOXML importer for the explicitly documented DOCX profile and Android `PdfDocument`; the 20-photo experiment demonstrates feasibility only, not general Word fidelity, resource limits, or release readiness.
 
 Do not silently substitute a static or positional-PDF template if the DOCX experiment fails. A PDF fallback does not preserve the user's editable Word-template requirement and would require an explicit product decision.
 
@@ -57,7 +57,7 @@ All candidates below were checked against official release/compatibility documen
 | CameraX / Room | 1.6.2 / 2.8.5 | [CameraX](https://developer.android.com/jetpack/androidx/releases/camera) · [Room](https://developer.android.com/jetpack/androidx/releases/room) |
 | DataStore Preferences / WorkManager | 1.3.0 / 2.12.0 | [DataStore](https://developer.android.com/topic/libraries/architecture/datastore) · [WorkManager](https://developer.android.com/jetpack/androidx/releases/work) |
 
-AGP8.13.2, Gradle8.13.0, JDK17, and stable API36 are documented-compatible candidates; KGP's published matrix covers KGP2.4.21 with AGP8.13.x/Gradle8.13. The Compose BOM POM resolves Compose UI 1.11.4 and Material3 1.4.0; current Compose guidance places the API37 requirement at 1.12.0+. This stable-channel tuple is still a candidate, not a build result. JDK, `minSdk`, `targetSdk`, Android Studio, KSP, SDK packages, emulator system image, merged manifest, and Play target policy must be revalidated during Gate 0.
+Build evidence: AGP8.13.2 + Gradle8.13 + JDK17 + API36 passed with KGP2.3.21; the KGP2.4.21 trial failed in D8/R8 Kotlin-metadata processing and is not selected. Compose BOM2026.06.01 resolves Compose UI1.11.4 and Material3 1.4.0. WorkManager2.12.0 is stable and requires minSdk24; API24 is the provisional implementation floor, pending device-fleet validation. Keep targetSdk/Play policy open until release checks. Revalidate any dependency or target change before shipping.
 
 ## Proposed Boundaries and Data Flow
 
@@ -96,7 +96,7 @@ The POC must test the actual Android package, not only a desktop conversion scri
 
 ### Current POC result
 
-**Blocked before build:** `java`, `gradle`, `adb`, `emulator`, and `sdkmanager` were not found; `JAVA_HOME`, `ANDROID_HOME`, and `ANDROID_SDK_ROOT` were unset; common Android Studio/JDK/SDK paths were absent. No Gradle Android project, emulator, DOCX import, PDF, screenshot, or logcat output exists. This is not a failed DOCX test and not a PASS. Gate 2 requires Gate 0 to install JDK17, stable SDK API36, Build Tools35.0.0, platform-tools, official API36 emulator, and validate candidate KGP2.4.21/AGP8.13.2/Gradle8.13.0/Compose BOM2026.06.01 through build/lint/tests before pinning.
+**POC result (strict-footer run 2026-10-24):** official API36 x86_64 AVD, airplane mode on. The bounded importer parsed the BMAD sample and mapped 20 mixed synthetic photos into a 9-page, 154,876-byte PDF. Final 9/9 instrumentation verified page count and zero pixel mismatches between each PDF footer mask and the exact-phrase reference; manual review found no visible overlap. The 10/50/100/300 synthetic scale matrix was characterized on this one AVD. This proves one documented template profile only, not broad Word fidelity or device-independent performance. Physical Infinix testing is limited to minimal app UI; physical DOCX/PDF remains untested.
 
 ## Risks and Open Decisions
 
@@ -105,5 +105,5 @@ The POC must test the actual Android package, not only a desktop conversion scri
 - A user-supplied template may depend on Word features outside the semantic subset; reject clearly rather than flatten silently.
 - App-private media uses device storage. Storage exhaustion, cloud-backup and device-to-device exclusion, URI grant recovery, location/EXIF consent, and confirmed deletion cleanup require explicit tests; no automatic original deletion.
 - Export continuation relies on WorkManager foreground execution and a target-appropriate `dataSync` service type/notification; manifest, notification-denial, cancel, system-stop, and restart behavior remain untested.
-- Android build-stack candidates are source-checked but not build-verified; targetSdk and device/API coverage remain open.
+- The tested Android build stack is KGP2.3.21/AGP8.13.2/Gradle8.13/JDK17/API36/Build Tools35.0.0/Compose BOM2026.06.01. KGP2.4.21 failed in D8/R8; release toolchain and current Play target policy remain to be revalidated.
 - No target-device profile, user-research metrics, or brand assets exist. These do not block POC design but do block final UX/release claims.

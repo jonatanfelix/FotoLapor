@@ -1,0 +1,140 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "FotoLapor — Dataflow Foto → PDF",
+  "output": "diagrams/04-photo-dataflow.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "stages": [
+  {
+   "label": "Ambil"
+  },
+  {
+   "label": "Simpan"
+  },
+  {
+   "label": "Susun"
+  },
+  {
+   "label": "Ekspor"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cam",
+   "type": "external",
+   "label": "Kamera",
+   "sublabel": "JPEG sumber",
+   "stage": 0,
+   "row": 1,
+   "tag": "CameraCaptureScreen.kt:110"
+  },
+  {
+   "id": "repo",
+   "type": "backend",
+   "label": "PhotoRepository",
+   "sublabel": "hash + metadata",
+   "stage": 1,
+   "row": 1,
+   "tag": "PhotoRepository.kt:215"
+  },
+  {
+   "id": "wm",
+   "type": "backend",
+   "label": "Watermark",
+   "sublabel": "turunan gambar",
+   "stage": 1,
+   "row": 0,
+   "tag": "PhotoWatermarkRenderer.kt:10"
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "Room photos",
+   "sublabel": "sortOrder + kategori",
+   "stage": 1,
+   "row": 2,
+   "tag": "PhotoRepository.kt:75"
+  },
+  {
+   "id": "plan",
+   "type": "backend",
+   "label": "LayoutPlanner",
+   "sublabel": "halaman + elemen",
+   "stage": 2,
+   "row": 1,
+   "tag": "LayoutPlan.kt:116"
+  },
+  {
+   "id": "pdf",
+   "type": "backend",
+   "label": "PdfExportEngine",
+   "sublabel": "PdfDocument",
+   "stage": 3,
+   "row": 1,
+   "tag": "PdfExport.kt:30"
+  },
+  {
+   "id": "out",
+   "type": "cloud",
+   "label": "PDF file",
+   "sublabel": "privat → SAF",
+   "stage": 3,
+   "row": 0,
+   "tag": "ProductPdfExportJob.kt:471"
+  }
+ ],
+ "flows": [
+  {
+   "id": "f1",
+   "from": "cam",
+   "to": "repo",
+   "label": "foto"
+  },
+  {
+   "id": "f2",
+   "from": "repo",
+   "to": "wm",
+   "label": "sumber",
+   "variant": "dashed"
+  },
+  {
+   "id": "f3",
+   "from": "wm",
+   "to": "db",
+   "label": "turunan"
+  },
+  {
+   "id": "f4",
+   "from": "db",
+   "to": "plan",
+   "label": "metadata"
+  },
+  {
+   "id": "f5",
+   "from": "plan",
+   "to": "pdf",
+   "label": "LayoutPlan"
+  },
+  {
+   "id": "f6",
+   "from": "pdf",
+   "to": "out",
+   "label": "PDF",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Prinsip",
+   "items": [
+    "Foto asli tidak diubah",
+    "Watermark hanya turunan",
+    "Ekspor per halaman, streaming"
+   ]
+  }
+ ]
+}

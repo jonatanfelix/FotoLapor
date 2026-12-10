@@ -1,0 +1,12 @@
+Local container actual probe (2026-12-10)
+node v22.16.0; npm 10.9.2; java OpenJDK 21.0.12.1; git present; adb, emulator, openspec not on PATH; ANDROID_HOME/ANDROID_SDK_ROOT/JAVA_HOME absent; no /dev/kvm seen in checked paths.
+git ls-remote https://github.com/jonatanfelix/FotoLapor.git HEAD -> fatal: unable to access ... Could not resolve host: github.com
+npm view @fission-ai/openspec@2.3.0 version --fetch-retries=0 --fetch-timeout=4000 -> exit 1, EAI_AGAIN registry.npmjs.org.
+No installed global openspec; no matching npm cache found. Target OpenSpec 2.3.0 requires Node >=22.20.0.
+LAB isolated project fotolapor-openspec-validation, probe run 20261210T124631Z-0021df:
+command: node --version; npm --version; npm view @fission-ai/openspec@2.3.0 version --fetch-retries=0 --fetch-timeout=8000
+image node:22, network bridge, exit 0, 2186 ms
+stdout: v22.23.5
+10.9.9
+2.3.0
+No application runtime executed. No production source/data writes. LAB project created solely for planning validation.

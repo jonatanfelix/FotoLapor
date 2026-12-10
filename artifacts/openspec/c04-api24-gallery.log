@@ -1,0 +1,47 @@
+
+com.fotolapor.poc.report.TemplateLibraryInstrumentedTest:.
+Error in builtInTemplateGalleryShowsTwoDocumentCardsOnFirstRow(com.fotolapor.poc.report.TemplateLibraryInstrumentedTest):
+java.lang.NoSuchMethodError: No static method request(Landroid/view/Window;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V in class Landroid/view/PixelCopy; or its super classes (declaration of 'android.view.PixelCopy' appears in /system/framework/framework.jar:classes2.dex)
+	at androidx.compose.ui.test.android.PixelCopyHelper.request(WindowCapture.android.kt:199)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.generateBitmapFromPixelCopy(WindowCapture.android.kt:148)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.generateBitmap(WindowCapture.android.kt:135)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0$0(WindowCapture.android.kt:51)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$iHid2j_FY4377TREZHs4ymdKCqs(WindowCapture.android.kt)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.withDrawingEnabled(WindowCapture.android.kt:89)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0(WindowCapture.android.kt:47)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$6o3qqV0K92AGppTKGudRnf5v27A(WindowCapture.android.kt)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.runWithRetryWhenNoData(WindowCapture.android.kt:64)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage(WindowCapture.android.kt:45)
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:101)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.saveScreenshot(TemplateLibraryInstrumentedTest.kt:725)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.saveScreenshot$default(TemplateLibraryInstrumentedTest.kt:716)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.builtInTemplateGalleryShowsTwoDocumentCardsOnFirstRow(TemplateLibraryInstrumentedTest.kt:506)
+
+
+Time: 4.302
+There was 1 failure:
+1) builtInTemplateGalleryShowsTwoDocumentCardsOnFirstRow(com.fotolapor.poc.report.TemplateLibraryInstrumentedTest)
+java.lang.NoSuchMethodError: No static method request(Landroid/view/Window;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V in class Landroid/view/PixelCopy; or its super classes (declaration of 'android.view.PixelCopy' appears in /system/framework/framework.jar:classes2.dex)
+	at androidx.compose.ui.test.android.PixelCopyHelper.request(WindowCapture.android.kt:199)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.generateBitmapFromPixelCopy(WindowCapture.android.kt:148)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.generateBitmap(WindowCapture.android.kt:135)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0$0(WindowCapture.android.kt:51)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$iHid2j_FY4377TREZHs4ymdKCqs(WindowCapture.android.kt)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.withDrawingEnabled(WindowCapture.android.kt:89)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0(WindowCapture.android.kt:47)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$6o3qqV0K92AGppTKGudRnf5v27A(WindowCapture.android.kt)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.runWithRetryWhenNoData(WindowCapture.android.kt:64)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage(WindowCapture.android.kt:45)
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:101)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.saveScreenshot(TemplateLibraryInstrumentedTest.kt:725)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.saveScreenshot$default(TemplateLibraryInstrumentedTest.kt:716)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.builtInTemplateGalleryShowsTwoDocumentCardsOnFirstRow(TemplateLibraryInstrumentedTest.kt:506)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+

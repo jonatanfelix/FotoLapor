@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Modul: Penyimpanan & Keselamatan Data",
+  "subtitle": "Di mana data disimpan dan bagaimana dilindungi",
+  "output": "diagrams/17-modul-data.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "repo",
+   "type": "backend",
+   "label": "ReportRepository",
+   "sublabel": "aturan proyek & laporan",
+   "pos": [
+    40,
+    110
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "photo",
+   "type": "backend",
+   "label": "PhotoRepository",
+   "sublabel": "file foto + metadata",
+   "pos": [
+    250,
+    110
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "Room DB (3 tabel)",
+   "sublabel": "proyek, laporan, foto",
+   "pos": [
+    460,
+    110
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "prefs",
+   "type": "database",
+   "label": "Preferensi",
+   "sublabel": "laporan aktif, proyek terakhir",
+   "pos": [
+    40,
+    240
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "files",
+   "type": "database",
+   "label": "File privat aplikasi",
+   "sublabel": "foto, turunan, PDF sementara",
+   "pos": [
+    250,
+    240
+   ],
+   "size": [
+    180,
+    62
+   ]
+  },
+  {
+   "id": "del",
+   "type": "backend",
+   "label": "ReportDeletion",
+   "sublabel": "hapus bertahap + pulih",
+   "pos": [
+    460,
+    240
+   ],
+   "size": [
+    160,
+    62
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "repo",
+   "to": "db",
+   "label": "tulis/baca",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "photo",
+   "to": "db",
+   "label": "metadata",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "photo",
+   "to": "files",
+   "label": "simpan file",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "repo",
+   "to": "prefs",
+   "label": "ingat pilihan",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "del",
+   "to": "db",
+   "label": "tandai terhapus",
+   "variant": "security"
+  },
+  {
+   "id": "e6",
+   "from": "del",
+   "to": "files",
+   "label": "hapus file",
+   "variant": "security"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "ReportRepository — ngapain",
+   "items": [
+    "Memastikan laporan selalu punya proyek",
+    "Validasi tanggal & status",
+    "Snapshot template agar laporan lama tetap terbaca"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "PhotoRepository — ngapain",
+   "items": [
+    "Menyimpan foto asli tanpa diubah",
+    "Mencatat urutan, kategori, caption, lokasi"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Room + Preferensi — ngapain",
+   "items": [
+    "Room: data inti (proyek/laporan/foto)",
+    "Preferensi: hal kecil yang perlu diingat"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "ReportDeletion — ngapain",
+   "items": [
+    "Menandai hapus dulu, baru menghapus file",
+    "Bisa dicoba ulang bila gagal",
+    "File di luar aplikasi tidak disentuh"
+   ]
+  }
+ ]
+}

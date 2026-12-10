@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "meta": {
+  "title": "FotoLapor — Peta Modul",
+  "output": "diagrams/07-modules.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "app",
+   "label": "FotoLapor",
+   "sublabel": "offline report app"
+  },
+  {
+   "id": "entry",
+   "label": "Entry",
+   "parent": "app",
+   "sublabel": "MainActivity"
+  },
+  {
+   "id": "reportui",
+   "label": "Report UI",
+   "parent": "app",
+   "sublabel": "ReportHomeActivity + screens"
+  },
+  {
+   "id": "camera",
+   "label": "Camera",
+   "parent": "reportui",
+   "sublabel": "CameraCaptureScreen"
+  },
+  {
+   "id": "preview",
+   "label": "Preview",
+   "parent": "reportui"
+  },
+  {
+   "id": "canvas",
+   "label": "Canvas editor",
+   "parent": "reportui",
+   "sublabel": "CanvasEditorScreen"
+  },
+  {
+   "id": "templates",
+   "label": "Templates",
+   "parent": "app",
+   "sublabel": "built-in + custom + DOCX"
+  },
+  {
+   "id": "layout",
+   "label": "Layout engine",
+   "parent": "app",
+   "sublabel": "LayoutPlanner"
+  },
+  {
+   "id": "pdf",
+   "label": "PDF engine",
+   "parent": "app",
+   "sublabel": "PdfExportEngine"
+  },
+  {
+   "id": "data",
+   "label": "Data",
+   "parent": "app",
+   "sublabel": "Room + prefs + files"
+  },
+  {
+   "id": "watermark",
+   "label": "Watermark",
+   "parent": "data"
+  },
+  {
+   "id": "workers",
+   "label": "Workers",
+   "parent": "app",
+   "sublabel": "export + copy"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+Inspection pages=1 ink=0.301 parity=0.005
+Ac pages=2 ink=0.412,0.179 parity=0.000
+Sales pages=1 ink=0.257 parity=0.006
+Progress pages=2 ink=0.228,0.097 parity=0.004

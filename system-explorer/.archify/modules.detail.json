@@ -1,0 +1,248 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "meta": {
+  "title": "FotoLapor — Modul dan Tugasnya",
+  "subtitle": "Setiap kotak = satu modul; sublabel = tugasnya dalam bahasa sehari-hari",
+  "output": "diagrams/12-modul-detail.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "direction": "right"
+ },
+ "nodes": [
+  {
+   "id": "app",
+   "label": "FotoLapor",
+   "sublabel": "aplikasi laporan lapangan offline"
+  },
+  {
+   "id": "shell",
+   "label": "Layar & alur kerja",
+   "parent": "app",
+   "sublabel": "tempat semua layar diatur"
+  },
+  {
+   "id": "home",
+   "label": "ReportHomeActivity",
+   "parent": "shell",
+   "sublabel": "beranda, proyek, laporan, navigasi"
+  },
+  {
+   "id": "vm",
+   "label": "ReportHomeViewModel",
+   "parent": "shell",
+   "sublabel": "menyimpan & memuat laporan"
+  },
+  {
+   "id": "onboard",
+   "label": "Onboarding",
+   "parent": "shell",
+   "sublabel": "pengenalan saat pertama buka"
+  },
+  {
+   "id": "settings_ui",
+   "label": "Pengaturan aplikasi",
+   "parent": "shell",
+   "sublabel": "nama petugas, kualitas PDF, tema"
+  },
+  {
+   "id": "camera",
+   "label": "Kamera & foto",
+   "parent": "app",
+   "sublabel": "mengambil dan menyimpan foto"
+  },
+  {
+   "id": "cam",
+   "label": "CameraCaptureScreen",
+   "parent": "camera",
+   "sublabel": "pratinjau kamera + tombol foto"
+  },
+  {
+   "id": "photorepo",
+   "label": "PhotoRepository",
+   "parent": "camera",
+   "sublabel": "simpan foto, hash, urutkan, hapus"
+  },
+  {
+   "id": "watermark",
+   "label": "Watermark",
+   "parent": "camera",
+   "sublabel": "tulisan kecil di foto (turunan)"
+  },
+  {
+   "id": "tpl",
+   "label": "Template laporan",
+   "parent": "app",
+   "sublabel": "format laporan siap pakai / buatan sendiri"
+  },
+  {
+   "id": "builtin",
+   "label": "BuiltInTemplates",
+   "parent": "tpl",
+   "sublabel": "8 contoh laporan bawaan"
+  },
+  {
+   "id": "pick",
+   "label": "TemplateSelectionFlow",
+   "parent": "tpl",
+   "sublabel": "pilih template + preview"
+  },
+  {
+   "id": "custom",
+   "label": "CustomTemplateScreens",
+   "parent": "tpl",
+   "sublabel": "galeri & editor template"
+  },
+  {
+   "id": "store",
+   "label": "TemplateDocumentStore",
+   "parent": "tpl",
+   "sublabel": "menyimpan template + revisi"
+  },
+  {
+   "id": "canvas",
+   "label": "Kanvas bebas",
+   "parent": "app",
+   "sublabel": "atur letak elemen sesuka hati"
+  },
+  {
+   "id": "canvasui",
+   "label": "CanvasEditorDialog",
+   "parent": "canvas",
+   "sublabel": "geser, ubah ukuran, QC, preview"
+  },
+  {
+   "id": "canvasmodel",
+   "label": "CanvasPage + lint",
+   "parent": "canvas",
+   "sublabel": "model elemen & pemeriksaan mutu"
+  },
+  {
+   "id": "docx",
+   "label": "Impor Word (DOCX)",
+   "parent": "app",
+   "sublabel": "pakai format dari Microsoft Word"
+  },
+  {
+   "id": "docximp",
+   "label": "DocxImporter",
+   "parent": "docx",
+   "sublabel": "baca file .docx dengan aman"
+  },
+  {
+   "id": "docxval",
+   "label": "TemplateValidator",
+   "parent": "docx",
+   "sublabel": "kenali placeholder & tolak yang asing"
+  },
+  {
+   "id": "layout",
+   "label": "Mesin halaman",
+   "parent": "app",
+   "sublabel": "menyusun isi jadi halaman rapi"
+  },
+  {
+   "id": "planner",
+   "label": "LayoutPlanner",
+   "parent": "layout",
+   "sublabel": "paginasi, margin, footer, caption"
+  },
+  {
+   "id": "tokens",
+   "label": "DocumentDesignTokens",
+   "parent": "layout",
+   "sublabel": "ukuran huruf, warna, jarak"
+  },
+  {
+   "id": "pdf",
+   "label": "Mesin PDF",
+   "parent": "app",
+   "sublabel": "membuat file PDF asli"
+  },
+  {
+   "id": "engine",
+   "label": "PdfExportEngine",
+   "parent": "pdf",
+   "sublabel": "gambar halaman + kompres foto"
+  },
+  {
+   "id": "job",
+   "label": "ProductPdfExportJob",
+   "parent": "pdf",
+   "sublabel": "kerja di latar belakang, bisa dilacak"
+  },
+  {
+   "id": "dest",
+   "label": "ProductPdfDestination",
+   "parent": "pdf",
+   "sublabel": "salin PDF ke folder pilihan"
+  },
+  {
+   "id": "data",
+   "label": "Penyimpanan",
+   "parent": "app",
+   "sublabel": "database + file di HP"
+  },
+  {
+   "id": "db",
+   "label": "Room database",
+   "parent": "data",
+   "sublabel": "proyek, laporan, foto"
+  },
+  {
+   "id": "prefs",
+   "label": "Preferensi",
+   "parent": "data",
+   "sublabel": "laporan aktif, proyek terakhir"
+  },
+  {
+   "id": "deletion",
+   "label": "ReportDeletion",
+   "parent": "data",
+   "sublabel": "hapus aman & pemulihan"
+  },
+  {
+   "id": "preview",
+   "label": "Preview laporan",
+   "parent": "app",
+   "sublabel": "melihat hasil sebelum PDF"
+  },
+  {
+   "id": "prevui",
+   "label": "ReportPreviewScreen",
+   "parent": "preview",
+   "sublabel": "halaman + zoom + ekspor"
+  },
+  {
+   "id": "prevcompile",
+   "label": "ReportPreviewCompiler",
+   "parent": "preview",
+   "sublabel": "cek kelengkapan + peringatan"
+  },
+  {
+   "id": "diag",
+   "label": "Diagnostik & uji",
+   "parent": "app",
+   "sublabel": "bukti kualitas"
+  },
+  {
+   "id": "tests",
+   "label": "Instrumented & unit test",
+   "parent": "diag",
+   "sublabel": "alur nyata di emulator + logika"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Cara membaca",
+   "items": [
+    "Kotak induk = kelompok tugas",
+    "Kotak anak = modul nyata di aplikasi",
+    "Nama kotak = nama file/class asli"
+   ]
+  }
+ ]
+}

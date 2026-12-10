@@ -1,0 +1,8 @@
+
+com.fotolapor.poc.report.InspectionBaselinePdfTest:...............
+
+Time: 15.017
+
+OK (15 tests)
+
+

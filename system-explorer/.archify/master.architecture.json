@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FotoLapor — Master Architecture",
+    "subtitle": "Offline Android app: report workspace, camera, template engine, layout, PDF",
+    "output": "diagrams/00-master.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "report",
+        "label": "Laporan lapangan",
+        "focus": [
+          "ui_report",
+          "ui_camera",
+          "vm_report",
+          "repo_report",
+          "db_room",
+          "ui_preview"
+        ]
+      },
+      {
+        "id": "template",
+        "label": "Template & kanvas",
+        "focus": [
+          "ui_template",
+          "ui_canvas",
+          "template_store",
+          "engine_docx"
+        ]
+      },
+      {
+        "id": "export",
+        "label": "Layout & PDF",
+        "focus": [
+          "ui_preview",
+          "engine_layout",
+          "engine_pdf",
+          "worker_export"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "ui_report",
+      "type": "frontend",
+      "label": "ReportHomeActivity",
+      "sublabel": "Compose screens",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "ReportHomeActivity.kt:273"
+    },
+    {
+      "id": "ui_camera",
+      "type": "frontend",
+      "label": "CameraCaptureScreen",
+      "sublabel": "CameraX capture",
+      "pos": [
+        230,
+        300
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "CameraCaptureScreen.kt:110"
+    },
+    {
+      "id": "ui_template",
+      "type": "frontend",
+      "label": "TemplateSelectionFlow",
+      "sublabel": "picker + preview",
+      "pos": [
+        40,
+        150
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "TemplateSelectionFlow.kt:160"
+    },
+    {
+      "id": "ui_canvas",
+      "type": "frontend",
+      "label": "CanvasEditorDialog",
+      "sublabel": "free-form page",
+      "pos": [
+        230,
+        150
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "CanvasEditorScreen.kt:80"
+    },
+    {
+      "id": "ui_preview",
+      "type": "frontend",
+      "label": "ReportPreviewScreen",
+      "sublabel": "page viewer",
+      "pos": [
+        420,
+        300
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "ReportPreviewScreen.kt:117"
+    },
+    {
+      "id": "vm_report",
+      "type": "backend",
+      "label": "ReportHomeViewModel",
+      "sublabel": "state + saves",
+      "pos": [
+        230,
+        450
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "ReportHomeViewModel.kt:110"
+    },
+    {
+      "id": "repo_report",
+      "type": "backend",
+      "label": "ReportRepository",
+      "sublabel": "draft + project rules",
+      "pos": [
+        420,
+        450
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "ReportRepository.kt:445"
+    },
+    {
+      "id": "repo_photo",
+      "type": "backend",
+      "label": "PhotoRepository",
+      "sublabel": "import, watermark, order",
+      "pos": [
+        420,
+        600
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "PhotoRepository.kt:215"
+    },
+    {
+      "id": "db_room",
+      "type": "database",
+      "label": "Room DB",
+      "sublabel": "projects · reports · photos",
+      "pos": [
+        610,
+        450
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "ReportRepository.kt:263"
+    },
+    {
+      "id": "prefs",
+      "type": "database",
+      "label": "Preferences",
+      "sublabel": "active report · last project",
+      "pos": [
+        610,
+        600
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "AppSettingsStore.kt:1"
+    },
+    {
+      "id": "template_store",
+      "type": "database",
+      "label": "TemplateDocumentStore",
+      "sublabel": "templates + revisions",
+      "pos": [
+        40,
+        450
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "tag": "TemplateDocumentStore.kt:140"
+    },
+    {
+      "id": "engine_docx",
+      "type": "backend",
+      "label": "DocxImporter",
+      "sublabel": "DOCX → token blocks",
+      "pos": [
+        40,
+        600
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "DocxImporter.kt:13"
+    },
+    {
+      "id": "engine_layout",
+      "type": "backend",
+      "label": "LayoutPlanner",
+      "sublabel": "pages + elements",
+      "pos": [
+        610,
+        300
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "LayoutPlan.kt:116"
+    },
+    {
+      "id": "watermark",
+      "type": "backend",
+      "label": "PhotoWatermarkRenderer",
+      "sublabel": "derivative image",
+      "pos": [
+        230,
+        600
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "tag": "PhotoWatermarkRenderer.kt:10"
+    },
+    {
+      "id": "engine_pdf",
+      "type": "backend",
+      "label": "PdfExportEngine",
+      "sublabel": "Android PdfDocument",
+      "pos": [
+        800,
+        300
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "PdfExport.kt:30"
+    },
+    {
+      "id": "worker_export",
+      "type": "backend",
+      "label": "ProductPdfExportWorker",
+      "sublabel": "WorkManager export",
+      "pos": [
+        800,
+        450
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "tag": "ProductPdfExportJob.kt:471"
+    },
+    {
+      "id": "worker_copy",
+      "type": "backend",
+      "label": "DestinationCopyWorker",
+      "sublabel": "SAF copy",
+      "pos": [
+        800,
+        600
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "tag": "ProductPdfDestination.kt:667"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Android device · offline, no backend",
+      "wraps": [
+        "ui_report",
+        "ui_camera",
+        "ui_template",
+        "ui_canvas",
+        "ui_preview",
+        "vm_report",
+        "repo_report",
+        "repo_photo",
+        "db_room",
+        "prefs",
+        "template_store",
+        "engine_docx",
+        "engine_layout",
+        "watermark",
+        "engine_pdf",
+        "worker_export",
+        "worker_copy"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "report-camera",
+      "from": "ui_report",
+      "to": "ui_camera",
+      "label": "buka kamera"
+    },
+    {
+      "id": "camera-photo",
+      "from": "ui_camera",
+      "to": "repo_photo",
+      "label": "simpan foto",
+      "variant": "emphasis"
+    },
+    {
+      "id": "photo-watermark",
+      "from": "repo_photo",
+      "to": "watermark",
+      "label": "turunan watermark",
+      "variant": "dashed"
+    },
+    {
+      "id": "photo-db",
+      "from": "repo_photo",
+      "to": "db_room",
+      "label": "metadata foto"
+    },
+    {
+      "id": "report-vm",
+      "from": "ui_report",
+      "to": "vm_report",
+      "label": "aksi UI",
+      "variant": "emphasis"
+    },
+    {
+      "id": "vm-repo",
+      "from": "vm_report",
+      "to": "repo_report",
+      "label": "save / load"
+    },
+    {
+      "id": "repo-db",
+      "from": "repo_report",
+      "to": "db_room",
+      "label": "SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "template-flow-store",
+      "from": "ui_template",
+      "to": "template_store",
+      "label": "simpan/ pakai"
+    },
+    {
+      "id": "canvas-store",
+      "from": "ui_canvas",
+      "to": "template_store",
+      "label": "schema 11"
+    },
+    {
+      "id": "docx-store",
+      "from": "engine_docx",
+      "to": "template_store",
+      "label": "impor DOCX",
+      "variant": "dashed"
+    },
+    {
+      "id": "report-template",
+      "from": "ui_report",
+      "to": "ui_template",
+      "label": "buat laporan"
+    },
+    {
+      "id": "preview-layout",
+      "from": "ui_preview",
+      "to": "engine_layout",
+      "label": "susun halaman",
+      "variant": "emphasis"
+    },
+    {
+      "id": "preview-export",
+      "from": "ui_preview",
+      "to": "worker_export",
+      "label": "minta ekspor",
+      "variant": "dashed"
+    },
+    {
+      "id": "worker-pdf",
+      "from": "worker_export",
+      "to": "engine_pdf",
+      "label": "render PDF",
+      "variant": "emphasis"
+    },
+    {
+      "id": "worker-copy",
+      "from": "worker_export",
+      "to": "worker_copy",
+      "label": "salin ke tujuan",
+      "variant": "dashed"
+    },
+    {
+      "id": "active-prefs",
+      "from": "repo_report",
+      "to": "prefs",
+      "label": "laporan aktif"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alur utama",
+      "items": [
+        "Proyek → laporan → kamera → preview → PDF",
+        "Semua data tersimpan lokal (Room + file privat)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Template",
+      "items": [
+        "Bawaan, kustom kanvas (schema 11), impor DOCX",
+        "Template disimpan di TemplateDocumentStore"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Bukti",
+      "items": [
+        "Setiap node menunjuk file implementasi nyata",
+        "Tidak ada backend/cloud di aplikasi ini"
+      ]
+    }
+  ]
+}

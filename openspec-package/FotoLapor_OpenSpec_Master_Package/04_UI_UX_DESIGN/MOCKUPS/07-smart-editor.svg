@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F7F9F7"/>
+<text x="22" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="start" letter-spacing="0">9:41</text>
+<text x="367" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="end" letter-spacing="0">5G  ▰</text>
+<g transform="translate(16,48) scale(1.0833333333333333)">
+<path d="M14 5L7 12 14 19" stroke="#172C25" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="56" y="68" fill="#172C25" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0">Edit template</text>
+<text x="367" y="67" fill="#14634E" font-family="DejaVu Sans" font-size="14" font-weight="700" text-anchor="end" letter-spacing="0">Simpan</text>
+<text x="20" y="96" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Contoh desain • Draf tersimpan</text>
+<rect x="20" y="116" width="350" height="42" rx="8" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(35,125) scale(1.0)">
+<path d="M10 5L4 11 10 17 M4 11H15Q20 11 20 17" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(80,125) scale(1.0)">
+<path d="M14 5L20 11 14 17 M20 11H9Q4 11 4 17" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="195" y="142" fill="#556A60" font-family="DejaVu Sans" font-size="13" font-weight="600" text-anchor="middle" letter-spacing="0">75%</text>
+<text x="350" y="142" fill="#14634E" font-family="DejaVu Sans" font-size="13" font-weight="600" text-anchor="end" letter-spacing="0">Preview</text>
+<rect x="20" y="169" width="350" height="422" rx="9" fill="#E3EAE5"/>
+<rect x="61" y="186" width="268" height="380" rx="2" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="82.44" y="212.6" width="45.56" height="5.7" rx="0" fill="#14634E"/>
+<rect x="82.44" y="235.4" width="179.56" height="13.3" rx="0" fill="#172C25"/>
+<rect x="82.44" y="258.2" width="112.56" height="4.5600000000000005" rx="0" fill="#A0B0A5"/>
+<g transform="translate(82.44,277.2) scale(0.7504000000000001,0.6839999999999999)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#ADBBAE"/>
+<path d="M0 0H300V45L0 83Z" stroke="none" fill="#D8DDD2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 200L45 128H255L300 200Z" stroke="none" fill="#AAA99D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="16" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="21" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="45" x2="50" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="79" x2="97" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="85" x2="50" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="119" x2="97" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="125" x2="50" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="159" x2="97" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="111" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="115" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="120" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="45" x2="149" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="79" x2="196" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="85" x2="149" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="119" x2="196" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="125" x2="149" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="159" x2="196" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="210" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="214" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="219" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="45" x2="248" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="79" x2="295" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="85" x2="248" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="119" x2="295" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="125" x2="248" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="159" x2="295" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(82.44,436.8) scale(0.35733333333333334,0.34199999999999997)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#B5C5BE"/>
+<rect x="0" y="111" width="300" height="89" rx="0" fill="#9EAA9D"/>
+<rect x="29" y="44" width="243" height="90" rx="5" fill="#637E6F"/>
+<rect x="43" y="57" width="210" height="56" rx="3" fill="#DBE0D6"/>
+<rect x="52" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="91" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="130" y="64" width="31" height="39" rx="2" fill="#C7B0A4"/>
+<rect x="169" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="208" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="43" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+<rect x="244" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+</g>
+<g transform="translate(200.36,436.8) scale(0.35733333333333334,0.34199999999999997)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#CBD3D5"/>
+<rect x="28" y="18" width="244" height="162" rx="4" fill="#AEBABC" stroke="#60737C" stroke-width="2"/>
+<rect x="56" y="35" width="188" height="130" rx="4" fill="#E6E9E8"/>
+<rect x="91" y="53" width="118" height="62" rx="3" fill="#5A686A"/>
+<rect x="106" y="66" width="88" height="33" rx="2" fill="#C6D4B8"/>
+<text x="150" y="89" fill="#314137" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">024.8</text>
+<rect x="95" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="135" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="175" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+</g>
+<line x1="82.44" y1="531.8" x2="307.56" y2="531.8" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="82.44" y="547.0" fill="#556A60" font-family="DejaVu Sans" font-size="9.38" font-weight="400" text-anchor="start" letter-spacing="0">FotoLapor</text>
+<rect x="82" y="277" width="225" height="137" rx="0" fill="none" stroke="#14634E" stroke-width="2"/>
+<rect x="154" y="329" width="82" height="32" rx="6" fill="#FFFFFF"/>
+<text x="195" y="350" fill="#14634E" font-family="DejaVu Sans" font-size="13" font-weight="600" text-anchor="middle" letter-spacing="0">Edit foto</text>
+<text x="195" y="582" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0">Halaman 1  /  2</text>
+<rect x="0" y="605" width="390" height="239" rx="18" fill="#FFFFFF"/>
+<rect x="166" y="613" width="58" height="4" rx="2" fill="#CFD9D2"/>
+<text x="20" y="647" fill="#172C25" font-family="DejaVu Sans" font-size="19" font-weight="700" text-anchor="start" letter-spacing="0">Susunan foto</text>
+<text x="369" y="647" fill="#14634E" font-family="DejaVu Sans" font-size="13" font-weight="600" text-anchor="end" letter-spacing="0">Selesai</text>
+<rect x="20" y="665" width="80" height="73" rx="8" fill="#F7F9F7" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="29" y="674.0" width="62" height="38.0" rx="2" fill="#9CB0A2"/>
+<text x="60" y="729" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0">1 foto</text>
+<rect x="109" y="665" width="80" height="73" rx="8" fill="#F7F9F7" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="118" y="674.0" width="28" height="38.0" rx="2" fill="#9CB0A2"/>
+<rect x="150" y="674.0" width="28" height="38.0" rx="2" fill="#9CB0A2"/>
+<text x="149" y="729" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0">2 foto</text>
+<rect x="198" y="665" width="80" height="73" rx="8" fill="#E7F1EB" stroke="#14634E" stroke-width="1"/>
+<rect x="207" y="674.0" width="28" height="19.0" rx="2" fill="#9CB0A2"/>
+<rect x="239" y="674.0" width="28" height="19.0" rx="2" fill="#9CB0A2"/>
+<rect x="207" y="695.0" width="28" height="19.0" rx="2" fill="#9CB0A2"/>
+<rect x="239" y="695.0" width="28" height="19.0" rx="2" fill="#9CB0A2"/>
+<text x="238" y="729" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0">4 foto</text>
+<rect x="287" y="665" width="80" height="73" rx="8" fill="#F7F9F7" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="296" y="674.0" width="28" height="12.666666666666666" rx="2" fill="#9CB0A2"/>
+<rect x="328" y="674.0" width="28" height="12.666666666666666" rx="2" fill="#9CB0A2"/>
+<rect x="296" y="688.6666666666666" width="28" height="12.666666666666666" rx="2" fill="#9CB0A2"/>
+<rect x="328" y="688.6666666666666" width="28" height="12.666666666666666" rx="2" fill="#9CB0A2"/>
+<rect x="296" y="703.3333333333334" width="28" height="12.666666666666666" rx="2" fill="#9CB0A2"/>
+<rect x="328" y="703.3333333333334" width="28" height="12.666666666666666" rx="2" fill="#9CB0A2"/>
+<text x="327" y="729" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0">6 foto</text>
+<g transform="translate(32,767) scale(1.0)">
+<path d="M12 5V19M5 12H19" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="44" y="805" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0">Tambah</text>
+<g transform="translate(127,767) scale(1.0)">
+<path d="M12 3A9 9 0 1 0 12 21H14Q16 21 15 18Q15 16 18 16H21Q24 7 12 3Z M8 7H8.1 M15 7H15.1 M6 12H6.1" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="139" y="805" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0">Tema</text>
+<g transform="translate(222,767) scale(1.0)">
+<path d="M4 3H20V21H4Z M7 7H17 M7 11H17 M7 15H12" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="234" y="805" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0">Halaman</text>
+<g transform="translate(323,767) scale(1.0)">
+<path d="M3 8L12 3 21 8 12 13Z M3 13L12 18 21 13 M3 17L12 22 21 17" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="335" y="805" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0">Lanjutan</text>
+</svg>

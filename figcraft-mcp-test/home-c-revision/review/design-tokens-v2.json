@@ -1,0 +1,43 @@
+{
+  "version": "HOME_C_VISUAL_SYSTEM_V2",
+  "status": "PROPOSED_NOT_APPROVED",
+  "canvas": {"width": 390, "height": 844, "alternateWidth": 360, "alternateHeight": 800},
+  "colors": {
+    "emerald": "#0F7B5A",
+    "emeraldSoft": "#E8F5F0",
+    "navy": "#101828",
+    "muted": "#475467",
+    "surface": "#FFFFFF",
+    "canvas": "#F5F8F6",
+    "border": "#E4E7EC",
+    "sampleBadge": "#F0F4F2"
+  },
+  "nativeStyles": {
+    "paint": ["Color/Emerald", "Color/Navy", "Color/Muted", "Color/White", "Color/EmeraldSoft", "Color/Canvas", "Color/Border"],
+    "text": ["Type/ScreenTitle", "Type/ReportTitle", "Type/Section", "Type/Body", "Type/Metadata", "Type/Caption", "Type/Button", "Type/CompactButton", "Type/Status", "Type/Nav"]
+  },
+  "typography": {
+    "screenTitle": {"size": 22, "weight": "Bold", "lineHeight": "auto"},
+    "reportTitle": {"size": 18, "weight": "Bold"},
+    "section": {"size": 10.5, "weight": "Bold", "case": "uppercase"},
+    "body": {"size": 12, "weight": "Regular"},
+    "metadata": {"size": 11, "weight": "Regular/Bold values"},
+    "caption": {"size": 11, "weight": "Regular"},
+    "button": {"size": 12, "weight": "Bold"},
+    "compactButton": {"size": 11, "weight": "Bold"},
+    "status": {"size": 10.5, "weight": "Bold"},
+    "nav": {"size": 10.5, "weight": "Regular/Bold active"},
+    "navGlyph": {"size": 15, "weight": "consistent glyph set"}
+  },
+  "spacing": {"screenX": 20, "cardPadding": 16, "sectionGap": 14, "rowGap": 8, "navHeight": 86},
+  "radius": {"card": 20, "button": 12, "chip": 999},
+  "touch": {"minimum": 48, "primaryButtonHeight": 48, "secondaryButtonHeight": 48, "listRowHeight": 58, "navItemHeight": 86},
+  "scrollPolicy": {
+    "contentScrollY": [104, 740],
+    "stickyFooterY": [692, 740],
+    "bottomNavY": [758, 844],
+    "systemInsets": "safe drawing; nav above system bar"
+  },
+  "fontScaling": {"android200Percent": "NOT_EXECUTED", "designStress": "long-title frame 564"},
+  "sourceOfTruth": "native .figcraft styles + this companion token file"
+}

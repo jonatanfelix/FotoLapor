@@ -28,8 +28,8 @@
 # - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
-generated: 11-06-2026 15:07
-last_updated: 11-06-2026 15:07
+generated: 11-06-2026 19:49
+last_updated: "10-27-2026 01:34 +07:00"
 project: FotoLapor
 project_key: NOKEY
 tracking_system: file-system
@@ -38,34 +38,58 @@ story_location:
 readiness:
   verdict: CONCERNS
   gates:
-    gate_0: blocked
-    gate_1: draft_not_approved
-    gate_2: blocked
-  next_action: "Unblock Gate 0 with a stable JDK/Android SDK/API 36 emulator; obtain
-    owner approval for Gate 1; run Gate 2 DOCX/PDF POC before Story 1.1 or any full
-    product UI."
+    gate_0: pass
+    gate_1: approved_with_conditions
+    gate_2: in_progress
+  next_action: "Focused Screen K settings accessibility at 200% font scale passes 1/1 on API36; evidence: test-results/accessibility/settings-font-scale-api36/verification.md. Conditional backup/export remains not ready under ADR-003; keep the current exclusions. Next, verify Screen E report-editor accessibility and non-drag reorder at 200%. Gate 2 remains in_progress; physical tests remain DEFERRED — OWNER APPROVED."
   blockers:
-    - "Gate 0: JDK/Gradle/Android SDK/ADB/emulator are absent from the audited workstation."
-    - "Gate 1: architecture remains draft and has no owner approval."
-    - "Gate 2: DOCX-to-PDF emulator proof and invalid-DOCX tests have not run."
+    - "Formal Gate 2 remains in_progress for the criteria in docs/engineering/GATE-2-FINAL-CHECKLIST.md; DOCX-P05, PDF-P02 and the physical DOCX→PDF run are bounded POC passes, not product-story completion. Physical handset validation is DEFERRED — OWNER APPROVED, not waived. The separate BMAD bmad-build renderer-integrity mismatch remains halted; do not bypass it."
+    - "The installed BMAD `bmad-build` renderer halted on 2026-10-25 at the pre-existing generated `step-01-clarify-and-route.md`: manifest hash 5081d728... vs on-disk b54142a3.... The required one-time Story 2.1 render retry on 2026-10-26 halted at the same path; transcript: `test-results/story-1-11/api36/bmad-build-story2-1-render.log`. No workflow step ran and no file was overwritten. Review the existing generated-output mismatch before any further rerun; do not bypass it."
+  conditions:
+    - "Representative DOCX templates must be validated before product/release compatibility claims; unsupported content remains a clear rejection."
+    - "Low-storage export error/retry and cancel/restart recovery have API36 product evidence. Before broad device/performance claims, representative physical-device validation and continuous peak-memory characterization remain open; physical tests are DEFERRED — OWNER APPROVED."
+    - "Default cloud/device-transfer exclusions are present and pass BackupExclusionInstrumentedTest on API36; a real backup/restore transport exercise remains unverified."
+    - "Do not change physical handset Wi-Fi/mobile data for offline testing without explicit user authorization; use only an already-offline phone or leave that physical offline case NOT TESTED."
+  approved_exceptions:
+    - id: OWNER-APPROVED-STORY-1-1-PARALLEL
+      scope: "Epic 1 Story 1.1 may proceed while Gate 2 remains in_progress."
+      authority: "Explicit FotoLapor project-owner approval in the current session."
+      constraints: "No todo.txt requirement or acceptance criterion is waived; Gate 2 remains in_progress until all mandatory criteria pass."
+    - id: OWNER-APPROVED-EMULATOR-FIRST
+      scope: "Use the official API36 Android Emulator as the primary development/test device; do not test on the physical Infinix until the owner reauthorizes it."
+      authority: "Explicit FotoLapor project-owner instruction in the current session."
+      constraints: "Physical-device requirements remain in todo.txt/BMAD and are DEFERRED — OWNER APPROVED, not PASS or waived. Keep Gate 2 in_progress until its existing mandatory acceptance criteria are evidenced."
+    - id: OWNER-APPROVED-EMULATOR-STORY-PROGRESSION
+      scope: "Continue downstream Epic 1 product stories in dependency order on API36 while formal Gate 2 remains in_progress."
+      authority: "Owner's emulator-first autonomous-development instruction in the current conversation."
+      constraints: "Scheduling only: no product or Gate 2 criterion is waived. Physical-device tests remain DEFERRED — OWNER APPROVED; Gate 2 remains in_progress until its criteria pass."
+    - id: OWNER-APPROVED-TEMPLATE-UI-PROGRESSION
+      scope: "Begin Epic 2 Story 2.1 custom-template UI after the owner-prioritized CameraX/Live Report work even while Gate 2 remains in_progress."
+      authority: "Explicit owner priority: Story 1.1 → CameraX → Live Report → Template UI → PDF Export UI → End-to-End App."
+      constraints: "Scheduling only; no todo.txt requirement, story acceptance criterion, or Gate 2 criterion is waived. DOCX compatibility is not claimed before its existing stories; physical-device tests remain DEFERRED — OWNER APPROVED."
+    - id: OWNER-APPROVED-V2-G03-PARALLEL
+      scope: "Implement Project–Report integration in the isolated workspace while V2-G02 remains in progress."
+      authority: "Owner explicitly selected Boleh paralel in the current session."
+      constraints: "Scheduling only: disposable fixture/emulator testing; no user-data migration or rollout, no gate PASS or acceptance waiver."
 development_status:
-  epic-1: backlog
-  1-1-membuat-dan-melanjutkan-draft-dari-template-bawaan-fr-1-fr-3: backlog
-  1-2-mengambil-foto-ke-laporan-aktif-fr-3-fr-5-fr-17: backlog
-  1-3-mengimpor-foto-lokal-tanpa-mengubah-sumber-fr-4-fr-5-fr-17-f: backlog
-  1-4-mengatur-catatan-kategori-dan-urutan-foto-fr-5-fr-6: backlog
-  1-5-mengatur-fit-crop-dan-posisi-foto-fr-6: backlog
-  1-6-mengatur-watermark-foto-dan-persetujuan-lokasi-fr-5-fr-7-fr: backlog
-  1-7-meninjau-preview-dan-pagination-laporan-fr-13-fr-14-fr-15: backlog
-  1-8-menghasilkan-pdf-offline-tanpa-kuota-dengan-footer-wajib-fr: backlog
-  1-9-memantau-dan-memulihkan-ekspor-latar-belakang-fr-16: backlog
-  1-10-menyimpan-dan-membagikan-pdf-melalui-saf-fr-16-fr-17-fr-18: backlog
-  1-11-menghapus-laporan-foto-dengan-konfirmasi-dan-pemulihan-fr-2: backlog
+  epic-1: done
+  1-1-membuat-dan-melanjutkan-draft-dari-template-bawaan-fr-1-fr-3: done
+  1-2-mengambil-foto-ke-laporan-aktif-fr-3-fr-5-fr-17: done
+  1-3-mengimpor-foto-lokal-tanpa-mengubah-sumber-fr-4-fr-5-fr-17-f: done
+  1-4-mengatur-catatan-kategori-dan-urutan-foto-fr-5-fr-6: done
+  1-5-mengatur-fit-crop-dan-posisi-foto-fr-6: done
+  1-6-mengatur-watermark-foto-dan-persetujuan-lokasi-fr-5-fr-7-fr: done
+  1-7-meninjau-preview-dan-pagination-laporan-fr-13-fr-14-fr-15: done
+  1-8-menghasilkan-pdf-offline-tanpa-kuota-dengan-footer-wajib-fr: done
+  1-9-memantau-dan-memulihkan-ekspor-latar-belakang-fr-16: done
+  1-10-menyimpan-dan-membagikan-pdf-melalui-saf-fr-16-fr-17-fr-18: done
+  1-11-menghapus-laporan-foto-dengan-konfirmasi-dan-pemulihan-fr-2: done
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-membuat-template-kustom-sederhana-fr-1-fr-9: backlog
-  2-2-mengimpor-dan-memvalidasi-docx-secara-aman-fr-9-fr-10: backlog
-  2-3-memetakan-placeholder-foto-dan-meninjau-template-fr-10-fr-11: backlog
-  2-4-memakai-revisi-template-kustom-secara-konsisten-fr-1-fr-12: backlog
+  epic-2: done
+  2-1-membuat-template-kustom-sederhana-fr-1-fr-9: done
+  2-2-mengimpor-dan-memvalidasi-docx-secara-aman-fr-9-fr-10: done
+  2-3-memetakan-placeholder-foto-dan-meninjau-template-fr-10-fr-11: done
+  2-4-memakai-revisi-template-kustom-secara-konsisten-fr-1-fr-12: done
+  2-5-menjelajah-katalog-template-dan-memeriksa-preview-fr-1-fr-11: done
   epic-2-retrospective: optional

@@ -1,0 +1,91 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest$cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking$createdReportId$1.invokeSuspend(ReportHomeInstrumentedTest.kt:5861)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(ReportHomeInstrumentedTest.kt:5861)
+
+Error in cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest$cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling$createdReportId$1.invokeSuspend(ReportHomeInstrumentedTest.kt:5800)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5800)
+
+Error in cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest$cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture$createdReportId$1.invokeSuspend(ReportHomeInstrumentedTest.kt:5901)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(ReportHomeInstrumentedTest.kt:5901)
+
+
+Time: 16.444
+There were 3 failures:
+1) cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest$cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking$createdReportId$1.invokeSuspend(ReportHomeInstrumentedTest.kt:5861)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCategorySelectionAppliesAtCaptureAndPersistsWithoutReasking(ReportHomeInstrumentedTest.kt:5861)
+2) cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest$cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling$createdReportId$1.invokeSuspend(ReportHomeInstrumentedTest.kt:5800)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5800)
+3) cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest$cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture$createdReportId$1.invokeSuspend(ReportHomeInstrumentedTest.kt:5901)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraWatermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(ReportHomeInstrumentedTest.kt:5901)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+

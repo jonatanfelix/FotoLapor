@@ -1,0 +1,298 @@
+{
+  "project": {
+    "name": "FotoLapor",
+    "platform": "Android (Kotlin, Compose)",
+    "offline": true,
+    "repository_revision": "05411087d4d045bf61b6ad76f21ee18447a71d60",
+    "worktree": "dirty (277 perubahan tak ter-commit)"
+  },
+  "entry_point": "index.html",
+  "diagrams": [
+    {
+      "id": "d00",
+      "title": "FotoLapor — Master Architecture",
+      "type": "architecture",
+      "file": "diagrams/00-master.html",
+      "level": "L0",
+      "parent": null,
+      "summary": "Plan awal: seluruh domain aplikasi offline.",
+      "nodes": 17,
+      "json": ".archify/master.architecture.json"
+    },
+    {
+      "id": "d01",
+      "title": "Alur Laporan Lapangan",
+      "type": "workflow",
+      "file": "diagrams/01-report-flow.html",
+      "level": "L1",
+      "parent": "d00",
+      "summary": "Entry → proyek → draft → kamera → preview → PDF.",
+      "nodes": 9,
+      "json": ".archify/report.workflow.json"
+    },
+    {
+      "id": "d02",
+      "title": "Alur Template & Kanvas",
+      "type": "workflow",
+      "file": "diagrams/02-canvas-flow.html",
+      "level": "L1",
+      "parent": "d00",
+      "summary": "Galeri → edit → blok → kanvas → simpan → PDF.",
+      "nodes": 8,
+      "json": ".archify/canvas.workflow.json"
+    },
+    {
+      "id": "d03",
+      "title": "Preview → PDF (sequence)",
+      "type": "sequence",
+      "file": "diagrams/03-export-sequence.html",
+      "level": "L2",
+      "parent": "d01",
+      "summary": "Urutan komponen saat ekspor.",
+      "nodes": 6,
+      "json": ".archify/export.sequence.json"
+    },
+    {
+      "id": "d04",
+      "title": "Dataflow Foto → PDF",
+      "type": "dataflow",
+      "file": "diagrams/04-photo-dataflow.html",
+      "level": "L2",
+      "parent": "d01",
+      "summary": "Transformasi data foto menjadi PDF.",
+      "nodes": 7,
+      "json": ".archify/photo.dataflow.json"
+    },
+    {
+      "id": "d05",
+      "title": "Lifecycle laporan & foto",
+      "type": "lifecycle",
+      "file": "diagrams/05-lifecycle.html",
+      "level": "L2",
+      "parent": "d01",
+      "summary": "Status, hapus tertunda, selesai.",
+      "nodes": 6,
+      "json": ".archify/report.lifecycle.json"
+    },
+    {
+      "id": "d06",
+      "title": "Skema Room (ERD)",
+      "type": "erd",
+      "file": "diagrams/06-erd.html",
+      "level": "L2",
+      "parent": "d00",
+      "summary": "projects · reports · photos + FK.",
+      "nodes": 3,
+      "json": ".archify/room.erd.json"
+    },
+    {
+      "id": "d07",
+      "title": "Peta modul (tree)",
+      "type": "tree",
+      "file": "diagrams/07-modules.html",
+      "level": "L1",
+      "parent": "d00",
+      "summary": "Hierarki paket dan fitur.",
+      "nodes": 12,
+      "json": ".archify/modules.tree.json"
+    },
+    {
+      "id": "d08",
+      "title": "Impor DOCX",
+      "type": "workflow",
+      "file": "diagrams/08-docx-flow.html",
+      "level": "L3",
+      "parent": "d02",
+      "summary": "ZIP/OOXML → blok internal → store.",
+      "nodes": 6,
+      "json": ".archify/docx.workflow.json"
+    },
+    {
+      "id": "d10",
+      "title": "Cara Pakai (versi mudah)",
+      "type": "workflow",
+      "file": "diagrams/10-easy-cara-pakai.html",
+      "level": "easy",
+      "parent": "d00",
+      "summary": "5 langkah tanpa istilah teknis.",
+      "nodes": 6,
+      "json": ".archify/easy.workflow.json"
+    },
+    {
+      "id": "d11",
+      "title": "Isi Aplikasi (versi mudah)",
+      "type": "architecture",
+      "file": "diagrams/11-easy-isi-aplikasi.html",
+      "level": "easy",
+      "parent": "d00",
+      "summary": "Nama sehari-hari untuk komponen utama.",
+      "nodes": 7,
+      "json": ".archify/easy.architecture.json"
+    },
+    {
+      "id": "d12",
+      "title": "Modul dan Tugasnya (detail)",
+      "type": "tree",
+      "file": "diagrams/12-modul-detail.html",
+      "level": "detail",
+      "parent": "d00",
+      "summary": "37 modul dengan tugasnya dalam bahasa sehari-hari.",
+      "nodes": 37,
+      "json": ".archify/modules.detail.json"
+    },
+    {
+      "id": "d13",
+      "title": "Modul: Layar & Alur Kerja",
+      "type": "architecture",
+      "file": "diagrams/13-modul-layar.html",
+      "level": "detail-modul",
+      "parent": "d00",
+      "summary": "6 modul: layar, viewmodel, pengaturan, hapus, preview, onboarding.",
+      "nodes": 6,
+      "json": ".archify/mod-.architecture.json"
+    },
+    {
+      "id": "d14",
+      "title": "Modul: Kamera & Foto",
+      "type": "architecture",
+      "file": "diagrams/14-modul-kamera.html",
+      "level": "detail-modul",
+      "parent": "d00",
+      "summary": "Kamera → simpan → watermark → metadata.",
+      "nodes": 5,
+      "json": ".archify/mod-.architecture.json"
+    },
+    {
+      "id": "d15",
+      "title": "Modul: Template & Kanvas",
+      "type": "architecture",
+      "file": "diagrams/15-modul-template.html",
+      "level": "detail-modul",
+      "parent": "d00",
+      "summary": "Bawaan, pemilih, pembuat, kanvas, DOCX, store.",
+      "nodes": 6,
+      "json": ".archify/mod-.architecture.json"
+    },
+    {
+      "id": "d16",
+      "title": "Modul: Mesin Halaman & PDF",
+      "type": "architecture",
+      "file": "diagrams/16-modul-pdf.html",
+      "level": "detail-modul",
+      "parent": "d00",
+      "summary": "Compiler → planner → engine → worker → copy.",
+      "nodes": 7,
+      "json": ".archify/mod-.architecture.json"
+    },
+    {
+      "id": "d17",
+      "title": "Modul: Penyimpanan & Data",
+      "type": "architecture",
+      "file": "diagrams/17-modul-data.html",
+      "level": "detail-modul",
+      "parent": "d00",
+      "summary": "Repository, Room, file privat, preferensi, hapus.",
+      "nodes": 6,
+      "json": ".archify/mod-.architecture.json"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n-report-home",
+      "title": "ReportHomeActivity",
+      "file": "notes/report-home.md",
+      "diagram": "d01",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "n-photo-repo",
+      "title": "PhotoRepository",
+      "file": "notes/photo-repository.md",
+      "diagram": "d04",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "n-template-store",
+      "title": "TemplateDocumentStore",
+      "file": "notes/template-store.md",
+      "diagram": "d02",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "n-docx",
+      "title": "DocxImporter + TemplateValidator",
+      "file": "notes/docx-importer.md",
+      "diagram": "d08",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "n-layout",
+      "title": "LayoutPlanner",
+      "file": "notes/layout-planner.md",
+      "diagram": "d04",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "n-pdf",
+      "title": "PdfExportEngine + Workers",
+      "file": "notes/pdf-export.md",
+      "diagram": "d03",
+      "status": "CONFIRMED"
+    }
+  ],
+  "relations": [
+    {
+      "from": "d01",
+      "to": "d03",
+      "kind": "sub-flow"
+    },
+    {
+      "from": "d01",
+      "to": "d04",
+      "kind": "sub-flow"
+    },
+    {
+      "from": "d01",
+      "to": "d05",
+      "kind": "sub-flow"
+    },
+    {
+      "from": "d02",
+      "to": "d08",
+      "kind": "sub-flow"
+    },
+    {
+      "from": "d00",
+      "to": "d06",
+      "kind": "schema"
+    },
+    {
+      "from": "d00",
+      "to": "d07",
+      "kind": "hierarchy"
+    }
+  ],
+  "evidence": {
+    "confirmed": 9,
+    "inferred": 0,
+    "unverified": 0,
+    "not_implemented": [
+      "HTML template editor",
+      "Pratinjau laporan mode fullscreen penuh",
+      "QR/tabel/tanda tangan di kanvas",
+      "Zoom/pan/rotate kanvas"
+    ]
+  },
+  "counts": {
+    "diagrams": 17,
+    "nodes": 154,
+    "notes": 6,
+    "modules": 26
+  },
+  "entry_points": {
+    "easy": "easy.html",
+    "combined": "explorer.html",
+    "technical_index": "index.html",
+    "modules": "modules.html"
+  }
+}

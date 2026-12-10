@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="1120" height="410" rx="0" fill="#F7F9F7"/>
+<text x="32" y="45" fill="#172C25" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="start" letter-spacing="0">FotoLapor — alur yang diusulkan</text>
+<text x="32" y="72" fill="#556A60" font-family="DejaVu Sans" font-size="14" font-weight="400" text-anchor="start" letter-spacing="0">Sumber tetap disimpan; hanya bukti lengkap menjadi foto report-ready.</text>
+<rect x="32" y="120" width="192" height="104" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<circle cx="57" cy="145" r="13" fill="#14634E"/>
+<text x="57" y="150" fill="#FFFFFF" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">1</text>
+<text x="46" y="177" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Pilih template</text>
+<text x="46" y="200" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Preview &amp; tujuan</text>
+<path d="M224 172H245l-6 -5m6 5l-6 5" stroke="#14634E" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="248" y="120" width="192" height="104" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<circle cx="273" cy="145" r="13" fill="#14634E"/>
+<text x="273" y="150" fill="#FFFFFF" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">2</text>
+<text x="262" y="177" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Ambil foto</text>
+<text x="262" y="200" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Report ID tetap</text>
+<path d="M440 172H461l-6 -5m6 5l-6 5" stroke="#14634E" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="464" y="120" width="192" height="104" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<circle cx="489" cy="145" r="13" fill="#14634E"/>
+<text x="489" y="150" fill="#FFFFFF" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">3</text>
+<text x="478" y="177" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Simpan sumber</text>
+<text x="478" y="200" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">SHA-256</text>
+<path d="M656 172H677l-6 -5m6 5l-6 5" stroke="#14634E" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="680" y="120" width="192" height="104" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<circle cx="705" cy="145" r="13" fill="#14634E"/>
+<text x="705" y="150" fill="#FFFFFF" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">4</text>
+<text x="694" y="177" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Segel otomatis</text>
+<text x="694" y="200" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Watermark + ECDSA</text>
+<path d="M872 172H893l-6 -5m6 5l-6 5" stroke="#14634E" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="896" y="120" width="192" height="104" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<circle cx="921" cy="145" r="13" fill="#14634E"/>
+<text x="921" y="150" fill="#FFFFFF" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">5</text>
+<text x="910" y="177" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Laporan jadi</text>
+<text x="910" y="200" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Preview → PDF</text>
+<path d="M776 224V274H560V295" stroke="#975517" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="440" y="295" width="240" height="75" rx="9" fill="#FFF2DF"/>
+<text x="456" y="322" fill="#975517" font-family="DejaVu Sans" font-size="14" font-weight="700" text-anchor="start" letter-spacing="0">Pending / gagal segel</text>
+<text x="456" y="343" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Sumber aman, retry eksplisit.</text>
+<text x="32" y="391" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">PROPOSAL • bukan observasi aplikasi aktual</text>
+</svg>

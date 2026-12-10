@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c847049a-8d87-4ddd-a3dd-11b4e9a1a3d5",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\docx.workflow.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\08-docx-flow.html",
+  "specification": {
+    "sha256": "f74b9f6f7e71b4b6d8c9f537df71c03dd66a594ffedf524533495fd75ceb171c",
+    "bytes": 2519
+  },
+  "artifact": {
+    "sha256": "251d613d857bb398ee9face7736aa5398f3032805c7905e6537ffdffc17071be",
+    "bytes": 835358
+  }
+}

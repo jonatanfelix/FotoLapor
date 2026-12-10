@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "39ff57a6-7b51-4782-8b58-2b538ab724c8",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-decision-20261118\\candidate.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\.archify\\workflow-template-decision-20261118\\template-flow.html",
+  "specification": {
+    "sha256": "eeee0ae31219efce4829fd457f8d7d0777d64810e1e51b0326eed4594d60249d",
+    "bytes": 6295
+  },
+  "artifact": {
+    "sha256": "59f15c312be16426847c9146ee9ea1882be7b1165a0d45cabf0255a09dca8e65",
+    "bytes": 850570
+  }
+}

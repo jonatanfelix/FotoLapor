@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "20425046-9592-4d67-a568-81d213c0b223",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\mod-layar.architecture.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\13-modul-layar.html",
+  "specification": {
+    "sha256": "5fe5b793a6f3ed3accf398e0c4100f57fd316fc1b4119f3b995d2b239af96efb",
+    "bytes": 2833
+  },
+  "artifact": {
+    "sha256": "5029128bebec3c2527a13227ea136fc4c6e66905334cb360d5340d995776d7bb",
+    "bytes": 836656
+  }
+}

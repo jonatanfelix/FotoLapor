@@ -26,6 +26,7 @@ Report photos, metadata, templates, export snapshots, temporary outputs, and set
 | `jobDate` | epoch-day / ISO date | Separate from capture timestamp |
 | `staffName` | nullable text | Empty when not supplied |
 | `locationText` | nullable text | User-entered or opt-in location label |
+| `notes` | text | User-authored report-level note; empty when unset; resolves `{{CATATAN}}` from the report revision in preview and PDF. |
 | `allowDeviceGps` | boolean | Per-report opt-in; default `false`; device location is read only while enabled and Android permission is granted |
 | `readExifGps` | boolean | Separate per-report opt-in; default `false`; imported/captured EXIF GPS is not extracted into metadata unless enabled |
 | `watermarkGps` | boolean | Separate per-report opt-in; default `false`; never implies permission to read GPS |
@@ -162,5 +163,6 @@ All paths are app-private and derived from validated IDs, never from DOCX ZIP en
 - Room database schema version is independent from `Template.schemaVersion`.
 - Export snapshots include report revision, template schema/content revision/hash, complete photo order and placement values, resolved watermark config, and the immutable definition needed to reproduce layout.
 - Every Room migration has a deterministic test from previous schema to current schema.
+- Schema v7 adds `Report.notes`; migration 6→7 defaults existing reports to `''` and preserves all other report metadata.
 - Every template migration has fixtures for each supported prior version and an unknown-version rejection test.
 - Export files are external deliverables; internal DB migrations do not rewrite an already-exported PDF.

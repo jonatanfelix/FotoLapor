@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "33c7e095-4953-473a-a7f1-acc916903595",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\mod-kamera.architecture.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\14-modul-kamera.html",
+  "specification": {
+    "sha256": "8d531d462b37c7ac06bfef71f398ce60c94fb0eee7487d6a8cd6b7f12ac604c1",
+    "bytes": 2562
+  },
+  "artifact": {
+    "sha256": "7b6afbf0e38fc54b7196b9872ce2ae07e6b8743c92db9a295c98b6ce6e27b275",
+    "bytes": 835400
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3240618b-ad49-4f4f-b7fa-7b3d2de68ea3",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\easy.architecture.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\11-easy-isi-aplikasi.html",
+  "specification": {
+    "sha256": "c8a1e3f38e5f2156f0ba7423de5b2eb5ba624f13a50cdc8dea8823b5096e854b",
+    "bytes": 2628
+  },
+  "artifact": {
+    "sha256": "9382143efc8738725294e2a08029d8096c08d571a1a7b6bbcbaa6f1ee73ba795",
+    "bytes": 839289
+  }
+}

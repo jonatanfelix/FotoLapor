@@ -1,0 +1,26 @@
+
+com.fotolapor.poc.report.data.ReportDatabaseMigrationTest:
+Error in migration9To10PreservesPhotosAndAddsNullablePairId(com.fotolapor.poc.report.data.ReportDatabaseMigrationTest):
+java.lang.NoSuchMethodError: No virtual method getMIGRATION_9_10$app_debug()Landroidx/room/migration/Migration; in class Lcom/fotolapor/poc/report/data/ReportDatabase$Companion; or its super classes (declaration of 'com.fotolapor.poc.report.data.ReportDatabase$Companion' appears in /data/app/~~8CZTe4rN_faC2Zv0x3usnQ==/com.fotolapor.poc-r9EmzfualvvDSOqsRM6SQA==/base.apk!classes4.dex)
+	at com.fotolapor.poc.report.data.ReportDatabaseMigrationTest.migration9To10PreservesPhotosAndAddsNullablePairId(ReportDatabaseMigrationTest.kt:60)
+
+Error in fullMigrationChainFromV1ToV10ValidatesWithoutDestructiveFallback(com.fotolapor.poc.report.data.ReportDatabaseMigrationTest):
+java.lang.NoSuchMethodError: No virtual method migrationsForTests$app_debug()[Landroidx/room/migration/Migration; in class Lcom/fotolapor/poc/report/data/ReportDatabase$Companion; or its super classes (declaration of 'com.fotolapor.poc.report.data.ReportDatabase$Companion' appears in /data/app/~~8CZTe4rN_faC2Zv0x3usnQ==/com.fotolapor.poc-r9EmzfualvvDSOqsRM6SQA==/base.apk!classes4.dex)
+	at com.fotolapor.poc.report.data.ReportRepositoryMigrationTestAccess.migrations(ReportRepositoryMigrationTestAccess.kt:6)
+	at com.fotolapor.poc.report.data.ReportDatabaseMigrationTest.fullMigrationChainFromV1ToV10ValidatesWithoutDestructiveFallback(ReportDatabaseMigrationTest.kt:80)
+
+
+Time: 0.189
+There were 2 failures:
+1) migration9To10PreservesPhotosAndAddsNullablePairId(com.fotolapor.poc.report.data.ReportDatabaseMigrationTest)
+java.lang.NoSuchMethodError: No virtual method getMIGRATION_9_10$app_debug()Landroidx/room/migration/Migration; in class Lcom/fotolapor/poc/report/data/ReportDatabase$Companion; or its super classes (declaration of 'com.fotolapor.poc.report.data.ReportDatabase$Companion' appears in /data/app/~~8CZTe4rN_faC2Zv0x3usnQ==/com.fotolapor.poc-r9EmzfualvvDSOqsRM6SQA==/base.apk!classes4.dex)
+	at com.fotolapor.poc.report.data.ReportDatabaseMigrationTest.migration9To10PreservesPhotosAndAddsNullablePairId(ReportDatabaseMigrationTest.kt:60)
+2) fullMigrationChainFromV1ToV10ValidatesWithoutDestructiveFallback(com.fotolapor.poc.report.data.ReportDatabaseMigrationTest)
+java.lang.NoSuchMethodError: No virtual method migrationsForTests$app_debug()[Landroidx/room/migration/Migration; in class Lcom/fotolapor/poc/report/data/ReportDatabase$Companion; or its super classes (declaration of 'com.fotolapor.poc.report.data.ReportDatabase$Companion' appears in /data/app/~~8CZTe4rN_faC2Zv0x3usnQ==/com.fotolapor.poc-r9EmzfualvvDSOqsRM6SQA==/base.apk!classes4.dex)
+	at com.fotolapor.poc.report.data.ReportRepositoryMigrationTestAccess.migrations(ReportRepositoryMigrationTestAccess.kt:6)
+	at com.fotolapor.poc.report.data.ReportDatabaseMigrationTest.fullMigrationChainFromV1ToV10ValidatesWithoutDestructiveFallback(ReportDatabaseMigrationTest.kt:80)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+

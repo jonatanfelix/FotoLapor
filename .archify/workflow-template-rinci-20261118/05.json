@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "05 · D · Grid",
+    "output": ".archify/workflow-template-rinci-20261118/05.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Grid"
+    },
+    {
+      "id": "qsource",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Foto dari mana?"
+    },
+    {
+      "id": "allx",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Semua foto"
+    },
+    {
+      "id": "parts",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Kelompok pilihan"
+    },
+    {
+      "id": "qcaption",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Cetak caption?"
+    },
+    {
+      "id": "show",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Foto + caption"
+    },
+    {
+      "id": "hide",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Foto tanpa caption"
+    },
+    {
+      "id": "edit",
+      "col": 5,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qsource"
+    },
+    {
+      "from": "qsource",
+      "to": "allx",
+      "label": "Semua"
+    },
+    {
+      "from": "qsource",
+      "to": "parts",
+      "label": "Pilih kategori",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "allx",
+      "to": "qcaption"
+    },
+    {
+      "from": "parts",
+      "to": "qcaption"
+    },
+    {
+      "from": "qcaption",
+      "to": "show",
+      "label": "Ya"
+    },
+    {
+      "from": "qcaption",
+      "to": "hide",
+      "label": "Tidak",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "show",
+      "to": "edit"
+    },
+    {
+      "from": "hide",
+      "to": "edit"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Banyak foto setara: pilih kepadatan dan sumber, bukan susun satu per satu.",
+        "Pilih 2–3 kolom, urutan dalam laporan dan kebijakan crop. Caption kosong tidak memakan ruang; caption panjang ikut aturan layout. Halaman tambahan dibuat otomatis tanpa menggandakan foto."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "checks": [
+    {
+      "frame": "NO_PROJECT",
+      "ok": true,
+      "detail": "0 project/report"
+    },
+    {
+      "frame": "EMPTY",
+      "ok": true,
+      "detail": "1 project/0 reports"
+    },
+    {
+      "frame": "EMPTY",
+      "ok": true,
+      "detail": "no report context"
+    },
+    {
+      "frame": "ACTIVE_SINGLE",
+      "ok": true,
+      "detail": "1 report + meta + camera target"
+    },
+    {
+      "frame": "ACTIVE_SINGLE",
+      "ok": true,
+      "detail": "no extra reports"
+    },
+    {
+      "frame": "MULTIPLE",
+      "ok": true,
+      "detail": "3 reports / 1 context"
+    },
+    {
+      "frame": "MULTIPLE",
+      "ok": true,
+      "detail": "no ambiguous summary"
+    },
+    {
+      "frame": "MULTIPLE",
+      "ok": true,
+      "detail": "draft per report"
+    },
+    {
+      "frame": "ACTIVE_360",
+      "ok": true,
+      "detail": "360 fixture"
+    }
+  ],
+  "geometry": [
+    {
+      "frame": "HOME_C_NO_PROJECT",
+      "out_of_bounds": 0,
+      "examples": []
+    },
+    {
+      "frame": "HOME_C_EMPTY",
+      "out_of_bounds": 0,
+      "examples": []
+    },
+    {
+      "frame": "HOME_C_ACTIVE_SINGLE",
+      "out_of_bounds": 0,
+      "examples": []
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "out_of_bounds": 0,
+      "examples": []
+    },
+    {
+      "frame": "HOME_C_STRESS_LONG_TEXT",
+      "out_of_bounds": 0,
+      "examples": []
+    },
+    {
+      "frame": "HOME_C_ACTIVE_360",
+      "out_of_bounds": 0,
+      "examples": []
+    }
+  ],
+  "styles": [
+    {
+      "id": "S:1",
+      "name": "Color/Emerald",
+      "type": "paint"
+    },
+    {
+      "id": "S:2",
+      "name": "Color/Navy",
+      "type": "paint"
+    },
+    {
+      "id": "S:3",
+      "name": "Color/Muted",
+      "type": "paint"
+    },
+    {
+      "id": "S:4",
+      "name": "Color/White",
+      "type": "paint"
+    },
+    {
+      "id": "S:5",
+      "name": "Color/EmeraldSoft",
+      "type": "paint"
+    },
+    {
+      "id": "S:6",
+      "name": "Color/Canvas",
+      "type": "paint"
+    },
+    {
+      "id": "S:7",
+      "name": "Color/Border",
+      "type": "paint"
+    },
+    {
+      "id": "S:8",
+      "name": "Type/ScreenTitle",
+      "type": "text"
+    },
+    {
+      "id": "S:9",
+      "name": "Type/ReportTitle",
+      "type": "text"
+    },
+    {
+      "id": "S:10",
+      "name": "Type/Section",
+      "type": "text"
+    },
+    {
+      "id": "S:11",
+      "name": "Type/Body",
+      "type": "text"
+    },
+    {
+      "id": "S:12",
+      "name": "Type/Metadata",
+      "type": "text"
+    },
+    {
+      "id": "S:13",
+      "name": "Type/Caption",
+      "type": "text"
+    },
+    {
+      "id": "S:14",
+      "name": "Type/Button",
+      "type": "text"
+    },
+    {
+      "id": "S:15",
+      "name": "Type/CompactButton",
+      "type": "text"
+    },
+    {
+      "id": "S:16",
+      "name": "Type/Status",
+      "type": "text"
+    },
+    {
+      "id": "S:17",
+      "name": "Type/Nav",
+      "type": "text"
+    }
+  ],
+  "touch": [
+    {
+      "frame": "HOME_C_NO_PROJECT",
+      "id": 545,
+      "name": "Buat proyek",
+      "width": 342.0,
+      "height": 52.0
+    },
+    {
+      "frame": "HOME_C_NO_PROJECT",
+      "id": 547,
+      "name": "Jelajahi template",
+      "width": 342.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_EMPTY",
+      "id": 328,
+      "name": "Ganti proyek",
+      "width": 100.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_EMPTY",
+      "id": 336,
+      "name": "Buat laporan",
+      "width": 314.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_EMPTY",
+      "id": 529,
+      "name": "Lihat template",
+      "width": 314.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_SINGLE",
+      "id": 359,
+      "name": "Ganti proyek",
+      "width": 100.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_SINGLE",
+      "id": 373,
+      "name": "Lanjutkan laporan",
+      "width": 314.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_SINGLE",
+      "id": 375,
+      "name": "Ambil foto kontekstual",
+      "width": 314.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_SINGLE",
+      "id": 391,
+      "name": "Buat laporan baru",
+      "width": 350.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "id": 476,
+      "name": "Ganti proyek",
+      "width": 100.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "id": 485,
+      "name": "Lanjutkan strip",
+      "width": 196.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "id": 487,
+      "name": "Ambil foto strip",
+      "width": 110.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "id": 500,
+      "name": "Aktifkan",
+      "width": 72.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "id": 506,
+      "name": "Aktifkan",
+      "width": 72.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_MULTIPLE",
+      "id": 510,
+      "name": "Buat laporan baru",
+      "width": 350.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_STRESS_LONG_TEXT",
+      "id": 571,
+      "name": "Ganti proyek",
+      "width": 100.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_STRESS_LONG_TEXT",
+      "id": 587,
+      "name": "Lanjutkan laporan",
+      "width": 314.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_STRESS_LONG_TEXT",
+      "id": 589,
+      "name": "Ambil foto kontekstual",
+      "width": 314.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_360",
+      "id": 613,
+      "name": "Ganti proyek",
+      "width": 100.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_360",
+      "id": 629,
+      "name": "Lanjutkan laporan",
+      "width": 296.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_360",
+      "id": 631,
+      "name": "Ambil foto kontekstual",
+      "width": 296.0,
+      "height": 48.0
+    },
+    {
+      "frame": "HOME_C_ACTIVE_360",
+      "id": 635,
+      "name": "Buat laporan baru",
+      "width": 328.0,
+      "height": 48.0
+    }
+  ],
+  "touch_below_48": []
+}

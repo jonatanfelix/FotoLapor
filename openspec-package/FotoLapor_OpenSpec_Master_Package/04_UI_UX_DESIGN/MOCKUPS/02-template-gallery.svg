@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F7F9F7"/>
+<text x="22" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="start" letter-spacing="0">9:41</text>
+<text x="367" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="end" letter-spacing="0">5G  ▰</text>
+<text x="20" y="68" fill="#172C25" font-family="DejaVu Sans" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0">Template</text>
+<text x="20" y="99" fill="#556A60" font-family="DejaVu Sans" font-size="14" font-weight="400" text-anchor="start" letter-spacing="0">Pilih laporan yang ingin dibuat.</text>
+<rect x="20" y="119" width="350" height="47" rx="10" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(34,130) scale(1.0)">
+<path d="M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0 -14 M15 15L21 21" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="66" y="148" fill="#556A60" font-family="DejaVu Sans" font-size="14" font-weight="400" text-anchor="start" letter-spacing="0">Cari template</text>
+<rect x="20" y="180" width="73" height="34" rx="17" fill="#E7F1EB"/>
+<text x="56.5" y="201" fill="#14634E" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">Semua</text>
+<rect x="101" y="180" width="87" height="34" rx="17" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<text x="144.5" y="201" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">Inspeksi</text>
+<rect x="196" y="180" width="70" height="34" rx="17" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<text x="231.0" y="201" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">Servis</text>
+<rect x="274" y="180" width="96" height="34" rx="17" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<text x="322.0" y="201" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0">Progres</text>
+<rect x="20" y="232" width="171" height="222" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="47" y="242" width="117" height="166" rx="2" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="56.36" y="253.62" width="19.89" height="2.4899999999999998" rx="0" fill="#14634E"/>
+<rect x="56.36" y="263.58" width="78.39" height="5.8100000000000005" rx="0" fill="#172C25"/>
+<rect x="56.36" y="273.54" width="49.14" height="1.992" rx="0" fill="#A0B0A5"/>
+<g transform="translate(56.36,281.84) scale(0.3276,0.2988)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#ADBBAE"/>
+<path d="M0 0H300V45L0 83Z" stroke="none" fill="#D8DDD2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 200L45 128H255L300 200Z" stroke="none" fill="#AAA99D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="16" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="21" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="45" x2="50" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="79" x2="97" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="85" x2="50" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="119" x2="97" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="125" x2="50" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="159" x2="97" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="111" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="115" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="120" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="45" x2="149" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="79" x2="196" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="85" x2="149" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="119" x2="196" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="125" x2="149" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="159" x2="196" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="210" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="214" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="219" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="45" x2="248" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="79" x2="295" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="85" x2="248" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="119" x2="295" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="125" x2="248" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="159" x2="295" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(56.36,351.56) scale(0.15600000000000003,0.1494)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#B5C5BE"/>
+<rect x="0" y="111" width="300" height="89" rx="0" fill="#9EAA9D"/>
+<rect x="29" y="44" width="243" height="90" rx="5" fill="#637E6F"/>
+<rect x="43" y="57" width="210" height="56" rx="3" fill="#DBE0D6"/>
+<rect x="52" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="91" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="130" y="64" width="31" height="39" rx="2" fill="#C7B0A4"/>
+<rect x="169" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="208" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="43" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+<rect x="244" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+</g>
+<g transform="translate(107.84,351.56) scale(0.15600000000000003,0.1494)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#CBD3D5"/>
+<rect x="28" y="18" width="244" height="162" rx="4" fill="#AEBABC" stroke="#60737C" stroke-width="2"/>
+<rect x="56" y="35" width="188" height="130" rx="4" fill="#E6E9E8"/>
+<rect x="91" y="53" width="118" height="62" rx="3" fill="#5A686A"/>
+<rect x="106" y="66" width="88" height="33" rx="2" fill="#C6D4B8"/>
+<text x="150" y="89" fill="#314137" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">024.8</text>
+<rect x="95" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="135" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="175" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+</g>
+<line x1="56.36" y1="393.06" x2="154.64" y2="393.06" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="56.36" y="399.7" fill="#556A60" font-family="DejaVu Sans" font-size="4.095000000000001" font-weight="400" text-anchor="start" letter-spacing="0">FotoLapor</text>
+<text x="32" y="428" fill="#172C25" font-family="DejaVu Sans" font-size="14" font-weight="700" text-anchor="start" letter-spacing="0">Dokumentasi</text>
+<text x="32" y="445" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Galeri visual</text>
+<rect x="199" y="232" width="171" height="222" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="226" y="242" width="117" height="166" rx="2" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="235.36" y="253.62" width="19.89" height="2.4899999999999998" rx="0" fill="#234B6A"/>
+<rect x="235.36" y="263.58" width="78.39" height="5.8100000000000005" rx="0" fill="#172C25"/>
+<rect x="235.36" y="273.54" width="49.14" height="1.992" rx="0" fill="#A0B0A5"/>
+<g transform="translate(235.36,285.16) scale(0.1521,0.21580000000000002)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#D2D9D1"/>
+<rect x="0" y="120" width="300" height="80" rx="0" fill="#9CADA1"/>
+<rect x="56" y="45" width="188" height="103" rx="9" fill="#EDF0E8" stroke="#7C9080" stroke-width="2"/>
+<rect x="68" y="57" width="164" height="70" rx="4" fill="#CBD3CA"/>
+<circle cx="115" cy="92" r="29" fill="#82988B"/>
+<circle cx="115" cy="92" r="20" fill="#A8B8AE"/>
+<line x1="115" y1="92" x2="137.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="111.05255888325765" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="104.0" y2="111.05255888325766" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="93.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="103.99999999999999" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="162" y1="65" x2="219" y2="65" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="72" x2="219" y2="72" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="79" x2="219" y2="79" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="86" x2="219" y2="86" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="93" x2="219" y2="93" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="100" x2="219" y2="100" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="107" x2="219" y2="107" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="114" x2="219" y2="114" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<rect x="78" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+<rect x="195" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+</g>
+<rect x="235.36" y="333.3" width="35.1" height="3.3200000000000003" rx="0" fill="#556A60"/>
+<g transform="translate(285.67,285.16) scale(0.1521,0.21580000000000002)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#D2D9D1"/>
+<rect x="0" y="120" width="300" height="80" rx="0" fill="#9CADA1"/>
+<rect x="56" y="45" width="188" height="103" rx="9" fill="#EDF0E8" stroke="#7C9080" stroke-width="2"/>
+<rect x="68" y="57" width="164" height="70" rx="4" fill="#CBD3CA"/>
+<circle cx="115" cy="92" r="29" fill="#82988B"/>
+<circle cx="115" cy="92" r="20" fill="#A8B8AE"/>
+<line x1="115" y1="92" x2="137.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="111.05255888325765" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="104.0" y2="111.05255888325766" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="93.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="103.99999999999999" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="162" y1="65" x2="219" y2="65" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="72" x2="219" y2="72" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="79" x2="219" y2="79" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="86" x2="219" y2="86" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="93" x2="219" y2="93" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="100" x2="219" y2="100" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="107" x2="219" y2="107" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="114" x2="219" y2="114" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<rect x="78" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+<rect x="195" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+</g>
+<rect x="285.67" y="333.3" width="35.1" height="3.3200000000000003" rx="0" fill="#556A60"/>
+<rect x="235.36" y="346.58" width="98.28" height="21.580000000000002" rx="0" fill="#E7F1EB"/>
+<line x1="235.36" y1="393.06" x2="333.64" y2="393.06" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="235.36" y="399.7" fill="#556A60" font-family="DejaVu Sans" font-size="4.095000000000001" font-weight="400" text-anchor="start" letter-spacing="0">FotoLapor</text>
+<text x="211" y="428" fill="#172C25" font-family="DejaVu Sans" font-size="14" font-weight="700" text-anchor="start" letter-spacing="0">Servis AC</text>
+<text x="211" y="445" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Sebelum–sesudah</text>
+<rect x="20" y="470" width="171" height="222" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="47" y="480" width="117" height="166" rx="2" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="56.36" y="491.62" width="19.89" height="2.4899999999999998" rx="0" fill="#14634E"/>
+<rect x="56.36" y="501.58" width="78.39" height="5.8100000000000005" rx="0" fill="#172C25"/>
+<rect x="56.36" y="511.54" width="49.14" height="1.992" rx="0" fill="#A0B0A5"/>
+<line x1="63.38" y1="524.82" x2="63.38" y2="617.78" stroke="#C8A57A" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="63.38" cy="529.8" r="2" fill="#A4652B"/>
+<g transform="translate(71.57,524.82) scale(0.1482,0.1245)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#C1C8C4"/>
+<rect x="0" y="0" width="300" height="70" rx="0" fill="#D7E1DE"/>
+<path d="M0 200V105L300 90V200Z" stroke="none" fill="#B2B0A1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="47" width="250" height="100" rx="0" fill="#A3AAA1"/>
+<rect x="35" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="51" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="96" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="112" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="157" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="173" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="218" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="234" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<line x1="22" y1="47" x2="282" y2="47" stroke="#657A70" stroke-width="8" stroke-linecap="round"/>
+<path d="M20 180L110 115 217 147 290 118" stroke="#8E9B8A" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="121.88" y="529.8" width="26.91" height="2.988" rx="0" fill="#556A60"/>
+<circle cx="63.38" cy="561.34" r="2" fill="#A4652B"/>
+<g transform="translate(71.57,556.36) scale(0.1482,0.1245)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#C1C8C4"/>
+<rect x="0" y="0" width="300" height="70" rx="0" fill="#D7E1DE"/>
+<path d="M0 200V105L300 90V200Z" stroke="none" fill="#B2B0A1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="47" width="250" height="100" rx="0" fill="#A3AAA1"/>
+<rect x="35" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="51" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="96" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="112" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="157" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="173" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="218" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="234" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<line x1="22" y1="47" x2="282" y2="47" stroke="#657A70" stroke-width="8" stroke-linecap="round"/>
+<path d="M20 180L110 115 217 147 290 118" stroke="#8E9B8A" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="121.88" y="561.34" width="26.91" height="2.988" rx="0" fill="#556A60"/>
+<circle cx="63.38" cy="592.88" r="2" fill="#A4652B"/>
+<g transform="translate(71.57,587.9) scale(0.1482,0.1245)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#C1C8C4"/>
+<rect x="0" y="0" width="300" height="70" rx="0" fill="#D7E1DE"/>
+<path d="M0 200V105L300 90V200Z" stroke="none" fill="#B2B0A1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="47" width="250" height="100" rx="0" fill="#A3AAA1"/>
+<rect x="35" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="51" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="96" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="112" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="157" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="173" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<rect x="218" y="56" width="12" height="100" rx="0" fill="#677C72"/>
+<rect x="234" y="72" width="35" height="52" rx="0" fill="#CFD5CC"/>
+<line x1="22" y1="47" x2="282" y2="47" stroke="#657A70" stroke-width="8" stroke-linecap="round"/>
+<path d="M20 180L110 115 217 147 290 118" stroke="#8E9B8A" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="121.88" y="592.88" width="26.91" height="2.988" rx="0" fill="#556A60"/>
+<line x1="56.36" y1="631.06" x2="154.64" y2="631.06" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="56.36" y="637.7" fill="#556A60" font-family="DejaVu Sans" font-size="4.095000000000001" font-weight="400" text-anchor="start" letter-spacing="0">FotoLapor</text>
+<text x="32" y="666" fill="#172C25" font-family="DejaVu Sans" font-size="14" font-weight="700" text-anchor="start" letter-spacing="0">Progres proyek</text>
+<text x="32" y="683" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Urutan waktu</text>
+<rect x="199" y="470" width="171" height="222" rx="12" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="226" y="480" width="117" height="166" rx="2" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<rect x="235.36" y="491.62" width="19.89" height="2.4899999999999998" rx="0" fill="#14634E"/>
+<rect x="235.36" y="501.58" width="78.39" height="5.8100000000000005" rx="0" fill="#172C25"/>
+<rect x="235.36" y="511.54" width="49.14" height="1.992" rx="0" fill="#A0B0A5"/>
+<rect x="235.36" y="519.84" width="98.28" height="21.580000000000002" rx="0" fill="#E7F1EB"/>
+<circle cx="240.04" cy="548.06" r="2" fill="#14634E"/>
+<rect x="247.06" y="546.732" width="70.2" height="2.656" rx="0" fill="#556A60"/>
+<circle cx="240.04" cy="561.34" r="2" fill="#14634E"/>
+<rect x="247.06" y="560.012" width="70.2" height="2.656" rx="0" fill="#556A60"/>
+<circle cx="240.04" cy="574.62" r="2" fill="#14634E"/>
+<rect x="247.06" y="573.292" width="70.2" height="2.656" rx="0" fill="#556A60"/>
+<g transform="translate(235.36,589.56) scale(0.1521,0.166)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#B5C5BE"/>
+<rect x="0" y="111" width="300" height="89" rx="0" fill="#9EAA9D"/>
+<rect x="29" y="44" width="243" height="90" rx="5" fill="#637E6F"/>
+<rect x="43" y="57" width="210" height="56" rx="3" fill="#DBE0D6"/>
+<rect x="52" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="91" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="130" y="64" width="31" height="39" rx="2" fill="#C7B0A4"/>
+<rect x="169" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="208" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="43" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+<rect x="244" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+</g>
+<g transform="translate(288.01,589.56) scale(0.1521,0.166)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#CBD3D5"/>
+<rect x="28" y="18" width="244" height="162" rx="4" fill="#AEBABC" stroke="#60737C" stroke-width="2"/>
+<rect x="56" y="35" width="188" height="130" rx="4" fill="#E6E9E8"/>
+<rect x="91" y="53" width="118" height="62" rx="3" fill="#5A686A"/>
+<rect x="106" y="66" width="88" height="33" rx="2" fill="#C6D4B8"/>
+<text x="150" y="89" fill="#314137" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">024.8</text>
+<rect x="95" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="135" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="175" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+</g>
+<line x1="235.36" y1="631.06" x2="333.64" y2="631.06" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="235.36" y="637.7" fill="#556A60" font-family="DejaVu Sans" font-size="4.095000000000001" font-weight="400" text-anchor="start" letter-spacing="0">FotoLapor</text>
+<text x="211" y="666" fill="#172C25" font-family="DejaVu Sans" font-size="14" font-weight="700" text-anchor="start" letter-spacing="0">Inspeksi lokasi</text>
+<text x="211" y="683" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Checklist &amp; bukti</text>
+<rect x="0" y="752" width="390" height="92" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="752" x2="390" y2="752" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(28,768) scale(1.0)">
+<path d="M3 11L12 3 21 11V21H15V15H9V21H3Z" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="40" y="813" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0">Beranda</text>
+<g transform="translate(106,768) scale(1.0)">
+<path d="M3 6H10L12 8H21V20H3Z" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="118" y="813" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0">Proyek</text>
+<circle cx="195" cy="779" r="27" fill="#14634E"/>
+<g transform="translate(182,766) scale(1.0833333333333333)">
+<path d="M3 7H7L9 4H15L17 7H21V20H3Z M12 10a4 4 0 1 0 0 8a4 4 0 1 0 0 -8" stroke="#FFFFFF" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="195" y="820" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0">Kamera</text>
+<g transform="translate(260,768) scale(1.0)">
+<path d="M4 3H20V21H4Z M7 7H17 M7 11H17 M7 15H12" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="272" y="813" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0">Template</text>
+<g transform="translate(338,768) scale(1.0)">
+<path d="M12 3V6M12 18V21M3 12H6M18 12H21M6 6L8 8M16 16L18 18M6 18L8 16M16 8L18 6 M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="350" y="813" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="middle" letter-spacing="0">Lainnya</text>
+<rect x="139" y="833" width="112" height="4" rx="2" fill="#172C25"/>
+</svg>

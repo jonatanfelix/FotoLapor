@@ -1,0 +1,4 @@
+pages=2
+bytes=148087
+photos=3
+categories=BEFORE,PROCESS,AFTER

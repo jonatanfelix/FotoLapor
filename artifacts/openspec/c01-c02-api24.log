@@ -1,0 +1,31 @@
+
+com.fotolapor.poc.report.PaletteIsolationInstrumentedTest:..
+com.fotolapor.poc.report.CameraC02InstrumentedTest:
+Error in categorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.CameraC02InstrumentedTest):
+kotlin.UninitializedPropertyAccessException: lateinit property database has not been initialized
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.tearDown(CameraC02InstrumentedTest.kt:62)
+
+Error in watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.CameraC02InstrumentedTest):
+kotlin.UninitializedPropertyAccessException: lateinit property database has not been initialized
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.tearDown(CameraC02InstrumentedTest.kt:62)
+
+
+Time: 1.137
+There were 4 failures:
+1) categorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.CameraC02InstrumentedTest)
+java.lang.NoSuchMethodError: No virtual method grantRuntimePermission(Ljava/lang/String;Ljava/lang/String;)V in class Landroid/app/UiAutomation; or its super classes (declaration of 'android.app.UiAutomation' appears in /system/framework/framework.jar)
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.setUp(CameraC02InstrumentedTest.kt:55)
+2) categorySelectionAppliesAtCaptureAndPersistsWithoutReasking(com.fotolapor.poc.report.CameraC02InstrumentedTest)
+kotlin.UninitializedPropertyAccessException: lateinit property database has not been initialized
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.tearDown(CameraC02InstrumentedTest.kt:62)
+3) watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.CameraC02InstrumentedTest)
+java.lang.NoSuchMethodError: No virtual method grantRuntimePermission(Ljava/lang/String;Ljava/lang/String;)V in class Landroid/app/UiAutomation; or its super classes (declaration of 'android.app.UiAutomation' appears in /system/framework/framework.jar)
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.setUp(CameraC02InstrumentedTest.kt:55)
+4) watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.CameraC02InstrumentedTest)
+kotlin.UninitializedPropertyAccessException: lateinit property database has not been initialized
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.tearDown(CameraC02InstrumentedTest.kt:62)
+
+FAILURES!!!
+Tests run: 4,  Failures: 4
+
+

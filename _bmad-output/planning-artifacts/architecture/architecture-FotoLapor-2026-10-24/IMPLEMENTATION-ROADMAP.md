@@ -1,6 +1,6 @@
 # FotoLapor Implementation Roadmap
 
-**Status:** planned; current toolchain blocks implementation verification. Gates cannot be skipped or marked PASS based on documents alone.
+**Status:** Gate 0 PASS (official API36 AVD; historical physical-device smoke is separate); Gate 1 APPROVED WITH CONDITIONS; Gate 2 technical BMAD and bounded Word-saved 20-photo POCs PASS on API36, formal Gate 2 IN_PROGRESS. Product Stories 1.1–1.11 and 2.1–2.5 have API36 evidence; MVP and release readiness remain incomplete. Gates require runtime evidence, not documents alone.
 
 ## Gate Sequence
 
@@ -14,23 +14,28 @@ flowchart LR
   G5 --> G6[Gate 6: release readiness]
 ```
 
-## Gate 0 — Environment Ready (BLOCKED)
+## Gate 0 — Environment Ready (PASS — 2026-11-06)
 
-**Work:** install/activate JDK17; Android SDK command-line tools; stable API36 platform, Build Tools35.0.0, platform-tools/ADB; official Android Emulator with API36 system image. Candidate tuple: KGP2.4.21 + AGP8.13.2 + Gradle8.13.0 + Compose BOM2026.06.01 (Compose1.11.4). Run exact clean build/lint/tests, then build a minimal Kotlin/Compose APK, install, launch, capture screenshot, inspect logcat, and record exact versions.
+**Completed:** Microsoft JDK17.0.20.1; Android SDK command-line tools22, platform-tools37.0.1, API36 rev2, Build Tools35.0.0, Emulator37.2.12, Google APIs x86_64; AVD `FotoLapor_API36` boot/restart and ADB transfer verified. POC build tuple: KGP2.3.21 + AGP8.13.2 + Gradle8.13 + Compose BOM2026.06.01. KGP2.4.21 trial failed in D8/R8 Kotlin metadata processing; the tested tuple is POC-only, not release approval.
 
-**Exit:** APK visibly launches on official stable API36 emulator; ADB/SDK commands work; exact candidate build/lint/test output and screenshot/logcat are recorded. Current audit found the required binaries/env paths absent, so the gate is not passed. API37 SDK remains Preview-channel until Android's SDK release notes say stable; do not use the latest BOM unless taking that preview dependency deliberately.
+**Exit evidence:** clean unit/build/instrumentation command passed; APK built, installed and launched on API36; screenshot/logcat recorded; merged APK has no INTERNET permission and `allowBackup=false`. See `docs/setup/ENVIRONMENT-AUDIT.md` and `test-results/gate-0/`.
 
-## Gate 1 — Architecture Approved (DRAFT, NOT APPROVED)
+## Gate 1 — Architecture Approved with Conditions
 
-**Work:** review PRD, UX, Architecture Spine, DOCX compatibility/model, ADRs, test/risk plans; resolve product/cross-document conflicts including persistent photo placement, accessibility contract, foreground export, and confirmed deletion cleanup; validate stable toolchain candidates on a sample build. Confirm material product decisions (target device/min API, backup behavior, numeric resource budget once baseline exists).
+**Work completed:** PRD, UX, Architecture Spine, DOCX compatibility/model, ADRs, test/risk plans, persistent placement, accessibility, foreground export, confirmed deletion, and stable toolchain were reviewed. The delegated Technical Project Lead approved the existing architecture baseline after three independent Council reviews. Decisions: bounded DOCX profile with clear rejection; tested KGP2.3.21 build tuple; provisional minSdk API24 for WorkManager2.12.0; backup/device-transfer exclusion by default. Representative templates and release device fleet remain validation conditions.
 
 **Exit:** load-bearing architecture choices are reviewed and accepted, unresolved questions are either non-blocking with owner/revisit trigger or explicitly held; no unproven DOCX claim.
 
-## Gate 2 — DOCX / PDF Feasibility (BLOCKED)
+## Gate 2 — DOCX / PDF Feasibility (TECHNICAL EXPERIMENT PASS; FORMAL IN PROGRESS)
 
-**Work:** create and import the editable example plus invalid fixtures; run 20 mixed photos in airplane mode; verify placeholder mapping, table/logo/header, manual placement/crop, pagination, every PDF page/footer, PDF open/readback; measure actual APK delta, import/export memory/time/PDF bytes. Exercise invalid package/XML/zip-bomb cases and background/cancel/restart behavior. Compare POI, poi-tl, docx4j, bounded parser, internal-block baseline, and positional-PDF alternative against the same metrics where candidates can be built.
+**Completed:** bounded OOXML importer parsed the BMAD sample offline and mapped 20 mixed synthetic photos exactly once and in order through header/logo, table, scalar, list/grid/category, and repeated-photo structures. `PdfDocument` produced a 9-page, 154,876-byte PDF on the official API36 x86_64 AVD in airplane mode. `PdfRenderer` opened every page; final instrumentation compared each binary footer mask with a PDF-rendered reference and reported zero mismatched pixels on all pages. Manual review found no visible overlap; source-photo hashes remained unchanged. Invalid package/image cases were rejected. Final strict run passed 29 JVM unit tests and 9/9 instrumentation tests. Evidence: `test-results/gate-2/avd-20261024-final-confirmed/strict-footer/`.
 
-**Exit:** evidence report with artifact, emulator details, logs/screenshot, page count, photo-order integrity, security-case behavior, measurements, and explicit decision. If DOCX import fails, report cause/alternatives/trade-offs and ask before any product-scope substitution. Current environment cannot run the APK; Gate 2 is blocked.
+**Additional bounded Word profile:** Microsoft Word 16.0 saved a separate non-sensitive fixture copy. The offline API36 import→20-photo PDF test passed with 10 pages, all-page footer/order/visibility/non-overlap checks and unchanged source hashes. Evidence and limitations: `test-results/gate-2/representative-word-template-20261106/verification.md`. This does not prove arbitrary Word fidelity.
+
+
+**Remaining before formal PASS:** the existing comparable candidate DOCX runtime/RAM/repeated-photo/PDF-layout-fidelity evidence and physical offline behavior. The bounded Word-saved representative above is verified only for its declared profile; it is not a universal Word compatibility claim. PDF-P02–P07 and bounded ENOSPC/ZIP/XML cases have named API36/POC evidence. PDF-P06's notification-denied process-death/reopen path passed (`test-results/gate-2/pdf-p06-product-screen-recovery-api36-20261106/verification.md`). Physical offline remains not tested and `DEFERRED — OWNER APPROVED`; no physical network settings were changed.
+
+**Formal exit:** mark PASS only after the scoped DOCX/PDF criteria and required security/compatibility evidence pass on the official emulator. The architecture approval and successful 20-photo fixture do not imply product implementation or release readiness.
 
 ## Gate 3 — Core Functional
 
@@ -41,7 +46,7 @@ flowchart LR
 4. Implement deterministic report/template engine, one Layout Plan, preview, basic export/footer.
 5. Verify airplane-mode end-to-end capture → session → template → PDF on emulator.
 
-**Exit:** core flow works offline, persists through app restart, and generated PDF opens with footer on every page. Do not start before Gate 2 chooses the viable document approach.
+**Exit:** core flow works offline, persists through app restart, and generated PDF opens with footer on every page. Owner-approved D-024 permits product stories to proceed while Gate 2 remains in progress; this scheduling exception does not waive or pass any Gate 3 criterion.
 
 ## Gate 4 — Feature Complete MVP
 
@@ -63,4 +68,4 @@ flowchart LR
 
 ## Next Action
 
-Resolve Gate 0 with a stable API36 toolchain and official emulator; then implement only the Gate 2 DOCX/PDF POC before full UI work. The first engineering story is environment smoke plus an Android POC harness, not the full application.
+Next: complete only the existing comparative candidate-DOCX dimensions, then continue the next eligible product gap from `todo.txt`/BMAD on API36. The bounded Word 16.0-saved representative has passed; Gate 2 remains IN_PROGRESS for the candidate evidence and physical offline validation. Physical handset work remains `DEFERRED — OWNER APPROVED`; historical API33/USB results are not current physical tests. No requirements or planning artifacts were regenerated.

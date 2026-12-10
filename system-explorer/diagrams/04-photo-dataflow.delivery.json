@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "92a9b74b-5fcf-4795-bac3-3c0d0f695b71",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\photo.dataflow.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\04-photo-dataflow.html",
+  "specification": {
+    "sha256": "c2159c80237cae392994445d3e18eb34c59168289d32359ab8f0b68053d08cf7",
+    "bytes": 2438
+  },
+  "artifact": {
+    "sha256": "3a55e238fa2456d48a7c8d192735cf842a344d486be5716654cd29163d3a84cb",
+    "bytes": 833768
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "058af27e-5907-404c-b973-61ebc941c7bf",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\report.workflow.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\01-report-flow.html",
+  "specification": {
+    "sha256": "b6942b5dc475a364a64a25e9a71fde995a5ecd24b2394b0169ee914e82758a13",
+    "bytes": 3864
+  },
+  "artifact": {
+    "sha256": "48dbb98a1e0f38f696aff5ecbdcd5e1f09a89d10fc43baeeab6b23e8f029bc37",
+    "bytes": 845351
+  }
+}

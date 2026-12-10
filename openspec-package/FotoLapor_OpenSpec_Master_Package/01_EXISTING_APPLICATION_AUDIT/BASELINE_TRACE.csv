@@ -1,0 +1,27 @@
+﻿requirement,capability,status,owner,source,regression_case
+B01,project-report,SOURCE_INFERRED,V2-CONTRACT-02,ReportRepository.kt; PhotoRepository.kt; schema/10.json,T-B01-01
+B02,project-report,SOURCE_INFERRED,V2-CONTRACT-03/04,"report/ReportHomeActivity.kt:968-990,1370-1425; report/data/ReportRepository.kt",T-B02-01
+B03,project-report,SOURCE_INFERRED,V2-CONTRACT-02/03,report/data/ReportRepository.kt; report/ReportHomeActivity.kt,T-B03-01
+B04,project-report,SOURCE_INFERRED,V2-CONTRACT-05,report/data/ReportFieldValueCodec.kt; report/data/ReportRepository.kt,T-B04-01
+B05,camera-capture,SOURCE_INFERRED,V2-CONTRACT-04/09,"report/CameraCaptureScreen.kt:128-163,342-470",T-B05-01
+B06,camera-capture,SOURCE_INFERRED,V2-CONTRACT-15,watermark/ReportPhotoWatermarkConfig.kt; report/CameraCaptureScreen.kt; watermark/PhotoWatermarkRenderer.kt,T-B06-01
+B07,photo-management,SOURCE_INFERRED,V2-CONTRACT-16,"report/data/PhotoRepository.kt:456-582,936-1134",T-B07-01
+B08,photo-management,SOURCE_INFERRED,V2-CONTRACT-15,report/data/PhotoRepository.kt; report/data/ReportRepository.kt; AndroidManifest.xml,T-B08-01
+B09,photo-management,SOURCE_INFERRED,V2-CONTRACT-04/16,report/data/PhotoPlacement.kt; report/data/PhotoOrdering.kt; report/data/PhotoRepository.kt,T-B09-01
+B10,photo-evidence,SOURCE_INFERRED,OWNER-INTEGRITY; V2-CONTRACT-16,"report/data/PhotoRepository.kt:456-582,936-1003",T-B10-01
+B11,photo-evidence,SOURCE_INFERRED,OWNER-INTEGRITY,watermark/PhotoSeal.kt; report/PhotoSealUi.kt; PhotoSealTest.kt,T-B11-01
+B12,template-management,SOURCE_INFERRED,V2-CONTRACT-01/06,"report/TemplateSelectionFlow.kt:568-596,981-1005; report/TemplateCatalogPreview.kt",T-B12-01
+B13,template-management,SOURCE_INFERRED,V2-CONTRACT-02,template/TemplateDocumentStore.kt:181-250; report/data/ReportRepository.kt,T-B13-01
+B14,template-management,LOCKED_CONTRACT_RUNTIME_UNVERIFIED,V2-CONTRACT-12,report/TemplateSelectionFlow.kt; template/TemplateDocumentStore.kt; todo-v2.md,T-B14-01
+B15,template-management,SOURCE_INFERRED,V2-CONTRACT-07,docx/DocxImporter.kt; report/DocxTemplateCandidatePreview.kt,T-B15-01
+B16,template-editor,SOURCE_INFERRED,V2-CONTRACT-05/07,report/TemplateSelectionFlow.kt; report/CustomTemplateScreens.kt; report/TemplateTryFillScreen.kt,T-B16-01
+B17,template-editor,SOURCE_INFERRED,V2-CONTRACT-07,report/TemplateDraftFile.kt; report/ReportHomeViewModel.kt; report/TemplateSelectionFlow.kt:1008-1034,T-B17-01
+B18,template-editor,SOURCE_INFERRED_KNOWN_RISKS,V2-CONTRACT-07; OWNER-SIMPLE,docx/CanvasPage.kt; report/CanvasEditorScreen.kt; template/TemplateDocumentStore.kt,T-B18-01
+B19,report-composition,SOURCE_INFERRED_KNOWN_RISKS,V2-CONTRACT-04/08,layout/LayoutPlan.kt; report/ReportPreviewCompiler.kt; report/ProductPdfExport.kt,T-B19-01
+B20,report-composition,SOURCE_INFERRED,V2-CONTRACT-08/14,TemplatePagePreviewRenderer.kt; layout/LayoutPlan.kt; layout/DocumentFooter.kt; pdf/PdfExport.kt,T-B20-01
+B21,report-composition,SOURCE_INFERRED_KNOWN_RISKS,V2-CONTRACT-08/09,report/ReportPreviewCompiler.kt; docx/PhotoFlowMapping.kt; layout/LayoutPlan.kt,T-B21-01
+B22,pdf-export,SOURCE_INFERRED,V2-CONTRACT-08/16,report/ProductPdfExport.kt; report/ProductPdfExportJob.kt; report/ProductPdfDestination.kt,T-B22-01
+B23,pdf-export,SOURCE_INFERRED,V2-CONTRACT-11/14,layout/DocumentFooter.kt; report/ReportPreviewScreen.kt; AndroidManifest.xml,T-B23-01
+B24,app-experience,LOCKED_CONTRACT_RUNTIME_UNVERIFIED,V2-CONTRACT-11/13,README.md; AndroidManifest.xml; todo-v2.md,T-B24-01
+B25,app-experience,LOCKED_CONTRACT_RUNTIME_UNVERIFIED,V2-CONTRACT-11/12,todo-v2.md; report/data/ReportRepository.kt,T-B25-01
+B26,app-experience,SOURCE_INFERRED,V2-CONTRACT-10/13/15,report/AppSettingsScreen.kt; report/data/AppSettingsStore.kt; AndroidManifest.xml; res/xml/data_extraction_rules.xml,T-B26-01

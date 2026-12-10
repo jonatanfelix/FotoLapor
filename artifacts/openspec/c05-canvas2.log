@@ -1,0 +1,21 @@
+
+com.fotolapor.poc.report.CanvasEditorRenderTest:
+Error in layerUpReordersEqualZElementsForHitTesting(com.fotolapor.poc.report.CanvasEditorRenderTest):
+java.lang.AssertionError: raised chip must win the overlap tap, selection was 'Elemen dipilih: title'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.CanvasEditorRenderTest.layerUpReordersEqualZElementsForHitTesting(CanvasEditorRenderTest.kt:175)
+..
+
+Time: 15.663
+There was 1 failure:
+1) layerUpReordersEqualZElementsForHitTesting(com.fotolapor.poc.report.CanvasEditorRenderTest)
+java.lang.AssertionError: raised chip must win the overlap tap, selection was 'Elemen dipilih: title'
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.CanvasEditorRenderTest.layerUpReordersEqualZElementsForHitTesting(CanvasEditorRenderTest.kt:175)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+

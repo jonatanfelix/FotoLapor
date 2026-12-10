@@ -1,0 +1,189 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Modul: Mesin Halaman & PDF",
+  "subtitle": "Dari isi laporan menjadi file siap kirim",
+  "output": "diagrams/16-modul-pdf.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "compile",
+   "type": "backend",
+   "label": "ReportPreviewCompiler",
+   "sublabel": "cek kelengkapan + peringatan",
+   "pos": [
+    40,
+    110
+   ],
+   "size": [
+    180,
+    62
+   ]
+  },
+  {
+   "id": "planner",
+   "type": "backend",
+   "label": "LayoutPlanner",
+   "sublabel": "susun halaman & elemen",
+   "pos": [
+    250,
+    110
+   ],
+   "size": [
+    160,
+    62
+   ]
+  },
+  {
+   "id": "tokens",
+   "type": "backend",
+   "label": "DesignTokens + Footer",
+   "sublabel": "gaya & footer merek",
+   "pos": [
+    460,
+    110
+   ],
+   "size": [
+    180,
+    62
+   ]
+  },
+  {
+   "id": "engine",
+   "type": "backend",
+   "label": "PdfExportEngine",
+   "sublabel": "gambar halaman jadi PDF",
+   "pos": [
+    250,
+    240
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "job",
+   "type": "backend",
+   "label": "Export Worker",
+   "sublabel": "kerja latar belakang",
+   "pos": [
+    460,
+    240
+   ],
+   "size": [
+    160,
+    62
+   ]
+  },
+  {
+   "id": "dest",
+   "type": "backend",
+   "label": "Destination Copy",
+   "sublabel": "salin ke folder pilihan",
+   "pos": [
+    670,
+    240
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "preview",
+   "type": "frontend",
+   "label": "ReportPreviewScreen",
+   "sublabel": "layar pratinjau",
+   "pos": [
+    40,
+    240
+   ],
+   "size": [
+    160,
+    62
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "d1",
+   "from": "preview",
+   "to": "compile",
+   "label": "susun",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d2",
+   "from": "compile",
+   "to": "planner",
+   "label": "siap",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d3",
+   "from": "planner",
+   "to": "tokens",
+   "label": "gaya",
+   "variant": "dashed"
+  },
+  {
+   "id": "d4",
+   "from": "planner",
+   "to": "engine",
+   "label": "LayoutPlan",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d5",
+   "from": "engine",
+   "to": "job",
+   "label": "worker",
+   "variant": "dashed"
+  },
+  {
+   "id": "d6",
+   "from": "job",
+   "to": "dest",
+   "label": "PDF siap",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "ReportPreviewCompiler — ngapain",
+   "items": [
+    "Memeriksa laporan lengkap atau belum",
+    "Mengumpulkan peringatan sebelum ekspor"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "LayoutPlanner — ngapain",
+   "items": [
+    "Menyusun margin, paginasi, caption, footer",
+    "Foto dipotong rapi hanya di kanvas"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "PdfExportEngine — ngapain",
+   "items": [
+    "Menggambar tiap halaman menjadi PDF asli",
+    "Foto dikompres sesuai kualitas pilihan"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Worker + Copy — ngapain",
+   "items": [
+    "Ekspor berjalan di latar belakang, status tersimpan",
+    "PDF disalin ke Downloads/Drive lewat pemilih file"
+   ]
+  }
+ ]
+}

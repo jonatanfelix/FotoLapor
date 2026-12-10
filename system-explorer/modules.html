@@ -1,0 +1,169 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>FotoLapor — Detail Modul</title>
+<style>:root{color-scheme:dark}body{margin:0;font:15px/1.6 system-ui,Segoe UI,sans-serif;background:#0b0f14;color:#e6edf3}
+main{max-width:960px;margin:0 auto;padding:28px 20px}h1{margin:0 0 6px;font-size:26px}h2{font-size:18px;color:#7ee2b8;margin:26px 0 12px}
+.card{border:1px solid #1f2937;background:#111823;border-radius:14px;padding:14px 16px;margin:10px 0}h3{margin:0 0 2px;font-size:16px}.cls{color:#8b98a5;font-size:12px;margin:0 0 8px}
+code{background:#0f1620;padding:2px 6px;border-radius:6px;font-size:12px}a{color:#7ee2b8;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}nav a{border:1px solid #1f2937;border-radius:999px;padding:4px 10px;font-size:12px}
+details{margin-top:6px}summary{cursor:pointer;color:#7ee2b8;font-size:13px}.muted{color:#8b98a5;font-size:13px}
+</style><main>
+<h1>Detail setiap modul</h1>
+<p class="muted">Versi diagram Archify: <a href="diagrams/13-modul-layar.html">Layar</a> · <a href="diagrams/14-modul-kamera.html">Kamera</a> · <a href="diagrams/15-modul-template.html">Template</a> · <a href="diagrams/16-modul-pdf.html">PDF</a> · <a href="diagrams/17-modul-data.html">Data</a></p><p class="muted">Bahasa sehari-hari dulu, detail teknis di dalam “Detail teknis”. Nama modul = nama file/class asli. Diagram: <a href="diagrams/12-modul-detail.html">Peta modul</a> · teknis: <a href="explorer.html">Explorer</a> · <a href="easy.html">versi mudah</a></p>
+<nav><a href="#m0">Entry &amp; pengenalan</a><a href="#m1">Layar utama</a><a href="#m2">Pengatur proses simpan</a><a href="#m3">Aturan proyek &amp; laporan</a><a href="#m4">Kamera</a><a href="#m5">Penyimpanan foto</a><a href="#m6">Watermark foto</a><a href="#m7">Template bawaan</a><a href="#m8">Pemilih template</a><a href="#m9">Pembuat template</a><a href="#m10">Penyimpanan template</a><a href="#m11">Kanvas bebas</a><a href="#m12">Model kanvas &amp; QC</a><a href="#m13">Impor Word</a><a href="#m14">Pemeriksa template Word</a><a href="#m15">Penyusun halaman</a><a href="#m16">Gaya dokumen</a><a href="#m17">Pembuat PDF</a><a href="#m18">Ekspor di latar belakang</a><a href="#m19">Menyalin PDF</a><a href="#m20">Database</a><a href="#m21">Preferensi</a><a href="#m22">Penghapusan aman</a><a href="#m23">Preview laporan</a><a href="#m24">Pengaturan aplikasi</a><a href="#m25">Diagnostik &amp; uji</a></nav>
+<section id="m0" class="card"><h3>1. Entry &amp; pengenalan</h3>
+<p class="cls">OnboardingScreen / MainActivity</p>
+<p><b>Modul ini ngapain?</b> Menentukan layar pertama yang dibuka: pengenalan singkat untuk pengguna baru, lalu masuk ke beranda.</p>
+<p><b>Kapan aktif:</b> Saat aplikasi pertama kali dibuka atau belum menyelesaikan onboarding.</p>
+<p><b>Alurnya:</b> Status onboarding → layar berikutnya.</p>
+<p><b>File:</b> <code>MainActivity.kt:73, report/OnboardingScreen.kt</code></p>
+<details><summary>Detail teknis</summary><p>Konten pengenalan, tombol Lewati, simpan status selesai di preferensi.</p></details></section><section id="m1" class="card"><h3>2. Layar utama</h3>
+<p class="cls">ReportHomeActivity</p>
+<p><b>Modul ini ngapain?</b> Mengatur semua layar yang Anda lihat: beranda, proyek, daftar laporan (dikelompokkan per hari), form laporan, kamera, viewer foto, preview.</p>
+<p><b>Kapan aktif:</b> Setiap kali Anda berpindah menu atau menekan tombol.</p>
+<p><b>Alurnya:</b> Interaksi Anda → panggilan ViewModel/repository → layar berikutnya.</p>
+<p><b>File:</b> <code>report/ReportHomeActivity.kt:273</code></p>
+<details><summary>Detail teknis</summary><p>State nullable per layar (projectDetailOpen, detailReportId, previewReportId, cameraReportId, selectedTemplateId); FAB buat proyek; banner error validasi.</p></details></section><section id="m2" class="card"><h3>3. Pengatur proses simpan</h3>
+<p class="cls">ReportHomeViewModel</p>
+<p><b>Modul ini ngapain?</b> Menjalankan proses simpan/buka laporan di belakang layar, lalu memberi tahu layar kalau berhasil atau gagal.</p>
+<p><b>Kapan aktif:</b> Saat menyimpan laporan, memilih laporan aktif, atau memuat data.</p>
+<p><b>Alurnya:</b> Aksi UI → repository → hasil (Saved / ValidationFailed / status tak pasti).</p>
+<p><b>File:</b> <code>report/ReportHomeViewModel.kt:110</code></p>
+<details><summary>Detail teknis</summary><p>saveDraft/saveCustomDraft, konsumsi saveResult, status impor foto.</p></details></section><section id="m3" class="card"><h3>4. Aturan proyek &amp; laporan</h3>
+<p class="cls">ReportRepository</p>
+<p><b>Modul ini ngapain?</b> Menjaga aturan: laporan wajib punya proyek, tanggal valid, status draft/aktif, urutan foto.</p>
+<p><b>Kapan aktif:</b> Saat membuat proyek, membuat laporan, memilih laporan aktif.</p>
+<p><b>Alurnya:</b> Data form → baris Room `reports`/`projects` → daftar terbaru.</p>
+<p><b>File:</b> <code>report/data/ReportRepository.kt:445</code></p>
+<details><summary>Detail teknis</summary><p>Validasi tanggal ISO, foreign key RESTRICT, index jobDate/projectId, snapshot template (id, revisi, sha256).</p></details></section><section id="m4" class="card"><h3>5. Kamera</h3>
+<p class="cls">CameraCaptureScreen</p>
+<p><b>Modul ini ngapain?</b> Menampilkan pratinjau kamera dan menyimpan foto ke laporan yang sedang aktif. Foto hanya boleh masuk ke satu laporan.</p>
+<p><b>Kapan aktif:</b> Saat menekan Buka kamera dari laporan aktif.</p>
+<p><b>Alurnya:</b> Sensor kamera → JPEG privat → metadata foto.</p>
+<p><b>File:</b> <code>report/CameraCaptureScreen.kt:110</code></p>
+<details><summary>Detail teknis</summary><p>CameraX, izin kamera, penghitung foto, pesan 'Foto N tersimpan'.</p></details></section><section id="m5" class="card"><h3>6. Penyimpanan foto</h3>
+<p class="cls">PhotoRepository</p>
+<p><b>Modul ini ngapain?</b> Menyimpan file foto asli, menghitung sidik jari (hash), membuat versi ber-watermark, mengatur urutan dan kategori.</p>
+<p><b>Kapan aktif:</b> Setelah memotret, mengimpor dari galeri, mengubah caption, mengurutkan, menghapus.</p>
+<p><b>Alurnya:</b> File/URI → file privat + turunan → baris Room `photos`.</p>
+<p><b>File:</b> <code>report/data/PhotoRepository.kt:215</code></p>
+<details><summary>Detail teknis</summary><p>thumbnail(), writeWatermarkDerivative(), duplikat via SHA-256, deleteState, batas ukuran turunan.</p></details></section><section id="m6" class="card"><h3>7. Watermark foto</h3>
+<p class="cls">PhotoWatermarkRenderer</p>
+<p><b>Modul ini ngapain?</b> Menambahkan tulisan kecil di foto (tanggal, waktu, lokasi, petugas, pekerjaan, catatan) tanpa mengubah foto asli.</p>
+<p><b>Kapan aktif:</b> Saat foto ditampilkan atau diekspor ke PDF.</p>
+<p><b>Alurnya:</b> Foto asli + konfigurasi → gambar turunan.</p>
+<p><b>File:</b> <code>watermark/PhotoWatermarkRenderer.kt:10</code></p>
+<details><summary>Detail teknis</summary><p>Konfigurasi per laporan (ReportPhotoWatermarkConfigV1), preferensi default, posisi/ukuran teks.</p></details></section><section id="m7" class="card"><h3>8. Template bawaan</h3>
+<p class="cls">BuiltInTemplates</p>
+<p><b>Modul ini ngapain?</b> Menyediakan 8 contoh laporan siap pakai (sales, teknisi AC, progres proyek, inspeksi, cleaning, maintenance, instalasi, dokumentasi umum).</p>
+<p><b>Kapan aktif:</b> Saat memilih template untuk laporan baru.</p>
+<p><b>Alurnya:</b> Pilihan pengguna → snapshot template ke laporan.</p>
+<p><b>File:</b> <code>report/BuiltInTemplates.kt</code></p>
+<details><summary>Detail teknis</summary><p>ID stabil, schemaVersion + contentRevision + sha256 agar laporan lama tetap terbaca.</p></details></section><section id="m8" class="card"><h3>9. Pemilih template</h3>
+<p class="cls">TemplateSelectionFlow</p>
+<p><b>Modul ini ngapain?</b> Menampilkan galeri template, pencarian kategori, pratinjau halaman, lalu memakainya untuk laporan.</p>
+<p><b>Kapan aktif:</b> Saat menekan Buat laporan atau Ganti template.</p>
+<p><b>Alurnya:</b> Pilihan template → form draft laporan.</p>
+<p><b>File:</b> <code>report/TemplateSelectionFlow.kt:160</code></p>
+<details><summary>Detail teknis</summary><p>Kategori, preview contoh, penggunaan template kustom/bawaan.</p></details></section><section id="m9" class="card"><h3>10. Pembuat template</h3>
+<p class="cls">CustomTemplateScreens + CustomTemplateDocumentFactory</p>
+<p><b>Modul ini ngapain?</b> Tempat membuat template sendiri: menambah blok (judul, foto, tabel, tanda tangan, kanvas), mengatur urutan, menyimpan.</p>
+<p><b>Kapan aktif:</b> Saat membuka Edit Template / Buat Template.</p>
+<p><b>Alurnya:</b> Pilihan blok &amp; isi → dokumen template → disimpan.</p>
+<p><b>File:</b> <code>report/CustomTemplateScreens.kt:227,1283; template/CustomTemplateDocumentFactory.kt:84</code></p>
+<details><summary>Detail teknis</summary><p>Model blok + schema 11, properti blok (judul/kolom foto/kelompok), batas 3 template gratis.</p></details></section><section id="m10" class="card"><h3>11. Penyimpanan template</h3>
+<p class="cls">TemplateDocumentStore</p>
+<p><b>Modul ini ngapain?</b> Menyimpan template buatan sendiri beserta revisinya, supaya bisa dipakai ulang di laporan lain.</p>
+<p><b>Kapan aktif:</b> Saat menyimpan template, membuka template, atau impor DOCX.</p>
+<p><b>Alurnya:</b> Dokumen template → file JSON + metadata revisi.</p>
+<p><b>File:</b> <code>template/TemplateDocumentStore.kt:140</code></p>
+<details><summary>Detail teknis</summary><p>StoredTemplate (id, nama, schemaVersion, contentRevision, sha256), penanganan error TemplateStoreException.</p></details></section><section id="m11" class="card"><h3>12. Kanvas bebas</h3>
+<p class="cls">CanvasEditorDialog</p>
+<p><b>Modul ini ngapain?</b> Editor halaman bebas: geser elemen, ubah ukuran, atur teks/foto/kotak, periksa mutu, lihat pratinjau contoh.</p>
+<p><b>Kapan aktif:</b> Saat menekan Buka kanvas dari blok Kanvas.</p>
+<p><b>Alurnya:</b> Elemen &amp; posisi → halaman template (schema 11).</p>
+<p><b>File:</b> <code>report/CanvasEditorScreen.kt:80</code></p>
+<details><summary>Detail teknis</summary><p>Snap 8 pt, resize handle, z-order, QC kontras 4,5:1, mode Preview dengan data contoh.</p></details></section><section id="m12" class="card"><h3>13. Model kanvas &amp; QC</h3>
+<p class="cls">CanvasPage + CanvasLintIssue</p>
+<p><b>Modul ini ngapain?</b> Menyimpan daftar elemen halaman (teks/foto/kotak) dan memeriksa kesalahan seperti keluar halaman atau teks tidak muat.</p>
+<p><b>Kapan aktif:</b> Setiap kali kanvas diedit atau disimpan.</p>
+<p><b>Alurnya:</b> Elemen → hasil pemeriksaan (daftar masalah).</p>
+<p><b>File:</b> <code>docx/CanvasPage.kt; report/CanvasEditorScreen.kt:73</code></p>
+<details><summary>Detail teknis</summary><p>Aturan: batas halaman, ukuran minimum, kapasitas teks, kontras, bingkai foto terlalu kecil.</p></details></section><section id="m13" class="card"><h3>14. Impor Word</h3>
+<p class="cls">DocxImporter</p>
+<p><b>Modul ini ngapain?</b> Membaca file .docx yang Anda buat di Microsoft Word, lalu mengambil teks, tabel, dan placeholder.</p>
+<p><b>Kapan aktif:</b> Saat memilih impor template DOCX.</p>
+<p><b>Alurnya:</b> File .docx → struktur OOXML → blok template.</p>
+<p><b>File:</b> <code>docx/DocxImporter.kt:13</code></p>
+<details><summary>Detail teknis</summary><p>Diperlakukan sebagai ZIP/XML tak tepercaya; batas ukuran; menolak file rusak.</p></details></section><section id="m14" class="card"><h3>15. Pemeriksa template Word</h3>
+<p class="cls">TemplateValidator</p>
+<p><b>Modul ini ngapain?</b> Mengenali placeholder yang didukung ({{JUDUL}}, {{FOTO_GRID:2}}, dst.) dan memberi tahu kalau ada yang tidak dikenal.</p>
+<p><b>Kapan aktif:</b> Setelah DOCX dibaca, sebelum template disimpan.</p>
+<p><b>Alurnya:</b> Struktur dokumen → daftar blok valid / daftar error.</p>
+<p><b>File:</b> <code>docx/TemplateValidator.kt:114</code></p>
+<details><summary>Detail teknis</summary><p>TokenBlock, field definitions, validasi kategori foto.</p></details></section><section id="m15" class="card"><h3>16. Penyusun halaman</h3>
+<p class="cls">LayoutPlanner</p>
+<p><b>Modul ini ngapain?</b> Mengubah isi laporan (judul, tabel, foto, kanvas) menjadi halaman-halaman rapi: margin, paginasi, caption, footer.</p>
+<p><b>Kapan aktif:</b> Saat membuka Preview atau mengekspor PDF.</p>
+<p><b>Alurnya:</b> Template + foto → LayoutPlan (halaman &amp; elemen).</p>
+<p><b>File:</b> <code>layout/LayoutPlan.kt:116</code></p>
+<details><summary>Detail teknis</summary><p>LayoutElement (Text/Photo/Table/Image/Canvas), FitMode.COVER, batas footer, caption foto.</p></details></section><section id="m16" class="card"><h3>17. Gaya dokumen</h3>
+<p class="cls">DocumentDesignTokens + DocumentFooter</p>
+<p><b>Modul ini ngapain?</b> Menentukan ukuran huruf, warna, jarak, dan footer kecil 'Generated with FotoLapor' di setiap halaman.</p>
+<p><b>Kapan aktif:</b> Saat halaman disusun.</p>
+<p><b>Alurnya:</b> Token desain → tampilan halaman.</p>
+<p><b>File:</b> <code>layout/DocumentDesignTokens.kt; layout/DocumentFooter.kt</code></p>
+<details><summary>Detail teknis</summary><p>Footer tidak bisa dimatikan; branding terpisah dari watermark foto.</p></details></section><section id="m17" class="card"><h3>18. Pembuat PDF</h3>
+<p class="cls">PdfExportEngine</p>
+<p><b>Modul ini ngapain?</b> Menggambar halaman menjadi file PDF asli, dengan foto dikompres sesuai kualitas yang dipilih.</p>
+<p><b>Kapan aktif:</b> Saat menekan Ekspor PDF.</p>
+<p><b>Alurnya:</b> LayoutPlan + foto → file PDF (perpustakaan Android PdfDocument).</p>
+<p><b>File:</b> <code>pdf/PdfExport.kt:28,30</code></p>
+<details><summary>Detail teknis</summary><p>Proses per halaman (tidak memuat semua foto ke RAM), hasil PdfExportResult (file, jumlah halaman, ukuran).</p></details></section><section id="m18" class="card"><h3>19. Ekspor di latar belakang</h3>
+<p class="cls">ProductPdfExportJob (Worker)</p>
+<p><b>Modul ini ngapain?</b> Menjalankan ekspor sebagai pekerjaan latar belakang supaya layar tidak macet, dan menyimpan status agar bisa dilacak setelah aplikasi ditutup.</p>
+<p><b>Kapan aktif:</b> Saat ekspor dimulai.</p>
+<p><b>Alurnya:</b> Permintaan ekspor → PDF sementara + status (running/siap/gagal).</p>
+<p><b>File:</b> <code>report/ProductPdfExportJob.kt:471</code></p>
+<details><summary>Detail teknis</summary><p>WorkManager CoroutineWorker, pointer status, retry, foreground service type.</p></details></section><section id="m19" class="card"><h3>20. Menyalin PDF</h3>
+<p class="cls">ProductPdfDestination</p>
+<p><b>Modul ini ngapain?</b> Menyalin PDF yang sudah jadi ke folder yang Anda pilih (Downloads/Drive) lewat pemilih file Android.</p>
+<p><b>Kapan aktif:</b> Saat menekan Simpan PDF.</p>
+<p><b>Alurnya:</b> File privat → file di folder tujuan.</p>
+<p><b>File:</b> <code>report/ProductPdfDestination.kt:667</code></p>
+<details><summary>Detail teknis</summary><p>SAF (Storage Access Framework), penyalinan bertahap, status berhasil/gagal.</p></details></section><section id="m20" class="card"><h3>21. Database</h3>
+<p class="cls">Room database (reports, photos, projects)</p>
+<p><b>Modul ini ngapain?</b> Menyimpan seluruh data inti: proyek, laporan, foto, metadata watermark, urutan, status hapus.</p>
+<p><b>Kapan aktif:</b> Hampir setiap aksi.</p>
+<p><b>Alurnya:</b> Data aplikasi → tabel → dibaca lagi saat aplikasi dibuka.</p>
+<p><b>File:</b> <code>report/data/ReportRepository.kt:263; report/data/PhotoRepository.kt:75</code></p>
+<details><summary>Detail teknis</summary><p>Foreign key RESTRICT, index jobDate/projectId/sourceSha256, migrasi schema.</p></details></section><section id="m21" class="card"><h3>22. Preferensi</h3>
+<p class="cls">Preferensi (DataStore/SharedPreferences)</p>
+<p><b>Modul ini ngapain?</b> Menyimpan hal kecil yang perlu diingat: laporan aktif, proyek terakhir, nama petugas default, kualitas PDF, tema.</p>
+<p><b>Kapan aktif:</b> Saat aplikasi dibuka atau pengaturan diubah.</p>
+<p><b>Alurnya:</b> Pilihan pengguna → nilai tersimpan.</p>
+<p><b>File:</b> <code>report/data/AppSettingsStore.kt; report/DefaultPhotoWatermarkPreferences.kt</code></p>
+<details><summary>Detail teknis</summary><p>Kunci preference terpisah per kebutuhan agar tidak saling menimpa.</p></details></section><section id="m22" class="card"><h3>23. Penghapusan aman</h3>
+<p class="cls">ReportDeletion</p>
+<p><b>Modul ini ngapain?</b> Menghapus laporan/foto secara bertahap: tandai 'tertunda', hapus file, lalu bersihkan, dengan opsi coba ulang.</p>
+<p><b>Kapan aktif:</b> Saat menekan Hapus laporan atau Hapus foto.</p>
+<p><b>Alurnya:</b> Perintah hapus → status DELETE_PENDING → terhapus.</p>
+<p><b>File:</b> <code>report/ReportDeletion.kt</code></p>
+<details><summary>Detail teknis</summary><p>Mencegah kehilangan data saat proses terputus; sumber di luar aplikasi tidak disentuh.</p></details></section><section id="m23" class="card"><h3>24. Preview laporan</h3>
+<p class="cls">ReportPreviewScreen + ReportPreviewCompiler</p>
+<p><b>Modul ini ngapain?</b> Menampilkan hasil susunan seperti PDF, memberi peringatan (mis. lokasi kosong), dan menyediakan tombol ekspor.</p>
+<p><b>Kapan aktif:</b> Saat menekan Preview laporan.</p>
+<p><b>Alurnya:</b> Laporan + foto → halaman preview + peringatan.</p>
+<p><b>File:</b> <code>report/ReportPreviewScreen.kt:117; report/ReportPreviewCompiler.kt:44</code></p>
+<details><summary>Detail teknis</summary><p>Peringatan harus diterima sebelum ekspor; zoom halaman; tombol halaman penuh.</p></details></section><section id="m24" class="card"><h3>25. Pengaturan aplikasi</h3>
+<p class="cls">AppSettingsScreen</p>
+<p><b>Modul ini ngapain?</b> Mengatur nama petugas default, kualitas gambar PDF, dan tema aplikasi.</p>
+<p><b>Kapan aktif:</b> Saat membuka tab Pengaturan.</p>
+<p><b>Alurnya:</b> Pilihan → disimpan ke preferensi → berlaku untuk laporan berikutnya.</p>
+<p><b>File:</b> <code>report/AppSettingsScreen.kt; report/PdfImageQuality.kt</code></p>
+<details><summary>Detail teknis</summary><p>Tiga tingkat kualitas (Hemat/Standar/Tinggi) memengaruhi batas piksel saat ekspor.</p></details></section><section id="m25" class="card"><h3>26. Diagnostik &amp; uji</h3>
+<p class="cls">Unit + instrumented test</p>
+<p><b>Modul ini ngapain?</b> Membuktikan bahwa alur nyata bekerja: kamera, penyimpanan, preview, PDF, kanvas, proyek.</p>
+<p><b>Kapan aktif:</b> Saat pengembangan/verifikasi, bukan saat dipakai pengguna.</p>
+<p><b>Alurnya:</b> Skenario uji → bukti lulus/gagal.</p>
+<p><b>File:</b> <code>app/src/test, app/src/androidTest</code></p>
+<details><summary>Detail teknis</summary><p>194 unit test + suite instrumented (proyek, kamera, PDF, kanvas).</p></details></section>
+<p class="muted">Sumber: kode aplikasi pada revisi 0541108. Modul pihak ketiga (CameraX, Room, WorkManager, PdfDocument) tidak dijelaskan internalnya.</p>
+</main></html>

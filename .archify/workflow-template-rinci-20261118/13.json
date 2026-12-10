@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "13 · Periksa, simpan, dan pulihkan kegagalan",
+    "output": ".archify/workflow-template-rinci-20261118/13.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Minta simpan"
+    },
+    {
+      "id": "qcheck",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Hasil pemeriksaan?"
+    },
+    {
+      "id": "fix",
+      "col": 1,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "08 · Perbaiki bagian"
+    },
+    {
+      "id": "qwarn",
+      "col": 2,
+      "lane": "lane2",
+      "type": "security",
+      "icon": "decision",
+      "label": "Lanjut dengan peringatan?"
+    },
+    {
+      "id": "qquota",
+      "col": 2,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Identitas boleh disimpan?"
+    },
+    {
+      "id": "quota",
+      "col": 2,
+      "lane": "lane3",
+      "type": "security",
+      "icon": "decision",
+      "label": "Kuota / kelola template"
+    },
+    {
+      "id": "qstore",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Hasil simpan lokal?"
+    },
+    {
+      "id": "fail",
+      "col": 3,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "Draft utuh · cek penyebab"
+    },
+    {
+      "id": "saved",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "14 · Template Saya"
+    },
+    {
+      "id": "back",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "08 · Kembali ke draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qcheck"
+    },
+    {
+      "from": "qcheck",
+      "to": "fix",
+      "label": "Pemblokir",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "qcheck",
+      "to": "qwarn",
+      "label": "Peringatan",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qcheck",
+      "to": "qquota",
+      "label": "Lolos"
+    },
+    {
+      "from": "qwarn",
+      "to": "qquota",
+      "label": "Lanjut"
+    },
+    {
+      "from": "qwarn",
+      "to": "fix",
+      "label": "Perbaiki",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qquota",
+      "to": "qstore",
+      "label": "Ya"
+    },
+    {
+      "from": "qquota",
+      "to": "quota",
+      "label": "Free penuh",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "quota",
+      "to": "qquota",
+      "label": "Cek lagi",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "quota",
+      "to": "back",
+      "label": "Batal",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qstore",
+      "to": "saved",
+      "label": "Berhasil"
+    },
+    {
+      "from": "qstore",
+      "to": "fail",
+      "label": "Gagal / konflik",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "fail",
+      "to": "qcheck",
+      "label": "Coba lagi",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "fail",
+      "to": "back",
+      "label": "Kembali",
+      "role": "branch",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "fix",
+      "saved",
+      "back"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "fix"
+      },
+      {
+        "from": "start",
+        "to": "saved"
+      },
+      {
+        "from": "start",
+        "to": "back"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Tersimpan hanya diumumkan setelah penyimpanan lokal berhasil dan revisi terbaca kembali.",
+        "Pemblokir: kosong, overflow, area footer dilanggar, atau ikatan data invalid. Kontras kosmetik dapat diperlakukan sebagai peringatan jika tetap layak baca. 3/3 berlaku untuk identitas baru; edit identitas yang sama membuat revisi baru. Konflik revisi: muat revisi terbaru atau buat salinan tanpa menimpa; lalu validasi ulang."
+      ]
+    }
+  ]
+}

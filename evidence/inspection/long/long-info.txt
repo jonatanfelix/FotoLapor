@@ -1,0 +1,6 @@
+pages=2
+bytes=103089
+photos=1
+captionChars=194
+notesChars=278
+inkPerPage=0.186,0.021

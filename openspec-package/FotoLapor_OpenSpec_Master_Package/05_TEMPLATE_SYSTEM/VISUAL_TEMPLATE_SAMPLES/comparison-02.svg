@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="595" height="842" rx="0" fill="#FFFFFF"/>
+<line x1="36" y1="798" x2="559" y2="798" stroke="#D8E0DA" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="817" fill="#556A60" font-family="DejaVu Sans" font-size="9" font-weight="400" text-anchor="start" letter-spacing="0">Generated with FotoLapor</text>
+<text x="559" y="817" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">02 / 02</text>
+<rect x="0" y="0" width="595" height="140" rx="0" fill="#234B6A"/>
+<text x="36" y="45" fill="#D6E5ED" font-family="DejaVu Sans" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1.2">SERVICE RECORD   /   02</text>
+<text x="36" y="88" fill="#FFFFFF" font-family="DejaVu Sans" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">Pemeriksaan lanjutan</text>
+<text x="36" y="113" fill="#D6E5ED" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">10 Des 2026  •  Gedung A  •  Unit AC-02</text>
+<text x="36" y="173" fill="#234B6A" font-family="DejaVu Sans" font-size="11" font-weight="700" text-anchor="start" letter-spacing="0">UJI FUNGSI &amp; HASIL</text>
+<rect x="36" y="187" width="523" height="300" rx="0" fill="#EDF1EE"/>
+<g transform="translate(72.5,187.0) scale(1.5,1.5)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#D2D9D1"/>
+<rect x="0" y="120" width="300" height="80" rx="0" fill="#9CADA1"/>
+<rect x="56" y="45" width="188" height="103" rx="9" fill="#EDF0E8" stroke="#7C9080" stroke-width="2"/>
+<rect x="68" y="57" width="164" height="70" rx="4" fill="#CBD3CA"/>
+<circle cx="115" cy="92" r="29" fill="#82988B"/>
+<circle cx="115" cy="92" r="20" fill="#A8B8AE"/>
+<line x1="115" y1="92" x2="137.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="111.05255888325765" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="104.0" y2="111.05255888325766" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="93.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="103.99999999999999" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="162" y1="65" x2="219" y2="65" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="72" x2="219" y2="72" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="79" x2="219" y2="79" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="86" x2="219" y2="86" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="93" x2="219" y2="93" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="100" x2="219" y2="100" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="107" x2="219" y2="107" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="114" x2="219" y2="114" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<rect x="78" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+<rect x="195" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+</g>
+<text x="36" y="503" fill="#172C25" font-family="DejaVu Sans" font-size="10.5" font-weight="500" text-anchor="start" letter-spacing="0">05  Pengecekan unit setelah tindakan</text>
+<text x="36" y="530" fill="#234B6A" font-family="DejaVu Sans" font-size="11" font-weight="700" text-anchor="start" letter-spacing="0">TINDAKAN TEKNISI</text>
+<text x="36" y="553" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Pembersihan dilakukan dan fungsi unit ditinjau kembali.</text>
+<text x="36" y="575" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Hasil pengukuran diisi petugas sesuai kondisi sebenarnya.</text>
+</svg>

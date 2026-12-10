@@ -1,0 +1,78 @@
+﻿2026-10-29T04:49:16.6572560Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-10-29T04:49:16.8413015Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-10-29T04:49:19.1795706Z result: inspector8787=True queue8788=True
+2026-10-29T04:50:01.7040400Z skip: port 8787 already listening
+2026-10-29T04:50:01.8653274Z skip: port 8788 already listening
+2026-10-29T04:50:04.1680586Z result: inspector8787=True queue8788=True
+2026-10-29T05:19:02.9230096Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-10-29T05:19:03.2957060Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-10-29T05:19:05.7118648Z result: inspector8787=True queue8788=True
+2026-10-30T03:26:01.4335084Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-10-30T03:26:01.5788637Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-10-30T03:26:05.3659394Z result: inspector8787=True queue8788=True
+2026-11-01T04:32:38.0764071Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-01T04:32:38.2052577Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-01T04:32:40.4940204Z result: inspector8787=True queue8788=True
+2026-11-02T05:29:33.5245691Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-02T05:29:33.6529306Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-02T05:29:38.0318575Z result: inspector8787=True queue8788=True
+2026-11-04T03:46:49.5052398Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-04T03:46:49.6594248Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-04T03:46:52.0354216Z result: inspector8787=True queue8788=True
+2026-11-06T03:31:13.3874376Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-06T03:31:13.6637381Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-06T03:31:16.3993330Z result: inspector8787=True queue8788=True
+2026-11-08T05:48:52.8491866Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-08T05:48:53.0019499Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-08T05:48:56.6311673Z result: inspector8787=True queue8788=True
+2026-11-08T08:36:04.7406216Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-08T08:36:05.2837077Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-08T08:36:09.0260145Z result: inspector8787=True queue8788=True
+2026-11-09T07:38:36.1590235Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-09T07:38:36.2734480Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-09T07:38:40.0366939Z result: inspector8787=True queue8788=True
+2026-11-11T03:32:47.8245359Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-11T03:32:47.9585847Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-11T03:32:51.1872596Z result: inspector8787=True queue8788=True
+2026-11-13T03:51:43.9021533Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-13T03:51:44.0493169Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-13T03:51:47.2406931Z result: inspector8787=True queue8788=True
+2026-11-15T04:59:08.3636726Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-15T04:59:08.4951980Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-15T04:59:11.2878980Z result: inspector8787=True queue8788=True
+2026-11-16T07:33:10.2878235Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-16T07:33:10.4265321Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-16T07:33:17.1255584Z result: inspector8787=True queue8788=True
+2026-11-19T04:36:59.8580772Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-19T04:36:59.9819885Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-19T04:37:02.4787537Z result: inspector8787=True queue8788=True
+2026-11-24T04:00:02.9993318Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-24T04:00:30.6414957Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-24T04:01:41.2727895Z result: inspector8787=True queue8788=True
+2026-11-28T06:27:56.4180649Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-11-28T06:27:57.0663059Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-11-28T06:28:00.6224325Z result: inspector8787=True queue8788=True
+2026-12-02T04:05:21.3778782Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-02T04:05:21.5326573Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-02T04:05:25.3561569Z result: inspector8787=True queue8788=True
+2026-12-02T14:12:01.3403944Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-02T14:12:03.1405981Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-02T14:12:05.4677026Z result: inspector8787=True queue8788=True
+2026-12-03T03:52:25.0061839Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-03T03:52:25.1878380Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-03T03:52:29.4824331Z result: inspector8787=True queue8788=True
+2026-12-04T03:50:02.2034651Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-04T03:50:02.4045851Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-04T03:50:04.7727411Z result: inspector8787=True queue8788=True
+2026-12-04T21:32:29.5775956Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-04T21:32:29.7439649Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-04T21:32:33.0058011Z result: inspector8787=True queue8788=True
+2026-12-07T03:26:06.1457712Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-07T03:26:06.3825119Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-07T03:26:09.8056976Z result: inspector8787=True queue8788=True
+2026-12-08T03:41:39.1524783Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-08T03:41:39.3567843Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-08T03:41:42.6176694Z result: inspector8787=True queue8788=True
+2026-12-09T03:53:51.4082376Z started: scripts/emulator-inspector/server.js on 8787 (device: emulator-5554)
+2026-12-09T03:53:51.8772984Z started: scripts/defect-queue/server.js on 8788 (device: )
+2026-12-09T03:53:54.6582969Z result: inspector8787=True queue8788=True

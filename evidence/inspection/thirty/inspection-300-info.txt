@@ -1,0 +1,4 @@
+photos=300
+pages=38
+bytes=2774558
+seconds=2.9

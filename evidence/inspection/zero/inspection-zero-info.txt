@@ -1,0 +1,4 @@
+photos=0
+pages=1
+bytes=58339
+inkPerPage=0.102

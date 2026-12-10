@@ -1,0 +1,5 @@
+pages=2
+bytes=311331
+pdfSha256=55c89ecbf8b2929dac8017349990b4521b4a742d9bced843166683d0cb8ef66c
+photos=10
+inkPerPage=0.291,0.292

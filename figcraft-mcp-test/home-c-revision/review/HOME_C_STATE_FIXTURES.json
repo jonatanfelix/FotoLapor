@@ -1,0 +1,38 @@
+{
+  "version": "HOME_C_REVISION_1",
+  "status": "DESIGN_FIXTURE_ONLY",
+  "project": {"name": "Gudang A", "location": "Palembang"},
+  "states": {
+    "HOME_C_NO_PROJECT": {
+      "projects": 0, "reports": 0, "active_project": null, "active_report": null,
+      "visible_actions": ["Buat proyek", "Jelajahi template"],
+      "camera_available": false
+    },
+    "HOME_C_EMPTY": {
+      "projects": 1, "reports": 0, "active_project": "Gudang A", "active_report": null,
+      "visible_actions": ["Buat laporan", "Lihat template"],
+      "camera_available": false
+    },
+    "HOME_C_ACTIVE_SINGLE": {
+      "projects": 1, "reports": 1, "active_project": "Gudang A", "active_report": "Inspeksi Gudang A",
+      "report": {"title": "Inspeksi Gudang A", "template": "Inspeksi Gudang", "date": "29 Okt 2026", "officer": "Budi Santoso", "work_status": "DRAFT"},
+      "visible_actions": ["Lanjutkan laporan", "Ambil foto"],
+      "camera_target": "Inspeksi Gudang A"
+    },
+    "HOME_C_MULTIPLE": {
+      "projects": 1, "reports": 3, "active_project": "Gudang A", "active_report": "Inspeksi Gudang A",
+      "reports_list": [
+        {"title": "Inspeksi Gudang A", "date": "29 Okt 2026", "work_status": "DRAFT", "context": "ACTIVE"},
+        {"title": "Inspeksi Area C", "date": "29 Okt 2026", "work_status": "DRAFT", "context": "INACTIVE"},
+        {"title": "Servis AC Server", "date": "28 Okt 2026", "work_status": "DRAFT", "context": "INACTIVE"}
+      ],
+      "summary": "3 laporan · 1 konteks aktif",
+      "visible_actions": ["Lanjutkan laporan", "Ambil foto", "Aktifkan", "Buat laporan baru"]
+    }
+  },
+  "rules": [
+    "AKTIF = konteks report untuk kamera; DRAFT = status pekerjaan",
+    "Satu laporan dapat DRAFT sekaligus ACTIVE",
+    "Mockup coverage: DATA CONTOH di setiap frame"
+  ]
+}

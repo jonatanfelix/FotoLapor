@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "07 · Mulai kosong dan tambah elemen",
+    "output": ".archify/workflow-template-rinci-20261118/07.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Pilihan awal"
+    },
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    },
+    {
+      "id": "lane4",
+      "label": "Cabang tambahan"
+    },
+    {
+      "id": "lane5",
+      "label": "Keluar"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Halaman kosong"
+    },
+    {
+      "id": "qwhat",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Mau menambah apa?"
+    },
+    {
+      "id": "text",
+      "col": 2,
+      "lane": "lane0",
+      "type": "frontend",
+      "label": "10 · Teks tetap"
+    },
+    {
+      "id": "field",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "09 · Kolom dinamis"
+    },
+    {
+      "id": "photo",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "10 · Satu foto"
+    },
+    {
+      "id": "repeat",
+      "col": 2,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "10 · Foto berulang"
+    },
+    {
+      "id": "shape",
+      "col": 2,
+      "lane": "lane4",
+      "type": "frontend",
+      "label": "10 · Bentuk"
+    },
+    {
+      "id": "edit",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit draft"
+    },
+    {
+      "id": "exit",
+      "col": 3,
+      "lane": "lane5",
+      "type": "frontend",
+      "label": "00 · Pilih cara mulai"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qwhat"
+    },
+    {
+      "from": "qwhat",
+      "to": "text",
+      "label": "Teks tetap",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qwhat",
+      "to": "field",
+      "label": "Nilai berubah",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qwhat",
+      "to": "photo",
+      "label": "Satu foto",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qwhat",
+      "to": "repeat",
+      "label": "Banyak foto",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qwhat",
+      "to": "shape",
+      "label": "Dekorasi",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qwhat",
+      "to": "exit",
+      "label": "Batal kosong",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "text",
+      "to": "edit"
+    },
+    {
+      "from": "field",
+      "to": "edit"
+    },
+    {
+      "from": "photo",
+      "to": "edit"
+    },
+    {
+      "from": "repeat",
+      "to": "edit"
+    },
+    {
+      "from": "shape",
+      "to": "edit"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit",
+      "exit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      },
+      {
+        "from": "start",
+        "to": "exit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Halaman benar-benar kosong selain footer sistem. Tidak ada kewajiban menambahkan judul, petugas atau lokasi.",
+        "Tambah lagi dari 08. Batal saat mengatur elemen baru → tidak menambahkan elemen; kembali ke draft. Draft kosong boleh dilanjutkan tetapi tidak bisa disimpan sebagai template siap pakai."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "schema_version": 3,
+ "diagram_type": "lifecycle",
+ "meta": {
+  "title": "FotoLapor — Lifecycle Laporan & Foto",
+  "output": "diagrams/05-lifecycle.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "mainPath": [
+  "draft",
+  "active",
+  "previewed",
+  "exported"
+ ],
+ "states": [
+  {
+   "id": "draft",
+   "type": "start",
+   "label": "DRAFT",
+   "sublabel": "laporan baru",
+   "tag": "Room status",
+   "step": "01"
+  },
+  {
+   "id": "active",
+   "type": "active",
+   "label": "Aktif",
+   "sublabel": "menerima foto",
+   "tag": "active report",
+   "step": "02"
+  },
+  {
+   "id": "previewed",
+   "type": "waiting",
+   "label": "Preview",
+   "sublabel": "halaman disusun",
+   "tag": "UI",
+   "step": "03"
+  },
+  {
+   "id": "exported",
+   "type": "success",
+   "label": "PDF siap",
+   "sublabel": "disalin ke tujuan",
+   "tag": "WorkManager",
+   "step": "04"
+  },
+  {
+   "id": "deletePending",
+   "type": "failure",
+   "label": "Hapus tertunda",
+   "sublabel": "foto/report DELETE_PENDING",
+   "tag": "cleanup"
+  },
+  {
+   "id": "deleted",
+   "type": "neutral",
+   "label": "Terhapus",
+   "sublabel": "file + PDF privat dihapus",
+   "tag": "terminal"
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t1",
+   "from": "draft",
+   "to": "active",
+   "label": "pilih aktif"
+  },
+  {
+   "id": "t2",
+   "from": "active",
+   "to": "previewed",
+   "label": "buka preview"
+  },
+  {
+   "id": "t3",
+   "from": "previewed",
+   "to": "exported",
+   "label": "ekspor"
+  },
+  {
+   "id": "t4",
+   "from": "active",
+   "to": "deletePending",
+   "label": "hapus",
+   "variant": "security"
+  },
+  {
+   "id": "t5",
+   "from": "previewed",
+   "to": "deletePending",
+   "label": "hapus",
+   "variant": "security"
+  },
+  {
+   "id": "t6",
+   "from": "deletePending",
+   "to": "deleted",
+   "label": "selesai"
+  },
+  {
+   "id": "t7",
+   "from": "deletePending",
+   "to": "active",
+   "label": "coba ulang",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Status di kode",
+   "items": [
+    "ReportEntity.deleteState",
+    "PhotoEntity.deleteState",
+    "ReportDeletion + WorkManager"
+   ]
+  }
+ ]
+}

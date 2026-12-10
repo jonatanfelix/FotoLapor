@@ -1,0 +1,15 @@
+# Source evidence references (read-only, not copied into review ZIP originally)
+Repository: C:\Users\jonatan\Documents\FotoLapor-overnight
+File SHA-256 values are in SHA256_MANIFEST.json for the reviewed source files.
+
+- app/src/main/java/com/fotolapor/poc/report/ReportHomeActivity.kt
+  - Navigation test tags: bottom-nav-home, bottom-nav-projects, bottom-nav-camera, bottom-nav-templates, bottom-nav-settings.
+  - `openDashboardCamera()` reads `activeId`; valid ACTIVE report sets `cameraReportId`; otherwise `cameraNeedsReport = true`.
+  - `selectActive(...)` backs the "Pilih sebagai laporan aktif" action.
+  - Dashboard has `dashboard-create-report`, `dashboard-capture`, `dashboard-all-reports`, `dashboard-template-library`.
+- app/src/main/java/com/fotolapor/poc/report/data/ReportRepository.kt
+  - `activeReportId()` / project/report persistence; schema v10 only in this worktree (not modified by this design pass).
+- app/src/main/java/com/fotolapor/poc/report/data/PhotoRepository.kt
+  - Photo mutations and pairId support (not modified by design pass).
+
+Reviewer note: source was not part of the supplied review ZIP; this file records the inspected local source paths and SHA-256s for independent re-check.

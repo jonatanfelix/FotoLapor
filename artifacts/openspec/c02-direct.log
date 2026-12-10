@@ -1,0 +1,21 @@
+
+com.fotolapor.poc.report.CameraC02InstrumentedTest:...
+Error in watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.CameraC02InstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(CameraC02InstrumentedTest.kt:135)
+
+
+Time: 51.963
+There was 1 failure:
+1) watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(com.fotolapor.poc.report.CameraC02InstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CameraC02InstrumentedTest.watermarkSheetUpdatesLiveSampleAndPersistsForNextCapture(CameraC02InstrumentedTest.kt:135)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+

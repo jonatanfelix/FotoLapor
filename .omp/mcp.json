@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "fotolapor-android": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\jonatan\\AppData\\Local\\FotoLapor\\android-mcp\\dist\\index.js"
+      ],
+      "cwd": "C:\\Users\\jonatan\\AppData\\Local\\FotoLapor\\android-mcp",
+      "timeout": 30000,
+      "instructions": false,
+      "env": {
+        "ANDROID_HOME": "C:\\Android\\Sdk",
+        "ANDROID_MCP_DEVICE": "emulator-5554"
+      }
+    }
+  }
+}

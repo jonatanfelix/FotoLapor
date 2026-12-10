@@ -1,0 +1,208 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "FotoLapor — Alur Laporan Lapangan",
+  "output": "diagrams/01-report-flow.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "ui",
+   "label": "UI"
+  },
+  {
+   "id": "data",
+   "label": "Penyimpanan"
+  },
+  {
+   "id": "out",
+   "label": "Keluaran"
+  }
+ ],
+ "mainPath": [
+  "entry",
+  "home",
+  "project",
+  "draft",
+  "report",
+  "camera",
+  "preview",
+  "pdf"
+ ],
+ "nodes": [
+  {
+   "id": "entry",
+   "lane": "ui",
+   "col": 0,
+   "type": "external",
+   "label": "Buka aplikasi",
+   "sublabel": "onboarding / beranda",
+   "tag": "MainActivity.kt:73"
+  },
+  {
+   "id": "home",
+   "lane": "ui",
+   "col": 1,
+   "type": "frontend",
+   "label": "Beranda",
+   "sublabel": "proyek + FAB",
+   "tag": "ReportHomeActivity.kt:273"
+  },
+  {
+   "id": "project",
+   "lane": "ui",
+   "col": 2,
+   "type": "frontend",
+   "label": "Detail proyek",
+   "sublabel": "buat laporan + daftar",
+   "tag": "ReportHomeActivity.kt"
+  },
+  {
+   "id": "draft",
+   "lane": "ui",
+   "col": 3,
+   "type": "frontend",
+   "label": "Form draft",
+   "sublabel": "judul · tanggal · petugas",
+   "tag": "ReportHomeViewModel.kt:397"
+  },
+  {
+   "id": "report",
+   "lane": "data",
+   "col": 3,
+   "type": "database",
+   "label": "Room reports",
+   "sublabel": "status DRAFT",
+   "tag": "ReportRepository.kt:62"
+  },
+  {
+   "id": "camera",
+   "lane": "ui",
+   "col": 4,
+   "type": "frontend",
+   "label": "Kamera",
+   "sublabel": "CameraX",
+   "tag": "CameraCaptureScreen.kt:110"
+  },
+  {
+   "id": "photo",
+   "lane": "data",
+   "col": 4,
+   "type": "database",
+   "label": "Foto + watermark",
+   "sublabel": "file privat + metadata",
+   "tag": "PhotoRepository.kt:215"
+  },
+  {
+   "id": "preview",
+   "lane": "ui",
+   "col": 5,
+   "type": "frontend",
+   "label": "Preview laporan",
+   "sublabel": "layout + halaman",
+   "tag": "ReportPreviewScreen.kt:117"
+  },
+  {
+   "id": "pdf",
+   "lane": "out",
+   "col": 5,
+   "type": "cloud",
+   "label": "PDF / SAF",
+   "sublabel": "WorkManager + copy",
+   "tag": "ProductPdfExportJob.kt:471"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "entry",
+   "to": "home",
+   "variant": "default"
+  },
+  {
+   "id": "e2",
+   "from": "home",
+   "to": "project",
+   "label": "ketuk proyek",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "project",
+   "to": "draft",
+   "label": "Buat laporan",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "draft",
+   "to": "report",
+   "label": "Simpan laporan",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "report",
+   "to": "camera",
+   "label": "Buka kamera",
+   "variant": "default"
+  },
+  {
+   "id": "e6",
+   "from": "camera",
+   "to": "photo",
+   "label": "simpan foto",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "photo",
+   "to": "preview",
+   "label": "susun halaman",
+   "variant": "default"
+  },
+  {
+   "id": "e8",
+   "from": "preview",
+   "to": "pdf",
+   "label": "Ekspor PDF",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "draft",
+   "to": "project",
+   "label": "validasi gagal",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "e10",
+   "from": "camera",
+   "to": "preview",
+   "label": "lihat hasil",
+   "variant": "default"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Cabang gagal",
+   "items": [
+    "Proyek kosong → error \"Pilih proyek\"",
+    "Tanggal invalid → error validasi",
+    "Foto harus milik satu laporan"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Offline",
+   "items": [
+    "Semua langkah tanpa jaringan",
+    "Penyimpanan: Room + file privat"
+   ]
+  }
+ ]
+}

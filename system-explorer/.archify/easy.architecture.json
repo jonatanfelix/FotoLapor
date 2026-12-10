@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Isi Aplikasi — Versi Mudah",
+  "subtitle": "Nama sehari-hari, bukan istilah teknis",
+  "output": "diagrams/11-easy-isi-aplikasi.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "layar",
+   "type": "frontend",
+   "label": "Layar aplikasi",
+   "sublabel": "tombol & menu",
+   "pos": [
+    40,
+    300
+   ],
+   "size": [
+    140,
+    64
+   ]
+  },
+  {
+   "id": "kamera",
+   "type": "frontend",
+   "label": "Kamera",
+   "sublabel": "ambil foto",
+   "pos": [
+    220,
+    300
+   ],
+   "size": [
+    140,
+    64
+   ]
+  },
+  {
+   "id": "contoh",
+   "type": "frontend",
+   "label": "Contoh laporan",
+   "sublabel": "template siap pakai",
+   "pos": [
+    40,
+    150
+   ],
+   "size": [
+    140,
+    64
+   ]
+  },
+  {
+   "id": "desain",
+   "type": "frontend",
+   "label": "Desain sendiri",
+   "sublabel": "atur letak bebas",
+   "pos": [
+    220,
+    150
+   ],
+   "size": [
+    140,
+    64
+   ]
+  },
+  {
+   "id": "penyimpanan",
+   "type": "database",
+   "label": "Penyimpanan HP",
+   "sublabel": "laporan & foto",
+   "pos": [
+    400,
+    300
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "susun",
+   "type": "backend",
+   "label": "Penyusun halaman",
+   "sublabel": "rapikan otomatis",
+   "pos": [
+    400,
+    150
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "pdf",
+   "type": "cloud",
+   "label": "Pembuat PDF",
+   "sublabel": "file siap kirim",
+   "pos": [
+    590,
+    300
+   ],
+   "size": [
+    140,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "a1",
+   "from": "layar",
+   "to": "kamera",
+   "label": "buka kamera"
+  },
+  {
+   "id": "a2",
+   "from": "kamera",
+   "to": "penyimpanan",
+   "label": "simpan foto",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a3",
+   "from": "contoh",
+   "to": "desain",
+   "label": "atau"
+  },
+  {
+   "id": "a4",
+   "from": "desain",
+   "to": "penyimpanan",
+   "label": "simpan template",
+   "variant": "dashed"
+  },
+  {
+   "id": "a5",
+   "from": "penyimpanan",
+   "to": "susun",
+   "label": "ambil isi",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a6",
+   "from": "susun",
+   "to": "pdf",
+   "label": "jadi halaman",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Sederhananya",
+   "items": [
+    "Layar = tempat Anda menekan tombol",
+    "Penyimpanan HP = lemari arsip laporan",
+    "Pembuat PDF = mesin cetak laporan"
+   ]
+  }
+ ]
+}

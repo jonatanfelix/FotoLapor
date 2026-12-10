@@ -1,0 +1,159 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Modul: Layar & Alur Kerja",
+  "subtitle": "Kotak = modul, sublabel = tugas sehari-hari",
+  "output": "diagrams/13-modul-layar.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "onboard",
+   "type": "frontend",
+   "label": "Onboarding",
+   "sublabel": "kenalan saat pertama buka",
+   "pos": [
+    40,
+    120
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "home",
+   "type": "frontend",
+   "label": "ReportHomeActivity",
+   "sublabel": "pengatur semua layar",
+   "pos": [
+    270,
+    120
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "vm",
+   "type": "backend",
+   "label": "ReportHomeViewModel",
+   "sublabel": "jalankan simpan/muat",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "settings",
+   "type": "frontend",
+   "label": "AppSettingsScreen",
+   "sublabel": "nama petugas, kualitas PDF, tema",
+   "pos": [
+    40,
+    240
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "deletion",
+   "type": "backend",
+   "label": "ReportDeletion",
+   "sublabel": "hapus aman + bisa diulang",
+   "pos": [
+    520,
+    280
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "preview",
+   "type": "frontend",
+   "label": "ReportPreviewScreen",
+   "sublabel": "lihat hasil sebelum PDF",
+   "pos": [
+    520,
+    120
+   ],
+   "size": [
+    170,
+    62
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "a1",
+   "from": "onboard",
+   "to": "home",
+   "label": "selesai"
+  },
+  {
+   "id": "a2",
+   "from": "settings",
+   "to": "home",
+   "label": "pengaturan"
+  },
+  {
+   "id": "a3",
+   "from": "home",
+   "to": "vm",
+   "label": "aksi",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a4",
+   "from": "home",
+   "to": "preview",
+   "label": "preview",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a5",
+   "from": "vm",
+   "to": "deletion",
+   "label": "hapus",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "ReportHomeActivity — ngapain",
+   "items": [
+    "Mengatur perpindahan layar: beranda, proyek, laporan, kamera, preview",
+    "Menampilkan daftar laporan dikelompokkan per hari",
+    "Menampilkan pesan error validasi"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "ReportHomeViewModel — ngapain",
+   "items": [
+    "Menjalankan simpan/buka laporan di latar belakang",
+    "Memberi tahu layar: berhasil / gagal / status tak pasti"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Onboarding & Pengaturan",
+   "items": [
+    "Onboarding: pengenalan singkat sekali saja",
+    "Pengaturan: nama petugas default, kualitas PDF, tema"
+   ]
+  }
+ ]
+}

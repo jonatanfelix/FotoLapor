@@ -1,0 +1,140 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "FotoLapor — Impor Template DOCX",
+  "output": "diagrams/08-docx-flow.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "io",
+   "label": "Input"
+  },
+  {
+   "id": "proc",
+   "label": "Pengolahan"
+  },
+  {
+   "id": "store",
+   "label": "Penyimpanan"
+  }
+ ],
+ "mainPath": [
+  "pick",
+  "zip",
+  "parse",
+  "validate",
+  "blocks",
+  "save"
+ ],
+ "nodes": [
+  {
+   "id": "pick",
+   "lane": "io",
+   "col": 0,
+   "type": "external",
+   "label": "Pilih .docx",
+   "sublabel": "SAF picker",
+   "tag": "MainActivity.kt"
+  },
+  {
+   "id": "zip",
+   "lane": "proc",
+   "col": 1,
+   "type": "backend",
+   "label": "Baca ZIP/OOXML",
+   "sublabel": "batas ukuran",
+   "tag": "DocxImporter.kt:13"
+  },
+  {
+   "id": "parse",
+   "lane": "proc",
+   "col": 2,
+   "type": "backend",
+   "label": "Token parser",
+   "sublabel": "placeholder + tabel",
+   "tag": "TemplateValidator.kt:114"
+  },
+  {
+   "id": "validate",
+   "lane": "proc",
+   "col": 3,
+   "type": "backend",
+   "label": "Validasi template",
+   "sublabel": "tag/placeholder dikenal",
+   "tag": "TemplateValidator.kt"
+  },
+  {
+   "id": "blocks",
+   "lane": "proc",
+   "col": 4,
+   "type": "backend",
+   "label": "Blok internal",
+   "sublabel": "TokenBlock[]",
+   "tag": "TemplateValidator.kt:4"
+  },
+  {
+   "id": "save",
+   "lane": "store",
+   "col": 5,
+   "type": "database",
+   "label": "TemplateDocumentStore",
+   "sublabel": "revisi baru",
+   "tag": "TemplateDocumentStore.kt:140"
+  }
+ ],
+ "edges": [
+  {
+   "id": "d1",
+   "from": "pick",
+   "to": "zip",
+   "variant": "default"
+  },
+  {
+   "id": "d2",
+   "from": "zip",
+   "to": "parse",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d3",
+   "from": "parse",
+   "to": "validate",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d4",
+   "from": "validate",
+   "to": "blocks",
+   "label": "lolos",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d5",
+   "from": "validate",
+   "to": "pick",
+   "label": "ditolak",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "d6",
+   "from": "blocks",
+   "to": "save",
+   "label": "simpan",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Keamanan",
+   "items": [
+    "DOCX diperlakukan sebagai ZIP/XML tak tepercaya",
+    "Ukuran/kompleksitas dibatasi; zip bomb ditolak"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "08 · Editor dan perubahan yang belum disimpan",
+    "output": ".archify/workflow-template-rinci-20261118/08.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Pilihan awal"
+    },
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    },
+    {
+      "id": "lane4",
+      "label": "Cabang tambahan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Draft template"
+    },
+    {
+      "id": "qaction",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Mau melakukan apa?"
+    },
+    {
+      "id": "fields",
+      "col": 2,
+      "lane": "lane0",
+      "type": "frontend",
+      "label": "09 · Isi / kolom"
+    },
+    {
+      "id": "element",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "10 · Tata elemen"
+    },
+    {
+      "id": "look",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "11 · Gaya / nama"
+    },
+    {
+      "id": "tryx",
+      "col": 2,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "12 · Coba Isi"
+    },
+    {
+      "id": "save",
+      "col": 2,
+      "lane": "lane4",
+      "type": "frontend",
+      "label": "13 · Periksa & simpan"
+    },
+    {
+      "id": "qback",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Ada edit belum disimpan?"
+    },
+    {
+      "id": "back",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Kembali tanpa simpan"
+    },
+    {
+      "id": "keep",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Kembali ke draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qaction"
+    },
+    {
+      "from": "qaction",
+      "to": "fields",
+      "label": "Atur isi",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "element",
+      "label": "Edit kanvas",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "look",
+      "label": "Palet / nama",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "tryx",
+      "label": "Uji contoh",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "save",
+      "label": "Simpan",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qaction",
+      "to": "qback",
+      "label": "Keluar",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qback",
+      "to": "back",
+      "label": "Tidak / buang"
+    },
+    {
+      "from": "qback",
+      "to": "keep",
+      "label": "Lanjut edit",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "qback",
+      "to": "save",
+      "label": "Simpan dulu",
+      "role": "branch",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "fields",
+      "element",
+      "look",
+      "tryx",
+      "save",
+      "back",
+      "keep"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "fields"
+      },
+      {
+        "from": "start",
+        "to": "element"
+      },
+      {
+        "from": "start",
+        "to": "look"
+      },
+      {
+        "from": "start",
+        "to": "tryx"
+      },
+      {
+        "from": "start",
+        "to": "save"
+      },
+      {
+        "from": "start",
+        "to": "back"
+      },
+      {
+        "from": "start",
+        "to": "keep"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Semua jalur mengedit model draft yang sama; jangan mengganti layout atau membuang edit diam-diam.",
+        "09–12 kembali ke draft yang sama. Undo hanya mengubah draft. Keluar tanpa simpan saat draft sudah berubah harus lewat konfirmasi; pilihan Buang tidak menghapus template tersimpan sebelumnya."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+LAB project: fotolapor-openspec-validation
+run: 20261210T130928Z-07feb3
+container: node:22, network bridge, timeout 120s
+exit=0, wall duration reported 7567ms
+Transport: base64 from exact container-generated HTML text, decoded in LAB. Expected compressed archive SHA-256 checked before extraction. Transport payload not repeated here; exact archive included.
+Command after transport:
+cd /work/exact-validation
+printf '%s\n' '29a9cdceb91130c63f2096dc3119618172cd900e2abf875034a1e7a045c98dfe  openspec-validation.tar.xz' | sha256sum -c -
+tar -xJf openspec-validation.tar.xz
+node --version
+npm exec --yes --package=@fission-ai/openspec@2.3.0 -- openspec --version
+npm exec --yes --package=@fission-ai/openspec@2.3.0 -- openspec validate --all --strict --json > official-validation.json 2> official-validation.stderr
+# Validator exit and cat of stdout/stderr retrieved via lab_logs; stdout/stderr files preserve returned lines.

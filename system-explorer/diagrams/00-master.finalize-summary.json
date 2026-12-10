@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\master.architecture.json",
+    "sha256": "116a9ffc022e2cbbe327fc97a8bc8de4a8d6f7161b8b240d81b799963fbdb469",
+    "bytes": 9617
+  },
+  "artifact": {
+    "path": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\00-master.html",
+    "sha256": "62c8c27f805e8f17002f2e5dc36bc56cfbf7817e62889c54405ad7ad56f286de",
+    "bytes": 868717
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\00-master.finalize.json",
+    "summaryReceipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\00-master.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\00-master.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-17T08:06:23.876Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4647,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 3,
+      "routesOverSuggestedBends": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "report-camera",
+            "from": "ui_report",
+            "to": "ui_camera",
+            "label": "buka kamera",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "canvas-store",
+            "from": "ui_canvas",
+            "to": "template_store",
+            "label": "schema 11",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            215,
+            279.4
+          ]
+        },
+        {
+          "left": {
+            "id": "camera-photo",
+            "from": "ui_camera",
+            "to": "repo_photo",
+            "label": "simpan foto",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "vm-repo",
+            "from": "vm_report",
+            "to": "repo_report",
+            "label": "save / load",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            400,
+            538
+          ]
+        },
+        {
+          "left": {
+            "id": "report-vm",
+            "from": "ui_report",
+            "to": "vm_report",
+            "label": "aksi UI",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "canvas-store",
+            "from": "ui_canvas",
+            "to": "template_store",
+            "label": "schema 11",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            212.64285714285714,
+            480.5
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "report-camera",
+            "from": "ui_report",
+            "to": "ui_camera",
+            "label": "buka kamera",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "bends": 3,
+          "stretch": 1.345
+        },
+        {
+          "relationship": {
+            "id": "photo-watermark",
+            "from": "repo_photo",
+            "to": "watermark",
+            "label": "turunan watermark",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 3,
+          "stretch": 1.338
+        },
+        {
+          "relationship": {
+            "id": "active-prefs",
+            "from": "repo_report",
+            "to": "prefs",
+            "label": "laporan aktif",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "ui_report → ui_camera crosses ui_canvas → template_store: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ui_camera → repo_photo crosses vm_report → repo_report: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ui_report → vm_report crosses ui_canvas → template_store: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ui_report → ui_camera needs 3 bends: move node ui_report or ui_camera so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "repo_photo → watermark needs 3 bends: move node repo_photo or watermark so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "repo_report → prefs needs 3 bends: move node repo_report or prefs so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

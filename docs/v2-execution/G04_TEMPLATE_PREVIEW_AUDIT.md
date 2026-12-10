@@ -1,0 +1,31 @@
+# V2-G04-01 — Existing catalog preview path audit
+
+**Scope:** V2-04-01 only. Static source/test trace in the isolated workspace; no product source, database, user data, template revision, dependency, PDF engine, or emulator state changed for this audit. Current baseline HEAD: `05411087d4d045bf61b6ad76f21ee18447a71d60`.
+
+## Confirmed preview path
+
+1. `TemplatePickerScreen` in `app/src/main/java/com/fotolapor/poc/report/TemplateSelectionFlow.kt:581-696` exposes separate Preview and Use actions for built-in and saved custom templates.
+2. The Preview buttons set `previewSelection` and route to `TemplateFlowRoute.PREVIEW` (`TemplateSelectionFlow.kt:292-307`). `TemplateCatalogPreviewScreen` loads the selected built-in document or pinned custom revision (`TemplateCatalogPreview.kt:88-139`).
+3. Built-in preview synthesizes scalar values, calls `ReportPreviewCompiler.builtInTemplateDocument`, then `DocxTemplateCandidatePreviewBuilder.create`; the builder creates 20 alternating portrait/landscape synthetic `LayoutPhoto`s and delegates geometry/pagination to `LayoutPlanner.create` (`TemplateCatalogPreview.kt:94-119`; `DocxTemplateCandidatePreview.kt:20-82`). Custom preview loads the saved revision, then uses the same candidate builder (`TemplateCatalogPreview.kt:120-132`).
+4. The catalog displays one `LayoutPage` at a time with a `1 / N` counter and previous/next controls. It invokes `TemplatePagePreviewRenderer.draw`, whose footer is `Generated with FotoLapor` (`TemplateCatalogPreview.kt:193-263`; `TemplatePagePreviewRenderer.kt:14-120`).
+5. The report-preview path compiles the report's pinned built-in/custom revision through `ReportPreviewCompiler.compile` → `LayoutPlanner.create` and renders the resulting page with the same `TemplatePagePreviewRenderer` (`ReportPreviewScreen.kt:479-507, 763-782`; `ReportPreviewCompiler.kt:114-120, 305-343`). Product PDF export consumes the compiled `LayoutPlan` through `PdfExportEngine.exportWithProgress`; `PdfExportEngine` draws the mandatory footer outside template content and validates output page count before finalizing (`ProductPdfExportJob.kt:100-103, 171-174`; `PdfExport.kt:24-41, 60-110, 121-172`).
+
+**Decision:** keep the existing `LayoutPlan`, `TemplatePagePreviewRenderer`, and `PdfDocument` export path for G04. The catalog is already using the production layout/rendering primitives; a second renderer would create preview/PDF drift without solving a demonstrated gap.
+
+## Confirmed bypasses and prototype gap
+
+- **Preview is optional in the picker.** Each built-in has a direct `select-builtin-template-*` button labeled “Bawaan · gunakan” before its Preview button; each saved custom template likewise has a direct `select-custom-template-*` “Kustom · gunakan” action (`TemplateSelectionFlow.kt:634-675`). The direct callback in `ReportHomeActivity.kt:934-958` leaves the picker, sets a new pending report ID, and opens the report metadata form without traversing `TemplateFlowRoute.PREVIEW`. This is a confirmed preview bypass, not a hypothesis.
+- **Existing tests exercise both paths, but do not enforce preview-first.** `TemplateLibraryInstrumentedTest.kt:133-157` verifies catalog preview and then use; `ReportHomeInstrumentedTest.kt:418-422, 450-4544` and `CameraMultiReportRestartInstrumentedTest.kt:139-143, 217-221` directly select templates and continue to report creation. The source and test coverage therefore confirm that preview can be skipped. No test was run during this static audit.
+- **The editor does not have a live page preview.** `CustomTemplateEditorScreen` accepts the unsaved block list and renders only an indexed list of block names under “Pratinjau susunan blok” (`CustomTemplateScreens.kt:291-349`). The distinct catalog preview loads a saved revision, not the current draft (`TemplateSelectionFlow.kt:378-405`; `TemplateCatalogPreview.kt:120-132`). Editing a block cannot currently update a rendered sample page in place.
+- **Built-in samples are structurally generic.** `ReportPreviewCompiler.builtInTemplateDocument` renders metadata fields, section headings, and one `PhotoList` (`ReportPreviewCompiler.kt:82-111`). Although built-in definitions include category metadata/section names, this catalog path does not render template-specific tables/checklists or category-separated photo sections. G04's four distinct structures must be a separate isolated prototype, not a claim about current built-ins.
+
+## Verified technical limits relevant to G04
+
+- `LayoutPlanner` supports 1–4 photo columns, row pagination, text paragraphs, tables, photo categories, and captions. Table cells reject `PhotoGrid` tokens; table geometry and row bounds are deterministic (`layout/LayoutPlan.kt:226-283, 313-469`).
+- The static audit initially left 1/2/4-column visual behavior unverified. Follow-up API36 PDF inspection now confirms that four-column sample thumbnails appear small under the existing fixed 220-point photo-row geometry; no overlap/distortion was seen in inspected sample pages. AC Service’s final multi-page page has an orphaned signature line. See `PDF_VISUAL_BASELINE.md`; this is evidence about the current sample output, not an owner quality decision or identified root cause.
+- Both preview and PDF render text through simple Canvas drawing at a uniform body size (preview 11 points; PDF 11 points, branding 10 points) (`TemplatePagePreviewRenderer.kt:31-58, 110-117`; `pdf/PdfExport.kt:128-171`). This is a technical observation, not an owner-approved design judgment or a “professional PDF” pass.
+- LSP references lookup was attempted for `TemplateCatalogPreviewScreen`, but OMP returned `No language server found for this action`. The trace uses direct source reads/search plus existing instrumentation-test call sites; no LSP results are claimed.
+
+## Status and next action
+
+**V2-04-01: source audit complete.** Follow-up synthetic sample/prototype evidence is recorded in `G04_SAMPLE_DESIGN.md`, `PDF_VISUAL_BASELINE.md`, `G04_PROTOTYPE_EVIDENCE.md`, and `COUNCIL_G04.md`. Existing shared preview/layout/export primitives remain the baseline. V2-G04 stays `IN PROGRESS`: full catalog→preview→select-block→edit→save flow and owner visual selection remain open. No production behavior changed.

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1824462e-745b-4248-946b-c7da06361806",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\export.sequence.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\03-export-sequence.html",
+  "specification": {
+    "sha256": "236397748338989e9b5f6292c30f1f1e915d4392cb9b991561d5f972ce543c74",
+    "bytes": 2130
+  },
+  "artifact": {
+    "sha256": "3c8dac5dd7eb39f9e7df4cbb796ee1b4ee43573acefc75e5a05e4ed8c241112b",
+    "bytes": 832192
+  }
+}

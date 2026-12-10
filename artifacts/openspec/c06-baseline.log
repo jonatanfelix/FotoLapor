@@ -1,0 +1,165 @@
+
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:
+Error in invalidDateErrorIsVisibleBesideSaveAndAnnouncedAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertSaveValidationErrorIsAccessible(ReportHomeFontScaleInstrumentedTest.kt:800)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.invalidDateErrorIsVisibleBesideSaveAndAnnouncedAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:106)
+
+Error in customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Pindahkan Header ke bawah' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:514)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:455)
+.
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:559)
+
+Error in templateEditorSheetKeepsPreviewVisibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: The editor sheet should expose enough controls without scrolling immediately
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertTemplateEditorSheetAtFontScale(ReportHomeFontScaleInstrumentedTest.kt:773)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.templateEditorSheetKeepsPreviewVisibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:113)
+.
+Error in settingsControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.settingsControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:216)
+
+Error in cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:129)
+.
+Error in customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Pindahkan Header ke bawah' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:514)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:459)
+.
+Error in templateEditorSheetKeepsPreviewVisibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: The editor sheet should expose enough controls without scrolling immediately
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertTemplateEditorSheetAtFontScale(ReportHomeFontScaleInstrumentedTest.kt:773)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.templateEditorSheetKeepsPreviewVisibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:109)
+.
+Error in reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:268)
+
+com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest:
+Error in activeSessionLookupFailureKeepsSavedListAndAllowsRetry(com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.awaitVisible(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:116)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.activeSessionLookupFailureKeepsSavedListAndAllowsRetry(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:71)
+
+
+Time: 133.863
+There were 10 failures:
+1) invalidDateErrorIsVisibleBesideSaveAndAnnouncedAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertSaveValidationErrorIsAccessible(ReportHomeFontScaleInstrumentedTest.kt:800)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.invalidDateErrorIsVisibleBesideSaveAndAnnouncedAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:106)
+2) customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Pindahkan Header ke bawah' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:514)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:455)
+3) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:559)
+4) templateEditorSheetKeepsPreviewVisibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: The editor sheet should expose enough controls without scrolling immediately
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertTemplateEditorSheetAtFontScale(ReportHomeFontScaleInstrumentedTest.kt:773)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.templateEditorSheetKeepsPreviewVisibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:113)
+5) settingsControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.settingsControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:216)
+6) cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:129)
+7) customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Pindahkan Header ke bawah' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:514)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:459)
+8) templateEditorSheetKeepsPreviewVisibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: The editor sheet should expose enough controls without scrolling immediately
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertTemplateEditorSheetAtFontScale(ReportHomeFontScaleInstrumentedTest.kt:773)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.templateEditorSheetKeepsPreviewVisibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:109)
+9) reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:861)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:860)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:268)
+10) activeSessionLookupFailureKeepsSavedListAndAllowsRetry(com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.awaitVisible(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:116)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.activeSessionLookupFailureKeepsSavedListAndAllowsRetry(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:71)
+
+FAILURES!!!
+Tests run: 15,  Failures: 10
+
+

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="595" height="842" rx="0" fill="#FFFFFF"/>
+<line x1="36" y1="798" x2="559" y2="798" stroke="#D8E0DA" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="817" fill="#556A60" font-family="DejaVu Sans" font-size="9" font-weight="400" text-anchor="start" letter-spacing="0">Generated with FotoLapor</text>
+<text x="559" y="817" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">02 / 02</text>
+<rect x="36" y="36" width="35" height="5" rx="0" fill="#14634E"/>
+<text x="36" y="61" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1.4">INSPECTION RECORD</text>
+<text x="36" y="104" fill="#172C25" font-family="DejaVu Sans" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">Temuan &amp; bukti</text>
+<text x="36" y="130" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">10 Des 2026  •  Area produksi  •  Form pemeriksaan</text>
+<text x="36" y="163" fill="#14634E" font-family="DejaVu Sans" font-size="11" font-weight="700" text-anchor="start" letter-spacing="0">TEMUAN 01 / KONDISI VISUAL</text>
+<rect x="36" y="181" width="523" height="300" rx="0" fill="#EDF1EE"/>
+<g transform="translate(72.5,181.0) scale(1.5,1.5)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#B5C5BE"/>
+<rect x="0" y="111" width="300" height="89" rx="0" fill="#9EAA9D"/>
+<rect x="29" y="44" width="243" height="90" rx="5" fill="#637E6F"/>
+<rect x="43" y="57" width="210" height="56" rx="3" fill="#DBE0D6"/>
+<rect x="52" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="91" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="130" y="64" width="31" height="39" rx="2" fill="#C7B0A4"/>
+<rect x="169" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="208" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="43" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+<rect x="244" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+</g>
+<text x="36" y="497" fill="#172C25" font-family="DejaVu Sans" font-size="10.5" font-weight="500" text-anchor="start" letter-spacing="0">03  Bukti temuan</text>
+<text x="36" y="520" fill="#14634E" font-family="DejaVu Sans" font-size="11" font-weight="700" text-anchor="start" letter-spacing="0">CATATAN PANJANG</text>
+<text x="36" y="545" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Pemeriksaan visual menemukan bagian yang perlu ditinjau kembali.</text>
+<text x="36" y="565" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">Catatan ini sengaja memiliki beberapa baris agar wrapping dan</text>
+<text x="36" y="585" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">ruang untuk tindak lanjut terlihat. Informasi opsional yang kosong</text>
+<text x="36" y="605" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">tidak perlu memunculkan judul atau kotak kosong pada laporan.</text>
+</svg>

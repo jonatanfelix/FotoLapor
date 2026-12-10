@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-11-18T13:07:14.587013+07:00",
+  "root": "figcraft-mcp-test/home-c-revision",
+  "files": [
+    {
+      "path": "figcraft-mcp-test/home-c-revision/backup/source-before-home-c-revision.figcraft",
+      "sha256": "b84bd3a637a81f9fbfe5fbcbcf588d6e3864939ca5e9183b371442f8c3861db3",
+      "bytes": 51895
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/FotoLapor-Full-App-Redesign-HOME-C-Revision.figcraft",
+      "sha256": "c853a8e64d5bba18e756be9717eb4e7ea126f3d685105acf7e0eaeacf5351e60",
+      "bytes": 53665
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/before/HOME_C_ACTIVE_SINGLE.png",
+      "sha256": "156380a17cef59e55b62b4415d63d479f5a1ba19a789e3ce9e8751e937549c50",
+      "bytes": 63609
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/before/HOME_C_EMPTY.png",
+      "sha256": "7cbf4ab3e265a3040ad1f32efc06edf5fdcf448245a1868311386bbf4b0e3b07",
+      "bytes": 63312
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/before/HOME_C_MULTIPLE.png",
+      "sha256": "1c6bd26ae20a6bdb6339ec6d4b807c835b1d176ccf1ed143f217e9d0d812d479",
+      "bytes": 63534
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/figcraft-window.png",
+      "sha256": "85456efb3d5e288444b861405811db7c7e4be7063cab50465bc686336f4eb7e5",
+      "bytes": 323319
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_ACTIVE_360.png",
+      "sha256": "ec8a3226d020cac5902406898ba98ec915eb9ec8715ffb44353a27c6297959f4",
+      "bytes": 61425
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_ACTIVE_SINGLE.png",
+      "sha256": "f659a98a55d2b52338dc3d7b36c916d5f876ccdf44253549edb11688f5a0cc00",
+      "bytes": 65973
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_ACTIVE_SINGLE_BEFORE_AFTER.png",
+      "sha256": "3225075d209f3b07c6aa2313adac753deaf4c7606739c4caa196a299521d19aa",
+      "bytes": 74750
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_COMPARISON.png",
+      "sha256": "bb9fb93337cc0d2f4e29a1922a28ae7a183e9eefeeea0e973fcfbfa0c45cd99d",
+      "bytes": 105878
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_EMPTY.png",
+      "sha256": "5b75027ee12fc03b19b6ea6c3124698c4d493604b5d6a57b4f77f9f6be4f890b",
+      "bytes": 52435
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_MULTIPLE.png",
+      "sha256": "e228c2226fa1f36cc1edc010a69ece21f47bc3d6878af129918148dbe0e45eba",
+      "bytes": 72718
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_NO_PROJECT.png",
+      "sha256": "60552b46c2cc11fb4cca498964a23598aa098e6734d3b974064d6a6492758cf6",
+      "bytes": 51326
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/renders/HOME_C_STRESS_LONG_TEXT.png",
+      "sha256": "99a163653663ef087720623ea3ece21915a2c838ebfc25c302774e3ca0c359cd",
+      "bytes": 83351
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/design-tokens-v2.json",
+      "sha256": "e4b687a221e0f59b4039f38a37e55769fc88b09779c72e7b631b9138abf7c087",
+      "bytes": 2002
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/final-structure-v2.json",
+      "sha256": "f6832b4a36d6b7e474fe0b23a3126c88ac94e07ce10a8a90b2780d287d0d1856",
+      "bytes": 137731
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_ACTION_MATRIX.md",
+      "sha256": "9b3c2492c67846854b320ad7876db85ead986f9099c6f9767f2fd7def76d2a3d",
+      "bytes": 1662
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_DESIGN_QC.md",
+      "sha256": "99e71fd647d43069db391220f0024ac527f80dec161501f934673ac26241c77a",
+      "bytes": 4234
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_NODE_CHANGELOG.md",
+      "sha256": "e5fb7d588cca1302f29e9e9143edc64cbf8fa89745f1fdd9bf7c63c5f7b16fdc",
+      "bytes": 3770
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_OPEN_QUESTIONS.md",
+      "sha256": "f7acd24656f728efc0e0a1eb20cb9e3b432535c2dd0647784ed87caa5fd99c1b",
+      "bytes": 1514
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_SOURCE_AUDIT.md",
+      "sha256": "03aba92f372cbcd6bcdf2123fe2b430096bfd74fff7eeac27fd40305ff877120",
+      "bytes": 3204
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_SOURCE_EVIDENCE.txt",
+      "sha256": "777f13c9ec158d33d715c99129618fde37984ef1eb5137e5abde3ee4587347b0",
+      "bytes": 1217
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_STATE_FIXTURES.json",
+      "sha256": "d959fa4d5014821e514c21503c0987b10e2f97e9e76749df69de5cb4472ca29a",
+      "bytes": 1791
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/HOME_C_VISUAL_SYSTEM_V2.md",
+      "sha256": "e4d265f04321b128c659e6f1a35ed027e9599d556a2cb70aae2f0b504de1d341",
+      "bytes": 2414
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/qc-raw-v3.json",
+      "sha256": "3f0c43ce4dacca953717237cbb3f04526e32a36eccad2473b0d8342bbd1087d6",
+      "bytes": 6427
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/render-hashes.json",
+      "sha256": "8aa9a705b05481e46abc1cc8639d191133f0ac5122b0f171aadcd12090592166",
+      "bytes": 1299
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/SHA256_MANIFEST.json",
+      "sha256": "b2c0c6a27613ba67677a08354f675cd7f4441fc87f5092fdfa5dd15e5ad25f38",
+      "bytes": 7135
+    },
+    {
+      "path": "figcraft-mcp-test/home-c-revision/review/style-readback.json",
+      "sha256": "7b56516490132ba1c823dd10eace2efb7a44646db75258efd4182c10d671c54f",
+      "bytes": 3470
+    }
+  ],
+  "source_read_only": [
+    {
+      "path": "app/src/main/java/com/fotolapor/poc/report/ReportHomeActivity.kt",
+      "sha256": "de4263295d9d7c83c45d7dd51ba766b435a5c53e93a1c18c5e7e5759028de258",
+      "bytes": 179354
+    },
+    {
+      "path": "app/src/main/java/com/fotolapor/poc/report/data/ReportRepository.kt",
+      "sha256": "d17d4ef9b8e647b9f07955564cec0579e2598f36a0e3863749e3e5cb0a7735b1",
+      "bytes": 30310
+    },
+    {
+      "path": "app/src/main/java/com/fotolapor/poc/report/data/PhotoRepository.kt",
+      "sha256": "088713fb05f684a5e91483c48c1284d4933510f7c1f774ad4738a499ecf01bd0",
+      "bytes": 54356
+    }
+  ]
+}

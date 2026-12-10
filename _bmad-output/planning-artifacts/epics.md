@@ -26,7 +26,7 @@ inputDocuments:
 
 ## Overview
 
-This document contains the installed BMAD workflow's Step 1 inventory, user-approved Step 2 epic list/FR coverage map, and the complete Step 3 story backlog. Stories were generated in one batch at the user's request and remain unreviewed individually; Android/DOCX/PDF behavior remains unverified on emulator.
+This document contains the installed BMAD workflow's Step 1 inventory, user-approved Step 2 epic list/FR coverage map, and the complete Step 3 story backlog. Stories remain unreviewed individually. Gate 0 and a limited 20-photo API36 DOCX/PDF experiment now have evidence; full product, camera, persistence, and broader Word behavior remain unverified.
 
 ## Requirements Inventory
 
@@ -90,14 +90,14 @@ NFR-9 — Dependency/license footprint: audit licenses, transitive dependencies,
 
 ### Additional Requirements
 
-- Greenfield native Android app; no existing app source/starter or codebase conventions were found. Candidate stack: Kotlin/Compose/Material 3, CameraX, Room, DataStore, WorkManager, Android Canvas/Bitmap, `PdfDocument`, SAF/Photo Picker, JUnit/Android tests. Published candidate versions are in the Architecture Spine and remain unbuilt/unlocked.
-- Stable-channel candidate toolchain: JDK17, KGP2.4.21, AGP8.13.2, Gradle8.13.0, compile SDK API36, Build Tools35.0.0, Compose BOM2026.06.01 (Compose UI1.11.4/Material 3 1.4.0); WorkManager2.12.0 implies minSdk24. This tuple is source-checked but unbuilt. API37 is released as an OS version but its SDK package currently uses the Preview channel; do not label it stable. The audited workstation lacks Java/JDK, Gradle, Android SDK, ADB, and emulator; Gate 0 is blocked.
+- Product stack remains Kotlin/Compose/Material 3, CameraX, Room, DataStore, WorkManager, Android Canvas/Bitmap, `PdfDocument`, SAF/Photo Picker, JUnit/Android tests. POC exercises Compose, the bounded DOCX parser, and `PdfDocument`; CameraX, Room, DataStore, WorkManager, Photo Picker/SAF flows, and product persistence are not implemented.
+- POC toolchain tested: JDK17, KGP2.3.21, AGP8.13.2, Gradle8.13, compile SDK API36, Build Tools35.0.0, Compose BOM2026.06.01. Clean build and API36 instrumentation passed; KGP2.4.21 trial failed during D8/R8 Kotlin-metadata processing. API36 system image is stable. This tuple is POC evidence, not final product/release lock. WorkManager2.12.0 implies minSdk24, while the temporary harness minSdk23; final minSdk/device-fleet decision remains open.
 - Use an offline-first layered design: UI observes repositories; use cases own mutations; Room owns structured metadata; app-private files own original/derived media and temporary exports; DataStore is for small settings. No network repository exists in MVP.
 - Preserve immutable originals; sampled derivatives handle orientation/compression/watermark; stable IDs, deterministic total order, report/template-content revision pins, schema-versioned templates, and safe file/DB recovery are required.
 - DOCX is untrusted OPC ZIP/XML. Only a declared compatibility subset is accepted; validate relationships, streaming byte limits and safe XML configuration; reject unsupported features; save normalized internal blocks only after preview and explicit user confirmation. No claim of universal Word fidelity.
-- Compare Apache POI, poi-tl, docx4j, bounded OOXML parsing, internal JSON/block model as canonical representation, and PDF positional templates as an explicitly non-equivalent alternative. Measure Android build compatibility, APK delta, RAM/time, license, repeat/pagination, layout fidelity, and offline conversion on the same emulator before choosing. No DOCX dependency is approved yet.
-- A single shared Layout Plan drives Compose preview and PDF. Export reserves footer geometry; `PdfDocument` is a POC candidate only, with no constant-memory guarantee. Durable job state and retry regenerate from a stable snapshot; SAF output is exposed only after successful write/close/readback.
-- Build and verify the Gate 2 POC before the full UI: editable DOCX with table/logo/header/placeholders + 20 mixed-orientation photos and dummy metadata, plus malformed/unsafe DOCX cases; airplane-mode import → preview → paginated PDF → page-by-page footer check.
+- Compare Apache POI, poi-tl, docx4j, bounded OOXML parsing, internal JSON/block model as canonical representation, and PDF positional templates as an explicitly non-equivalent alternative. Measure Android build compatibility, APK delta, RAM/time, license, repeat/pagination, layout fidelity, and offline conversion on the same emulator before final selection. The bounded parser has only one-fixture POC evidence; POI/poi-tl/docx4j were not emulator-tested, and no third-party DOCX dependency is approved.
+- A single shared Layout Plan drives POC layout/PDF; `PdfDocument` produced an 8-page offline fixture, but it does not promise constant memory. Durable job state/retry, SAF output and preview/PDF production contract remain unimplemented.
+- Build and verify the Gate 2 POC before full UI: the bounded DOCX→20 mixed-photo→offline PDF fixture experiment ran on API36 and passed its technical checks. Formal Gate 2 remains blocked until Gate 1 approval and the documented library/security/stress gaps are resolved or explicitly accepted.
 - Use official Android Emulator as baseline; capture APK install/launch, screenshots, logcat and PDF page evidence. Performance tests must cover 10/50/100/300 photos; Maestro is optional and not yet assessed/installed.
 - Do not add broad storage, internet, AI/ML/LLM, analytics/telemetry (local or network), advertising, cloud, or payment SDKs. Request location only after opt-in. Audit manifest and Android backup rules.
 - Use typed actionable errors through one SafeDiagnosticMapper; release/persisted diagnostics exclude filenames, paths, URIs, raw XML/tokens, GPS, and provider exception strings; protect sources on cancellation, process death, low storage, corruption, and SAF failure.
@@ -569,11 +569,36 @@ So that ekspor yang diulang tetap menghasilkan layout yang sama.
 **Then** setiap migrasi punya test dari versi sebelumnya, round-trip fixture, dan penolakan versi tak dikenal
 **And** file DOCX sumber bukan authority runtime setelah model internal tersimpan
 
+
+### Story 2.5: Menjelajah Katalog Template dan Memeriksa Preview (FR-1, FR-11)
+
+As a pengguna,
+I want menjelajah template berdasarkan kategori dan melihat pratinjau yang representatif,
+So that saya dapat memilih format yang tepat sebelum membuat laporan.
+
+**Acceptance Criteria:**
+
+**Given** template bawaan dan kustom tersedia tanpa koneksi internet
+**When** pengguna membuka katalog template
+**Then** delapan kategori Screen G memfilter template bawaan tanpa menyembunyikan atau menghitung ulang template kustom
+**And** seluruh template dapat dipilih serta template kustom tetap terlihat di bagian terpisah.
+
+**Given** pengguna membuka preview template bawaan atau kustom
+**When** layout preview disusun
+**Then** halaman menggunakan definisi template yang dipilih, `LayoutPlan`, dan renderer yang sama dengan preview laporan/PDF
+**And** foto/metadata contoh diberi label jelas sebagai contoh, tidak memakai data laporan pengguna, dan footer FotoLapor tetap terlihat.
+
+**Given** preview template kustom dibuka
+**When** definisi dipulihkan dari penyimpanan
+**Then** preview memakai `contentRevision`, `schemaVersion`, dan hash yang dipilih, bukan sumber DOCX atau revisi lain
+**And** aksi Kembali dan Gunakan template bekerja tanpa membuat laporan sebelum pengguna memilih Gunakan.
+
+
 ## Story Coverage Maps
 
 ### FR-to-Story Coverage
 
-FR-1: Stories 1.1, 2.1, 2.4.
+FR-1: Stories 1.1, 2.1, 2.4–2.5.
 FR-2: Stories 1.1, 1.8, 1.11.
 FR-3: Stories 1.1, 1.2.
 FR-4: Stories 1.2, 1.3.
@@ -583,25 +608,25 @@ FR-7: Story 1.6.
 FR-8: Story 1.1.
 FR-9: Stories 2.1, 2.2.
 FR-10: Stories 2.2, 2.3.
-FR-11: Story 2.3.
+FR-11: Stories 2.3, 2.5.
 FR-12: Story 2.4.
 FR-13: Stories 1.7, 1.8.
 FR-14: Stories 1.7, 1.8, 2.3.
 FR-15: Stories 1.7, 1.8.
 FR-16: Stories 1.8, 1.9, 1.10.
-FR-17: Stories 1.1–1.11, 2.1–2.4.
+FR-17: Stories 1.1–1.11, 2.1–2.5.
 FR-18: Stories 1.2, 1.3, 1.6, 1.10, 1.11.
 
 ### NFR Coverage
 
-NFR-1 offline: Stories 1.1–1.9, 2.1–2.4.
+NFR-1 offline: Stories 1.1–1.9, 2.1–2.5.
 NFR-2 performance/memory: Stories 1.3, 1.5, 1.7–1.9, 2.2–2.3.
 NFR-3 responsiveness: Stories 1.2–1.3, 1.6–1.10, 2.2.
 NFR-4 reliability/recovery: Stories 1.1–1.4, 1.8–1.11, 2.1–2.4.
 NFR-5 source integrity: Stories 1.2–1.6, 1.8, 1.11.
 NFR-6 DOCX security: Stories 2.2–2.3.
 NFR-7 privacy: Stories 1.1–1.3, 1.6, 1.10–1.11, 2.2.
-NFR-8 accessibility: Stories 1.1–1.11 and 2.1–2.3.
+NFR-8 accessibility: Stories 1.1–1.11 and 2.1–2.3, 2.5.
 NFR-9 dependency/license footprint: Stories 1.8, 2.2, 2.4; audit licenses, transitive graph, merged manifest, APK delta, runtime, and memory before adding each library.
 
 ### UX-DR Coverage
@@ -624,6 +649,7 @@ UX-DR14: Story 1.11.
 ## Story Ordering and Gate Constraints
 
 - Stories run in numeric order; each depends only on earlier stories or the approved Epic 1 foundation. Epic 2 starts only after Epic 1's report/PDF path exists.
+- Story 2.5 is a bounded Screen G slice depending on Stories 2.1, 2.3 and 2.4; it may proceed alongside unresolved Gate 2 criteria using the already-verified local layout/preview components. This does not close Gate 2 or assert DOCX fidelity.
 - Data/entities diperkenalkan ketika story pertama membutuhkannya: Report/active session di 1.1, Photo di 1.2, ExportJob di 1.8; tidak ada migrasi/tabel lengkap yang dibuat di awal tanpa kebutuhan story.
 - Gate 0 is a prerequisite: build/install/launch a minimal Kotlin/Compose APK on the official stable API 36 emulator and capture screenshot/logcat.
 - Gate 1 requires owner review/approval of the PRD, UX, architecture, ADRs, and build tuple; the roadmap currently marks it `DRAFT, NOT APPROVED`.

@@ -1,0 +1,16 @@
+schema: spec-driven
+context: |
+  FotoLapor native Android (Kotlin, Compose, CameraX, Room, WorkManager), offline-first.
+  Source baseline dccdffc74191444cd7aad3d0ecacef72282622b0. No production code has been changed by planning.
+  Camera-first, photo watermark, automatic SHA-256 plus signature, automatic reports, Canva-like simplicity, not Word-like generic reports.
+  Preserve existing pinned revisions, project/report/photo ownership, source bytes, mandatory PDF branding, Free three selectable custom identities and no local report/photo quotas.
+  Review 03_PRODUCT_SPECIFICATION/PRODUCT_CONTRACT.md and 10_IMPLEMENTATION_HANDOVER/DECISION_REGISTER.md before applying. Do not apply unapproved changes or archive incomplete work.
+rules:
+  proposal:
+    - Keep change scope bounded and record owner approval dependencies.
+  specs:
+    - Use stable requirement IDs and observable normative SHALL behavior with scenarios.
+  design:
+    - Preserve source and data contracts; identify migration, failure handling and rollback.
+  tasks:
+    - Require actual emulator evidence and regression results; do not check boxes before verification.

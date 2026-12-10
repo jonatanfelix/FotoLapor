@@ -1,0 +1,23 @@
+
+com.fotolapor.poc.report.InspectionBaselinePdfTest:
+Error in warehouseInspectionFindingsReachPdfWithSeverity(com.fotolapor.poc.report.InspectionBaselinePdfTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.InspectionBaselinePdfTest.warehouseInspectionFindingsReachPdfWithSeverity(InspectionBaselinePdfTest.kt:1163)
+
+
+Time: 0.223
+There was 1 failure:
+1) warehouseInspectionFindingsReachPdfWithSeverity(com.fotolapor.poc.report.InspectionBaselinePdfTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.InspectionBaselinePdfTest.warehouseInspectionFindingsReachPdfWithSeverity(InspectionBaselinePdfTest.kt:1163)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

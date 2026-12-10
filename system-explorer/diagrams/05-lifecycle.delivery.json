@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "67a717fd-de00-4101-b4b3-a9a52eb35348",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\.archify\\report.lifecycle.json",
+  "output": "C:\\Users\\jonatan\\Documents\\FotoLapor-overnight\\system-explorer\\diagrams\\05-lifecycle.html",
+  "specification": {
+    "sha256": "e545f36ba00fe6ef78f24aabd9bf7747994e3b2c635614b77a0338c031c8399d",
+    "bytes": 2243
+  },
+  "artifact": {
+    "sha256": "b7ce877ff44ee382f3df133dd4a239b8b88b1f35ec48b32f78266a886e652268",
+    "bytes": 836520
+  }
+}

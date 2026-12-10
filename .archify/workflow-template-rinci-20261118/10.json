@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "10 · Tambah atau pilih elemen dan atur propertinya",
+    "output": ".archify/workflow-template-rinci-20261118/10.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Pilihan awal"
+    },
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    },
+    {
+      "id": "lane3",
+      "label": "Pemulihan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Pilih jenis elemen"
+    },
+    {
+      "id": "qtype",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Jenis yang dipilih?"
+    },
+    {
+      "id": "text",
+      "col": 2,
+      "lane": "lane0",
+      "type": "frontend",
+      "label": "Teks tetap / dinamis"
+    },
+    {
+      "id": "shape",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Bentuk"
+    },
+    {
+      "id": "one",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Bingkai satu foto"
+    },
+    {
+      "id": "repeat",
+      "col": 2,
+      "lane": "lane3",
+      "type": "frontend",
+      "label": "Blok foto berulang"
+    },
+    {
+      "id": "qapply",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Terapkan perubahan?"
+    },
+    {
+      "id": "apply",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Draft diperbarui"
+    },
+    {
+      "id": "cancel",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "08 · Draft tetap"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qtype"
+    },
+    {
+      "from": "qtype",
+      "to": "text",
+      "label": "Teks",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qtype",
+      "to": "shape",
+      "label": "Bentuk",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qtype",
+      "to": "one",
+      "label": "Satu foto",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "qtype",
+      "to": "repeat",
+      "label": "Banyak foto",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "text",
+      "to": "qapply"
+    },
+    {
+      "from": "shape",
+      "to": "qapply"
+    },
+    {
+      "from": "one",
+      "to": "qapply"
+    },
+    {
+      "from": "repeat",
+      "to": "qapply"
+    },
+    {
+      "from": "qapply",
+      "to": "apply",
+      "label": "Ya"
+    },
+    {
+      "from": "qapply",
+      "to": "cancel",
+      "label": "Batal",
+      "role": "branch",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "apply",
+      "cancel"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "apply"
+      },
+      {
+        "from": "start",
+        "to": "cancel"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Properti mengikuti elemen yang dipilih. Batal tidak menerapkan perubahan panel.",
+        "Teks: font, ukuran, bold/italic/underline, warna, rata, spasi; kalau dinamis, pilih kolom sumber (09). Bentuk: isi, garis, sudut, ukuran, posisi, lapisan. Foto tunggal: sumber, crop/utuh, caption dan aturan slot kosong.",
+        "Blok foto berulang: sumber, kolom, jarak dan caption. Jangan mencampur auto-pagination dengan bingkai absolut. Untuk posisi/ukuran, sediakan alternatif nudge atau nilai numerik selain seret."
+      ]
+    }
+  ]
+}

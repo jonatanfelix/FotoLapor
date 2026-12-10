@@ -1,0 +1,25 @@
+
+com.fotolapor.poc.report.TemplateLibraryInstrumentedTest:
+Error in categoriesFilterBuiltInsAndSavedTemplatesPreviewAndReuseWithoutCreatingReports(com.fotolapor.poc.report.TemplateLibraryInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.awaitVisible(TemplateLibraryInstrumentedTest.kt:279)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.awaitVisible$default(TemplateLibraryInstrumentedTest.kt:278)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.categoriesFilterBuiltInsAndSavedTemplatesPreviewAndReuseWithoutCreatingReports(TemplateLibraryInstrumentedTest.kt:274)
+..
+
+Time: 27.646
+There was 1 failure:
+1) categoriesFilterBuiltInsAndSavedTemplatesPreviewAndReuseWithoutCreatingReports(com.fotolapor.poc.report.TemplateLibraryInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.awaitVisible(TemplateLibraryInstrumentedTest.kt:279)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.awaitVisible$default(TemplateLibraryInstrumentedTest.kt:278)
+	at com.fotolapor.poc.report.TemplateLibraryInstrumentedTest.categoriesFilterBuiltInsAndSavedTemplatesPreviewAndReuseWithoutCreatingReports(TemplateLibraryInstrumentedTest.kt:274)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+

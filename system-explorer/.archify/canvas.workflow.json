@@ -1,0 +1,182 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "FotoLapor — Alur Template & Kanvas Bebas",
+  "output": "diagrams/02-canvas-flow.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "ui",
+   "label": "UI Template"
+  },
+  {
+   "id": "store",
+   "label": "Template Store"
+  },
+  {
+   "id": "out",
+   "label": "Hasil"
+  },
+  {
+   "id": "result",
+   "label": "Keluaran"
+  }
+ ],
+ "mainPath": [
+  "gallery",
+  "edit",
+  "sheet",
+  "add",
+  "canvas",
+  "save",
+  "preview",
+  "pdf"
+ ],
+ "nodes": [
+  {
+   "id": "gallery",
+   "lane": "ui",
+   "col": 0,
+   "type": "frontend",
+   "label": "Galeri template",
+   "sublabel": "bawaan + saya",
+   "tag": "CustomTemplateScreens.kt:227"
+  },
+  {
+   "id": "edit",
+   "lane": "ui",
+   "col": 1,
+   "type": "frontend",
+   "label": "Edit Template",
+   "sublabel": "preview + tombol",
+   "tag": "CustomTemplateScreens.kt:1283"
+  },
+  {
+   "id": "sheet",
+   "lane": "ui",
+   "col": 2,
+   "type": "frontend",
+   "label": "Sheet blok",
+   "sublabel": "tile blok + properti",
+   "tag": "CustomTemplateScreens.kt"
+  },
+  {
+   "id": "add",
+   "lane": "ui",
+   "col": 3,
+   "type": "frontend",
+   "label": "Tambah Kanvas",
+   "sublabel": "blok halaman bebas",
+   "tag": "CustomTemplateDocumentFactory.kt:84"
+  },
+  {
+   "id": "canvas",
+   "lane": "ui",
+   "col": 4,
+   "type": "frontend",
+   "label": "Editor kanvas",
+   "sublabel": "drag · resize · QC",
+   "tag": "CanvasEditorScreen.kt:80"
+  },
+  {
+   "id": "save",
+   "lane": "store",
+   "col": 5,
+   "type": "database",
+   "label": "TemplateDocumentStore",
+   "sublabel": "schema 11 + revisi",
+   "tag": "TemplateDocumentStore.kt:140"
+  },
+  {
+   "id": "preview",
+   "lane": "out",
+   "col": 5,
+   "type": "frontend",
+   "label": "Preview template",
+   "sublabel": "halaman contoh",
+   "tag": "TemplateSelectionFlow.kt:160"
+  },
+  {
+   "id": "pdf",
+   "lane": "result",
+   "col": 5,
+   "type": "cloud",
+   "label": "PDF",
+   "sublabel": "PdfExportEngine",
+   "tag": "PdfExport.kt:30"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c1",
+   "from": "gallery",
+   "to": "edit",
+   "label": "Edit",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c2",
+   "from": "edit",
+   "to": "sheet",
+   "label": "Tambah Blok",
+   "variant": "default"
+  },
+  {
+   "id": "c3",
+   "from": "sheet",
+   "to": "add",
+   "label": "pilih tile Kanvas",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c4",
+   "from": "add",
+   "to": "canvas",
+   "label": "Buka kanvas",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c5",
+   "from": "canvas",
+   "to": "save",
+   "label": "Selesai + simpan",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c6",
+   "from": "save",
+   "to": "preview",
+   "label": "Preview",
+   "variant": "default"
+  },
+  {
+   "id": "c7",
+   "from": "preview",
+   "to": "pdf",
+   "label": "ekspor",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Kontrol kanvas",
+   "items": [
+    "Seret elemen, pegangan sudut untuk resize",
+    "Dock: teks, peran, kelompok foto, warna",
+    "QC: keluar halaman, teks kecil, kontras"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Mode Preview",
+   "items": [
+    "Toolbar + dock disembunyikan",
+    "Data contoh + badge CONTOH ISI"
+   ]
+  }
+ ]
+}

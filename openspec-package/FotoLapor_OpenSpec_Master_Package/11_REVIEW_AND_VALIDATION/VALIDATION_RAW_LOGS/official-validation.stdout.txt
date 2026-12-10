@@ -1,0 +1,145 @@
+openspec-validation.tar.xz: OK
+v22.23.5
+2.3.0
+
+VALIDATOR_EXIT=0
+{
+  "items": [
+    {
+      "id": "01-stabilize-report-composition",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 46
+    },
+    {
+      "id": "02-streamline-camera-workflow",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 46
+    },
+    {
+      "id": "03-seal-captured-evidence",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 53
+    },
+    {
+      "id": "04-professional-template-catalog",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 63
+    },
+    {
+      "id": "05-smart-template-editor",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 54
+    },
+    {
+      "id": "06-simplify-app-navigation",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 64
+    },
+    {
+      "id": "07-streamline-report-review-export",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 27
+    },
+    {
+      "id": "app-experience",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 3
+    },
+    {
+      "id": "camera-capture",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 1
+    },
+    {
+      "id": "pdf-export",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 1
+    },
+    {
+      "id": "photo-evidence",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 0
+    },
+    {
+      "id": "photo-management",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 0
+    },
+    {
+      "id": "project-report",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 1
+    },
+    {
+      "id": "report-composition",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 0
+    },
+    {
+      "id": "template-editor",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 0
+    },
+    {
+      "id": "template-management",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 1
+    }
+  ],
+  "summary": {
+    "totals": {
+      "items": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "byType": {
+      "change": {
+        "items": 7,
+        "passed": 7,
+        "failed": 0
+      },
+      "spec": {
+        "items": 9,
+        "passed": 9,
+        "failed": 0
+      }
+    }
+  },
+  "version": "1.0",
+  "root": {
+    "path": "/work/exact-validation",
+    "source": "nearest"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "03 · B · Sebelum–Sesudah",
+    "output": ".archify/workflow-template-rinci-20261118/03.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Sebelum–Sesudah"
+    },
+    {
+      "id": "qtype",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Jumlah foto per sisi?"
+    },
+    {
+      "id": "pair",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Satu pasangan"
+    },
+    {
+      "id": "lists",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Dua kelompok berulang"
+    },
+    {
+      "id": "qempty",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Wajib lengkap?"
+    },
+    {
+      "id": "hold",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Tahan ekspor bila kosong"
+    },
+    {
+      "id": "mark",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Tampilkan Belum ada foto"
+    },
+    {
+      "id": "edit",
+      "col": 5,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qtype"
+    },
+    {
+      "from": "qtype",
+      "to": "pair",
+      "label": "Satu pasang"
+    },
+    {
+      "from": "qtype",
+      "to": "lists",
+      "label": "Banyak",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "pair",
+      "to": "qempty"
+    },
+    {
+      "from": "lists",
+      "to": "qempty"
+    },
+    {
+      "from": "qempty",
+      "to": "hold",
+      "label": "Ya"
+    },
+    {
+      "from": "qempty",
+      "to": "mark",
+      "label": "Tidak",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "hold",
+      "to": "edit"
+    },
+    {
+      "from": "mark",
+      "to": "edit"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Tentukan sumber kedua kelompok; jangan pertukarkan kategori untuk mengisi slot kosong.",
+        "Sumber: Sebelum dan Sesudah. Jika ada beberapa pasangan, pilih pasangan eksplisit atau pakai dua kelompok berulang; jangan memasangkan otomatis berdasarkan urutan. Kebijakan kosong dibawa ke 14."
+      ]
+    }
+  ]
+}

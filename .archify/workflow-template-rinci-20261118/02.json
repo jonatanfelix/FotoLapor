@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "02 · A · Foto Saja",
+    "output": ".archify/workflow-template-rinci-20261118/02.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane1",
+      "label": "Alur utama"
+    },
+    {
+      "id": "lane2",
+      "label": "Alternatif"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "col": 0,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Foto Saja"
+    },
+    {
+      "id": "qcount",
+      "col": 1,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Jatah foto per baris?"
+    },
+    {
+      "id": "wide",
+      "col": 2,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Satu kolom"
+    },
+    {
+      "id": "split",
+      "col": 2,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Pilih 2–3 kolom"
+    },
+    {
+      "id": "qcrop",
+      "col": 3,
+      "lane": "lane1",
+      "type": "security",
+      "icon": "decision",
+      "label": "Foto boleh dipotong?"
+    },
+    {
+      "id": "fit",
+      "col": 4,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "Muat utuh"
+    },
+    {
+      "id": "fill",
+      "col": 4,
+      "lane": "lane2",
+      "type": "frontend",
+      "label": "Isi bingkai"
+    },
+    {
+      "id": "edit",
+      "col": 5,
+      "lane": "lane1",
+      "type": "frontend",
+      "label": "08 · Edit draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "qcount"
+    },
+    {
+      "from": "qcount",
+      "to": "wide",
+      "label": "Detail besar"
+    },
+    {
+      "from": "qcount",
+      "to": "split",
+      "label": "Lebih padat",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "wide",
+      "to": "qcrop"
+    },
+    {
+      "from": "split",
+      "to": "qcrop"
+    },
+    {
+      "from": "qcrop",
+      "to": "fit",
+      "label": "Tidak"
+    },
+    {
+      "from": "qcrop",
+      "to": "fill",
+      "label": "Ya",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "from": "fit",
+      "to": "edit"
+    },
+    {
+      "from": "fill",
+      "to": "edit"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "edit"
+    ],
+    "requiredPaths": [
+      {
+        "from": "start",
+        "to": "edit"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cara membaca jalur",
+      "items": [
+        "Preset untuk dokumentasi murni tanpa metadata, judul atau caption tercetak.",
+        "Draft: grid berulang, tanpa metadata/caption; footer sistem tetap. Saat dipakai, 0 foto masuk pemeriksaan laporan (14), bukan alasan menolak penyimpanan template. Foto tambahan mengikuti urutan laporan dan lanjut halaman."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F7F9F7"/>
+<text x="22" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="600" text-anchor="start" letter-spacing="0">9:41</text>
+<text x="367" y="30" fill="#172C25" font-family="DejaVu Sans" font-size="11" font-weight="500" text-anchor="end" letter-spacing="0">5G  ▰</text>
+<g transform="translate(16,48) scale(1.0833333333333333)">
+<path d="M14 5L7 12 14 19" stroke="#172C25" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="56" y="68" fill="#172C25" font-family="DejaVu Sans" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0">Pilih laporan</text>
+<text x="20" y="108" fill="#556A60" font-family="DejaVu Sans" font-size="14" font-weight="400" text-anchor="start" letter-spacing="0">Foto akan masuk ke laporan yang dipilih.</text>
+<text x="20" y="155" fill="#172C25" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0">Terakhir digunakan</text>
+<rect x="20" y="177" width="350" height="85" rx="10" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(32,189) scale(0.22,0.275)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#ADBBAE"/>
+<path d="M0 0H300V45L0 83Z" stroke="none" fill="#D8DDD2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 200L45 128H255L300 200Z" stroke="none" fill="#AAA99D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="16" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="21" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="45" x2="50" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="79" x2="97" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="85" x2="50" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="119" x2="97" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="21" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="50" y1="125" x2="50" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="12" y1="159" x2="97" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="111" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="115" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="120" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="45" x2="149" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="79" x2="196" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="85" x2="149" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="119" x2="196" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="149" y1="125" x2="149" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="111" y1="159" x2="196" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="210" y="35" width="85" height="130" rx="0" fill="#526E60"/>
+<rect x="214" y="39" width="77" height="122" rx="0" fill="#637E6A"/>
+<rect x="219" y="45" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="45" x2="248" y2="76" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="79" x2="295" y2="79" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="85" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="85" x2="248" y2="116" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="119" x2="295" y2="119" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+<rect x="219" y="125" width="67" height="31" rx="0" fill="#C4B49C"/>
+<line x1="248" y1="125" x2="248" y2="156" stroke="#9E9079" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="159" x2="295" y2="159" stroke="#3C5548" stroke-width="4" stroke-linecap="round"/>
+</g>
+<text x="111" y="209" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Inspeksi gudang A</text>
+<text x="111" y="231" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Gudang A • 8 foto</text>
+<g transform="translate(340,205) scale(0.8333333333333334)">
+<path d="M9 5L16 12 9 19" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="20" y="278" width="350" height="85" rx="10" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(32,290) scale(0.22,0.275)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#D2D9D1"/>
+<rect x="0" y="120" width="300" height="80" rx="0" fill="#9CADA1"/>
+<rect x="56" y="45" width="188" height="103" rx="9" fill="#EDF0E8" stroke="#7C9080" stroke-width="2"/>
+<rect x="68" y="57" width="164" height="70" rx="4" fill="#CBD3CA"/>
+<circle cx="115" cy="92" r="29" fill="#82988B"/>
+<circle cx="115" cy="92" r="20" fill="#A8B8AE"/>
+<line x1="115" y1="92" x2="137.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="111.05255888325765" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="104.0" y2="111.05255888325766" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="93.0" y2="92.0" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="103.99999999999999" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="115" y1="92" x2="126.0" y2="72.94744111674235" stroke="#657B70" stroke-width="3" stroke-linecap="round"/>
+<line x1="162" y1="65" x2="219" y2="65" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="72" x2="219" y2="72" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="79" x2="219" y2="79" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="86" x2="219" y2="86" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="93" x2="219" y2="93" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="100" x2="219" y2="100" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="107" x2="219" y2="107" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<line x1="162" y1="114" x2="219" y2="114" stroke="#8C9C93" stroke-width="2" stroke-linecap="round"/>
+<rect x="78" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+<rect x="195" y="136" width="31" height="9" rx="0" fill="#6D8175"/>
+</g>
+<text x="111" y="310" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Servis AC ruang 2</text>
+<text x="111" y="332" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Gedung A • 12 foto</text>
+<g transform="translate(340,306) scale(0.8333333333333334)">
+<path d="M9 5L16 12 9 19" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="20" y="379" width="350" height="85" rx="10" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1"/>
+<g transform="translate(32,391) scale(0.22,0.275)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#CBD3D5"/>
+<rect x="28" y="18" width="244" height="162" rx="4" fill="#AEBABC" stroke="#60737C" stroke-width="2"/>
+<rect x="56" y="35" width="188" height="130" rx="4" fill="#E6E9E8"/>
+<rect x="91" y="53" width="118" height="62" rx="3" fill="#5A686A"/>
+<rect x="106" y="66" width="88" height="33" rx="2" fill="#C6D4B8"/>
+<text x="150" y="89" fill="#314137" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">024.8</text>
+<rect x="95" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="135" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="175" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+</g>
+<text x="111" y="411" fill="#172C25" font-family="DejaVu Sans" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Instalasi panel</text>
+<text x="111" y="433" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Gedung B • 6 foto</text>
+<g transform="translate(340,407) scale(0.8333333333333334)">
+<path d="M9 5L16 12 9 19" stroke="#556A60" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="20" y="516" width="350" height="52" rx="12" fill="#14634E"/>
+<g transform="translate(36,530.0) scale(1.0)">
+<path d="M12 5V19M5 12H19" stroke="#FFFFFF" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="205.0" y="547.0" fill="#FFFFFF" font-family="DejaVu Sans" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="0">Buat laporan baru</text>
+<text x="20" y="599" fill="#556A60" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Tidak ada foto yang disimpan tanpa laporan.</text>
+</svg>

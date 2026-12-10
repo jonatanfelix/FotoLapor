@@ -1,0 +1,12 @@
+# FotoLapor Blockers Index
+
+- Current checkpoint: Epic 1 Stories 1.1–1.11 and Epic 2 Stories 2.1–2.5 have API36 evidence. The actual Screen I DOCX picker flow and continuous offline imported-template→new report→CameraX→edit/reorder→preview→PDF→reopen flow passed. Latest aggregate test failure triage: `test-results/regression/api36-full-suite-failed-20261027/verification.md` (190 instrumentation tests, 37 failures, 10 skipped, 0 errors); no product defect was reproduced, and focused test-only corrections passed. Formal Gate 2 remains `IN_PROGRESS`; physical tests remain `DEFERRED — OWNER APPROVED`.
+
+Current evidence-backed constraints:
+
+- **BMAD `bmad-build`: HALTED.** Generated output differs from manifest; current source and renderer hashes match manifest inputs, but output is ignored/untracked and has no Git provenance. Do not overwrite or bypass. Evidence: `test-results/bmad-renderer-provenance.md`; see `docs/EXECUTION_STATE.md`.
+- **Physical testing: DEFERRED — OWNER APPROVED.** Historical Wireless ADB POC passed on 2026-10-25; current product/handset tests are suspended until owner reauthorizes. The earlier USB large-install cause remains UNRESOLVED. Do not access the handset while emulator-first approval is active.
+- **App-level product features** | **Product stories 1.1–1.11 and 2.1–2.5 have API36 evidence; MVP remains partial** | `ReportHomeActivity`, CameraX, photo import/review/watermark, preview/PDF export, custom-template editor, bounded DOCX importer, SAF save/share and local persistence have story-specific evidence. The actual Screen I picker and continuous report→camera→PDF→reopen flow pass for one supported profile. Screen A discloses backup/device-transfer exclusion and data-loss risk. The 200% font-scale test selector has been corrected and its focused class passes 6/6; broad product accessibility remains unverified. Next: reconcile Screen K's conditional backup/export item against ADR-003 before any data-handling changes. |
+- **Formal Gate 2: IN_PROGRESS.** The bounded importer remains the only tested Android DOCX→PDF path. Candidate build/runtime/APK/sampled-RAM/repeated-photo evidence is reconciled, but alternative PDF fidelity is unmeasured because no alternative produced a PDF. Physical offline verification is deferred, not waived. The API36 product E2E does not close the Gate.
+
+These are not reasons to mark unrelated testable work as blocked; follow `docs/NEXT_ACTION.md` for safe continuation.

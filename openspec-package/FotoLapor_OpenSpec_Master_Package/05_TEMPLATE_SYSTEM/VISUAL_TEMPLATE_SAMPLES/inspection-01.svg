@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
+<title>FotoLapor design proposal; synthetic sample, not app screenshot</title>
+<rect x="0" y="0" width="595" height="842" rx="0" fill="#FFFFFF"/>
+<line x1="36" y1="798" x2="559" y2="798" stroke="#D8E0DA" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="817" fill="#556A60" font-family="DejaVu Sans" font-size="9" font-weight="400" text-anchor="start" letter-spacing="0">Generated with FotoLapor</text>
+<text x="559" y="817" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">01 / 02</text>
+<rect x="36" y="36" width="35" height="5" rx="0" fill="#14634E"/>
+<text x="36" y="61" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1.4">INSPECTION RECORD</text>
+<text x="36" y="104" fill="#172C25" font-family="DejaVu Sans" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">Quality control</text>
+<text x="36" y="130" fill="#556A60" font-family="DejaVu Sans" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0">10 Des 2026  •  Area produksi  •  Form pemeriksaan</text>
+<rect x="36" y="155" width="523" height="65" rx="4" fill="#E8F1EB"/>
+<text x="50" y="177" fill="#556A60" font-family="DejaVu Sans" font-size="10" font-weight="700" text-anchor="start" letter-spacing="0">STATUS PEMERIKSAAN</text>
+<text x="50" y="203" fill="#172C25" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0">3 dari 4 kondisi diperiksa</text>
+<text x="36" y="255" fill="#14634E" font-family="DejaVu Sans" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">CHECKLIST KONDISI</text>
+<circle cx="47" cy="280" r="8" fill="#CBE6D5"/>
+<g transform="translate(40,273) scale(0.5833333333333334)">
+<path d="M5 12L10 17 19 7" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="68" y="284" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Kondisi visual</text>
+<text x="559" y="284" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">Diperiksa</text>
+<line x1="36" y1="295" x2="559" y2="295" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<circle cx="47" cy="317" r="8" fill="#CBE6D5"/>
+<g transform="translate(40,310) scale(0.5833333333333334)">
+<path d="M5 12L10 17 19 7" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="68" y="321" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Kelengkapan barang</text>
+<text x="559" y="321" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">Diperiksa</text>
+<line x1="36" y1="332" x2="559" y2="332" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<circle cx="47" cy="354" r="8" fill="#CBE6D5"/>
+<g transform="translate(40,347) scale(0.5833333333333334)">
+<path d="M5 12L10 17 19 7" stroke="#14634E" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="68" y="358" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Fungsi perangkat</text>
+<text x="559" y="358" fill="#14634E" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">Diperiksa</text>
+<line x1="36" y1="369" x2="559" y2="369" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<circle cx="47" cy="391" r="8" fill="#F0E5D8"/>
+<g transform="translate(40,384) scale(0.5833333333333334)">
+<path d="M5 12h.1M12 12h.1M19 12h.1" stroke="#975517" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="68" y="395" fill="#172C25" font-family="DejaVu Sans" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0">Tindak lanjut</text>
+<text x="559" y="395" fill="#975517" font-family="DejaVu Sans" font-size="10" font-weight="500" text-anchor="end" letter-spacing="0">Menunggu</text>
+<line x1="36" y1="406" x2="559" y2="406" stroke="#DCE5DF" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="446" fill="#14634E" font-family="DejaVu Sans" font-size="11" font-weight="700" text-anchor="start" letter-spacing="0">DOKUMENTASI BUKTI</text>
+<rect x="36" y="463" width="253" height="241" rx="0" fill="#EDF1EE"/>
+<g transform="translate(36.0,499.1666666666667) scale(0.8433333333333334,0.8433333333333333)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#B5C5BE"/>
+<rect x="0" y="111" width="300" height="89" rx="0" fill="#9EAA9D"/>
+<rect x="29" y="44" width="243" height="90" rx="5" fill="#637E6F"/>
+<rect x="43" y="57" width="210" height="56" rx="3" fill="#DBE0D6"/>
+<rect x="52" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="91" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="130" y="64" width="31" height="39" rx="2" fill="#C7B0A4"/>
+<rect x="169" y="64" width="31" height="39" rx="2" fill="#C7AB85"/>
+<rect x="208" y="64" width="31" height="39" rx="2" fill="#8EA89D"/>
+<rect x="43" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+<rect x="244" y="137" width="14" height="50" rx="0" fill="#526C60"/>
+</g>
+<text x="36" y="720" fill="#172C25" font-family="DejaVu Sans" font-size="10.5" font-weight="500" text-anchor="start" letter-spacing="0">01  Pemeriksaan produk</text>
+<rect x="306" y="463" width="253" height="241" rx="0" fill="#EDF1EE"/>
+<g transform="translate(352.1666666666667,463.0) scale(0.5355555555555556,1.205)">
+<rect x="0" y="0" width="300" height="200" rx="0" fill="#CBD3D5"/>
+<rect x="28" y="18" width="244" height="162" rx="4" fill="#AEBABC" stroke="#60737C" stroke-width="2"/>
+<rect x="56" y="35" width="188" height="130" rx="4" fill="#E6E9E8"/>
+<rect x="91" y="53" width="118" height="62" rx="3" fill="#5A686A"/>
+<rect x="106" y="66" width="88" height="33" rx="2" fill="#C6D4B8"/>
+<text x="150" y="89" fill="#314137" font-family="DejaVu Sans" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">024.8</text>
+<rect x="95" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="135" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+<rect x="175" y="131" width="29" height="16" rx="2" fill="#88958E"/>
+</g>
+<text x="306" y="720" fill="#172C25" font-family="DejaVu Sans" font-size="10.5" font-weight="500" text-anchor="start" letter-spacing="0">02  Panel perangkat</text>
+</svg>

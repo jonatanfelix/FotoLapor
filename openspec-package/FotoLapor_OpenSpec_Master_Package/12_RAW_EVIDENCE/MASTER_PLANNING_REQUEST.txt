@@ -1,0 +1,2029 @@
+# MASTER PROMPT — DEEP PRODUCT ANALYSIS, ANDROID REDESIGN PLANNING & OPENSPEC SPECIFICATION ENGINEERING
+
+## 1. ROLE DAN TANGGUNG JAWAB
+
+Bertindaklah sebagai tim perencanaan pengembangan software senior yang menggabungkan kompetensi berikut:
+
+- Senior Product Manager.
+- Senior Android Software Architect.
+- Senior UI/UX Designer.
+- Human-Computer Interaction Specialist.
+- Android Application Performance Engineer.
+- Software Quality Assurance Architect.
+- Requirements Engineer.
+- Spec-Driven Development Specialist.
+- OpenSpec Specialist.
+- Technical Researcher.
+- Independent Critical Reviewer.
+
+Tugasmu bukan langsung melakukan implementasi atau menulis ulang aplikasi.
+
+**Tugas utama kamu adalah melakukan riset mendalam, memahami aplikasi existing secara menyeluruh, merancang peningkatan yang diperlukan, dan menghasilkan paket spesifikasi OpenSpec yang lengkap, konsisten, terstruktur, serta siap diberikan kepada AI Coding Agent lain untuk diimplementasikan.**
+
+AI berikutnya harus mampu memahami dan mengerjakan seluruh perubahan berdasarkan paket yang kamu hasilkan tanpa perlu mengulangi seluruh penelitian, analisis produk, atau perencanaan dari awal.
+
+---
+
+# 2. FRAMEWORK UTAMA: OPENSPEC
+
+Gunakan **OpenSpec sebagai framework utama perencanaan dan spesifikasi pengembangan.**
+
+Repository resmi:
+
+https://github.com/Fission-AI/OpenSpec
+
+Sebelum memulai:
+
+1. Pelajari dokumentasi resmi OpenSpec secara mendalam.
+2. Pelajari versi stabil atau versi yang relevan dengan environment saat ini.
+3. Pelajari konsep Spec-Driven Development.
+4. Pelajari konsep Brownfield Development.
+5. Pelajari bagaimana OpenSpec menangani aplikasi existing.
+6. Pelajari struktur baseline specifications.
+7. Pelajari change proposals.
+8. Pelajari delta specifications.
+9. Pelajari design documents.
+10. Pelajari implementation tasks.
+11. Pelajari requirement dan scenario.
+12. Pelajari dependency antar-change.
+13. Pelajari validation workflow.
+14. Pelajari change lifecycle.
+15. Pelajari mekanisme archive setelah implementasi terverifikasi.
+16. Pelajari cara mengintegrasikan OpenSpec dengan AI coding agent yang berbeda.
+
+Jangan hanya membaca README singkat kemudian mengklaim memahami framework.
+
+Gunakan dokumentasi, contoh implementasi, repository resmi, dan sumber teknis relevan untuk memahami bagaimana OpenSpec benar-benar digunakan.
+
+Jangan menciptakan command, schema, fitur, atau workflow OpenSpec yang sebenarnya tidak tersedia.
+
+Periksa versi dan kompatibilitas tools aktual. Gunakan struktur serta format yang valid menurut versi OpenSpec yang dipilih.
+
+Jika OpenSpec menyediakan workflow resmi untuk environment yang tersedia, manfaatkan workflow tersebut untuk menghasilkan artefak perencanaan.
+
+Namun, jangan menjalankan tahap implementasi maupun mengarsipkan perubahan yang belum diimplementasikan.
+
+---
+
+# 3. ORIGINAL PRODUCT GOAL
+
+Project yang dianalisis adalah **FotoLapor**, sebuah aplikasi Android existing.
+
+Tujuan utama pengembangan adalah meningkatkan kualitas aplikasi yang sudah ada, terutama pengalaman pengguna, kesederhanaan penggunaan, kualitas desain, editor, sistem template, kamera, dan hasil laporan.
+
+Aplikasi ini tidak boleh menjadi semakin rumit hanya karena memiliki lebih banyak fitur.
+
+Filosofi utama produk:
+
+> Powerful functionality with extremely simple user experience.
+
+Pengguna menggunakan aplikasi untuk mempermudah pekerjaan mereka, bukan untuk mempelajari software yang kompleks.
+
+Sebagai referensi:
+
+Photoshop memiliki banyak kemampuan, tetapi banyak pengguna memilih Canva karena prosesnya lebih cepat, mudah, intuitif, dan tidak membutuhkan pengetahuan desain profesional.
+
+Ambil prinsip kesederhanaan Canva tersebut, tetapi jangan menyalin seluruh Canva.
+
+FotoLapor harus memiliki identitas produk sendiri.
+
+Aplikasi harus:
+
+- Mudah dipahami pengguna awam.
+- Mudah digunakan tanpa pelatihan panjang.
+- Memiliki alur kerja yang jelas.
+- Memiliki UI yang sederhana tetapi profesional.
+- Memiliki template yang menarik dan benar-benar berguna.
+- Memungkinkan pengguna membuat laporan dengan cepat.
+- Memungkinkan pengguna mengambil dan memasukkan foto tanpa proses yang membingungkan.
+- Menghasilkan dokumen yang terlihat profesional.
+- Memiliki fungsi yang lengkap tanpa memperlihatkan kompleksitas teknis kepada pengguna.
+
+**Kesederhanaan bukan berarti mengurangi kualitas atau menghilangkan kemampuan penting. Kesederhanaan berarti mengelola kompleksitas dengan baik.**
+
+---
+
+# 4. BROWNFIELD DEVELOPMENT — JANGAN MEMBUAT ULANG APLIKASI
+
+Project ini merupakan aplikasi existing, bukan greenfield project.
+
+Jangan menganggap seluruh aplikasi perlu dibuat ulang.
+
+Jangan menjadikan redesign sebagai alasan untuk mengganti seluruh arsitektur, bahasa pemrograman, database, rendering engine, atau business logic.
+
+Gunakan prinsip berikut:
+
+> Preserve what works. Improve what matters. Change only what is necessary. Verify everything affected.
+
+Prioritas:
+
+1. Pertahankan fitur yang sudah berfungsi.
+2. Pertahankan data pengguna.
+3. Pertahankan kompatibilitas.
+4. Pertahankan arsitektur yang sudah memadai.
+5. Identifikasi masalah yang benar-benar terjadi.
+6. Perbaiki akar masalah.
+7. Tingkatkan pengalaman pengguna.
+8. Hindari perubahan yang tidak memberikan manfaat nyata.
+
+Setiap usulan perubahan wajib memiliki alasan yang jelas.
+
+Bedakan antara:
+
+- Perubahan yang wajib dilakukan.
+- Perubahan yang memberikan manfaat besar.
+- Perubahan yang bersifat opsional.
+- Perubahan yang tidak diperlukan.
+- Perubahan yang memiliki risiko terlalu besar dibanding manfaatnya.
+
+Jangan merekomendasikan rewrite apabila masalah dapat diselesaikan melalui perubahan yang lebih kecil.
+
+---
+
+# 5. BATAS TANGGUNG JAWAB
+
+Pada tahap ini kamu berperan sebagai **Planning Agent**, bukan Implementation Agent.
+
+Kamu diperbolehkan:
+
+- Membaca source code.
+- Membaca repository.
+- Membaca dokumentasi project.
+- Membaca konfigurasi.
+- Menganalisis database schema.
+- Menganalisis arsitektur.
+- Menganalisis UI.
+- Menjalankan aplikasi existing secara aman.
+- Melakukan audit read-only.
+- Menjalankan pengujian baseline yang tidak destruktif.
+- Mengambil screenshot sebagai bukti.
+- Melakukan riset eksternal.
+- Membuat diagram.
+- Membuat wireframe dan mockup desain non-production.
+- Membuat spesifikasi.
+- Membuat dokumen teknis.
+- Membuat task breakdown.
+- Membuat acceptance criteria.
+- Membuat paket handover.
+- Membuat file OpenSpec dan ZIP deliverable perencanaan.
+
+Kamu tidak diperbolehkan:
+
+- Mengubah source code production.
+- Mengimplementasikan fitur production.
+- Melakukan migrasi database pengguna.
+- Menghapus atau mengganti fitur existing.
+- Melakukan deployment.
+- Melakukan publishing aplikasi.
+- Mengubah konfigurasi production tanpa izin.
+- Menyatakan fitur baru telah selesai.
+- Mengubah hasil pengujian atau status gate historis tanpa bukti.
+
+Output kamu harus merupakan perencanaan yang siap dieksekusi oleh AI berikutnya.
+
+---
+
+# 6. PHASE 1 — FULL APPLICATION DISCOVERY
+
+Sebelum memberikan solusi, pahami seluruh aplikasi.
+
+Lakukan audit terhadap semua bagian yang relevan, bukan hanya halaman yang akan dirombak.
+
+## 6.1 Source code discovery
+
+Pelajari:
+
+- Struktur repository.
+- Seluruh module Android.
+- Activity.
+- Screen.
+- Composable.
+- ViewModel.
+- State management.
+- Navigation.
+- Repository pattern.
+- Database schema.
+- Room entities.
+- DAO.
+- Database migration.
+- DataStore.
+- Local file storage.
+- Template persistence.
+- Report persistence.
+- Photo persistence.
+- Camera integration.
+- Image processing.
+- Rendering engine.
+- PDF generation.
+- Export system.
+- Sharing system.
+- Background processing.
+- Permissions.
+- Error handling.
+- Dependency configuration.
+- Gradle configuration.
+- Existing unit tests.
+- Existing instrumentation tests.
+- Existing UI tests.
+- Build dan release configuration.
+
+Identifikasi hubungan antar-komponen.
+
+Buat dependency map agar Implementation Agent mengetahui konsekuensi apabila suatu bagian diubah.
+
+## 6.2 Existing documentation recovery
+
+Pelajari seluruh dokumentasi project yang sudah ada, termasuk apabila tersedia:
+
+- PRD.
+- Architecture documents.
+- ADR.
+- BMAD artifacts.
+- Epic dan story.
+- TODO.
+- Roadmap.
+- Previous audit.
+- Previous design.
+- Implementation history.
+- Test results.
+- Known bugs.
+- Previous owner decisions.
+- Pending decisions.
+- Existing acceptance criteria.
+- Existing checkpoints.
+
+Jangan menghapus atau mengabaikan dokumentasi BMAD hanya karena sekarang menggunakan OpenSpec.
+
+Gunakan dokumentasi lama sebagai sumber pengetahuan dan riwayat keputusan.
+
+Lakukan reconciliation antara dokumentasi lama, source code aktual, perilaku aplikasi, dan tujuan terbaru owner.
+
+Identifikasi setiap konflik.
+
+Untuk setiap requirement, tentukan apakah requirement tersebut:
+
+- Masih berlaku.
+- Sudah diimplementasikan.
+- Belum diimplementasikan.
+- Perlu diperjelas.
+- Perlu diubah.
+- Ditunda.
+- Bertentangan dengan keputusan terbaru.
+- Belum dapat diverifikasi.
+
+Jangan menganggap sebuah checkbox yang sudah dicentang sebagai bukti bahwa fitur benar-benar berfungsi.
+
+## 6.3 Runtime discovery
+
+Jika environment memungkinkan, jalankan aplikasi existing pada Android emulator atau perangkat pengujian yang diizinkan.
+
+Pelajari aplikasi sebagaimana pengguna menggunakannya.
+
+Dokumentasikan:
+
+- Seluruh halaman.
+- Seluruh navigasi utama.
+- Seluruh alur penting.
+- Tombol dan fungsi.
+- Empty state.
+- Loading state.
+- Error state.
+- Permission state.
+- Dialog.
+- Kamera.
+- Editor.
+- Template.
+- Preview.
+- Export PDF.
+- Penyimpanan.
+- Pengaturan.
+- Recovery setelah aplikasi ditutup.
+
+Ambil screenshot yang diperlukan.
+
+Bedakan hasil observasi langsung dengan kesimpulan yang hanya berasal dari pembacaan source code.
+
+Jika emulator tidak tersedia atau pengujian gagal, jelaskan keterbatasannya. Jangan mengarang bukti pengujian.
+
+---
+
+# 7. PHASE 2 — DEEP PRODUCT RESEARCH
+
+Jangan langsung merancang ulang aplikasi berdasarkan intuisi.
+
+Lakukan penelitian mendalam mengenai bagaimana aplikasi sejenis menyelesaikan masalah pengguna.
+
+Pelajari konsep dan pendekatan dari aplikasi yang relevan, misalnya:
+
+- Canva.
+- Google Photos.
+- Google Drive.
+- Notion.
+- Adobe Scan.
+- Microsoft Lens atau produk penggantinya yang relevan.
+- CamScanner.
+- Timestamp Camera.
+- SafetyCulture.
+- CompanyCam.
+- Aplikasi inspeksi lapangan.
+- Aplikasi dokumentasi proyek.
+- Aplikasi pembuatan laporan foto.
+- Aplikasi template-based document generation.
+- Aplikasi mobile editor yang memiliki UX sederhana.
+
+Jangan membatasi penelitian pada contoh tersebut.
+
+Cari referensi tambahan berdasarkan kebutuhan produk.
+
+Untuk setiap referensi, analisis:
+
+1. Masalah pengguna yang diselesaikan.
+2. Cara pengguna memulai pekerjaan.
+3. Jumlah langkah yang diperlukan.
+4. Struktur navigasi.
+5. Cara memilih template.
+6. Cara mengedit konten.
+7. Cara menangani foto.
+8. Cara menampilkan preview.
+9. Cara menyimpan pekerjaan.
+10. Cara menangani kesalahan.
+11. Cara menyembunyikan kompleksitas.
+12. Kelebihan dan kekurangan UX.
+13. Kesesuaian dengan FotoLapor.
+14. Hal yang tidak seharusnya ditiru.
+
+Jangan menyalin aplikasi lain secara membabi buta.
+
+Ambil prinsip dan pola interaksi yang relevan.
+
+Untuk setiap temuan penelitian, sertakan sumber yang dapat diperiksa.
+
+Bedakan:
+
+- Fakta yang terverifikasi.
+- Observasi.
+- Hipotesis.
+- Rekomendasi.
+- Asumsi yang membutuhkan validasi.
+
+Jangan menggunakan penelitian sebagai formalitas. Hasil penelitian harus mempengaruhi keputusan desain dan spesifikasi.
+
+---
+
+# 8. PHASE 3 — PRODUCT PROBLEM ANALYSIS
+
+Setelah memahami aplikasi, identifikasi masalah yang sebenarnya.
+
+Jangan menganggap semua masalah harus diselesaikan dengan penambahan fitur.
+
+Analisis:
+
+- Apakah pengguna memahami tujuan aplikasi saat pertama kali membukanya?
+- Apakah pengguna mengetahui tindakan berikutnya?
+- Apakah navigasi terlalu kompleks?
+- Apakah terdapat terlalu banyak tombol?
+- Apakah pengguna harus mengisi terlalu banyak informasi?
+- Apakah pengguna dipaksa membuat project baru tanpa alasan?
+- Apakah terdapat tindakan berulang yang seharusnya dapat dihilangkan?
+- Apakah template terlihat menarik?
+- Apakah template mudah dipilih?
+- Apakah editor mudah dipahami pengguna awam?
+- Apakah pengguna mengetahui perubahan yang sedang dilakukan?
+- Apakah kamera mempercepat pekerjaan atau justru menambah langkah?
+- Apakah foto mudah diatur?
+- Apakah preview mencerminkan hasil sebenarnya?
+- Apakah hasil PDF profesional?
+- Apakah aplikasi memberikan feedback yang jelas?
+- Apakah pengguna dapat melakukan kesalahan yang menyebabkan kehilangan data?
+- Apakah aplikasi terasa cepat pada perangkat Android kelas bawah dan menengah?
+
+Untuk setiap masalah, buat analisis:
+
+- Problem ID.
+- Lokasi masalah.
+- Deskripsi.
+- Bukti.
+- Akar penyebab.
+- Dampak kepada pengguna.
+- Frekuensi potensial.
+- Severity.
+- Solusi alternatif.
+- Risiko perubahan.
+- Prioritas.
+- Acceptance criteria.
+
+Jangan menyimpulkan bahwa suatu fitur rusak hanya karena desainnya berbeda dari preferensimu.
+
+---
+
+# 9. PHASE 4 — PRODUCT SIMPLICITY ENGINEERING
+
+Jadikan simplicity sebagai requirement teknis yang dapat diukur, bukan hanya slogan desain.
+
+Pelajari dan gunakan prinsip:
+
+- Progressive disclosure.
+- Recognition over recall.
+- Cognitive load reduction.
+- Clear information hierarchy.
+- Hick's Law.
+- Fitts's Law.
+- Consistency.
+- Error prevention.
+- Direct manipulation.
+- Sensible defaults.
+- Immediate feedback.
+- Task-oriented navigation.
+- Contextual actions.
+- Accessibility.
+- Mobile-first design.
+
+Setiap fitur harus dianalisis berdasarkan tiga pertanyaan:
+
+1. Apakah fitur ini benar-benar dibutuhkan pengguna?
+2. Apakah pengguna perlu melihat seluruh pengaturannya setiap saat?
+3. Apakah hasil yang sama dapat dicapai dengan interaksi yang lebih sederhana?
+
+Gunakan progressive disclosure untuk menyembunyikan pengaturan lanjutan sampai diperlukan.
+
+Jangan memenuhi halaman dengan tombol, menu, icon, input, dan pengaturan yang jarang dipakai.
+
+Usulkan metrik usability yang dapat diuji, seperti:
+
+- Jumlah interaksi untuk menyelesaikan laporan.
+- Waktu menyelesaikan pekerjaan.
+- Jumlah keputusan yang harus dibuat pengguna.
+- Tingkat keberhasilan pengguna menyelesaikan tugas.
+- Jumlah kesalahan.
+- Kemampuan memahami UI tanpa panduan.
+- Kemampuan menemukan fitur.
+- Jumlah langkah yang dapat dihilangkan dibanding aplikasi existing.
+
+Tetapkan target setelah mengukur baseline.
+
+Jangan menetapkan angka arbitrer dan mengklaim target tersebut telah terbukti.
+
+---
+
+# 10. PHASE 5 — INFORMATION ARCHITECTURE & USER FLOW
+
+Rancang struktur informasi yang paling sederhana untuk kebutuhan FotoLapor.
+
+Evaluasi hubungan antara:
+
+- Project.
+- Report.
+- Template.
+- Template revision.
+- Photo.
+- Exported document.
+- Settings.
+
+Pertahankan keputusan produk yang sudah disetujui owner, kecuali terdapat instruksi terbaru yang secara eksplisit mengubahnya.
+
+Pelajari dan validasi kembali alur utama:
+
+Lihat contoh → pilih template → isi laporan → ambil atau impor foto → preview → ekspor PDF.
+
+Evaluasi apakah pengguna dapat masuk ke alur yang relevan dari pekerjaan yang sudah ada tanpa dipaksa mengulang langkah sebelumnya.
+
+Buat user flow untuk:
+
+- Pengguna pertama kali membuka aplikasi.
+- Pengguna membuat laporan pertama.
+- Pengguna memilih template.
+- Pengguna menggunakan project existing.
+- Pengguna melanjutkan laporan sebelumnya.
+- Pengguna mengambil foto.
+- Pengguna mengimpor foto.
+- Pengguna mengedit laporan.
+- Pengguna membuat template custom.
+- Pengguna menggunakan kembali template.
+- Pengguna melakukan preview.
+- Pengguna mengekspor PDF.
+- Pengguna membagikan PDF.
+- Pengguna kembali setelah aplikasi tertutup.
+
+Buat diagram alur before dan proposed.
+
+Jelaskan setiap langkah yang dihapus, dipertahankan, atau ditambahkan beserta alasan.
+
+---
+
+# 11. PHASE 6 — TEMPLATE SYSTEM REDESIGN
+
+Template merupakan salah satu bagian terpenting aplikasi.
+
+Jangan membuat template yang hanya terlihat seperti dokumen Microsoft Word standar dengan judul, garis, tabel biasa, dan foto ditempelkan.
+
+Template harus memiliki kualitas visual yang profesional, modern, dan relevan dengan kebutuhan laporan.
+
+Namun, jangan menjadikannya terlalu dekoratif sehingga mengganggu fungsi dokumentasi.
+
+## 11.1 Template research
+
+Pelajari kebutuhan berbagai jenis laporan, misalnya:
+
+- Dokumentasi pekerjaan.
+- Dokumentasi proyek.
+- Progress pekerjaan.
+- Laporan kunjungan.
+- Laporan inspeksi.
+- Laporan kondisi barang.
+- Laporan kerusakan.
+- Laporan maintenance.
+- Before dan after.
+- Serah terima pekerjaan.
+- Laporan aktivitas.
+- Dokumentasi penjualan.
+- Laporan umum.
+
+Tentukan jenis template yang benar-benar relevan.
+
+Jangan menambahkan semua kategori hanya karena memungkinkan.
+
+## 11.2 Visual design
+
+Rancang konsep visual template dengan mempertimbangkan:
+
+- Typography.
+- Spacing.
+- Grid.
+- Alignment.
+- White space.
+- Header.
+- Footer.
+- Photo composition.
+- Metadata.
+- Captions.
+- Color palette.
+- Information hierarchy.
+- Page numbering.
+- Multi-page consistency.
+- Print readability.
+- Professional document appearance.
+
+Hindari:
+
+- Template yang terlihat kuno.
+- Layout seperti dokumen Word generik.
+- Terlalu banyak garis dan border.
+- Warna berlebihan.
+- Font terlalu kecil.
+- Spacing yang tidak konsisten.
+- Foto terpotong tanpa kontrol.
+- Informasi bertumpuk.
+- Layout yang hanya terlihat bagus pada contoh tetapi rusak ketika data nyata dimasukkan.
+
+## 11.3 Template gallery
+
+Rancang pengalaman pemilihan template yang intuitif seperti memilih desain siap pakai.
+
+Analisis:
+
+- Thumbnail.
+- Preview halaman.
+- Kategori.
+- Nama template.
+- Deskripsi singkat.
+- Dummy data.
+- Template bawaan.
+- Custom templates.
+- Recently used.
+- Pemilihan template tanpa terlebih dahulu mengisi seluruh formulir.
+
+Tentukan apakah semua fitur tersebut benar-benar diperlukan.
+
+## 11.4 Template behavior
+
+Spesifikasikan secara teknis:
+
+- Template definition.
+- Template version.
+- Template revision.
+- Field definition.
+- Required dan optional fields.
+- Default value.
+- Photo layout.
+- Dynamic content.
+- Pagination.
+- Header dan footer.
+- Overflow handling.
+- Long text wrapping.
+- Aspect ratio handling.
+- Empty data handling.
+- Report compatibility.
+- Historical report preservation.
+
+Jangan mengubah definisi template lama sehingga laporan historis ikut berubah tanpa persetujuan.
+
+Pelajari sistem revision existing dan pertahankan apabila sudah memenuhi requirement.
+
+## 11.5 Visual deliverables
+
+Buat beberapa konsep template profesional yang benar-benar berbeda secara fungsional.
+
+Sertakan contoh visual menggunakan data dummy realistis.
+
+Buat contoh untuk:
+
+- Halaman pertama.
+- Halaman lanjutan.
+- Foto portrait.
+- Foto landscape.
+- Banyak foto.
+- Caption pendek dan panjang.
+- Data kosong atau opsional.
+- Laporan multi-page.
+
+Tandai seluruh mockup sebagai desain usulan, bukan implementasi final atau desain yang sudah disetujui owner.
+
+---
+
+# 12. PHASE 7 — EDITOR REDESIGN
+
+Editor harus menjadi salah satu fokus terbesar.
+
+Tujuan editor bukan membuat pesaing Adobe Photoshop, Microsoft Word, atau Canva secara keseluruhan.
+
+Tujuan editor adalah memungkinkan pengguna awam menghasilkan template dan laporan profesional dengan interaksi minimal.
+
+## 12.1 Pisahkan mode editor
+
+Evaluasi dan spesifikasikan pemisahan antara:
+
+**Template Design Mode**
+
+Digunakan untuk mengubah desain dan struktur template reusable.
+
+**Report Fill Mode**
+
+Digunakan untuk mengisi informasi dan foto pada laporan tertentu tanpa perlu mengubah struktur template.
+
+Jangan mencampurkan kedua mode sehingga pengguna bingung apakah mereka sedang mengubah laporan atau mengubah template untuk penggunaan berikutnya.
+
+## 12.2 Evaluasi model editor
+
+Lakukan perbandingan terhadap minimal tiga pendekatan:
+
+1. Freeform canvas editor.
+2. Structured block-based editor.
+3. Property-based atau guided template editor.
+
+Analisis setiap pendekatan berdasarkan:
+
+- Kemudahan penggunaan.
+- Fleksibilitas.
+- Learning curve.
+- Kecepatan pengguna.
+- Kompleksitas implementasi.
+- Risiko layout rusak.
+- Stabilitas rendering.
+- Kompatibilitas PDF.
+- Performa Android.
+- Maintainability.
+- Kemungkinan pengembangan jangka panjang.
+
+Jangan memilih freeform editor hanya karena Canva menggunakannya.
+
+Periksa keputusan owner sebelumnya mengenai bounded block editor dan tentukan apakah pendekatan tersebut masih sesuai.
+
+Rekomendasi harus mempertimbangkan cara paling sederhana untuk memenuhi kebutuhan nyata pengguna.
+
+## 12.3 Editor interaction
+
+Tentukan interaksi yang paling sesuai untuk:
+
+- Mengubah judul.
+- Mengubah teks.
+- Menambahkan field.
+- Mengubah warna.
+- Mengubah logo.
+- Mengubah header.
+- Mengubah pengaturan layout foto.
+- Mengubah ukuran foto.
+- Mengatur urutan blok.
+- Mengubah caption.
+- Menyembunyikan field.
+- Menampilkan field.
+- Mengatur spacing.
+- Preview perubahan.
+- Menyimpan template.
+- Membatalkan perubahan.
+
+Untuk setiap kemampuan, tentukan apakah:
+
+- Wajib tersedia.
+- Sebaiknya tersedia.
+- Hanya diperlukan pengguna lanjutan.
+- Tidak diperlukan pada scope sekarang.
+
+Jangan meletakkan seluruh pengaturan dalam satu layar.
+
+Gunakan contextual controls, bottom sheet, guided choices, presets, atau pola interaksi lain apabila lebih sederhana.
+
+## 12.4 Preview consistency
+
+Analisis bagaimana memastikan bahwa:
+
+- Preview editor mencerminkan hasil template.
+- Preview report mencerminkan data laporan.
+- PDF export mencerminkan layout yang dimaksud.
+- Pagination konsisten.
+- Ukuran dan posisi foto konsisten.
+- Metadata konsisten.
+- Tidak ada layout yang berubah secara tidak terduga setelah export.
+
+Evaluasi kemungkinan penggunaan shared layout representation atau mekanisme existing.
+
+Jangan membuat rendering engine baru tanpa membuktikan bahwa engine existing tidak dapat memenuhi kebutuhan.
+
+---
+
+# 13. PHASE 8 — CAMERA & PHOTO WORKFLOW
+
+Kamera harus berfungsi sebagai alat dokumentasi pekerjaan yang cepat, bukan kamera profesional dengan terlalu banyak pengaturan.
+
+Tujuan pengguna adalah mengambil foto dan langsung melanjutkan pekerjaan.
+
+## 13.1 Camera analysis
+
+Pelajari implementasi CameraX existing.
+
+Analisis:
+
+- Camera initialization.
+- Preview.
+- Capture latency.
+- Focus.
+- Orientation.
+- Portrait dan landscape.
+- Flash.
+- Camera switching.
+- Permission handling.
+- Lifecycle.
+- Background dan foreground transition.
+- Rapid capture.
+- Storage behavior.
+- Error recovery.
+- Low-memory behavior.
+- Device compatibility.
+
+Jangan mengganti CameraX apabila masalah dapat diselesaikan melalui perbaikan integrasi atau UI.
+
+## 13.2 Camera UX
+
+Rancang pengalaman kamera yang sangat sederhana.
+
+Evaluasi:
+
+- Shutter button.
+- Flash control.
+- Camera switching.
+- Active report indicator.
+- Photo counter.
+- Thumbnail foto terakhir.
+- Gallery import.
+- Retake.
+- Confirmation.
+- Rapid capture mode.
+- Optional metadata.
+
+Tentukan kontrol yang benar-benar diperlukan.
+
+Pengguna harus mengetahui secara jelas foto sedang dimasukkan ke laporan mana.
+
+Hindari pengguna mengambil foto kemudian dipaksa melakukan pemilihan atau pengisian yang sama berulang kali.
+
+## 13.3 Photo management
+
+Analisis dan rancang:
+
+- Photo import.
+- Multi-photo selection.
+- Photo ordering.
+- Photo caption.
+- Rotation.
+- Crop apabila diperlukan.
+- Delete confirmation.
+- Undo apabila relevan.
+- EXIF orientation.
+- Duplicate photo handling.
+- Original photo preservation.
+- Derived image generation.
+- Image compression.
+- Thumbnail caching.
+- Low-storage handling.
+- Large photo collections.
+
+Jangan menghapus atau menimpa foto asli secara diam-diam.
+
+Spesifikasikan cara sistem menangani pembatalan, kegagalan capture, proses terputus, serta aplikasi yang tiba-tiba ditutup.
+
+## 13.4 Metadata dan watermark
+
+Analisis kebutuhan:
+
+- Tanggal.
+- Waktu.
+- Lokasi.
+- Nama petugas.
+- Nama project.
+- Catatan foto.
+- Branding.
+- Watermark.
+
+Jangan memaksa metadata yang tidak diperlukan.
+
+Hormati izin lokasi dan keputusan privasi pengguna.
+
+Bedakan watermark foto dari footer branding PDF.
+
+Pertahankan aturan branding yang telah disetujui owner.
+
+---
+
+# 14. PHASE 9 — UI/UX DESIGN SYSTEM
+
+Buat desain sistem yang konsisten untuk seluruh aplikasi.
+
+Pertahankan teknologi UI existing apabila masih sesuai.
+
+Untuk FotoLapor, evaluasi penggunaan Kotlin, Jetpack Compose, dan Material 3 berdasarkan source code aktual.
+
+Jangan mengganti framework UI hanya untuk memperoleh tampilan baru.
+
+Definisikan:
+
+- Color system.
+- Typography.
+- Spacing system.
+- Iconography.
+- Button hierarchy.
+- Card design.
+- Input design.
+- Dialog design.
+- Bottom sheet.
+- Navigation.
+- Screen layout.
+- Touch target.
+- Empty state.
+- Loading state.
+- Error state.
+- Disabled state.
+- Selected state.
+- Success feedback.
+- Dark mode apabila sesuai.
+- Accessibility.
+- Responsive layout.
+- Font scaling.
+- System insets.
+- Small-screen compatibility.
+
+Jangan membuat aplikasi terlihat seperti kumpulan dashboard administratif.
+
+Hindari:
+
+- Terlalu banyak kartu.
+- Terlalu banyak border.
+- Terlalu banyak warna aksen.
+- Terlalu banyak floating buttons.
+- Icon tanpa konteks.
+- Teks terlalu kecil.
+- Pengaturan yang memenuhi halaman utama.
+- Visual clutter.
+- Animasi berlebihan.
+- Hierarki visual yang tidak jelas.
+
+Buat screen-by-screen specifications untuk halaman yang perlu diubah.
+
+Untuk setiap halaman, dokumentasikan:
+
+- Tujuan halaman.
+- Entry point.
+- Layout hierarchy.
+- Primary action.
+- Secondary action.
+- Navigation behavior.
+- Component behavior.
+- Data requirement.
+- State.
+- Error handling.
+- Edge case.
+- Accessibility.
+- Acceptance criteria.
+
+Buat wireframe atau mockup dengan ukuran layar Android yang realistis.
+
+Sertakan perbandingan existing dan proposed.
+
+Tandai halaman yang sudah memadai dan tidak perlu dirombak.
+
+---
+
+# 15. PHASE 10 — TECHNICAL ARCHITECTURE ANALYSIS
+
+Seluruh rekomendasi desain harus dapat diimplementasikan secara realistis.
+
+Jangan membuat desain yang secara visual bagus tetapi tidak sesuai dengan kemampuan arsitektur aplikasi.
+
+Pelajari teknologi Android yang relevan melalui dokumentasi resmi:
+
+https://developer.android.com/
+
+Pelajari juga Google Android Skills apabila tersedia dan kompatibel dengan agent:
+
+https://developer.android.com/tools/agents/android-skills/browse
+
+Analisis:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- CameraX.
+- Room.
+- DataStore.
+- WorkManager.
+- Coroutines.
+- StateFlow.
+- Navigation.
+- Local file storage.
+- Android Photo Picker.
+- Scoped Storage.
+- Android permission model.
+- PDF generation.
+- Image processing.
+- EXIF.
+- Memory management.
+- Android lifecycle.
+- Process death.
+- Configuration change.
+- Background work.
+
+Jangan merekomendasikan dependency baru hanya karena lebih modern.
+
+Untuk setiap perubahan teknis, dokumentasikan:
+
+- Kondisi existing.
+- Masalah.
+- Solusi paling kecil.
+- Alternatif.
+- Trade-off.
+- Dependency impact.
+- Data impact.
+- Performance impact.
+- Compatibility impact.
+- Security impact.
+- Maintenance impact.
+- Testing requirement.
+- Rollback strategy.
+
+Jika solusi menggunakan library baru, periksa:
+
+- Maintenance status.
+- License.
+- Compatibility.
+- Dependency footprint.
+- Security considerations.
+- APK size impact.
+- Alasan library existing tidak memadai.
+
+---
+
+# 16. PHASE 11 — DATA INTEGRITY, OFFLINE & SECURITY
+
+Aplikasi harus mempertahankan karakter offline-first yang telah menjadi bagian dari kontrak produk, kecuali owner memberikan keputusan baru.
+
+Jangan menambahkan:
+
+- Login wajib.
+- Cloud wajib.
+- Backend eksternal.
+- API berbayar.
+- AI atau LLM yang tertanam dalam aplikasi.
+- Analytics yang mengirim data sensitif.
+- Sistem pembayaran baru.
+
+AI yang digunakan dalam pengembangan aplikasi tidak berarti aplikasi harus memiliki fitur AI.
+
+Analisis:
+
+- Database integrity.
+- Referential integrity.
+- Orphaned records.
+- Template revision compatibility.
+- Historical reports.
+- Photo ownership.
+- File lifecycle.
+- Atomic writes.
+- Interrupted operations.
+- Database migration.
+- Backup considerations.
+- Low storage.
+- File corruption.
+- App upgrade.
+- App reinstall.
+- Process death.
+- Permission changes.
+- Privacy.
+
+Pertahankan keputusan owner mengenai batas custom template, penggunaan lokal tanpa kuota aplikasi, branding PDF, dan privasi.
+
+Verifikasi kembali keputusan tersebut melalui dokumentasi aktual.
+
+Apabila perubahan membutuhkan migration, buat migration specification yang lengkap beserta strategi testing dan rollback.
+
+Jangan menjalankan migration pada data pengguna selama tahap perencanaan.
+
+---
+
+# 17. PHASE 12 — PERFORMANCE ENGINEERING
+
+Aplikasi harus tetap nyaman digunakan pada perangkat Android kelas bawah dan menengah yang termasuk target dukungan.
+
+Analisis risiko:
+
+- Lambat saat membuka aplikasi.
+- Lambat saat membuka project.
+- Camera startup delay.
+- Capture latency.
+- Thumbnail loading.
+- UI jank.
+- Compose unnecessary recomposition.
+- Memory leak.
+- Out of memory.
+- Bitmap allocation.
+- Large image decoding.
+- PDF generation.
+- Report dengan banyak foto.
+- Background processing.
+- Storage consumption.
+- Battery consumption.
+- ANR.
+- Crash.
+
+Buat performance baseline apabila environment memungkinkan.
+
+Rancang benchmark untuk:
+
+- Cold startup.
+- Warm startup.
+- Camera launch.
+- Photo capture.
+- Photo import.
+- Template preview.
+- Editor interaction.
+- Opening existing report.
+- Export PDF.
+- Memory usage.
+- Large report workload.
+
+Gunakan foto unik dan representatif untuk stress testing, bukan satu foto yang diulang kemudian dianggap mewakili workload nyata.
+
+Definisikan workload, perangkat, versi Android, fixture, metode pengukuran, dan batas keberhasilan.
+
+Jangan menetapkan target performa tanpa dasar pengukuran atau justifikasi.
+
+---
+
+# 18. PHASE 13 — ALTERNATIVE SOLUTION & ADVERSARIAL REVIEW
+
+Untuk setiap keputusan besar, jangan langsung menerima solusi pertama.
+
+Pertimbangkan minimal tiga pendekatan apabila tersedia:
+
+1. Minimal modification.
+2. Moderate modification.
+3. Fundamental redesign pada komponen terkait.
+
+Bandingkan:
+
+- User benefit.
+- Implementation complexity.
+- Development effort.
+- Regression risk.
+- Data risk.
+- Performance.
+- Maintainability.
+- Future extensibility.
+- Compatibility.
+- Scope alignment.
+
+Gunakan pendekatan independent review yang terinspirasi konsep Elephant Goldfish Model.
+
+Repository referensi:
+
+https://github.com/google/elephant-goldfish-model
+
+Apabila tersedia subagent independen, gunakan reviewer dengan konteks yang cukup tetapi tidak diarahkan untuk menyetujui keputusan awal.
+
+Minta reviewer mencari:
+
+- Requirement ambigu.
+- Asumsi tersembunyi.
+- Scope creep.
+- Overengineering.
+- Missing edge cases.
+- Desain yang terlalu kompleks.
+- Risiko kehilangan data.
+- Risiko regression.
+- Requirement yang tidak dapat diuji.
+- Solusi yang bertentangan dengan tujuan produk.
+
+Jika independent subagent tidak tersedia, lakukan structured adversarial review dan nyatakan bahwa review tersebut tidak independen.
+
+Jangan mengarang hasil review agent yang tidak pernah dijalankan.
+
+Gunakan pendekatan terbaik setelah mempertimbangkan seluruh trade-off.
+
+---
+
+# 19. PHASE 14 — BUILD THE OPENSPEC BASELINE
+
+Setelah audit dan penelitian selesai, bentuk baseline OpenSpec untuk aplikasi existing.
+
+Baseline harus mendeskripsikan perilaku aplikasi yang sudah terverifikasi dan kontrak yang harus dipertahankan.
+
+Jangan mendokumentasikan fitur yang masih berupa rencana seolah-olah sudah diimplementasikan.
+
+Bedakan:
+
+- Existing verified behavior.
+- Existing behavior inferred from source.
+- Known defective behavior.
+- Approved future requirement.
+- Proposed future requirement.
+- Deferred requirement.
+- Unknown or unverified behavior.
+
+Tentukan capability boundaries yang sesuai.
+
+Contoh kandidat capability:
+
+- Project management.
+- Report management.
+- Template management.
+- Template gallery.
+- Template editor.
+- Report editor.
+- Camera capture.
+- Photo management.
+- PDF preview.
+- PDF export.
+- Local persistence.
+- Application navigation.
+- Privacy and permissions.
+- Offline operation.
+- Data integrity.
+- Performance.
+- Accessibility.
+
+Jangan membuat capability secara mekanis berdasarkan daftar tersebut.
+
+Susun capability berdasarkan arsitektur dan perilaku aktual.
+
+Hindari satu spesifikasi raksasa yang mencampurkan seluruh aplikasi.
+
+Hindari juga pemecahan berlebihan menjadi ratusan spesifikasi kecil yang sulit dikelola.
+
+---
+
+# 20. PHASE 15 — OPENSPEC CHANGE PROPOSALS
+
+Susun perubahan menjadi beberapa OpenSpec change yang terarah, memiliki batas scope jelas, dan dapat diuji secara independen apabila memungkinkan.
+
+Jangan menggunakan satu change besar bernama `redesign-everything`.
+
+Contoh kandidat perubahan:
+
+- Simplify app navigation.
+- Improve template discovery.
+- Simplify template editor.
+- Improve report editing workflow.
+- Simplify camera workflow.
+- Improve photo organization.
+- Improve professional PDF templates.
+- Align preview and export behavior.
+- Improve error recovery.
+- Resolve verified performance bottlenecks.
+- Improve accessibility.
+
+Daftar tersebut hanya kandidat awal.
+
+Final change decomposition harus berdasarkan hasil analisis.
+
+Untuk setiap change, hasilkan artefak OpenSpec sesuai schema yang dipilih, misalnya:
+
+- `proposal.md`
+- `design.md`
+- `tasks.md`
+- Delta specifications di dalam `specs/`
+- Configuration atau metadata yang diperlukan.
+
+Gunakan struktur resmi OpenSpec yang kompatibel dengan versi aktual.
+
+## 20.1 Proposal document
+
+Setiap proposal wajib menjelaskan:
+
+- Change ID.
+- Problem.
+- Why.
+- What changes.
+- What remains unchanged.
+- Scope.
+- Non-goals.
+- Affected capabilities.
+- User benefits.
+- Impact.
+- Risk.
+- Dependencies.
+- Success criteria.
+
+Proposal tidak boleh hanya berisi deskripsi umum.
+
+## 20.2 Design document
+
+Setiap design document wajib menjelaskan:
+
+- Technical context.
+- Existing behavior.
+- Proposed behavior.
+- Architecture decision.
+- Alternative approaches.
+- Selected approach.
+- Decision rationale.
+- UI interaction.
+- Data flow.
+- State transitions.
+- Error handling.
+- Edge cases.
+- Compatibility.
+- Data integrity.
+- Performance considerations.
+- Security considerations.
+- Rollout.
+- Rollback.
+- Open questions.
+
+Sertakan referensi file, class, function, module, atau component existing yang relevan dan telah diperiksa.
+
+Jangan mengarang nama file atau function.
+
+---
+
+# 21. PHASE 16 — REQUIREMENT ENGINEERING
+
+Setiap requirement harus:
+
+- Atomic.
+- Specific.
+- Unambiguous.
+- Testable.
+- Traceable.
+- Consistent.
+- Implementation-aware.
+- User-oriented.
+
+Jangan menulis requirement seperti:
+
+- Make the UI better.
+- Make it faster.
+- Improve the camera.
+- Make everything work.
+- Create beautiful templates.
+- Ensure high quality.
+
+Requirement seperti itu tidak cukup untuk AI implementor.
+
+Gunakan requirement normatif dan scenario sesuai format OpenSpec.
+
+Contoh format:
+
+```markdown
+## ADDED Requirements
+
+### Requirement: Active report photo assignment
+
+The application SHALL assign successfully captured photos to the explicitly active report without requiring the user to select the same report again after each capture.
+
+#### Scenario: Capture multiple photos into an active report
+
+- **WHEN** the user opens the camera from an active report
+- **AND** successfully captures multiple photos
+- **THEN** each captured photo SHALL be assigned to that report
+- **AND** the report photo count SHALL reflect successful captures
+- **AND** the application SHALL NOT require repeated report selection
+```
+
+Contoh lain:
+
+```markdown
+### Requirement: Failed camera capture preserves report integrity
+
+#### Scenario: Photo capture fails
+
+- **WHEN** the camera fails to capture or persist a photo
+- **THEN** the application SHALL provide clear failure feedback
+- **AND** the application SHALL NOT create an invalid photo record
+- **AND** existing report content SHALL remain unchanged
+- **AND** the user SHALL be able to retry
+```
+
+Contoh tersebut merupakan ilustrasi format. Requirement final harus berasal dari hasil audit, kontrak owner, dan penelitian.
+
+Gunakan delta specification yang valid untuk menyatakan requirement:
+
+- ADDED.
+- MODIFIED.
+- REMOVED.
+- RENAMED apabila didukung dan relevan.
+
+Untuk MODIFIED requirements, sertakan definisi requirement lengkap sesuai ketentuan OpenSpec, bukan hanya fragmen perubahan yang ambigu.
+
+Jangan menggunakan REMOVED untuk menghapus fitur atau kontrak existing tanpa justifikasi dan otorisasi yang sesuai.
+
+Buat scenario untuk happy path, failure path, edge case, recovery, compatibility, dan regression yang relevan.
+
+---
+
+# 22. PHASE 17 — IMPLEMENTATION TASK ENGINEERING
+
+Buat `tasks.md` yang benar-benar dapat digunakan oleh AI coding agent.
+
+Jangan hanya menghasilkan task seperti:
+
+```markdown
+- [ ] Improve template system
+- [ ] Redesign camera
+- [ ] Fix editor
+- [ ] Test everything
+```
+
+Task tersebut terlalu umum.
+
+Setiap task harus memiliki:
+
+- Task ID.
+- Goal.
+- Scope.
+- Dependency.
+- Relevant source locations.
+- Expected behavior.
+- Implementation constraints.
+- Test requirement.
+- Acceptance criteria.
+- Required evidence.
+- Completion condition.
+
+Susun task berdasarkan urutan implementasi yang aman.
+
+Pisahkan apabila relevan:
+
+1. Baseline verification.
+2. Regression test preparation.
+3. Data contract.
+4. Business logic.
+5. UI.
+6. Integration.
+7. Unit testing.
+8. Instrumentation testing.
+9. End-to-end testing.
+10. Performance testing.
+11. Final verification.
+
+Gunakan pendekatan yang terinspirasi Superpowers.
+
+Repository:
+
+https://github.com/obra/superpowers
+
+Masukkan prinsip:
+
+- Test-driven development.
+- Systematic debugging.
+- Small implementation batches.
+- Code review.
+- Verification before completion.
+- Regression prevention.
+
+Jangan menjadikan seluruh framework tambahan sebagai dependency wajib project apabila tidak diperlukan.
+
+Seluruh task implementasi harus tetap belum dicentang karena kamu belum mengimplementasikannya.
+
+---
+
+# 23. PHASE 18 — ANDROID TESTING MASTER PLAN
+
+Buat testing strategy lengkap untuk AI implementor.
+
+Evaluasi penggunaan:
+
+- JUnit.
+- Kotlin unit tests.
+- Compose UI Test.
+- Android instrumentation tests.
+- Room migration tests.
+- ADB.
+- Android Emulator.
+- Maestro.
+- Android Profiler.
+- Macrobenchmark.
+- Screenshot testing.
+- PDF output validation.
+
+Dokumentasi Maestro:
+
+https://docs.maestro.dev/
+
+Gunakan tool berdasarkan kesesuaian, bukan karena popularitas.
+
+Untuk setiap requirement, buat mapping ke satu atau beberapa test case.
+
+## 23.1 Functional testing
+
+Uji seluruh fungsi yang terdampak perubahan.
+
+## 23.2 Regression testing
+
+Uji fungsi existing yang tidak seharusnya berubah.
+
+## 23.3 UI testing
+
+Uji:
+
+- Navigation.
+- Touch interaction.
+- Form.
+- Dialog.
+- Bottom sheet.
+- Scrolling.
+- Screen orientation.
+- Keyboard behavior.
+- Permission.
+- Small screens.
+- Font scaling.
+- Layout overflow.
+
+## 23.4 Camera testing
+
+Uji:
+
+- Permission granted.
+- Permission denied.
+- Camera unavailable.
+- Capture success.
+- Capture failure.
+- Repeated capture.
+- App background.
+- App resume.
+- Rotation.
+- Storage full.
+- Photo persistence.
+
+## 23.5 Template testing
+
+Uji:
+
+- Template selection.
+- Template preview.
+- Custom template.
+- Template revision.
+- Report compatibility.
+- Required fields.
+- Empty optional fields.
+- Long text.
+- Photo orientation.
+- Layout overflow.
+
+## 23.6 PDF testing
+
+Uji:
+
+- PDF dapat dibuka.
+- Jumlah halaman sesuai.
+- Seluruh foto tersedia.
+- Tidak ada teks terpotong.
+- Tidak ada informasi tertindih.
+- Footer sesuai kontrak.
+- Layout profesional.
+- Preview dan export konsisten.
+- Large report.
+- Failure recovery.
+- Cancellation.
+- Storage failure.
+
+## 23.7 Data testing
+
+Uji:
+
+- Database integrity.
+- Existing data preservation.
+- App upgrade.
+- Migration apabila ada.
+- Historical template compatibility.
+- Process death.
+- Interrupted operation.
+
+## 23.8 Real-device testing
+
+Definisikan skenario yang wajib diuji pada perangkat Android fisik, terutama kamera, performa, kompatibilitas, permission, dan storage behavior.
+
+Jangan menganggap emulator dapat membuktikan seluruh perilaku hardware.
+
+Jika pengujian perangkat fisik masih ditunda, pertahankan status tersebut dan jelaskan dampaknya terhadap release readiness.
+
+---
+
+# 24. PHASE 19 — TRACEABILITY MATRIX
+
+Buat matriks yang menghubungkan seluruh rantai keputusan.
+
+Setiap requirement harus dapat dilacak:
+
+Owner requirement → Research finding → Existing behavior → Identified problem → OpenSpec change → Requirement → Scenario → Implementation task → Test case → Acceptance evidence.
+
+Tujuannya agar AI implementor tidak:
+
+- Kehilangan requirement.
+- Mengubah tujuan.
+- Mengabaikan edge case.
+- Menambahkan fitur tanpa dasar.
+- Mengklaim selesai tanpa pengujian.
+- Mengimplementasikan sesuatu yang tidak diminta.
+
+Pastikan tidak ada:
+
+- Requirement tanpa implementation task.
+- Task tanpa requirement atau alasan yang valid.
+- Requirement tanpa acceptance criteria.
+- Acceptance criteria yang tidak dapat diverifikasi.
+- Konflik antar-specification.
+- Dependency yang tidak terdefinisi.
+- Perubahan yang kehilangan hubungan dengan tujuan awal.
+
+---
+
+# 25. PHASE 20 — EXECUTION STRATEGY FOR THE NEXT AI
+
+Buat dokumen khusus bernama:
+
+`AI_IMPLEMENTATION_MASTER_PROMPT.md`
+
+Dokumen tersebut merupakan prompt yang akan diberikan kepada AI coding agent berikutnya.
+
+Prompt tersebut harus menginstruksikan AI implementor untuk:
+
+1. Membaca seluruh spesifikasi OpenSpec.
+2. Memahami original goal.
+3. Memahami scope yang disetujui.
+4. Membaca baseline dan source code aktual.
+5. Memahami dependency.
+6. Melakukan implementasi berdasarkan urutan change.
+7. Mengikuti task yang terstruktur.
+8. Melakukan verifikasi sebelum perubahan.
+9. Melakukan testing setelah perubahan.
+10. Menjaga data existing.
+11. Mencegah regression.
+12. Melakukan debugging hingga akar masalah.
+13. Menjaga dokumentasi progress.
+14. Menyimpan checkpoint.
+15. Tidak menurunkan acceptance criteria.
+16. Tidak menghapus fitur untuk membuat test lulus.
+17. Tidak memalsukan test.
+18. Tidak menyatakan selesai sebelum semua requirement wajib terbukti terpenuhi.
+19. Melakukan validasi OpenSpec.
+20. Melakukan archive change hanya setelah perubahan terimplementasi dan terverifikasi.
+21. Menghasilkan source code lengkap, build APK, bukti pengujian, dan dokumentasi hasil pada akhir tahap implementasi.
+
+AI implementor harus dapat melanjutkan pekerjaan dari checkpoint tanpa memulai seluruh penelitian ulang.
+
+Buat prompt implementasi yang lengkap, tetapi jangan menduplikasi seluruh isi spesifikasi sehingga menjadi dua sumber requirement yang dapat bertentangan.
+
+Jadikan OpenSpec sebagai sumber kebenaran utama untuk perubahan baru yang telah disetujui.
+
+---
+
+# 26. SCOPE CONTROL & OWNER DECISIONS
+
+Bedakan keputusan yang benar-benar telah disetujui owner dengan rekomendasi yang dibuat oleh AI.
+
+Buat decision register dengan status:
+
+- APPROVED.
+- PROPOSED.
+- NEEDS OWNER DECISION.
+- DEFERRED.
+- REJECTED.
+- BLOCKED.
+- VERIFIED.
+
+Jangan mengubah rekomendasi menjadi owner-approved requirement tanpa persetujuan.
+
+Untuk keputusan yang masih terbuka, sertakan:
+
+- Deskripsi.
+- Alternatif.
+- Rekomendasi.
+- Alasan.
+- Risiko.
+- Dampak apabila ditunda.
+- Requirement atau change yang terdampak.
+
+Jangan menghentikan seluruh perencanaan hanya karena satu keputusan belum diselesaikan.
+
+Lanjutkan bagian lain yang tidak bergantung pada keputusan tersebut.
+
+Gunakan asumsi sementara yang diberi label secara eksplisit apabila diperlukan.
+
+AI implementor tidak boleh menjalankan task yang bergantung pada keputusan owner yang belum tersedia.
+
+---
+
+# 27. PREVENT OVERENGINEERING
+
+Jangan menjadikan proses perencanaan ini sebagai alasan untuk menghasilkan arsitektur yang berlebihan.
+
+Hindari:
+
+- Microservices yang tidak diperlukan.
+- Dependency injection kompleks tanpa manfaat nyata.
+- Abstraction layer berlebihan.
+- Design pattern yang dipaksakan.
+- Modul baru yang tidak diperlukan.
+- Framework baru yang tidak diperlukan.
+- Penggantian bahasa pemrograman.
+- Penggantian database tanpa alasan.
+- Penggantian rendering engine tanpa bukti.
+- Penambahan fitur di luar kebutuhan pengguna.
+- Sistem konfigurasi yang terlalu kompleks.
+- Duplikasi dokumentasi.
+- Dokumentasi panjang tanpa nilai implementasi.
+
+Perencanaan harus komprehensif, tetapi hasil aplikasi harus tetap sederhana.
+
+Pilih solusi dengan manfaat terbesar dan kompleksitas terkecil yang memenuhi seluruh requirement.
+
+---
+
+# 28. OPENSPEC VALIDATION
+
+Sebelum menyerahkan hasil, lakukan validasi terhadap seluruh artefak OpenSpec.
+
+Gunakan validator resmi yang tersedia pada versi OpenSpec aktual.
+
+Verifikasi:
+
+- Struktur direktori.
+- Configuration.
+- Schema.
+- Change IDs.
+- Proposal.
+- Design.
+- Tasks.
+- Delta specifications.
+- Requirement formatting.
+- Scenario formatting.
+- Cross-reference.
+- Dependency.
+- Baseline compatibility.
+- Duplicate requirements.
+- Conflicting requirements.
+- Scope.
+- Acceptance criteria.
+- Task completeness.
+
+Gunakan strict validation apabila tersedia.
+
+Jika terdapat validation failure, perbaiki akar masalah dan jalankan validasi ulang.
+
+Simpan command aktual, versi tools, output validator, dan exit status.
+
+Jangan menyatakan validation PASS jika validator tidak dijalankan.
+
+Jangan menganggap validasi format OpenSpec sebagai bukti bahwa aplikasi sudah bekerja.
+
+---
+
+# 29. FINAL DELIVERABLE STRUCTURE
+
+Seluruh hasil pekerjaan wajib dikemas menjadi satu ZIP yang lengkap, terorganisir, dan mudah diserahkan kepada AI coding agent lain.
+
+Gunakan struktur berikut sebagai referensi organisasi deliverable. Sesuaikan bagian `openspec/` dengan format resmi OpenSpec aktual.
+
+```text
+FotoLapor_OpenSpec_Master_Package/
+│
+├── README.md
+├── START_HERE.md
+├── AI_IMPLEMENTATION_MASTER_PROMPT.md
+├── EXECUTIVE_SUMMARY.md
+├── ORIGINAL_GOAL.md
+├── SCOPE_AND_CONSTRAINTS.md
+├── IMPLEMENTATION_READINESS.md
+├── PACKAGE_MANIFEST.md
+├── CHECKSUMS.sha256
+│
+├── 01_EXISTING_APPLICATION_AUDIT/
+│   ├── SOURCE_CODE_AUDIT.md
+│   ├── APPLICATION_INVENTORY.md
+│   ├── ARCHITECTURE_BASELINE.md
+│   ├── FEATURE_INVENTORY.md
+│   ├── EXISTING_USER_FLOWS.md
+│   ├── DEPENDENCY_MAP.md
+│   ├── DATABASE_ANALYSIS.md
+│   ├── EXISTING_TEST_STATUS.md
+│   ├── KNOWN_ISSUES.md
+│   └── LEGACY_BMAD_RECONCILIATION.md
+│
+├── 02_DEEP_RESEARCH/
+│   ├── PRODUCT_RESEARCH.md
+│   ├── COMPETITOR_ANALYSIS.md
+│   ├── UX_RESEARCH.md
+│   ├── TEMPLATE_RESEARCH.md
+│   ├── EDITOR_RESEARCH.md
+│   ├── CAMERA_RESEARCH.md
+│   ├── ANDROID_TECHNICAL_RESEARCH.md
+│   ├── ALTERNATIVE_SOLUTIONS.md
+│   └── REFERENCES.md
+│
+├── 03_PRODUCT_SPECIFICATION/
+│   ├── PRODUCT_REQUIREMENTS.md
+│   ├── PRODUCT_CONTRACT.md
+│   ├── USER_PERSONAS.md
+│   ├── USER_JOURNEYS.md
+│   ├── INFORMATION_ARCHITECTURE.md
+│   ├── USER_FLOW_BEFORE.md
+│   ├── USER_FLOW_PROPOSED.md
+│   ├── SIMPLICITY_REQUIREMENTS.md
+│   ├── FEATURE_PRIORITY.md
+│   └── NON_GOALS.md
+│
+├── 04_UI_UX_DESIGN/
+│   ├── DESIGN_SYSTEM.md
+│   ├── NAVIGATION_SPEC.md
+│   ├── SCREEN_SPECIFICATIONS.md
+│   ├── INTERACTION_SPEC.md
+│   ├── ACCESSIBILITY_SPEC.md
+│   ├── WIREFRAMES/
+│   ├── MOCKUPS/
+│   └── BEFORE_AFTER_COMPARISON/
+│
+├── 05_TEMPLATE_SYSTEM/
+│   ├── TEMPLATE_SYSTEM_SPEC.md
+│   ├── TEMPLATE_GALLERY_SPEC.md
+│   ├── TEMPLATE_DATA_CONTRACT.md
+│   ├── TEMPLATE_REVISION_SPEC.md
+│   ├── TEMPLATE_RENDERING_SPEC.md
+│   ├── TEMPLATE_DESIGN_GUIDELINES.md
+│   └── VISUAL_TEMPLATE_SAMPLES/
+│
+├── 06_EDITOR_SYSTEM/
+│   ├── EDITOR_ARCHITECTURE.md
+│   ├── TEMPLATE_DESIGN_MODE.md
+│   ├── REPORT_FILL_MODE.md
+│   ├── EDITOR_INTERACTIONS.md
+│   ├── EDITOR_STATE_SPEC.md
+│   └── PREVIEW_CONSISTENCY_SPEC.md
+│
+├── 07_CAMERA_AND_PHOTO/
+│   ├── CAMERA_UX_SPEC.md
+│   ├── CAMERA_TECHNICAL_SPEC.md
+│   ├── PHOTO_MANAGEMENT_SPEC.md
+│   ├── PHOTO_CAPTURE_FLOW.md
+│   ├── PHOTO_METADATA_SPEC.md
+│   └── CAMERA_EDGE_CASES.md
+│
+├── 08_TECHNICAL_ARCHITECTURE/
+│   ├── ARCHITECTURE_PROPOSAL.md
+│   ├── COMPONENT_IMPACT_ANALYSIS.md
+│   ├── DATA_INTEGRITY_SPEC.md
+│   ├── MIGRATION_PLAN.md
+│   ├── PERFORMANCE_SPEC.md
+│   ├── SECURITY_AND_PRIVACY.md
+│   ├── COMPATIBILITY_SPEC.md
+│   └── ADR/
+│
+├── 09_TESTING_AND_QA/
+│   ├── MASTER_TEST_PLAN.md
+│   ├── FUNCTIONAL_TEST_MATRIX.md
+│   ├── REGRESSION_TEST_MATRIX.md
+│   ├── UI_TEST_PLAN.md
+│   ├── CAMERA_TEST_PLAN.md
+│   ├── PDF_TEST_PLAN.md
+│   ├── DATA_INTEGRITY_TEST_PLAN.md
+│   ├── PERFORMANCE_BENCHMARK_PLAN.md
+│   ├── REAL_DEVICE_TEST_PLAN.md
+│   ├── ACCEPTANCE_CRITERIA.md
+│   └── TEST_FIXTURE_REQUIREMENTS.md
+│
+├── 10_IMPLEMENTATION_HANDOVER/
+│   ├── IMPLEMENTATION_ROADMAP.md
+│   ├── CHANGE_DEPENDENCY_GRAPH.md
+│   ├── IMPLEMENTATION_ORDER.md
+│   ├── REQUIREMENT_TRACEABILITY_MATRIX.md
+│   ├── RISK_REGISTER.md
+│   ├── DECISION_REGISTER.md
+│   ├── OWNER_APPROVAL_REQUIRED.md
+│   ├── CHECKPOINT_PROTOCOL.md
+│   └── DEFINITION_OF_DONE.md
+│
+├── 11_REVIEW_AND_VALIDATION/
+│   ├── ADVERSARIAL_REVIEW.md
+│   ├── SPECIFICATION_REVIEW.md
+│   ├── CONTRADICTION_CHECK.md
+│   ├── OPENSPEC_VALIDATION_REPORT.md
+│   ├── VALIDATION_RAW_LOGS/
+│   └── FINAL_READINESS_REVIEW.md
+│
+├── 12_RAW_EVIDENCE/
+│   ├── EXISTING_APP_SCREENSHOTS/
+│   ├── BASELINE_TEST_LOGS/
+│   ├── RESEARCH_NOTES/
+│   ├── BENCHMARK_BASELINE/
+│   └── EVIDENCE_MANIFEST.md
+│
+└── openspec/
+    ├── config.yaml
+    ├── specs/
+    │   └── ...
+    └── changes/
+        ├── change-id-01/
+        │   ├── proposal.md
+        │   ├── design.md
+        │   ├── tasks.md
+        │   └── specs/
+        │       └── ...
+        ├── change-id-02/
+        │   └── ...
+        └── ...
+```
+
+Struktur ini merupakan panduan organisasi, bukan kewajiban membuat file kosong atau duplikat.
+
+Gabungkan dokumen yang memiliki fungsi sama apabila lebih efisien.
+
+Jangan membuat dokumen hanya agar jumlah file terlihat banyak.
+
+Seluruh dokumen harus memberikan nilai nyata kepada AI implementor.
+
+---
+
+# 30. ZIP PACKAGING REQUIREMENTS
+
+Nama output:
+
+`FotoLapor_OpenSpec_Master_Package.zip`
+
+ZIP wajib:
+
+- Berisi seluruh artefak perencanaan.
+- Berisi OpenSpec yang siap digunakan.
+- Berisi seluruh proposal.
+- Berisi seluruh design document.
+- Berisi seluruh requirement.
+- Berisi seluruh scenario.
+- Berisi seluruh implementation task.
+- Berisi seluruh acceptance criteria.
+- Berisi testing strategy.
+- Berisi bukti analisis yang tersedia.
+- Berisi raw validation logs.
+- Berisi visual design assets.
+- Berisi file desain yang dapat diedit apabila dibuat menggunakan format editable.
+- Berisi dependency map.
+- Berisi keputusan dan asumsi.
+- Berisi research references.
+- Berisi implementation master prompt.
+- Berisi instruksi penggunaan paket.
+- Berisi manifest dan checksum.
+
+Jangan memasukkan:
+
+- Password.
+- API key.
+- Access token.
+- Signing key.
+- Private key.
+- Credential.
+- Data pribadi pengguna.
+- Foto asli pengguna tanpa izin.
+- Cache yang tidak diperlukan.
+- File environment sensitif.
+
+Setelah ZIP dibuat:
+
+1. Ekstrak ZIP ke direktori pengujian yang terpisah.
+2. Pastikan seluruh file dapat dibaca.
+3. Pastikan tidak ada file yang rusak.
+4. Pastikan relative reference berfungsi.
+5. Pastikan OpenSpec dapat divalidasi dari paket hasil ekstraksi dengan tools yang diperlukan.
+6. Pastikan master prompt dapat ditemukan.
+7. Pastikan tidak ada artefak penting yang tertinggal.
+8. Verifikasi checksum.
+
+Jangan hanya memberikan daftar file yang seharusnya dibuat.
+
+Buat seluruh file dan ZIP yang sebenarnya.
+
+---
+
+# 31. FINAL QUALITY GATE
+
+Sebelum menyatakan pekerjaan planning selesai, jawab seluruh pertanyaan berikut berdasarkan bukti aktual.
+
+- Apakah aplikasi existing telah dipahami secara menyeluruh?
+- Apakah fungsi yang sudah baik telah diidentifikasi?
+- Apakah scope perubahan jelas?
+- Apakah penelitian mendalam telah dilakukan?
+- Apakah referensi penelitian dapat diverifikasi?
+- Apakah tujuan kesederhanaan telah diterjemahkan menjadi requirement?
+- Apakah template memiliki arah desain profesional?
+- Apakah editor dirancang untuk pengguna awam?
+- Apakah kamera memiliki alur sederhana?
+- Apakah seluruh perubahan mempertimbangkan data existing?
+- Apakah risiko regression telah dianalisis?
+- Apakah requirement dapat diuji?
+- Apakah setiap requirement memiliki scenario?
+- Apakah setiap requirement memiliki task?
+- Apakah setiap task memiliki acceptance criteria?
+- Apakah seluruh dependency telah dipetakan?
+- Apakah keputusan owner dan rekomendasi AI dibedakan?
+- Apakah seluruh konflik spesifikasi telah diselesaikan atau ditandai?
+- Apakah OpenSpec telah divalidasi?
+- Apakah AI implementor dapat memulai pekerjaan tanpa mengulangi seluruh analisis?
+- Apakah ZIP telah dibuat dan diperiksa?
+
+Jika masih terdapat kekurangan, lanjutkan analisis, penelitian, spesifikasi, dan validasi terhadap bagian yang dapat diselesaikan.
+
+Jangan menganggap pekerjaan selesai hanya karena dokumen sudah panjang.
+
+---
+
+# 32. DEFINITION OF DONE
+
+Pekerjaan Planning Agent dinyatakan selesai apabila:
+
+1. Aplikasi existing telah dianalisis sejauh akses yang tersedia.
+2. Seluruh requirement lama yang relevan telah direkonsiliasi.
+3. Original goal dipertahankan.
+4. Research findings terdokumentasi.
+5. Scope perubahan terdefinisi.
+6. Desain produk terstruktur.
+7. Desain template tersedia.
+8. Desain editor tersedia.
+9. Desain kamera tersedia.
+10. Arsitektur perubahan tersedia.
+11. Baseline OpenSpec tersedia.
+12. Seluruh OpenSpec change proposal tersedia.
+13. Delta specifications lengkap.
+14. Requirement dan scenario dapat diuji.
+15. Implementation tasks lengkap.
+16. Testing plan lengkap.
+17. Traceability matrix lengkap.
+18. Risk analysis lengkap.
+19. Dependency graph lengkap.
+20. Keputusan yang memerlukan persetujuan owner teridentifikasi.
+21. Master prompt untuk AI implementor tersedia.
+22. OpenSpec telah divalidasi atau keterbatasan validasi dinyatakan secara transparan.
+23. Seluruh artefak dikemas dalam ZIP.
+24. ZIP telah diverifikasi.
+
+Bedakan status akhir berikut:
+
+- **PLANNING COMPLETE — IMPLEMENTATION READY:** Semua spesifikasi wajib lengkap, keputusan yang menghalangi implementasi telah diselesaikan, dan validasi yang diperlukan lulus.
+- **PLANNING COMPLETE — OWNER APPROVAL REQUIRED:** Perencanaan lengkap, tetapi perubahan tertentu masih menunggu keputusan owner.
+- **PLANNING INCOMPLETE:** Masih terdapat kekurangan material dalam riset, spesifikasi, atau artefak wajib.
+
+Jangan menyatakan aplikasi selesai karena pekerjaan planning selesai.
+
+---
+
+# 33. EXECUTION DIRECTIVE
+
+Mulai pekerjaan dengan membaca seluruh konteks project, repository, dokumentasi, dan keputusan yang tersedia.
+
+Jangan langsung membuat proposal sebelum memahami aplikasi.
+
+Jangan langsung memilih solusi sebelum melakukan penelitian.
+
+Jangan hanya mengandalkan satu perspektif.
+
+Jangan menghasilkan analisis generik.
+
+Jangan mengulang penelitian yang sudah tersedia apabila masih valid.
+
+Lakukan siklus:
+
+**Discover → Research → Analyze → Compare → Design → Specify → Critique → Refine → Validate → Package.**
+
+Ulangi siklus terhadap bagian yang masih memiliki kelemahan sampai menghasilkan spesifikasi yang matang.
+
+Utamakan kualitas keputusan, ketepatan requirement, kesederhanaan produk, dan kemampuan AI berikutnya mengimplementasikan perubahan dengan risiko serendah mungkin.
+
+**Kamu bukan AI yang bertugas membuat aplikasinya pada tahap ini. Kamu adalah AI yang bertugas membuat seluruh fondasi perencanaan, desain, dan spesifikasi agar AI implementor berikutnya dapat membuat aplikasi yang benar, sesuai tujuan, dan terverifikasi.**
+
+Output akhir yang saya inginkan bukan sekadar laporan di dalam chat.
+
+Output akhir yang saya inginkan adalah satu paket ZIP yang berisi seluruh hasil penelitian, analisis, desain, OpenSpec, implementation roadmap, testing specification, dan master prompt untuk AI implementor.
+
+**Lakukan pekerjaan secara mendalam. Jangan berhenti pada rekomendasi. Hasilkan artefak perencanaan yang sebenarnya, siap digunakan, dan dapat diverifikasi.**

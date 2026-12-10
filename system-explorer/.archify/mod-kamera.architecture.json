@@ -1,0 +1,148 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Modul: Kamera & Foto",
+  "subtitle": "Dari jepretan sampai foto siap tampil",
+  "output": "diagrams/14-modul-kamera.html",
+  "visual_preset": "signal-flow",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "cam",
+   "type": "frontend",
+   "label": "CameraCaptureScreen",
+   "sublabel": "pratinjau + tombol foto",
+   "pos": [
+    40,
+    120
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "repo",
+   "type": "backend",
+   "label": "PhotoRepository",
+   "sublabel": "simpan, hash, urutkan, hapus",
+   "pos": [
+    250,
+    120
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "wm",
+   "type": "backend",
+   "label": "PhotoWatermarkRenderer",
+   "sublabel": "tulisan kecil di foto",
+   "pos": [
+    480,
+    120
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "Room photos",
+   "sublabel": "metadata + urutan",
+   "pos": [
+    250,
+    240
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "files",
+   "type": "database",
+   "label": "File privat",
+   "sublabel": "foto asli + turunan",
+   "pos": [
+    480,
+    240
+   ],
+   "size": [
+    160,
+    62
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "b1",
+   "from": "cam",
+   "to": "repo",
+   "label": "foto",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b2",
+   "from": "repo",
+   "to": "wm",
+   "label": "watermark",
+   "variant": "dashed"
+  },
+  {
+   "id": "b3",
+   "from": "repo",
+   "to": "db",
+   "label": "metadata",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b4",
+   "from": "wm",
+   "to": "files",
+   "label": "turunan",
+   "variant": "dashed"
+  },
+  {
+   "id": "b5",
+   "from": "repo",
+   "to": "files",
+   "label": "asli",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "CameraCaptureScreen — ngapain",
+   "items": [
+    "Menampilkan pratinjau kamera",
+    "Menyimpan foto hanya ke laporan aktif",
+    "Menunjukkan hitungan foto"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "PhotoRepository — ngapain",
+   "items": [
+    "Menyimpan file asli tanpa diubah",
+    "Menghitung sidik jari untuk mencegah duplikat",
+    "Mengatur urutan, kategori, caption, hapus"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Watermark — ngapain",
+   "items": [
+    "Menambahkan tanggal/petugas/lokasi sebagai gambar turunan",
+    "Foto asli tetap utuh"
+   ]
+  }
+ ]
+}
