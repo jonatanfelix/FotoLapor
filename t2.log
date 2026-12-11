@@ -1,0 +1,40 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Kembali ke laporan' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #2043 at (l=48.0, t=96.0, r=672.0, b=1184.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=6, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f6e36fe'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=581.0, maxValue=581.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 12 children
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7494)
+
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:.
+
+Time: 33.652
+There was 1 failure:
+1) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Kembali ke laporan' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #2043 at (l=48.0, t=96.0, r=672.0, b=1184.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=6, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f6e36fe'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=581.0, maxValue=581.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 12 children
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7494)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+

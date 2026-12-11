@@ -1,0 +1,50 @@
+
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Failed to scroll to index 0, the node is missing [ScrollToIndex]
+Semantics of the node:
+Node #543 at (l=0.0, t=48.0, r=720.0, b=1232.0)px, Tag: 'report-preview-screen'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@5fa3630'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=1249.0, maxValue=1527.0, reverseScrolling=false)'
+Actions = [ScrollBy, ScrollByOffset]
+Has 12 children, 1 sibling
+Selector used: (TestTag = 'report-preview-screen')
+
+	at androidx.compose.ui.test.ActionsKt.requireSemantics(Actions.kt:868)
+	at androidx.compose.ui.test.ActionsKt.scrollToIndex(Actions.kt:165)
+	at androidx.compose.ui.test.ActionsKt.performScrollToIndex(Actions.kt:159)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:740)
+
+Error in reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'photo-viewer-caption' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:488)
+
+
+Time: 43.249
+There were 2 failures:
+1) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Failed to scroll to index 0, the node is missing [ScrollToIndex]
+Semantics of the node:
+Node #543 at (l=0.0, t=48.0, r=720.0, b=1232.0)px, Tag: 'report-preview-screen'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@5fa3630'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=1249.0, maxValue=1527.0, reverseScrolling=false)'
+Actions = [ScrollBy, ScrollByOffset]
+Has 12 children, 1 sibling
+Selector used: (TestTag = 'report-preview-screen')
+
+	at androidx.compose.ui.test.ActionsKt.requireSemantics(Actions.kt:868)
+	at androidx.compose.ui.test.ActionsKt.scrollToIndex(Actions.kt:165)
+	at androidx.compose.ui.test.ActionsKt.performScrollToIndex(Actions.kt:159)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:740)
+2) reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'photo-viewer-caption' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:488)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+

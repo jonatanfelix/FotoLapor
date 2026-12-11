@@ -1,0 +1,73 @@
+
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:...
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'preview-refresh')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:720)
+...
+Error in cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Laporan tersimpan di perangkat ini.' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #4154 at (l=48.0, t=96.0, r=672.0, b=1184.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=5, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@12be2a9'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=1016.0, maxValue=1016.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 7 children
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:249)
+.....
+Error in reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:952)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:950)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:383)
+
+
+Time: 115.896
+There were 3 failures:
+1) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'preview-refresh')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:720)
+2) cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Laporan tersimpan di perangkat ini.' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #4154 at (l=48.0, t=96.0, r=672.0, b=1184.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=5, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@12be2a9'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=1016.0, maxValue=1016.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 7 children
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:249)
+3) reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:952)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:950)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:383)
+
+FAILURES!!!
+Tests run: 14,  Failures: 3
+
+

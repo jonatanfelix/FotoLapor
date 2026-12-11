@@ -1,0 +1,44 @@
+
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:...
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:738)
+.........
+Error in reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-strip-c0aaedcc-fdd4-4d6d-b48e-91ef5713bfb9')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:470)
+
+
+Time: 259.838
+There were 2 failures:
+1) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:738)
+2) reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-strip-c0aaedcc-fdd4-4d6d-b48e-91ef5713bfb9')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:470)
+
+FAILURES!!!
+Tests run: 14,  Failures: 2
+
+

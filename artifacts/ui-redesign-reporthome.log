@@ -1,0 +1,11 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8170)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8169)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2509)
+..INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

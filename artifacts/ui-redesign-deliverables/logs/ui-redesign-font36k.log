@@ -1,0 +1,32 @@
+
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'preview-more' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:740)
+
+Error in reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: photo-viewer-category-before must be at least 48dp high: 44.5
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale$assertActionableTarget(ReportHomeFontScaleInstrumentedTest.kt:405)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:478)
+
+
+Time: 41.212
+There were 2 failures:
+1) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'preview-more' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:740)
+2) reportEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: photo-viewer-category-before must be at least 48dp high: 44.5
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale$assertActionableTarget(ReportHomeFontScaleInstrumentedTest.kt:405)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:478)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
