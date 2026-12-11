@@ -14,7 +14,10 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
@@ -22,6 +25,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.compose.ui.test.performScrollToNode
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.fotolapor.poc.report.data.PhotoEntity
@@ -284,14 +288,24 @@ class ProductPdfP06RecoveryInstrumentedTest {
     }
 
     private fun createDraftThroughProductUi() {
+        composeRule.onNodeWithTag("bottom-nav-projects").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("+ Proyek"))
+        composeRule.onNodeWithTag("project-create").performClick()
+        composeRule.onNodeWithTag("project-name").performTextReplacement("Proyek P06")
+        composeRule.onNodeWithTag("project-save").performClick()
+        awaitVisible("Proyek aktif: Proyek P06")
+        composeRule.onNodeWithTag("bottom-nav-home").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Lihat semua laporan"))
+        composeRule.onNodeWithTag("dashboard-all-reports").performClick()
         awaitVisible("Belum ada laporan")
-        composeRule.onNodeWithText("Pilih template bawaan").performClick()
+        composeRule.onNodeWithText("Pilih template bawaan").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
         composeRule.onNodeWithText("Judul").performTextReplacement(reportTitle)
         composeRule.onNodeWithText("Tanggal").performTextReplacement("2026-11-06")
         composeRule.onNodeWithText("Nama petugas").performTextReplacement("Gate 2 QA")
         composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
+        // Draft save completed; list shows the new report.
         awaitVisible(reportTitle)
     }
 
@@ -350,6 +364,11 @@ class ProductPdfP06RecoveryInstrumentedTest {
     private fun awaitVisible(text: String) {
         composeRule.waitUntil(30_000L) {
             try {
+                try {
+                    composeRule.onNodeWithTag("report-home-list")
+                        .performScrollToNode(hasText(text))
+                } catch (_: AssertionError) {
+                }
                 composeRule.onNodeWithText(text).assertIsDisplayed()
                 true
             } catch (_: AssertionError) {

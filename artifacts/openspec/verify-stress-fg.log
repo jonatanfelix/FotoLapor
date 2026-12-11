@@ -1,0 +1,48 @@
+
+com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest:.
+com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest:
+Error in foregroundExportUsesDataSyncServiceTypeAtRuntime(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.AssertionError: WorkManager service must be foreground during export; observed:
+
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$foregroundExportUsesDataSyncServiceTypeAtRuntime$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:144)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.foregroundExportUsesDataSyncServiceTypeAtRuntime(ProductPdfExportRecoveryInstrumentedTest.kt:119)
+
+
+Time: 83.567
+There was 1 failure:
+1) foregroundExportUsesDataSyncServiceTypeAtRuntime(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest)
+java.lang.AssertionError: WorkManager service must be foreground during export; observed:
+
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$foregroundExportUsesDataSyncServiceTypeAtRuntime$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:144)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.foregroundExportUsesDataSyncServiceTypeAtRuntime(ProductPdfExportRecoveryInstrumentedTest.kt:119)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+

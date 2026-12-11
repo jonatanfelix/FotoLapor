@@ -1,0 +1,19 @@
+
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+Error in deniedNotificationExportRecoversInProductScreenAfterProcessDeath(com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.prepareInterruptedExport(ProductPdfP06RecoveryInstrumentedTest.kt:125)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.deniedNotificationExportRecoversInProductScreenAfterProcessDeath(ProductPdfP06RecoveryInstrumentedTest.kt:106)
+
+
+Time: 6.483
+There was 1 failure:
+1) deniedNotificationExportRecoversInProductScreenAfterProcessDeath(com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.prepareInterruptedExport(ProductPdfP06RecoveryInstrumentedTest.kt:125)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.deniedNotificationExportRecoversInProductScreenAfterProcessDeath(ProductPdfP06RecoveryInstrumentedTest.kt:106)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

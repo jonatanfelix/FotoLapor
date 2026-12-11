@@ -1,0 +1,49 @@
+
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+Error in deniedNotificationExportRecoversInProductScreenAfterProcessDeath(com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest):
+java.io.FileNotFoundException: /storage/emulated/0/Android/data/com.fotolapor.poc/files/gate-2-p06/0123456789abcdef0123456789abcdef/prepare-state.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:574)
+	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+	at kotlin.io.FilesKt__FileReadWriteKt.forEachLine(FileReadWrite.kt:248)
+	at kotlin.io.FilesKt__FileReadWriteKt.readLines(FileReadWrite.kt:277)
+	at kotlin.io.FilesKt__FileReadWriteKt.readLines$default(FileReadWrite.kt:275)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.readCheckpoint(ProductPdfP06RecoveryInstrumentedTest.kt:415)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.verifyAndRetryAfterProcessDeath(ProductPdfP06RecoveryInstrumentedTest.kt:193)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.deniedNotificationExportRecoversInProductScreenAfterProcessDeath(ProductPdfP06RecoveryInstrumentedTest.kt:105)
+	... 69 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+	at libcore.io.IoBridge.open(IoBridge.java:560)
+	... 77 more
+
+
+Time: 2.555
+There was 1 failure:
+1) deniedNotificationExportRecoversInProductScreenAfterProcessDeath(com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest)
+java.io.FileNotFoundException: /storage/emulated/0/Android/data/com.fotolapor.poc/files/gate-2-p06/0123456789abcdef0123456789abcdef/prepare-state.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:574)
+	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+	at kotlin.io.FilesKt__FileReadWriteKt.forEachLine(FileReadWrite.kt:248)
+	at kotlin.io.FilesKt__FileReadWriteKt.readLines(FileReadWrite.kt:277)
+	at kotlin.io.FilesKt__FileReadWriteKt.readLines$default(FileReadWrite.kt:275)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.readCheckpoint(ProductPdfP06RecoveryInstrumentedTest.kt:415)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.verifyAndRetryAfterProcessDeath(ProductPdfP06RecoveryInstrumentedTest.kt:193)
+	at com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest.deniedNotificationExportRecoversInProductScreenAfterProcessDeath(ProductPdfP06RecoveryInstrumentedTest.kt:105)
+	... 69 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8953)
+	at libcore.io.IoBridge.open(IoBridge.java:560)
+	... 77 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

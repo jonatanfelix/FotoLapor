@@ -1,0 +1,19 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Template: Word picker QA 8ad4076c1a1545a4a27a2dcf8d884c21' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:949)
+
+
+Time: 16.778
+There was 1 failure:
+1) wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Template: Word picker QA 8ad4076c1a1545a4a27a2dcf8d884c21' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:949)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

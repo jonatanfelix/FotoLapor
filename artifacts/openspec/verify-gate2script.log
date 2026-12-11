@@ -1,0 +1,14 @@
+result=VERIFIED PASS
+runId=74f35f09-bcfc-41fc-801e-b12669c9c663
+serial=emulator-5554
+api=36
+avd=FotoLapor_API36
+snapshotSha256=990e524262f3a3d9c0ae6b3ae75df9f16942cc4b67b82c7369d8ea5e58c34e6e
+reportRevision=7
+photos=20
+pages=7
+pdfBytes=528944
+pdfSha256=a7e63ce7761e286d7b0cd8b58f0e49a3c50137a925bf271004bccce7d6e1063d
+durationMs=239
+evidence=C:\Users\jonatan\Documents\FotoLapor-overnight\test-results\gate-2\pdf-p02-crash-retry\20261211-153758-74f35f09-bcfc-41fc-801e-b12669c9c663
+

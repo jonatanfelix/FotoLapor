@@ -129,18 +129,32 @@ class ProductPdfExportRecoveryInstrumentedTest {
         )
 
         assertEquals(WorkInfo.State.RUNNING, awaitProgress(pointer).state)
-        val serviceDump = InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("dumpsys activity services com.fotolapor.poc")
-            .use { descriptor ->
-                ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use { it.readText() }
+        var foregroundServiceEvidence = ""
+        var attempts = 0
+        while (attempts++ < 240) {
+            val serviceDump = InstrumentationRegistry.getInstrumentation().uiAutomation
+                .executeShellCommand("dumpsys activity services com.fotolapor.poc")
+                .use { descriptor ->
+                    ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use { it.readText() }
+                }
+            foregroundServiceEvidence = serviceDump.lineSequence()
+                .filter {
+                    it.contains("SystemForegroundService") ||
+                        it.contains("foregroundServiceType", ignoreCase = true) ||
+                        it.contains("isForeground", ignoreCase = true)
+                }
+                .joinToString("\n")
+            if (foregroundServiceEvidence.contains("SystemForegroundService") &&
+                foregroundServiceEvidence.contains("isForeground=true")
+            ) {
+                break
             }
-        val foregroundServiceEvidence = serviceDump.lineSequence()
-            .filter {
-                it.contains("SystemForegroundService") ||
-                    it.contains("foregroundServiceType", ignoreCase = true) ||
-                    it.contains("isForeground", ignoreCase = true)
-            }
-            .joinToString("\n")
+            val infos = workManager.getWorkInfosByTag(
+                ProductPdfExportCoordinator.attemptTag(pointer.attemptId)
+            ).get()
+            if (infos.any { it.state.isFinished }) break
+            delay(250)
+        }
         assertTrue(
             "WorkManager service must be foreground during export; observed:\n$foregroundServiceEvidence",
             foregroundServiceEvidence.contains("SystemForegroundService") &&

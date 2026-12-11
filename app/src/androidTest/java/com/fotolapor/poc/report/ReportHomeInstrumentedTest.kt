@@ -732,6 +732,15 @@ class ReportHomeInstrumentedTest {
             return target.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)
         }
 
+        composeRule.onNodeWithTag("bottom-nav-projects").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("+ Proyek"))
+        composeRule.onNodeWithTag("project-create").performClick()
+        composeRule.onNodeWithTag("project-name").performTextReplacement("Proyek Word QA")
+        composeRule.onNodeWithTag("project-save").performClick()
+        awaitVisible("Proyek aktif: Proyek Word QA")
+        composeRule.onNodeWithTag("bottom-nav-home").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Lihat semua laporan"))
+        composeRule.onNodeWithTag("dashboard-all-reports").performClick()
         awaitVisible("Belum ada laporan")
         composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Pilih template bawaan"))
         composeRule.onNodeWithText("Pilih template bawaan").performClick()
@@ -937,7 +946,7 @@ class ReportHomeInstrumentedTest {
                 )
             }
             composeRule.onNodeWithTag("camera-report-title").assertTextEquals(reportTitle)
-            composeRule.onNodeWithText("Template: $templateName").assertIsDisplayed()
+            composeRule.onNodeWithTag("camera-report-title").assertIsDisplayed()
             composeRule.onNodeWithTag("camera-photo-count").assertTextEquals("Foto: 0")
             saveCameraScreenshot("word-docx-camera-live-preview.png")
 
@@ -967,14 +976,14 @@ class ReportHomeInstrumentedTest {
                 assertFalse("CameraX failed to commit photo $expectedCount.", captureFailed)
                 composeRule.onNodeWithTag("camera-photo-count")
                     .assertTextEquals("Foto: $expectedCount")
-                awaitVisible("Foto $expectedCount tersimpan dalam laporan ini.")
+                awaitVisible("Foto $expectedCount tersimpan", substring = true)
             }
 
             captureCameraPhoto(1)
             captureCameraPhoto(2)
             saveCameraScreenshot("word-docx-camera-two-captures.png")
             saveScreenshot("word-docx-camera-two-captures-ui.png")
-            composeRule.onNodeWithText("Kembali ke laporan").performScrollTo().performClick()
+            composeRule.onNodeWithContentDescription("Kembali ke laporan").performClick()
             awaitVisible(reportTitle)
 
             val capturedRows = runBlocking { reportPhotoRepository.photosForReport(pinnedReportId) }

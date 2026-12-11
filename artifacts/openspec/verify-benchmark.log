@@ -1,0 +1,16 @@
+status=PASS
+serial=emulator-5556
+api=36
+avd=FotoLapor_API36_Overnight
+seed=2026102801
+casesExpected=15
+casesFailed=0
+failedCases=
+fixtureCount=300
+fixtureStatePreservedOnFailure=False
+remoteEvidence=/sdcard/Android/data/com.fotolapor.poc/files/v2-g08/457e5171adbf4e2bb6b182443e09453d
+localEvidence=C:\Users\jonatan\Documents\FotoLapor-overnight\test-results\v2-g08\product-pdf-benchmark\457e5171adbf4e2bb6b182443e09453d
+scope=synthetic unique JPEGs; ProductPdfExporter; isolated fixture DBs; no physical device or personal media
+share=internal FileProvider URI/read payload verified for 20-photo Standard case; chooser not launched
+lowStorage=not simulated by filling emulator storage
+
