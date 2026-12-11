@@ -9,6 +9,8 @@ Hardening notes:
   is trusted; it replaces the socket address for OAuth rate limiting and audit.
 - Request bodies are capped before buffering.
 """
+import hashlib
+import logging
 import os
 from pathlib import Path
 
@@ -20,6 +22,8 @@ from starlette.responses import Response, StreamingResponse
 from starlette.routing import Route
 
 from oauth import build_app
+
+logger = logging.getLogger("emu-mcp")
 
 PUBLIC = os.environ["EMU_PUBLIC_URL"].rstrip("/")
 BACKEND = os.environ["EMU_BACKEND"].rstrip("/")
@@ -66,6 +70,9 @@ async def proxy(request: Request) -> Response:
 
     target = BACKEND + request.url.path + (f"?{request.url.query}" if request.url.query else "")
     headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP_BY_HOP}
+    # streamable-HTTP backends reject other Accept combinations with 406/400;
+    # normalise so every MCP client (ChatGPT included) negotiates the same way.
+    headers["accept"] = "application/json, text/event-stream"
     client = httpx.AsyncClient(timeout=httpx.Timeout(TIMEOUT, connect=20.0))
     upstream = await client.send(
         client.build_request(request.method, target, headers=headers, content=body),
@@ -89,6 +96,51 @@ async def proxy(request: Request) -> Response:
     )
 
 
+class BearerHeader:
+    """Normalize the Authorization scheme and log rejected credentials.
+
+    RFC 6750 makes the auth scheme case-insensitive; the shared oauth.py compares
+    it case-sensitively, so a client sending `bearer` would be rejected. Rewrite
+    to the canonical form here. Rejections for /mcp log a short fingerprint
+    (never the token) so a failing connector can be diagnosed.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope.get("path", "").startswith("/mcp"):
+            headers = list(scope.get("headers") or [])
+            rewritten = []
+            for key, value in headers:
+                if key.lower() == b"authorization":
+                    raw = value.decode("latin-1").strip()
+                    scheme, _, credential = raw.partition(" ")
+                    if scheme.lower() == "bearer" and credential.strip():
+                        value = b"Bearer " + credential.strip().encode("latin-1")
+                rewritten.append((key, value))
+            scope = dict(scope)
+            scope["headers"] = rewritten
+
+            async def send_logged(message):
+                if message["type"] == "http.response.start" and message.get("status") == 401:
+                    credential = next(
+                        (v.decode("latin-1") for k, v in rewritten if k.lower() == b"authorization"),
+                        "<none>",
+                    )
+                    token = credential[7:] if credential.startswith("Bearer ") else ""
+                    digest = hashlib.sha256(token.encode()).hexdigest()[:12] if token else "-"
+                    logger.warning(
+                        "mcp 401 scheme=%s token_len=%d token_hash_prefix=%s",
+                        credential.split(" ")[0], len(token), digest,
+                    )
+                await send(message)
+
+            await self.app(scope, receive, send_logged)
+            return
+        await self.app(scope, receive, send)
+
+
 app = Starlette(routes=[
     Route("/mcp", proxy, methods=["GET", "POST", "DELETE"]),
     Route("/mcp/{rest:path}", proxy, methods=["GET", "POST", "DELETE"]),
@@ -99,7 +151,7 @@ app = build_app(
     app, PUBLIC, DATA_DIR / "oauth.db",
     os.environ["EMU_OAUTH_USERNAME"], password_hash, os.environ["EMU_OAUTH_SECRET"],
 )
-app = TrustedClientIp(app)
+app = TrustedClientIp(BearerHeader(app))
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="info")

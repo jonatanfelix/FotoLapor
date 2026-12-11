@@ -53,6 +53,8 @@ Verified 2026-12-11:
 | Oversized bodies | rejected before buffering (`413`/reset, 4 MiB cap) | 5 MiB POST rejected; `initialize` still 200 |
 | Tunnel | outbound-only from MiniPC, no inbound port on either host | `cloudflared` connections to 4 CF edges |
 | Windows exposure | supergateway bound `127.0.0.1`, published to tailnet only via `tailscale serve` | `ss`/bind args |
+| Accept negotiation | proxy forces `application/json, text/event-stream`; backend returns 406 for other combinations | ChatGPT-style `Accept: application/json` now gets 200 + 9 tools |
+| Auth scheme case | proxy canonicalises `bearer` → `Bearer` and logs rejected token fingerprints | 401 log shows scheme + hash prefix only |
 | Raw script UA | zone bot protection blocks `Python-urllib` (`1010`) | probe |
 | Emulator data | no Google account signed in, test fixtures only | `dumpsys account` shows authenticator definitions, no `Account{}` |
 
