@@ -55,7 +55,7 @@ with state (`Ambil foto` when the report is active, `Jadikan aktif` otherwise).
 | Camera watermark (`CameraCaptureScreen.kt`) | Positions now 2 × 2 `FilterChip`s, each 1/2 width with a single-line label — the fourth option is visible at 360dp. |
 | Report rows | One title + one meta line (`Kemarin · 11 Des 2026 · 4 foto`) + status pill; English `DRAFT` replaced by `Draf`. |
 | Copy | `Urutan blok template` → `Susunan halaman`, `Tambah Blok` → `Tambah`, `Periksa & simpan` → `Simpan`, `Coba Isi` → `Pratinjau isi`, `Ekspor PDF lagi` → `Buat ulang PDF`, page indicator `1 / N`. |
-| PDF geometry (`LayoutPlan.kt`, `PdfExport.kt`, `TemplatePagePreviewRenderer.kt`) | Letterbox fill changed from `rgb(238,241,244)` to near-paper `rgb(247,248,250)`; for grids without an explicit template style, a mostly-portrait row uses 3:4 frames instead of square, so portrait photos no longer sit inside wide gray bands. Explicit template styles always win (unit tests enforce this). |
+| PDF geometry & metadata (`LayoutPlan.kt`, `PdfExport.kt`, `TemplatePagePreviewRenderer.kt`, `ReportPreviewCompiler.kt`) | Letterbox fill changed from `rgb(238,241,244)` to near-paper `rgb(247,248,250)`; for grids without an explicit template style, a mostly-portrait row uses 3:4 frames instead of square. Two-column label/value summary tables became plain `Label: nilai` lines in sales, AC service, construction, cleaning, installation and general templates; checklist/findings tables stay tabular. Unit suite 252 PASS. |
 
 ## 4. After measurements
 
@@ -90,5 +90,7 @@ with state (`Ambil foto` when the report is active, `Jadikan aktif` otherwise).
   `{{JUDUL}}` chips still exist in the advanced canvas editor.
 - Manual TalkBack walkthrough was not performed; automated semantics checks cover roles,
   labels, live regions and 48dp bounds at 100–200% font scale.
-- PDF metadata blocks for the built-in templates still use table-like rows in some
-  templates; only the photo geometry and letterbox tone were changed here.
+- Built-in summary metadata now renders as label:value lines (`Petugas: …`) instead of
+  bordered tables, except the inspection template, whose checklist and findings summary
+  remain tables because they are genuinely tabular (and pinned-duplicate fidelity depends
+  on it).

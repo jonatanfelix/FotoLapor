@@ -122,32 +122,31 @@ internal object ReportPreviewCompiler {
             com.fotolapor.poc.docx.TemplateCell(listOf(blocks.toList()))
         fun table(vararg rows: List<com.fotolapor.poc.docx.TemplateCell>) =
             TemplateBodyBlock.Table(rows.toList())
+
+        // Simple label/value facts read better as lines than as a bordered table;
+        // genuinely tabular data (checklists, progress packages) keeps its table.
+        fun meta(label: String,vararg value: TokenBlock) =
+            TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("$label: ")).plus(value.toList()))
         val bodyBlocks = when (template.layoutId) {
             "sales-v2" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN KUNJUNGAN"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Informasi"))),
-                    listOf(cell(TokenBlock.Text("Tujuan")), cell(TokenBlock.ReportField("sales-tujuan"))),
-                    listOf(cell(TokenBlock.Text("Hasil kunjungan")), cell(TokenBlock.ReportField("sales-hasil"))),
-                    listOf(cell(TokenBlock.Text("Tindak lanjut")), cell(TokenBlock.ReportField("sales-tindak-lanjut"))),
-                    listOf(cell(TokenBlock.Text("Tenggat")), cell(TokenBlock.ReportField("sales-tenggat"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                ),
+                meta("Tujuan kunjungan", TokenBlock.ReportField("sales-tujuan")),
+                meta("Hasil kunjungan", TokenBlock.ReportField("sales-hasil")),
+                meta("Tindak lanjut", TokenBlock.ReportField("sales-tindak-lanjut")),
+                meta("Tenggat tindak lanjut", TokenBlock.ReportField("sales-tenggat")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("BUKTI KUNJUNGAN"))),
                 TemplateBodyBlock.HeroGallery(columns = 2),
             )
             "ac-service-v2" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DATA SERVIS"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Informasi")), cell(TokenBlock.Text("Catatan"))),
-                    *if (sampleData) arrayOf(
-                        listOf(cell(TokenBlock.Text("Unit")), cell(TokenBlock.Text("Sistem pendingin ruangan"))),
-                        listOf(cell(TokenBlock.Text("Keluhan")), cell(TokenBlock.Text("Pemeriksaan rutin"))),
-                    ) else emptyArray(),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                ),
+                *if (sampleData) arrayOf(
+                    meta("Unit", TokenBlock.Text("Sistem pendingin ruangan")),
+                    meta("Keluhan", TokenBlock.Text("Pemeriksaan rutin")),
+                ) else emptyArray(),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("PERBANDINGAN SEBELUM / SESUDAH"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoPair("BEFORE", "AFTER"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("KELUHAN & DIAGNOSIS"))),
@@ -231,20 +230,14 @@ internal object ReportPreviewCompiler {
                     ),
                 ) else emptyArray(),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN KEGIATAN"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Keterangan"))),
-                    listOf(cell(TokenBlock.Text("Area kerja")), cell(TokenBlock.ReportField("progress-area"))),
-                    listOf(cell(TokenBlock.Text("Capaian")), cell(TokenBlock.ReportField("progress-capaian"))),
-                    listOf(cell(TokenBlock.Text("Hambatan")), cell(TokenBlock.ReportField("progress-kendala"))),
-                    listOf(cell(TokenBlock.Text("Rencana berikutnya")), cell(TokenBlock.ReportField("progress-rencana"))),
-                ),
+                meta("Area kerja", TokenBlock.ReportField("progress-area")),
+                meta("Capaian pekerjaan", TokenBlock.ReportField("progress-capaian")),
+                meta("Hambatan", TokenBlock.ReportField("progress-kendala")),
+                meta("Rencana berikutnya", TokenBlock.ReportField("progress-rencana")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("PERIODE & PENANGGUNG JAWAB"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Informasi")), cell(TokenBlock.Text("Data"))),
-                    listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                ),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI PROGRES"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoTimeline(2))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("HAMBATAN & RENCANA"))),
@@ -252,15 +245,12 @@ internal object ReportPreviewCompiler {
             )
             "cleaning-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN PEKERJAAN"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Keterangan"))),
-                    *if (sampleData) arrayOf(
-                        listOf(cell(TokenBlock.Text("Area")), cell(TokenBlock.Text("Area masuk dan area kerja"))),
-                    ) else emptyArray(),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                    listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                ),
+                *if (sampleData) arrayOf(
+                    meta("Area", TokenBlock.Text("Area masuk dan area kerja")),
+                ) else emptyArray(),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("PERBANDINGAN SEBELUM / SESUDAH"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoPair("BEFORE", "AFTER"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN PEKERJAAN"))),
@@ -268,15 +258,12 @@ internal object ReportPreviewCompiler {
             )
             "cleaning-v2" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN PEKERJAAN"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Keterangan"))),
-                    *if (sampleData) arrayOf(
-                        listOf(cell(TokenBlock.Text("Area")), cell(TokenBlock.Text("Area masuk dan area kerja"))),
-                    ) else emptyArray(),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                    listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                ),
+                *if (sampleData) arrayOf(
+                    meta("Area", TokenBlock.Text("Area masuk dan area kerja")),
+                ) else emptyArray(),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI SEBELUM"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoGrid(3))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI SESUDAH"))),
@@ -304,14 +291,11 @@ internal object ReportPreviewCompiler {
             )
             "installation-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DATA INSTALASI"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Komponen")), cell(TokenBlock.Text("Hasil pengujian"))),
-                    *if (sampleData) arrayOf(
-                        listOf(cell(TokenBlock.Text("Perangkat utama")), cell(TokenBlock.Text("Berfungsi"))),
-                    ) else emptyArray(),
-                    listOf(cell(TokenBlock.Text("Lokasi pemasangan")), cell(TokenBlock.Scalar("LOKASI"))),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                ),
+                *if (sampleData) arrayOf(
+                    meta("Perangkat utama", TokenBlock.Text("Berfungsi")),
+                ) else emptyArray(),
+                meta("Lokasi pemasangan", TokenBlock.Scalar("LOKASI")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("TAHAP PEMASANGAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoTimeline(2))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN SERAH TERIMA"))),
@@ -319,14 +303,11 @@ internal object ReportPreviewCompiler {
             )
             "installation-v2" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DATA INSTALASI"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Komponen")), cell(TokenBlock.Text("Hasil pengujian"))),
-                    *if (sampleData) arrayOf(
-                        listOf(cell(TokenBlock.Text("Perangkat utama")), cell(TokenBlock.Text("Berfungsi"))),
-                    ) else emptyArray(),
-                    listOf(cell(TokenBlock.Text("Lokasi pemasangan")), cell(TokenBlock.Scalar("LOKASI"))),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                ),
+                *if (sampleData) arrayOf(
+                    meta("Perangkat utama", TokenBlock.Text("Berfungsi")),
+                ) else emptyArray(),
+                meta("Lokasi pemasangan", TokenBlock.Scalar("LOKASI")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI PEMASANGAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoGrid(2))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN SERAH TERIMA"))),
@@ -334,12 +315,9 @@ internal object ReportPreviewCompiler {
             )
             "general-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI UMUM"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Keterangan"))),
-                    listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                ),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("BUKTI PEKERJAAN"))),
                 TemplateBodyBlock.HeroGallery(columns = 2),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN"))),
@@ -347,23 +325,17 @@ internal object ReportPreviewCompiler {
             )
             "general-v2" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("INFORMASI PEKERJAAN"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Keterangan"))),
-                    listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
-                    listOf(cell(TokenBlock.Text("Petugas")), cell(TokenBlock.Scalar("PETUGAS"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                ),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN TEMUAN"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Aspek")), cell(TokenBlock.Text("Keterangan"))),
-                    listOf(cell(TokenBlock.Text("ID temuan")), cell(TokenBlock.ReportField("inspection-ref"))),
-                    listOf(cell(TokenBlock.Text("Area")), cell(TokenBlock.ReportField("inspection-area"))),
-                    listOf(cell(TokenBlock.Text("Temuan")), cell(TokenBlock.ReportField("inspection-temuan"))),
-                    listOf(cell(TokenBlock.Text("Tingkat")), cell(TokenBlock.ReportField("inspection-severity"))),
-                    listOf(cell(TokenBlock.Text("Tindakan")), cell(TokenBlock.ReportField("inspection-tindakan"))),
-                ),
+                meta("ID temuan", TokenBlock.ReportField("inspection-ref")),
+                meta("Area inspeksi", TokenBlock.ReportField("inspection-area")),
+                meta("Temuan", TokenBlock.ReportField("inspection-temuan")),
+                meta("Tingkat temuan", TokenBlock.ReportField("inspection-severity")),
+                meta("Tindakan yang diperlukan", TokenBlock.ReportField("inspection-tindakan")),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI FOTO"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoGrid(2))),
             )

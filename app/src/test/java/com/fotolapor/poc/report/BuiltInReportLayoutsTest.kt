@@ -12,7 +12,7 @@ import org.junit.Test
 class BuiltInReportLayoutsTest {
     @Test fun salesVisitUsesSummaryTableAndTwoColumnPhotoEvidence() {
         val plan = plan("builtin.sales")
-        assertTrue("Sales visit needs a structured summary table", tableCellCount(plan) > 0)
+        assertTrue("Sales visit needs structured summary lines", texts(plan).any { it.contains("Tujuan kunjungan:") })
         assertTrue("Sales visit photos should use a two-column evidence row", maxPhotosInRow(plan) >= 2)
         assertTrue(texts(plan).any { it.contains("Tindak lanjut", ignoreCase = true) })
     }
@@ -24,7 +24,7 @@ class BuiltInReportLayoutsTest {
         assertTrue(labels.any { "SEBELUM" in it })
         assertTrue(labels.any { "PROSES" in it })
         assertTrue(labels.any { "SESUDAH" in it })
-        assertTrue(tableCellCount(plan("builtin.ac")) > 0)
+        assertTrue(texts(plan("builtin.ac")).any { it.contains("Petugas:") })
     }
 
     @Test fun warehouseInspectionShowsItsThreeChecklistCriteriaAndPhotoGrid() {
