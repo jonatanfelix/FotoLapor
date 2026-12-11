@@ -1,0 +1,50 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Waktu pengambilan tidak tersedia' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #568 at (l=48.0, t=96.0, r=672.0, b=1184.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=15, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@d0ede1d'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=6621.0, maxValue=6621.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 25 children
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(ReportHomeInstrumentedTest.kt:5484)
+
+Error in quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(ReportHomeInstrumentedTest.kt:3110)
+
+
+Time: 24.028
+There were 2 failures:
+1) selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Waktu pengambilan tidak tersedia' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #568 at (l=48.0, t=96.0, r=672.0, b=1184.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=15, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@d0ede1d'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=6621.0, maxValue=6621.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 25 children
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(ReportHomeInstrumentedTest.kt:5484)
+2) quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(ReportHomeInstrumentedTest.kt:3110)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+

@@ -2786,6 +2786,7 @@ class ReportHomeInstrumentedTest {
             .performScrollTo().performClick()
         awaitVisible("Gunakan template siap pakai untuk laporan lapangan")
 
+        composeRule.onNodeWithTag("template-gallery-search-toggle").performClick()
         composeRule.onNodeWithTag("template-gallery-search")
             .performTextInput("inspeksi")
         composeRule.onNodeWithTag("select-builtin-template-builtin.inspection")
@@ -3093,7 +3094,7 @@ class ReportHomeInstrumentedTest {
             savedTemplate.schemaVersion,
             savedTemplate.contentSha256,
         )
-        assertEquals(8, savedTemplate.schemaVersion)
+        assertEquals(10, savedTemplate.schemaVersion)
         assertEquals(
             listOf("Area Masuk", "Rak Penyimpanan"),
             pinnedRevision.document.photoCategories.map { it.label },
@@ -3106,7 +3107,13 @@ class ReportHomeInstrumentedTest {
 
         composeRule.onNodeWithTag("use-custom-template-${savedTemplate.id}")
             .performScrollTo().performClick()
-        awaitVisible("Detail laporan")
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(
+                hasText("Template kustom · schema ${savedTemplate.schemaVersion} · revisi ${savedTemplate.contentRevision}")
+            )
+        composeRule.onNodeWithText(
+            "Template kustom · schema ${savedTemplate.schemaVersion} · revisi ${savedTemplate.contentRevision}"
+        ).assertIsDisplayed()
         saveScreenshot("v3-named-photo-areas-report-form")
         fillMetadata("Laporan Area Gudang")
         composeRule.onNodeWithText("Tanggal").performTextReplacement("2026-10-29")
@@ -3304,7 +3311,7 @@ class ReportHomeInstrumentedTest {
         val template = runBlocking {
             viewModel.customTemplates().single { it.name == "Inspeksi Gudang" }
         }
-        assertEquals(7, template.schemaVersion)
+        assertEquals(10, template.schemaVersion)
         val templateStore = com.fotolapor.poc.template.TemplateDocumentStore(
             File(context.filesDir, templateStoreDirectoryName),
         )
@@ -4374,7 +4381,7 @@ class ReportHomeInstrumentedTest {
             runBlocking { viewModel.customTemplates().any { it.name == templateName } }
         }
         val savedTemplate = runBlocking { viewModel.customTemplates().single { it.name == templateName } }
-        assertEquals(9, savedTemplate.schemaVersion)
+        assertEquals(10, savedTemplate.schemaVersion)
         val templateStore = com.fotolapor.poc.template.TemplateDocumentStore(
             File(context.filesDir, templateStoreDirectoryName),
         )
@@ -4393,7 +4400,7 @@ class ReportHomeInstrumentedTest {
 
         composeRule.onNodeWithTag("use-custom-template-${savedTemplate.id}")
             .performScrollTo().performClick()
-        awaitVisible("Template kustom · schema 9 · revisi ${savedTemplate.contentRevision}")
+        awaitVisible("Template kustom · schema ${savedTemplate.schemaVersion} · revisi ${savedTemplate.contentRevision}")
         fillMetadata("Laporan inspeksi gudang")
         composeRule.onNodeWithText("Tanggal").performTextReplacement("2026-10-29")
         composeRule.onNodeWithTag("new-report-staff").performTextReplacement("Budi Santoso")
@@ -5384,7 +5391,7 @@ class ReportHomeInstrumentedTest {
             )
         }
         saveScreenshot("nav-active-report-second-save.png")
-        composeRule.onNodeWithTag("bottom-nav-reports").assertIsDisplayed()
+        composeRule.onNodeWithTag("bottom-nav-home").assertIsDisplayed()
         val firstReportId = requireNotNull(
             runBlocking { repository.allReports().singleOrNull { it.title == "Laporan satu" }?.id },
         )
@@ -5451,7 +5458,13 @@ class ReportHomeInstrumentedTest {
                 assertTrue(original.canonicalPath.startsWith(context.filesDir.canonicalPath + File.separator))
                 assertTrue(fixture.sourceBytes.contentEquals(readMediaStoreBytes(fixture.uri)))
                 assertTrue(photo.importedAtEpochMs > 0L)
-                assertEquals("SOURCE_SAVED", photo.processingStatus)
+                composeRule.waitUntil(10_000L) {
+                    runBlocking { database.photoDao().evidenceForPhoto(photo.id)?.state } == "SEALED"
+                }
+                assertEquals(
+                    "DERIVATIVE_READY",
+                    runBlocking { database.photoDao().photoForReport(reportId, photo.id) }?.processingStatus,
+                )
             }
             val first = rows.first()
             assertEquals(750, first.pixelWidth)
@@ -5464,14 +5477,22 @@ class ReportHomeInstrumentedTest {
             rotatedPreview.recycle()
 
             composeRule.onNodeWithText("Laporan impor lokal").performClick()
-            awaitVisible("2 foto berhasil diimpor.")
-            awaitVisible("Foto 1")
-            awaitVisible("Waktu pengambilan tidak tersedia")
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText("2 foto berhasil diimpor."))
+            composeRule.onNodeWithText("2 foto berhasil diimpor.").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText("Foto 1"))
+            composeRule.onNodeWithText("Foto 1").assertIsDisplayed()
+            val expectedTimeLabel = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.ROOT)
+                .format(java.util.Date(first.captureTimeUtcEpochMs ?: first.importedAtEpochMs))
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText(expectedTimeLabel))
+            composeRule.onAllNodesWithText(expectedTimeLabel).assertCountEquals(2)
             composeRule.onNodeWithContentDescription("Preview foto 1").assertIsDisplayed()
             saveScreenshot("story13-import-preview.png")
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
             composeRule.onNodeWithText("Foto 2").assertIsDisplayed()
-            composeRule.onAllNodesWithText("Waktu pengambilan tidak tersedia").assertCountEquals(2)
+            composeRule.onAllNodesWithText(expectedTimeLabel).assertCountEquals(2)
             composeRule.onNodeWithContentDescription("Preview foto 2").assertIsDisplayed()
 
             val requested = context.packageManager
