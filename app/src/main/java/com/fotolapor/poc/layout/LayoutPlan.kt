@@ -498,15 +498,35 @@ object LayoutPlanner {
                     count = rowCapacity()
                 }
                 var row = items.subList(nextIndex, nextIndex + count)
+
+                // Portrait photography in a landscape frame leaves large empty bands.
+                // Pick the frame ratio from the row's own orientation mix, keeping the
+                // template ratio as the upper bound for the cell width.
+                fun frameFor(photos: List<LayoutPhoto>): Triple<Float, Float, Float> {
+                    val portraitShare = photos.count { it.heightPixels > it.widthPixels }.toFloat() /
+                        photos.size.coerceAtLeast(1)
+                    // An explicit template style always wins: the template author chose it.
+                    val ratio = when {
+                        style != null -> style.aspectRatio.widthOverHeight
+                        portraitShare >= 0.6f -> 3f / 4f
+                        else -> 1f
+                    }
+                    val width = if (style == null) availableWidth
+                    else minOf(availableWidth, style.size.maxHeightPoints * ratio)
+                    val height = if (style == null) photoHeight else width / ratio
+                    return Triple(width, height, ratio)
+                }
+
+                var (rowCellWidth, rowFrameHeight, _) = frameFor(row)
                 fun metrics(photos: List<LayoutPhoto>): Pair<List<List<String>>, Float> {
-                    val maxCaptionChars = maxOf(1, minOf(MAX_TEXT_CHARS, (cellWidth / 6f).toInt()))
+                    val maxCaptionChars = maxOf(1, minOf(MAX_TEXT_CHARS, (rowCellWidth / 6f).toInt()))
                     val captions = photos.mapIndexed { index, photo ->
                         val caption = if (style?.showCaption == false) "" else photo.caption
                         val text = if (style?.showNumber == true) "${nextIndex + index + 1}. $caption".trimEnd() else caption
                         wrap(text, maxCaptionChars)
                     }
                     val captionLines = minOf(firstPageCaptionLines, captions.maxOfOrNull { it.size } ?: 0)
-                    val rowHeight = frameHeight + captionLines * CAPTION_LINE_HEIGHT +
+                    val rowHeight = rowFrameHeight + captionLines * CAPTION_LINE_HEIGHT +
                         if (style != null) 0f else if (captionLines > 0) 8f else 12f
                     return captions to rowHeight
                 }
@@ -518,6 +538,7 @@ object LayoutPlanner {
                     newPage()
                     count = rowCapacity()
                     row = items.subList(nextIndex, nextIndex + count)
+                    frameFor(row).let { (w, h, _) -> rowCellWidth = w; rowFrameHeight = h }
                     val freshPageMetrics = metrics(row)
                     captions = freshPageMetrics.first
                     rowHeight = freshPageMetrics.second
@@ -526,21 +547,21 @@ object LayoutPlanner {
                     }
                 }
                 row.forEachIndexed { index, photo ->
-                    val x = contentLeft + index * (cellWidth + gap)
+                    val x = contentLeft + index * (rowCellWidth + gap)
                     // Floating-point division of the content width can push the last cell a
                     // fraction past the right margin, which the bounds check rejects. Clamp so a
                     // full row always ends exactly on the content edge.
-                    val right = minOf(x + cellWidth, contentRight)
+                    val right = minOf(x + rowCellWidth, contentRight)
                     page += LayoutElement.Photo(
                         photo,
                         FitMode.valueOf(photo.placement.fitMode.name),
-                        LayoutRect(x, cursor, right, cursor + frameHeight),
+                        LayoutRect(x, cursor, right, cursor + rowFrameHeight),
                         watermarkLinesFor(photo),
                         showBorder = style?.showBorder,
                     )
                     val lines = captions[index]
                     for (lineIndex in 0 until minOf(lines.size, firstPageCaptionLines)) {
-                        val top = cursor + frameHeight + lineIndex * CAPTION_LINE_HEIGHT
+                        val top = cursor + rowFrameHeight + lineIndex * CAPTION_LINE_HEIGHT
                         page += LayoutElement.Text(
                             lines[lineIndex],
                             LayoutRect(x, top, right, top + CAPTION_LINE_HEIGHT),
@@ -559,8 +580,8 @@ object LayoutPlanner {
                     if (available <= 0) throw LayoutException("Photo caption exceeds page body bounds")
                     val end = minOf(lineCount, lineOffset + available)
                     for (column in captions.indices) {
-                        val left = contentLeft + column * (cellWidth + gap)
-                        val right = minOf(left + cellWidth, contentRight)
+                        val left = contentLeft + column * (rowCellWidth + gap)
+                        val right = minOf(left + rowCellWidth, contentRight)
                         val lines = captions[column]
                         for (index in lineOffset until minOf(end, lines.size)) {
                             val top = cursor + (index - lineOffset) * CAPTION_LINE_HEIGHT

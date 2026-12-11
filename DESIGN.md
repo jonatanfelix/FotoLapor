@@ -95,3 +95,30 @@ Any visual change updates this file, the FigCraft styles, and `TemplateWorkspace
 Business logic, navigation destinations and feature set do not change from design work without explicit approval.
 - Editor block chip rail: horizontal FilterChip per blok (label = fieldLabel/content/kind), selected = primaryContainer, tap = selectFromPage (membuka Properti elemen). TestTag `editor-block-chip-rail`, `editor-block-chip-{id}`.
 - Preview selection frame (from FigCraft EDITOR_A/C2): selected block region gets primaryContainer-alpha tint fill + 2.5dp primary stroke with 4dp padding (CustomTemplateDraftPreview).
+
+## Report experience (2026-12-12 redesign)
+
+Implemented in `report/ui/WorkspaceUi.kt`, `report/ui/ReportDetailScreen.kt`,
+`report/ReportHomeActivity.kt`, `report/ReportPreviewScreen.kt`.
+
+- **Workspace header**: back (48dp) + report title (`headlineSmall`, 600) + one context line
+  (`project · dayLabel`) + status pill (`Draf` / `Tersimpan`, `surfaceContainerHighest`).
+  Overflow `⋯` holds watermark, import, activate, delete.
+- **Action pair**: one filled `Ambil foto` (or `Jadikan aktif` when another report is active)
+  and one outlined `Lihat laporan`; both 48dp, radius 14dp, first in the scroll body.
+- **Single detail entry** (`DetailEntryRow`): `surfaceContainerLow`, radius 14dp, title +
+  completeness summary (`N informasi belum diisi` in `error` colour), trailing `Isi`.
+- **Photo grid**: 2 columns, `3:4` tiles, radius 12dp, 8dp gap, order badge top-left
+  (`CC000000` disc), category chip bottom-left (`CC0B4D3B`), tap opens the viewer.
+  Caption/category/order/crop live in the viewer, not on the tile.
+- **Detail form**: three sections (`Informasi dasar`, `Informasi pekerjaan`, `Catatan`),
+  helper text always visible under free-text fields, errors at the top in `error`,
+  pinned `Simpan detail` (surface + tonal elevation 3dp) that saves details and template
+  fields in one ordered write.
+- **Preview**: title bar (back, report title, `⋯`), document edge-to-edge with `fit-to-width`
+  letterbox `#F7F8FA`, compact `‹ Sebelumnya · 1 / 1 · Berikutnya ›` row, `− 100% +` stepper,
+  one inline warnings panel with `Terima semua peringatan`, all technical metadata behind `⋯`.
+- **Empty state**: `Belum ada foto` + one sentence + `Ambil foto` (+ `Impor dari galeri`).
+- **Watermark positions**: 2 × 2 `FilterChip` grid; never a 4-across row.
+- **Copy floor**: no raw UUIDs, revisions, byte counts or `{{…}}` in default surfaces;
+  `Draf`, `Pratinjau`, `Buat ulang PDF`, `1 / N`.

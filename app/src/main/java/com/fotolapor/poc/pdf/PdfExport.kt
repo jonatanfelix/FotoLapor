@@ -144,7 +144,7 @@ object PdfExportEngine {
                     val bitmap = bitmapForPhoto(element.photo) ?: throw IOException("Photo source unavailable")
                     try {
                         val frameFill = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                            color = android.graphics.Color.rgb(238, 241, 244)
+                            color = android.graphics.Color.rgb(247, 248, 250)
                             style = android.graphics.Paint.Style.FILL
                         }
                         canvas.drawRect(

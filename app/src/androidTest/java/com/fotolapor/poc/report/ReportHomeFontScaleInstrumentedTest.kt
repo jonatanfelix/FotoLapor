@@ -246,8 +246,8 @@ class ReportHomeFontScaleInstrumentedTest {
         awaitVisible("Kamera aksesibel")
         composeRule.onNodeWithText("Kamera aksesibel").performClick()
         val reportDetailList = composeRule.onNodeWithTag("report-home-list")
-        reportDetailList.performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+        reportDetailList.performScrollToNode(hasText("Detail laporan"))
+        composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
 
         val reportList = composeRule.onNodeWithTag("report-home-list")
         val activeReportId = runBlocking { PreferenceActiveReportStore(context, activeKey).get() }
@@ -380,12 +380,20 @@ class ReportHomeFontScaleInstrumentedTest {
             val reportList = composeRule.onNodeWithTag("report-home-list")
             reportList.performScrollToNode(hasTestTag(reportRowTag))
             composeRule.onNodeWithTag(reportRowTag).performClick()
-            awaitVisible("Edit data laporan")
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
+            }
 
             fun assertActionableTarget(testTag: String) {
-                reportList.performScrollToNode(hasTestTag(testTag))
+                runCatching {
+                    composeRule.onNodeWithTag("report-detail-scroll")
+                        .performScrollToNode(hasTestTag(testTag))
+                }.onFailure {
+                    runCatching { reportList.performScrollToNode(hasTestTag(testTag)) }
+                }
                 val control = composeRule.onNodeWithTag(testTag)
-                control.performScrollTo().assertIsDisplayed()
+                runCatching { control.performScrollTo() }
+                control.assertIsDisplayed()
                 val node = control.fetchSemanticsNode()
                 assertEquals("$testTag role", Role.Button, node.config[SemanticsProperties.Role])
                 assertTrue(
@@ -398,9 +406,15 @@ class ReportHomeFontScaleInstrumentedTest {
             }
 
             fun assertEditableField(testTag: String) {
-                reportList.performScrollToNode(hasTestTag(testTag))
+                runCatching {
+                    composeRule.onNodeWithTag("report-detail-scroll")
+                        .performScrollToNode(hasTestTag(testTag))
+                }.onFailure {
+                    runCatching { reportList.performScrollToNode(hasTestTag(testTag)) }
+                }
                 val field = composeRule.onNodeWithTag(testTag)
-                field.performScrollTo().assertIsDisplayed()
+                runCatching { field.performScrollTo() }
+                field.assertIsDisplayed()
                 val node = field.fetchSemanticsNode()
                 assertTrue(
                     "$testTag must expose editable text semantics",
@@ -434,7 +448,7 @@ class ReportHomeFontScaleInstrumentedTest {
                 .performScrollTo().performTextReplacement("Catatan editor uji font besar.")
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
             composeRule.waitForIdle()
-            reportList.performScrollToNode(hasTestTag("report-details-save"))
+            // Save lives in the pinned bar; no scrolling needed.
             assertActionableTarget("report-details-save")
             saveScreenshot("report-editor-font-scale-200-details.png", "accessibility-report-editor")
             composeRule.onNodeWithTag("report-details-save").performClick()
@@ -452,20 +466,26 @@ class ReportHomeFontScaleInstrumentedTest {
 
 
             val firstPhoto = originalPhotos.first()
-            val categoryTag = "photo-category-${firstPhoto.id}"
+            // Photo controls are contextual now: they live in the viewer, not inline.
+            runCatching { composeRule.onNodeWithTag("report-detail-back").performClick() }
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasTestTag("photo-strip-${firstPhoto.id}"))
+            composeRule.onNodeWithTag("photo-strip-${firstPhoto.id}").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("photo-viewer").fetchSemanticsNodes().isNotEmpty()
+            }
+            val categoryTag = "photo-viewer-category-before"
             assertActionableTarget(categoryTag)
             composeRule.onNodeWithTag(categoryTag).performClick()
-            composeRule.onNodeWithTag("category-option-BEFORE").performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     database.photoDao().photosForReport(reportId)
                         .firstOrNull { it.id == firstPhoto.id }?.categoryId == "BEFORE"
                 }
             }
-            val captionTag = "photo-caption-${firstPhoto.id}"
-            reportList.performScrollToNode(hasTestTag(captionTag))
+            val captionTag = "photo-viewer-caption"
             val captionField = composeRule.onNodeWithTag(captionTag)
-            captionField.assertIsDisplayed()
+            captionField.performScrollTo().assertIsDisplayed()
             val captionNode = captionField.fetchSemanticsNode()
             assertTrue(
                 "Photo caption must expose editable text semantics",
@@ -475,7 +495,7 @@ class ReportHomeFontScaleInstrumentedTest {
                 composeRule.activity.resources.displayMetrics.density
             assertTrue("Photo caption must be at least 48dp high: $captionHeightDp", captionHeightDp >= 48f)
             captionField.performTextReplacement("Sebelum servis")
-            val saveCaptionTag = "save-photo-caption-${firstPhoto.id}"
+            val saveCaptionTag = "photo-viewer-caption-save"
             assertActionableTarget(saveCaptionTag)
             saveScreenshot("report-editor-font-scale-200-photo-fields.png", "accessibility-report-editor")
             composeRule.onNodeWithTag(saveCaptionTag).performClick()
@@ -486,13 +506,13 @@ class ReportHomeFontScaleInstrumentedTest {
                 }
             }
 
-            val moveDownTag = "move-photo-down-${firstPhoto.id}"
+            val moveDownTag = "photo-viewer-down"
             assertActionableTarget(moveDownTag)
             composeRule.onNodeWithTag(moveDownTag).performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking { photoRepository.photosForReport(reportId).map { it.id } == originalPhotos.map { it.id }.reversed() }
             }
-            val moveUpTag = "move-photo-up-${firstPhoto.id}"
+            val moveUpTag = "photo-viewer-up"
             assertActionableTarget(moveUpTag)
             saveScreenshot("report-editor-font-scale-200-reorder.png", "accessibility-report-editor")
             composeRule.onNodeWithTag(moveUpTag).performClick()
@@ -655,8 +675,8 @@ class ReportHomeFontScaleInstrumentedTest {
         awaitVisible("Preview aksesibel")
         composeRule.onNodeWithText("Preview aksesibel").performClick()
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+            .performScrollToNode(hasText("Detail laporan"))
+        composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
         val previewButton = composeRule.onNodeWithTag("open-report-preview")
@@ -666,7 +686,9 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.waitForIdle()
         saveScreenshot("story17-preview-after-open-font-scale-200.png", "story-1-7")
         try {
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
         } catch (failure: Throwable) {
             saveScreenshot("story17-preview-navigation-failure.png", "story-1-7")
             throw failure
@@ -715,7 +737,16 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.onNodeWithTag("preview-page-indicator").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("preview-page-previous").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("preview-page-next").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("preview-refresh").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("preview-more").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("preview-more").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Muat ulang pratinjau", useUnmergedTree = true)
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
+        composeRule.onNodeWithText("Muat ulang pratinjau", useUnmergedTree = true).performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("preview-back").performScrollTo().assertIsDisplayed()
     }
 

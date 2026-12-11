@@ -311,8 +311,7 @@ class CameraMultiReportRestartInstrumentedTest {
 
     private fun returnToDashboard(reportId: String, title: String) {
         val list = composeRule.onNodeWithTag("report-home-list")
-        list.performScrollToNode(hasText("Kembali ke laporan"))
-        composeRule.onNodeWithText("Kembali ke laporan").assertIsDisplayed().performClick()
+        composeRule.onNodeWithContentDescription("Kembali ke proyek").performClick()
         try {
             list.performScrollToNode(hasTestTag("report-row-$reportId"))
         } catch (failure: AssertionError) {

@@ -12,6 +12,7 @@ import androidx.work.WorkManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
@@ -31,7 +32,12 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -676,7 +682,12 @@ internal fun ReportPreviewScreen(
         compilation?.snapshot?.reportRevision,
     ) { mutableStateListOf<String>() }
 
+    var primaryLabel by remember(reportId) { mutableStateOf("Bagikan PDF") }
+    var primaryEnabled by remember(reportId) { mutableStateOf(false) }
+    var primaryTarget by remember(reportId) { mutableStateOf<(() -> Unit)?>(null) }
+
     Surface(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)
@@ -684,20 +695,73 @@ internal fun ReportPreviewScreen(
                 .padding(horizontal = 16.dp, vertical = 8.dp).testTag("report-preview-screen"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            var headerMenuOpen by remember(reportId) { mutableStateOf(false) }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                TextButton(
+                androidx.compose.material3.IconButton(
                     onClick = onBack,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("preview-back"),
-                ) { Text("← Kembali") }
+                    modifier = Modifier.size(48.dp).testTag("preview-back"),
+                ) {
+                    androidx.compose.material3.Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Kembali",
+                    )
+                }
                 Text(
-                    "Preview laporan",
+                    (state as? PreviewLoadState.Ready)?.report?.title?.takeIf { it.isNotBlank() }
+                        ?: "Pratinjau laporan",
                     style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
+                Box {
+                    androidx.compose.material3.IconButton(
+                        onClick = { headerMenuOpen = true },
+                        modifier = Modifier.size(48.dp).testTag("preview-more"),
+                    ) {
+                        androidx.compose.material3.Icon(
+                            androidx.compose.material.icons.Icons.Filled.MoreVert,
+                            contentDescription = "Tindakan lain",
+                        )
+                    }
+                    androidx.compose.material3.DropdownMenu(
+                        expanded = headerMenuOpen,
+                        onDismissRequest = { headerMenuOpen = false },
+                    ) {
+                        val ready = state as? PreviewLoadState.Ready
+                        if (ready != null) {
+                            androidx.compose.material3.DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        "Template: ${ready.report.templateName} · revisi ${ready.compilation.snapshot.reportRevision}",
+                                    )
+                                },
+                                onClick = { headerMenuOpen = false },
+                            )
+                        }
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text("Muat ulang pratinjau") },
+                            onClick = { headerMenuOpen = false; refreshToken++; pageIndex = 0 },
+                            modifier = Modifier.testTag("preview-refresh"),
+                        )
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text("Lihat halaman penuh") },
+                            onClick = { headerMenuOpen = false; fullScreenPreview = true },
+                            modifier = Modifier.testTag("preview-open-fullscreen"),
+                        )
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text("Simpan paket bukti (ZIP)") },
+                            onClick = {
+                                headerMenuOpen = false
+                                evidencePackageLauncher.launch("FotoLapor-${reportId.take(8)}-bukti.zip")
+                            },
+                        )
+                    }
+                }
             }
 
             when (val current = state) {
@@ -732,6 +796,65 @@ internal fun ReportPreviewScreen(
                     val canExportPdf = pageReady && pageLoadMessage == null && exportWarningsAccepted &&
                         pointerLoaded && !exportActive
 
+                    if (compiled.warnings.isNotEmpty()) {
+                        val pendingWarnings = compiled.warnings.filter { it.id !in acceptedWarnings }
+                        Column(
+                            modifier = Modifier.fillMaxWidth()
+                                .background(
+                                    MaterialTheme.colorScheme.surfaceContainerLow,
+                                    RoundedCornerShape(14.dp),
+                                )
+                                .padding(14.dp)
+                                .testTag("preview-warning-summary"),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Text(
+                                if (pendingWarnings.isEmpty()) {
+                                    "Semua peringatan sudah ditinjau"
+                                } else {
+                                    "${pendingWarnings.size} hal perlu diperiksa"
+                                },
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                            )
+                            if (pendingWarnings.isNotEmpty()) {
+                                androidx.compose.material3.TextButton(
+                                    onClick = { acceptedWarnings.addAll(compiled.warnings.map { it.id }) },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                        .testTag("preview-warning-accept-all"),
+                                ) { Text("Terima semua peringatan") }
+                            }
+                            compiled.warnings.forEach { warning ->
+                                val accepted = warning.id in acceptedWarnings
+                                Column(
+                                    modifier = Modifier.fillMaxWidth()
+                                        .testTag("preview-warning-${warning.id}"),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(
+                                        warning.message,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    if (accepted) {
+                                        Text(
+                                            "Sudah diterima untuk revisi ini.",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            modifier = Modifier.testTag(
+                                                "preview-warning-status-${warning.id}",
+                                            ),
+                                        )
+                                    } else {
+                                        TextButton(
+                                            onClick = { acceptedWarnings.add(warning.id) },
+                                            modifier = Modifier
+                                                .testTag("preview-warning-accept-${warning.id}"),
+                                        ) { Text("Terima peringatan") }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     fun startProductPdfExport() {
                         if (!canExportPdf) return
                         submitProductPdfExport(
@@ -744,37 +867,21 @@ internal fun ReportPreviewScreen(
                             ),
                         )
                     }
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            compiled.snapshot.scalarValues["JUDUL"].orEmpty(),
-                            style = MaterialTheme.typography.headlineSmall,
-                            modifier = Modifier.testTag("preview-title"),
-                        )
-                        PreviewMetaChip(
-                            text = "Template: ${current.report.templateName}",
-                            modifier = Modifier.testTag("preview-template-name"),
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            PreviewMetaChip(
-                                text = "Revisi laporan: ${compiled.snapshot.reportRevision}",
-                                modifier = Modifier.testTag("preview-revision"),
-                            )
-                            PreviewMetaChip(
-                                text = "Halaman ${boundedPageIndex + 1} dari $totalPages",
-                                modifier = Modifier
-                                    .testTag("preview-page-indicator")
-                                    .semantics {
-                                        contentDescription = "Halaman ${boundedPageIndex + 1} dari $totalPages"
-                                    },
-                            )
+                    val currentPrimaryAction by androidx.compose.runtime.rememberUpdatedState {
+                        if (verifiedPdf != null) {
+                            shareSavedPdf()
+                        } else if (canExportPdf) {
+                            startProductPdfExport()
                         }
                     }
+                    androidx.compose.runtime.SideEffect {
+                        val label = if (verifiedPdf != null) "Bagikan PDF" else "Buat PDF"
+                        if (primaryLabel != label) primaryLabel = label
+                        val enabled = verifiedPdf != null || canExportPdf
+                        if (primaryEnabled != enabled) primaryEnabled = enabled
+                        primaryTarget = currentPrimaryAction
+                    }
+
                     when {
                         pageLoadMessage != null -> {
                             Text(requireNotNull(pageLoadMessage), color = MaterialTheme.colorScheme.error)
@@ -802,11 +909,11 @@ internal fun ReportPreviewScreen(
                             Box(
                                 Modifier.fillMaxWidth()
                                     .background(androidx.compose.ui.graphics.Color(0xFF1C1C1C))
-                                    .padding(6.dp)
-                                    .horizontalScroll(rememberScrollState()),
+                                    .padding(4.dp),
+                                contentAlignment = Alignment.Center,
                             ) {
                                 Canvas(
-                                    modifier = Modifier.width(imageWidthDp.dp)
+                                    modifier = Modifier.fillMaxWidth()
                                         .height((imageWidthDp * activePage.heightPoints / activePage.widthPoints).dp)
                                         .testTag("preview-page")
                                         .semantics {
@@ -833,69 +940,44 @@ internal fun ReportPreviewScreen(
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        OutlinedButton(
+                        TextButton(
                             onClick = { pageIndex = (boundedPageIndex - 1).coerceAtLeast(0) },
                             enabled = boundedPageIndex > 0,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("preview-page-previous"),
-                        ) { Text("Halaman sebelumnya") }
-                        OutlinedButton(
+                            modifier = Modifier.testTag("preview-page-previous"),
+                        ) { Text("‹ Sebelumnya") }
+                        Text(
+                            "${boundedPageIndex + 1} / $totalPages",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("preview-page-indicator"),
+                        )
+                        TextButton(
                             onClick = { pageIndex = (boundedPageIndex + 1).coerceAtMost(totalPages - 1) },
                             enabled = boundedPageIndex < totalPages - 1,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("preview-page-next"),
-                        ) { Text("Halaman berikutnya") }
+                            modifier = Modifier.testTag("preview-page-next"),
+                        ) { Text("Berikutnya ›") }
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        OutlinedButton(
+                        TextButton(
                             onClick = { zoom = (zoom - 0.25f).coerceAtLeast(0.75f) },
                             enabled = zoom > 0.75f,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("preview-zoom-out"),
-                        ) { Text("Perkecil") }
-                        Text("Zoom ${(zoom * 100).toInt()}%", modifier = Modifier.testTag("preview-zoom-value"))
-                        OutlinedButton(
+                            modifier = Modifier.testTag("preview-zoom-out"),
+                        ) { Text("−") }
+                        Text("${(zoom * 100).toInt()}%", modifier = Modifier.testTag("preview-zoom-value"))
+                        TextButton(
                             onClick = { zoom = (zoom + 0.25f).coerceAtMost(2f) },
                             enabled = zoom < 2f,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("preview-zoom-in"),
-                        ) { Text("Perbesar") }
+                            modifier = Modifier.testTag("preview-zoom-in"),
+                        ) { Text("+") }
                     }
-                    OutlinedButton(
-                        onClick = { refreshToken++; pageIndex = 0 },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("preview-refresh"),
-                    ) { Text("Muat ulang preview") }
-                    OutlinedButton(
-                        onClick = { fullScreenPreview = true },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("preview-open-fullscreen"),
-                    ) { Text("Lihat halaman penuh") }
 
-                    compiled.warnings.forEach { warning ->
-                        val accepted = warning.id in acceptedWarnings
-                        Card(Modifier.fillMaxWidth().testTag("preview-warning-${warning.id}")) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth().padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Text(warning.message, style = MaterialTheme.typography.bodyMedium)
-                                if (accepted) {
-                                    Text(
-                                        "Peringatan diterima untuk revisi ini.",
-                                        modifier = Modifier.testTag("preview-warning-status-${warning.id}"),
-                                    )
-                                } else {
-                                    OutlinedButton(
-                                        onClick = { acceptedWarnings.add(warning.id) },
-                                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                            .testTag("preview-warning-accept-${warning.id}"),
-                                    ) { Text("Terima peringatan") }
-                                }
-                            }
-                        }
-                    }
                     ProductPdfExportControls(
                         pointerLoaded = pointerLoaded,
                         pointerLoadError = pointerLoadError,
@@ -932,6 +1014,25 @@ internal fun ReportPreviewScreen(
                     )
                 }
             }
+        }
+        if (primaryTarget != null && state is PreviewLoadState.Ready) {
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 3.dp,
+                shadowElevation = 8.dp,
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
+            ) {
+                Button(
+                    onClick = { primaryTarget?.invoke() },
+                    enabled = primaryEnabled,
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .heightIn(min = 52.dp)
+                        .testTag("preview-primary-action"),
+                ) { Text(primaryLabel) }
+            }
+        }
         }
     }
     if (fullScreenPreview) {
@@ -1153,12 +1254,12 @@ private fun ProductPdfExportControls(
             }
             workInfo.state == WorkInfo.State.SUCCEEDED && verifiedPdf != null -> {
                 Text(
-                    "PDF siap: ${verifiedPdf.pageCount} halaman, ${verifiedPdf.byteCount} byte.",
+                    "PDF siap · ${verifiedPdf.pageCount} halaman.",
                     modifier = Modifier.testTag("product-pdf-ready")
                         .semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 Text(
-                    "Tersimpan sementara di penyimpanan privat aplikasi.",
+                    "PDF tersimpan aman di perangkat ini.",
                     modifier = Modifier.testTag("product-pdf-location"),
                 )
                 OutlinedButton(
@@ -1166,12 +1267,12 @@ private fun ProductPdfExportControls(
                     enabled = canStart,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                         .testTag("product-pdf-export-again"),
-                ) { Text("Ekspor PDF lagi") }
+                ) { Text("Buat ulang PDF") }
                 OutlinedButton(
                     onClick = onEvidencePackage,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                         .testTag("preview-evidence-package"),
-                ) { Text("Paket bukti (ZIP)") }
+                ) { Text("Paket bukti") }
             }
             workInfo.state == WorkInfo.State.SUCCEEDED -> {
                 Text(
@@ -1286,7 +1387,7 @@ private fun ProductPdfDestinationControls(
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
             null -> Text(
-                "PDF terverifikasi siap disimpan melalui penyimpanan Android.",
+                "PDF siap disimpan.",
                 modifier = Modifier.testTag("product-pdf-destination-ready"),
             )
         }

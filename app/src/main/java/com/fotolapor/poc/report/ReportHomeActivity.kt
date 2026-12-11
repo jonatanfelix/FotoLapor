@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.Canvas
@@ -33,7 +34,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -50,6 +50,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -127,7 +128,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.ImageBitmap
@@ -143,8 +143,8 @@ import com.fotolapor.poc.report.data.PhotoEntity
 import com.fotolapor.poc.report.data.PhotoOrdering
 import com.fotolapor.poc.report.data.PhotoImportIssue
 import com.fotolapor.poc.report.data.PhotoFitMode
-import com.fotolapor.poc.report.data.PhotoPlacementJson
 import com.fotolapor.poc.report.data.PhotoPlacementV1
+import com.fotolapor.poc.report.data.PhotoPlacementJson
 import com.fotolapor.poc.report.data.PhotoCropResolver
 import com.fotolapor.poc.layout.LayoutRect
 import com.fotolapor.poc.watermark.PhotoWatermarkMetadata
@@ -328,6 +328,7 @@ internal fun ReportHome(
     var detailReportId by rememberSaveable { mutableStateOf<String?>(null) }
     var watermarkSettingsReportId by rememberSaveable { mutableStateOf<String?>(null) }
     var photoViewerPhotoId by rememberSaveable { mutableStateOf<String?>(null) }
+    var detailFormOpen by rememberSaveable { mutableStateOf(false) }
     var previewReportId by rememberSaveable { mutableStateOf<String?>(null) }
     val detail = remember(reports, detailReportId) { reports.firstOrNull { it.id == detailReportId } }
     var reportTemplateFields by remember(detailReportId) {
@@ -768,6 +769,66 @@ internal fun ReportHome(
             }
         }
     }
+    /**
+     * Saves the basic details and the template fields as one user action.
+     *
+     * Both writes need the same optimistic revision, so they must run in order:
+     * the details write bumps the revision and the field write uses the result.
+     */
+    fun saveReportEverything(
+        report: ReportDraft,
+        title: String,
+        jobDate: String,
+        staffName: String,
+        locationText: String,
+        notes: String,
+        fields: List<TemplateFieldDefinition>,
+        values: Map<String, String>,
+    ) {
+        if (reportDetailsSaving || reportFieldValuesSaving) return
+        reportDetailsSaving = true
+        reportFieldValuesSaving = true
+        reportDetailsError = null
+        reportFieldValuesError = null
+        scope.launch {
+            try {
+                val updated = withContext(Dispatchers.IO) {
+                    repository.updateDetails(
+                        reportId = report.id,
+                        expectedRevision = report.revision,
+                        title = title,
+                        jobDate = jobDate,
+                        staffName = staffName,
+                        locationText = locationText,
+                        notes = notes,
+                    )
+                }
+                if (fields.isNotEmpty()) {
+                    withContext(Dispatchers.IO) {
+                        repository.saveReportFieldValues(
+                            reportId = report.id,
+                            expectedRevision = updated.revision,
+                            fields = fields,
+                            values = values,
+                        )
+                    }
+                }
+                saveNotice = "Detail laporan tersimpan."
+                reload()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (validation: IllegalArgumentException) {
+                reportDetailsError = report.id to (validation.message ?: "Periksa data laporan.")
+            } catch (conflict: IllegalStateException) {
+                reportDetailsError = report.id to (conflict.message ?: "Perubahan laporan belum tersimpan.")
+            } catch (_: Exception) {
+                reportDetailsError = report.id to "Perubahan laporan belum tersimpan. Coba lagi."
+            } finally {
+                reportDetailsSaving = false
+                reportFieldValuesSaving = false
+            }
+        }
+    }
     fun saveReportFieldValues(
         report: ReportDraft,
         fields: List<TemplateFieldDefinition>,
@@ -1161,11 +1222,46 @@ internal fun ReportHome(
         )
         return
     }
+    if (detailFormOpen) {
+        val formReport = detail
+        if (formReport != null) {
+            val formFields = reportTemplateFields?.takeIf { it.reportId == formReport.id }?.fields.orEmpty()
+            val formSaved = reportTemplateFields?.takeIf { it.reportId == formReport.id }?.values.orEmpty()
+            com.fotolapor.poc.report.ui.ReportDetailScreen(
+                report = formReport,
+                fields = formFields,
+                savedValues = formSaved,
+                fieldsError = reportFieldValuesError,
+                fieldsLoading = detailReportId != null && reportTemplateFields == null,
+                savingBasic = reportDetailsSaving,
+                basicError = reportDetailsError?.takeIf { it.first == formReport.id }?.second,
+                savingFields = reportFieldValuesSaving,
+                onBack = { detailFormOpen = false },
+                onOpenDatePicker = null,
+                onSave = { title, jobDate, staffName, locationText, notes, values ->
+                    saveReportEverything(
+                        report = formReport,
+                        title = title,
+                        jobDate = jobDate,
+                        staffName = staffName,
+                        locationText = locationText,
+                        notes = notes,
+                        fields = formFields,
+                        values = values,
+                    )
+                },
+            )
+            return
+        }
+    }
     val viewerPhoto = photoViewerPhotoId?.let { id -> detailPhotos.firstOrNull { it.id == id } }
     if (viewerPhoto != null) {
+        val viewerIndex = detailPhotos.indexOfFirst { it.id == viewerPhoto.id }.coerceAtLeast(0)
         PhotoViewerScreen(
             photo = viewerPhoto,
             photoRepository = viewModel.photoRepository,
+            index = viewerIndex,
+            photoCount = detailPhotos.size,
             categoryOptions = photoCategoryOptions,
             onCategoryChange = { categoryId ->
                 savePhotoMetadata(viewerPhoto.reportId, viewerPhoto.id, categoryId, viewerPhoto.caption)
@@ -1184,6 +1280,15 @@ internal fun ReportHome(
                 pairPhotos(viewerPhoto.reportId, beforeId, afterId)
             },
             onUnpairPhoto = { unpairPhoto(viewerPhoto.reportId, viewerPhoto.id) },
+            onMoveUp = { movePhoto(viewerPhoto.reportId, viewerIndex, viewerIndex - 1) },
+            onMoveDown = { movePhoto(viewerPhoto.reportId, viewerIndex, viewerIndex + 1) },
+            onPlacementChange = { placement ->
+                savePhotoPlacement(viewerPhoto.reportId, viewerPhoto.id, placement)
+            },
+            onWatermarkSettings = {
+                photoViewerPhotoId = null
+                watermarkSettingsReportId = viewerPhoto.reportId
+            },
             onClose = { photoViewerPhotoId = null },
             onDelete = {
                 photoDeletionConfirmationReportId = viewerPhoto.reportId
@@ -1925,7 +2030,7 @@ internal fun ReportHome(
                 }
                 }
                 }
-            } else {
+            } else if (detailReportId == null) {
                 item { Text("Laporan", style = MaterialTheme.typography.titleLarge) }
             }
         }
@@ -2015,219 +2120,232 @@ internal fun ReportHome(
                 val reportProject = report.projectId?.let { projectId ->
                     (projects + archivedProjects).firstOrNull { it.id == projectId }
                 }
+                val projectName = reportProject?.name
+                val isActive = activeId == report.id
+                val fieldDefs = reportTemplateFields?.takeIf { it.reportId == report.id }?.fields.orEmpty()
+                val fieldValues = reportTemplateFields?.takeIf { it.reportId == report.id }?.values.orEmpty()
+                val missingRequired = fieldDefs.count { it.required && fieldValues[it.fieldId].isNullOrBlank() }
+                val missingBasic = if (report.locationText.isNullOrBlank()) 1 else 0
+                val missingCount = missingRequired + missingBasic
+                val statusLabel = when (report.status.uppercase()) {
+                    "DRAFT" -> "Draf"
+                    "SAVED", "ACTIVE" -> "Tersimpan"
+                    else -> report.status.lowercase().replaceFirstChar { it.uppercase() }
+                }
+
                 item {
-                    TextButton(
-                        onClick = {
-                            reportProject?.let { parentProject ->
-                                selectProject(parentProject, openDetails = true)
-                                detailReportId = null
-                            }
+                    com.fotolapor.poc.report.ui.WorkspaceHeader(
+                        title = report.title,
+                        context = listOfNotNull(projectName, dayLabel(report.jobDate)).joinToString(" · "),
+                        statusText = statusLabel,
+                        statusTone = if (missingCount == 0) {
+                            com.fotolapor.poc.report.ui.StatusTone.Ready
+                        } else {
+                            com.fotolapor.poc.report.ui.StatusTone.Draft
                         },
-                        enabled = reportProject != null,
-                        modifier = Modifier.testTag("report-project-breadcrumb"),
-                    ) {
-                        Text(reportProject?.let { "Proyek: ${it.name}" } ?: "Proyek tidak tersedia")
-                    }
-                }
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        ),
-                        shape = RoundedCornerShape(24.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Text(
-                                "LAPORAN LAPANGAN",
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.labelMedium,
-                            )
-                            Text(report.title, style = MaterialTheme.typography.titleLarge)
-                            Text(
-                                "${report.jobDate} · ${report.status}",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                "Urutan foto: ${if (report.photoOrderMode == "MANUAL") "Manual" else "Otomatis"}",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                    }
-                }
-                if (detailPhotos.isNotEmpty()) {
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                "Foto · ${detailPhotos.size}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Row(
-                                modifier = Modifier.fillMaxWidth()
-                                    .horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                detailPhotos.forEachIndexed { index, photo ->
-                                    PhotoStripThumb(
-                                        photo = photo,
-                                        index = index,
-                                        photoRepository = viewModel.photoRepository,
-                                        modifier = Modifier
-                                            .size(72.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .clickable { photoViewerPhotoId = photo.id }
-                                            .testTag("photo-strip-${photo.id}"),
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                item {
-                    OutlinedButton(
-                        onClick = { previewReportId = report.id },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("open-report-preview"),
-                    ) { Text("Preview laporan") }
-                }
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = RoundedCornerShape(20.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(
-                                "TEMPLATE & PETUGAS",
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.labelMedium,
-                            )
-                            Text("Template: ${report.templateName}")
-                            Text("Petugas: ${report.staffName}")
-                            report.locationText?.let { locationText -> Text("Lokasi: $locationText") }
-                        }
-                    }
-                }
-                item {
-                    ReportDetailsEditor(
-                        report = report,
-                        saving = reportDetailsSaving,
-                        error = reportDetailsError?.takeIf { it.first == report.id }?.second,
-                        onEdit = { reportDetailsError = null },
-                        onCancel = { reportDetailsError = null },
-                        onSave = { title, jobDate, staffName, locationText, notes ->
-                            saveReportDetails(report, title, jobDate, staffName, locationText, notes)
+                        onBack = {
+                            detailFormOpen = false
+                            detailReportId = null
+                            actionError = null
                         },
-                    )
-                }
-                reportTemplateFieldsError?.let { message -> item { Text(message, color = MaterialTheme.colorScheme.error) } }
-                reportTemplateFields?.takeIf { it.reportId == report.id && it.fields.isNotEmpty() }?.let { fields ->
-                    item {
-                        ReportDynamicFieldsEditor(
-                            report = report,
-                            fields = fields.fields,
-                            savedValues = fields.values,
-                            saving = reportFieldValuesSaving,
-                            error = reportFieldValuesError,
-                            onSave = { values -> saveReportFieldValues(report, fields.fields, values) },
-                        )
-                    }
-                }
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        ),
-                        shape = RoundedCornerShape(18.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text("Setelan laporan", style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                "Laporan tersimpan di perangkat ini.",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            OutlinedButton(
-                                onClick = { watermarkSettingsReportId = report.id },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                    .semantics { contentDescription = "Pengaturan watermark laporan" },
-                            ) { Text("Pengaturan watermark foto") }
-                            OutlinedButton(
-                                onClick = {
-                                    reportDeletionConfirmationId = report.id
-                                    deletionActionError = null
-                                },
-                                enabled = !deletionOperationInProgress,
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                    .testTag("delete-report"),
-                            ) { Text("Hapus laporan") }
+                    ) { dismiss ->
+                        com.fotolapor.poc.report.ui.MenuAction("Detail laporan") {
+                            dismiss()
+                            detailFormOpen = true
                         }
-                    }
-                }
-                photoActionError?.let { message ->
-                    item {
-                        Text(
-                            message,
-                            color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                    }
-                }
-                if (activeId == report.id) {
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Laporan aktif")
-                            Button(
-                                onClick = { cameraReportId = report.id },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                                    .testTag("open-camera"),
-                            ) { Text("Buka kamera") }
+                        com.fotolapor.poc.report.ui.MenuAction("Pengaturan watermark foto") {
+                            dismiss()
+                            watermarkSettingsReportId = report.id
                         }
-                    }
-                } else {
-                    item {
-                        ActiveSelectionFeedback(
-                            message = selectionError?.takeIf { it.first == report.id }?.second,
-                            reportId = report.id,
-                        ) {
-                            Button(
-                                onClick = {
-                                    selectActive(
-                                        report.id,
-                                        "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
-                                    )
-                                },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                                    .testTag("select-active-${report.id}"),
-                            ) { Text("Pilih sebagai laporan aktif") }
-                        }
-                    }
-                }
-                item {
-                    OutlinedButton(
-                        onClick = {
+                        com.fotolapor.poc.report.ui.MenuAction("Impor foto dari galeri") {
+                            dismiss()
                             photoPickerReportId = report.id
                             photoPickerLauncher.launch(
                                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                             )
-                        },
-                        enabled = importProgress?.inProgress != true,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("import-photos"),
-                    ) { Text("Impor foto") }
+                        }
+                        if (!isActive) {
+                            com.fotolapor.poc.report.ui.MenuAction("Jadikan laporan aktif") {
+                                dismiss()
+                                selectActive(
+                                    report.id,
+                                    "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
+                                )
+                            }
+                        }
+                        com.fotolapor.poc.report.ui.MenuAction(
+                            "Hapus laporan",
+                            destructive = true,
+                            enabled = !deletionOperationInProgress,
+                        ) {
+                            dismiss()
+                            reportDeletionConfirmationId = report.id
+                            deletionActionError = null
+                        }
+                    }
                 }
+
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Button(
+                            onClick = {
+                                if (isActive) {
+                                    cameraReportId = report.id
+                                } else {
+                                    selectActive(
+                                        report.id,
+                                        "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
+                                    )
+                                }
+                            },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                .testTag("open-camera"),
+                            shape = RoundedCornerShape(14.dp),
+                        ) {
+                            Text(if (isActive) "Ambil foto" else "Jadikan aktif", fontWeight = FontWeight.SemiBold)
+                        }
+                        OutlinedButton(
+                            onClick = { previewReportId = report.id },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                .testTag("open-report-preview"),
+                            shape = RoundedCornerShape(14.dp),
+                        ) { Text("Lihat laporan", fontWeight = FontWeight.SemiBold) }
+                    }
+                }
+
+                item {
+                    com.fotolapor.poc.report.ui.DetailEntryRow(
+                        title = "Detail laporan",
+                        summary = if (missingCount > 0) {
+                            "$missingCount informasi belum diisi"
+                        } else {
+                            "Informasi lengkap · ${report.staffName}"
+                        },
+                        needsAttention = missingCount > 0,
+                        onClick = { detailFormOpen = true },
+                        modifier = Modifier.testTag("edit-report-details"),
+                    )
+                }
+
+                if (detailPhotos.isEmpty()) {
+                    item {
+                        com.fotolapor.poc.report.ui.EmptyPhotosState(
+                            onCapture = {
+                                if (isActive) {
+                                    cameraReportId = report.id
+                                } else {
+                                    selectActive(
+                                        report.id,
+                                        "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
+                                    )
+                                }
+                            },
+                            onImport = {
+                                photoPickerReportId = report.id
+                                photoPickerLauncher.launch(
+                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                                )
+                            },
+                        )
+                    }
+                } else {
+                    item {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                "Foto · ${detailPhotos.size}",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            TextButton(
+                                onClick = {
+                                    photoPickerReportId = report.id
+                                    photoPickerLauncher.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                                    )
+                                },
+                                enabled = importProgress?.inProgress != true,
+                                modifier = Modifier.testTag("import-photos"),
+                            ) { Text("Impor") }
+                        }
+                    }
+                    items(
+                        items = detailPhotos.chunked(2),
+                        key = { row -> row.joinToString("-") { it.id } },
+                    ) { rowPhotos ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            rowPhotos.forEach { photo ->
+                                val index = detailPhotos.indexOf(photo)
+                                Box(
+                                    modifier = Modifier.weight(1f).aspectRatio(3f / 4f)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .clickable { photoViewerPhotoId = photo.id }
+                                        .testTag("photo-strip-${photo.id}"),
+                                ) {
+                                    PhotoStripThumb(
+                                        photo = photo,
+                                        index = index,
+                                        photoRepository = viewModel.photoRepository,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                    Box(
+                                        modifier = Modifier.align(Alignment.TopStart)
+                                            .padding(6.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(0xCC000000))
+                                            .padding(horizontal = 7.dp, vertical = 2.dp),
+                                    ) {
+                                        Text(
+                                            "${index + 1}",
+                                            color = Color.White,
+                                            style = MaterialTheme.typography.labelSmall,
+                                        )
+                                    }
+                                    val categoryLabel = when (photo.categoryId) {
+                                        "BEFORE" -> "Sebelum"
+                                        "PROCESS" -> "Proses"
+                                        "AFTER" -> "Sesudah"
+                                        else -> null
+                                    }
+                                    if (categoryLabel != null) {
+                                        Box(
+                                            modifier = Modifier.align(Alignment.BottomStart)
+                                                .padding(6.dp)
+                                                .clip(CircleShape)
+                                                .background(Color(0xCC0B4D3B))
+                                                .padding(horizontal = 8.dp, vertical = 2.dp),
+                                        ) {
+                                            Text(
+                                                categoryLabel,
+                                                color = Color.White,
+                                                style = MaterialTheme.typography.labelSmall,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            if (rowPhotos.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                    item {
+                        Text(
+                            "Ketuk foto untuk mengatur kategori, catatan, urutan, dan tampilannya.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
                 importProgress?.takeIf { it.reportId == report.id }?.let { progress ->
                     item {
                         Text(
@@ -2261,43 +2379,14 @@ internal fun ReportHome(
                         )
                     }
                 }
-                itemsIndexed(items = detailPhotos, key = { _, photo -> photo.id }) { index, photo ->
-                    ReportPhotoRow(
-                        photo = photo,
-                        displayOrder = index,
-                        photoCount = detailPhotos.size,
-                        categoryOptions = photoCategoryOptions,
-                        photoRepository = viewModel.photoRepository,
-                        mutationsEnabled = !photoMutationInProgress && !deletionOperationInProgress,
-                        onCategoryChange = { categoryId ->
-                            savePhotoMetadata(report.id, photo.id, categoryId, photo.caption)
-                        },
-                        onCaptionSave = { caption ->
-                            savePhotoMetadata(report.id, photo.id, photo.categoryId, caption)
-                        },
-                        pairCandidates = detailPhotos.filter { candidate ->
-                            candidate.pairId == null && candidate.id != photo.id &&
-                                ((photo.categoryId == "BEFORE" && candidate.categoryId == "AFTER") ||
-                                    (photo.categoryId == "AFTER" && candidate.categoryId == "BEFORE"))
-                        },
-                        onPairPhoto = { counterpartId ->
-                            val beforeId = if (photo.categoryId == "BEFORE") photo.id else counterpartId
-                            val afterId = if (photo.categoryId == "AFTER") photo.id else counterpartId
-                            pairPhotos(report.id, beforeId, afterId)
-                        },
-                        onUnpairPhoto = { unpairPhoto(report.id, photo.id) },
-                        onMoveUp = { movePhoto(report.id, index, index - 1) },
-                        onMoveDown = { movePhoto(report.id, index, index + 1) },
-                        onPlacementChange = { placement ->
-                            savePhotoPlacement(report.id, photo.id, placement)
-                        },
-                        onWatermarkSettings = { watermarkSettingsReportId = report.id },
-                        onDelete = {
-                            photoDeletionConfirmationReportId = report.id
-                            photoDeletionConfirmationId = photo.id
-                            deletionActionError = null
-                        },
-                    )
+                photoActionError?.let { message ->
+                    item {
+                        Text(
+                            message,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    }
                 }
                 if (pendingDeletionPhotos.isNotEmpty()) {
                     item {
@@ -2316,12 +2405,7 @@ internal fun ReportHome(
                     }
                 }
                 deletionActionError?.let { message -> item { Text(message, color = MaterialTheme.colorScheme.error) } }
-                item {
-                    OutlinedButton(
-                        onClick = { detailReportId = null; actionError = null },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { Text("Kembali ke laporan") }
-                }
+                item { Spacer(Modifier.height(96.dp)) }
             }
 
             loading -> item { Text("Memuat laporan…") }
@@ -2392,19 +2476,40 @@ internal fun ReportHome(
                             ) {
                                 Column(
                                     Modifier.padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
-                                    Text(report.title, style = MaterialTheme.typography.titleMedium)
-                                    Text(report.templateName)
-                                    projectPhotoCounts[report.id]?.let { count -> Text("$count foto") }
-                                    Text("${report.jobDate} · ${report.status}")
                                     Text(
-                                        when {
-                                            report.deleteState == "DELETE_PENDING" -> "Penghapusan tertunda"
-                                            activeId == report.id -> "Laporan aktif"
-                                            else -> "Draft"
-                                        },
+                                        report.title,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.SemiBold,
                                     )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        Text(
+                                            listOfNotNull(
+                                                dayLabel(report.jobDate),
+                                                projectPhotoCounts[report.id]?.let { "$it foto" },
+                                            ).joinToString(" · "),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        when {
+                                            report.deleteState == "DELETE_PENDING" -> com.fotolapor.poc.report.ui.StatusPill(
+                                                "Menunggu hapus",
+                                                com.fotolapor.poc.report.ui.StatusTone.Attention,
+                                            )
+                                            activeId == report.id -> com.fotolapor.poc.report.ui.StatusPill(
+                                                "Aktif",
+                                                com.fotolapor.poc.report.ui.StatusTone.Ready,
+                                            )
+                                            else -> com.fotolapor.poc.report.ui.StatusPill(
+                                                "Draf",
+                                                com.fotolapor.poc.report.ui.StatusTone.Draft,
+                                            )
+                                        }
+                                    }
                                     if (report.deleteState == "DELETE_PENDING") {
                                         ReportDeletionStatus(
                                             reportId = report.id,
@@ -2885,361 +2990,6 @@ private fun WatermarkSettingSwitch(
 }
 
 @Composable
-private fun ReportPhotoRow(
-    photo: PhotoEntity,
-    displayOrder: Int,
-    photoCount: Int,
-    categoryOptions: List<TemplatePhotoCategory>,
-    photoRepository: PhotoRepository,
-    mutationsEnabled: Boolean,
-    onCategoryChange: (String?) -> Unit,
-    onCaptionSave: (String?) -> Unit,
-    pairCandidates: List<PhotoEntity>,
-    onPairPhoto: (String) -> Unit,
-    onUnpairPhoto: () -> Unit,
-    onMoveUp: () -> Unit,
-    onMoveDown: () -> Unit,
-    onPlacementChange: (PhotoPlacementV1) -> Unit,
-    onWatermarkSettings: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    val focusManager = LocalFocusManager.current
-    val keyboardController = LocalSoftwareKeyboardController.current
-    val preview by produceState<ImageBitmap?>(initialValue = null, photo.id) {
-        value = try {
-            photoRepository.thumbnail(photo)?.asImageBitmap()
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            null
-        }
-    }
-    val placement = remember(photo.id, photo.layoutPlacementJson) {
-        runCatching { PhotoPlacementJson.decode(photo.layoutPlacementJson) }.getOrNull()
-    }
-    var placementEditorExpanded by rememberSaveable(photo.id) { mutableStateOf(false) }
-    var captionDraft by rememberSaveable(photo.id, photo.caption) {
-        mutableStateOf(photo.caption.orEmpty())
-    }
-    var pairMenuExpanded by rememberSaveable(photo.id) { mutableStateOf(false) }
-    val pairableRole = photo.categoryId == "BEFORE" || photo.categoryId == "AFTER"
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (preview != null && placement != null) {
-                PlacementBitmapPreview(
-                    image = requireNotNull(preview),
-                    photo = photo,
-                    placement = placement,
-                    description = "Preview foto ${displayOrder + 1}",
-                    modifier = Modifier.size(80.dp)
-                        .testTag("photo-preview-${photo.id}"),
-                )
-            } else {
-                Text(
-                    if (placement == null) {
-                        "Posisi foto ${displayOrder + 1} tidak valid."
-                    } else {
-                        "Preview foto ${displayOrder + 1} tidak tersedia"
-                    },
-                    modifier = Modifier.size(80.dp).testTag("photo-preview-${photo.id}")
-                        .semantics {
-                            contentDescription = if (placement == null) {
-                                "Posisi foto ${displayOrder + 1} tidak valid"
-                            } else {
-                                "Preview foto ${displayOrder + 1} tidak tersedia"
-                            }
-                        },
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Foto ${displayOrder + 1}", style = MaterialTheme.typography.titleSmall)
-                Text(
-                    formatCaptureTime(photo.captureTimeUtcEpochMs ?: photo.importedAtEpochMs),
-                    modifier = Modifier.testTag("photo-capture-time-${photo.id}"),
-                )
-            }
-        }
-        OutlinedButton(
-            onClick = onWatermarkSettings,
-            enabled = mutationsEnabled,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .semantics { contentDescription = "Pengaturan watermark Foto ${displayOrder + 1}" },
-        ) { Text("Pengaturan watermark foto") }
-        OutlinedButton(
-            onClick = onDelete,
-            enabled = mutationsEnabled,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .testTag("delete-photo-${photo.id}"),
-        ) { Text("Hapus foto") }
-        if (placement == null) {
-            Text(
-                "Posisi foto tidak valid. Foto tidak dapat diedit.",
-                color = MaterialTheme.colorScheme.error,
-            )
-        } else {
-            TextButton(
-                onClick = { placementEditorExpanded = !placementEditorExpanded },
-                enabled = mutationsEnabled,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    .testTag("photo-placement-toggle-${photo.id}")
-                    .semantics {
-                        contentDescription = if (placementEditorExpanded) {
-                            "Tutup pengaturan tampilan Foto ${displayOrder + 1}"
-                        } else {
-                            "Atur tampilan Foto ${displayOrder + 1}"
-                        }
-                    },
-            ) {
-                Text(if (placementEditorExpanded) "Tutup pengaturan tampilan" else "Atur tampilan foto")
-            }
-            if (placementEditorExpanded) {
-                if (preview != null) {
-                    PlacementBitmapPreview(
-                        image = requireNotNull(preview),
-                        photo = photo,
-                        placement = placement,
-                        description = "Preview crop Foto ${displayOrder + 1}",
-                        modifier = Modifier.size(160.dp)
-                            .testTag("photo-placement-preview-${photo.id}"),
-                    )
-                } else {
-                    Text(
-                        "Preview foto tidak tersedia.",
-                        modifier = Modifier.testTag("photo-placement-preview-${photo.id}"),
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    OutlinedButton(
-                        onClick = { onPlacementChange(placement.withFitMode(PhotoFitMode.CONTAIN)) },
-                        enabled = mutationsEnabled && placement.fitMode != PhotoFitMode.CONTAIN,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                            .testTag("photo-placement-mode-contain-${photo.id}")
-                            .semantics { contentDescription = "Gunakan CONTAIN untuk Foto ${displayOrder + 1}" },
-                    ) { Text("CONTAIN") }
-                    OutlinedButton(
-                        onClick = { onPlacementChange(placement.withFitMode(PhotoFitMode.COVER)) },
-                        enabled = mutationsEnabled && placement.fitMode != PhotoFitMode.COVER,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                            .testTag("photo-placement-mode-cover-${photo.id}")
-                            .semantics { contentDescription = "Gunakan COVER untuk Foto ${displayOrder + 1}" },
-                    ) { Text("COVER") }
-                }
-                if (placement.fitMode == PhotoFitMode.COVER) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaX = -500)) },
-                            enabled = mutationsEnabled && placement.focalX > 0,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = "Geser fokus Foto ${displayOrder + 1} ke kiri"
-                                },
-                        ) { Text("Kiri") }
-                        OutlinedButton(
-                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaX = 500)) },
-                            enabled = mutationsEnabled && placement.focalX < 10_000,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = "Geser fokus Foto ${displayOrder + 1} ke kanan"
-                                },
-                        ) { Text("Kanan") }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaY = -500)) },
-                            enabled = mutationsEnabled && placement.focalY > 0,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = "Geser fokus Foto ${displayOrder + 1} ke atas"
-                                },
-                        ) { Text("Atas") }
-                        OutlinedButton(
-                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaY = 500)) },
-                            enabled = mutationsEnabled && placement.focalY < 10_000,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = "Geser fokus Foto ${displayOrder + 1} ke bawah"
-                                },
-                        ) { Text("Bawah") }
-                    }
-                    Text(
-                        "Fokus ${placement.focalX}, ${placement.focalY} · Zoom ${placement.zoomPermille}‰",
-                        modifier = Modifier.testTag("photo-placement-values-${photo.id}"),
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = { onPlacementChange(placement.adjustZoom(-250)) },
-                            enabled = mutationsEnabled && placement.zoomPermille > 1_000,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = "Kurangi zoom Foto ${displayOrder + 1}"
-                                },
-                        ) { Text("Kurangi zoom") }
-                        OutlinedButton(
-                            onClick = { onPlacementChange(placement.adjustZoom(250)) },
-                            enabled = mutationsEnabled && placement.zoomPermille < 4_000,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = "Tambah zoom Foto ${displayOrder + 1}"
-                                },
-                        ) { Text("Tambah zoom") }
-                    }
-                    OutlinedButton(
-                        onClick = { onPlacementChange(PhotoPlacementV1.DEFAULT) },
-                        enabled = mutationsEnabled && placement != PhotoPlacementV1.DEFAULT,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .semantics {
-                                contentDescription = "Atur ulang posisi Foto ${displayOrder + 1}"
-                            },
-                    ) { Text("Atur ulang posisi") }
-                } else {
-                    Text("CONTAIN menampilkan seluruh foto tanpa pemotongan.")
-                }
-            }
-        }
-
-        Text(
-            "Kategori: ${photo.categoryId?.let { id -> photoCategoryName(id, categoryOptions) } ?: "Belum dipilih"}",
-            modifier = Modifier.testTag("photo-category-label-${photo.id}"),
-        )
-        var categoryMenuExpanded by rememberSaveable(photo.id) { mutableStateOf(false) }
-        TextButton(
-            onClick = { categoryMenuExpanded = true },
-            enabled = mutationsEnabled && categoryOptions.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .testTag("photo-category-${photo.id}")
-                .semantics { contentDescription = "Pilih kategori Foto ${displayOrder + 1}" },
-        ) { Text("Ubah kategori") }
-        DropdownMenu(
-            expanded = categoryMenuExpanded,
-            onDismissRequest = { categoryMenuExpanded = false },
-        ) {
-            DropdownMenuItem(
-                text = { Text("Belum dipilih") },
-                onClick = {
-                    categoryMenuExpanded = false
-                    onCategoryChange(null)
-                },
-                modifier = Modifier.testTag("category-option-none"),
-            )
-            categoryOptions.forEach { category ->
-                DropdownMenuItem(
-                    text = { Text(category.label) },
-                    onClick = {
-                        categoryMenuExpanded = false
-                        onCategoryChange(category.categoryId)
-                    },
-                    modifier = Modifier.testTag("category-option-${category.categoryId}"),
-                )
-            }
-        }
-        if (pairableRole) {
-            val isPaired = photo.pairId != null
-            Text(
-                if (isPaired) "Pasangan: ${if (photo.categoryId == "BEFORE") "Sebelum" else "Sesudah"} · terhubung"
-                else "Belum dipasangkan",
-                modifier = Modifier.testTag("pair-status-${photo.id}"),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            if (isPaired) {
-                OutlinedButton(
-                    onClick = onUnpairPhoto,
-                    enabled = mutationsEnabled,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                        .testTag("unpair-photo-${photo.id}")
-                        .semantics { contentDescription = "Lepaskan pasangan Foto ${displayOrder + 1}" },
-                ) { Text("Lepaskan Pasangan") }
-            } else {
-                OutlinedButton(
-                    onClick = { pairMenuExpanded = true },
-                    enabled = mutationsEnabled && pairCandidates.isNotEmpty(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                        .testTag("pair-photo-${photo.id}")
-                        .semantics { contentDescription = "Pasangkan Foto ${displayOrder + 1}" },
-                ) { Text("Pasangkan Foto") }
-                DropdownMenu(
-                    expanded = pairMenuExpanded,
-                    onDismissRequest = { pairMenuExpanded = false },
-                ) {
-                    pairCandidates.forEachIndexed { candidateIndex, candidate ->
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    "Foto ${candidateIndex + 1} · " +
-                                        (candidate.caption?.takeIf(String::isNotBlank) ?: "tanpa catatan"),
-                                )
-                            },
-                            onClick = {
-                                pairMenuExpanded = false
-                                onPairPhoto(candidate.id)
-                            },
-                            modifier = Modifier.testTag("pair-candidate-${candidate.id}"),
-                        )
-                    }
-                }
-            }
-        }
-        OutlinedTextField(
-            value = captionDraft,
-            onValueChange = { captionDraft = it },
-            label = { Text("Catatan foto") },
-            modifier = Modifier.fillMaxWidth().testTag("photo-caption-${photo.id}"),
-            enabled = mutationsEnabled,
-            maxLines = 3,
-        )
-        TextButton(
-            onClick = {
-                onCaptionSave(captionDraft)
-                keyboardController?.hide()
-                focusManager.clearFocus()
-            },
-            enabled = mutationsEnabled && captionDraft != photo.caption.orEmpty(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .testTag("save-photo-caption-${photo.id}"),
-        ) { Text("Simpan catatan") }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            TextButton(
-                onClick = onMoveUp,
-                enabled = mutationsEnabled && displayOrder > 0,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                    .testTag("move-photo-up-${photo.id}")
-                    .semantics { contentDescription = "Pindahkan Foto ${displayOrder + 1} ke atas" },
-            ) { Text("Naik") }
-            TextButton(
-                onClick = onMoveDown,
-                enabled = mutationsEnabled && displayOrder < photoCount - 1,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                    .testTag("move-photo-down-${photo.id}")
-                    .semantics { contentDescription = "Pindahkan Foto ${displayOrder + 1} ke bawah" },
-            ) { Text("Turun") }
-        }
-    }
-}
-
-
-@Composable
 private fun PlacementBitmapPreview(
     image: ImageBitmap,
     photo: PhotoEntity,
@@ -3375,241 +3125,6 @@ private fun metadataForm(
 }
 
 @Composable
-private fun ReportDetailsEditor(
-    report: ReportDraft,
-    saving: Boolean,
-    error: String?,
-    onEdit: () -> Unit,
-    onCancel: () -> Unit,
-    onSave: (String, String, String, String, String) -> Unit,
-) {
-    var editing by rememberSaveable(report.id, report.revision) { mutableStateOf(false) }
-    var title by rememberSaveable(report.id, report.revision) { mutableStateOf(report.title) }
-    var jobDate by rememberSaveable(report.id, report.revision) { mutableStateOf(report.jobDate) }
-    var staffName by rememberSaveable(report.id, report.revision) { mutableStateOf(report.staffName) }
-    var locationText by rememberSaveable(report.id, report.revision) {
-        mutableStateOf(report.locationText.orEmpty())
-    }
-    var notes by rememberSaveable(report.id, report.revision) { mutableStateOf(report.notes) }
-
-    if (!editing) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(
-                onClick = {
-                    onEdit()
-                    editing = true
-                },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("edit-report-details"),
-            ) {
-                Text("Edit data laporan")
-            }
-            if (report.notes.isNotBlank()) {
-                Text("Catatan: ${report.notes}")
-            }
-        }
-    } else {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
-                value = title,
-                onValueChange = { title = it },
-                label = { Text("Judul laporan") },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().testTag("report-edit-title"),
-                singleLine = true,
-            )
-            OutlinedTextField(
-                value = jobDate,
-                onValueChange = { jobDate = it },
-                label = { Text("Tanggal") },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().testTag("report-edit-date"),
-                singleLine = true,
-            )
-            OutlinedTextField(
-                value = staffName,
-                onValueChange = { staffName = it },
-                label = { Text("Nama petugas") },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().testTag("report-edit-staff"),
-                singleLine = true,
-            )
-            OutlinedTextField(
-                value = locationText,
-                onValueChange = { locationText = it },
-                label = { Text("Lokasi (opsional)") },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().testTag("report-edit-location"),
-                singleLine = true,
-            )
-            OutlinedTextField(
-                value = notes,
-                onValueChange = { notes = it },
-                label = { Text("Catatan laporan") },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().testTag("report-edit-notes"),
-                minLines = 3,
-                maxLines = 6,
-            )
-            error?.let {
-                Text(
-                    it,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.fillMaxWidth().testTag("report-details-error").semantics {
-                        liveRegion = LiveRegionMode.Polite
-                    },
-                )
-            }
-            Button(
-                onClick = { onSave(title, jobDate, staffName, locationText, notes) },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("report-details-save"),
-            ) {
-                Text(if (saving) "Menyimpan…" else "Simpan perubahan")
-            }
-            OutlinedButton(
-                onClick = {
-                    editing = false
-                    onCancel()
-                },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("report-details-cancel"),
-            ) {
-                Text("Batal")
-            }
-        }
-    }
-}
-@Composable
-private fun ReportDynamicFieldsEditor(
-    report: ReportDraft,
-    fields: List<TemplateFieldDefinition>,
-    savedValues: Map<String, String>,
-    saving: Boolean,
-    error: String?,
-    onSave: (Map<String, String>) -> Unit,
-) {
-    var editing by rememberSaveable(report.id, report.revision) { mutableStateOf(false) }
-    var values by remember(report.id, report.revision, savedValues) {
-        mutableStateOf(savedValues.toMap())
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Informasi tambahan", style = MaterialTheme.typography.titleMedium)
-        if (editing) {
-            fields.forEach { field ->
-                val value = values[field.fieldId].orEmpty()
-                val label = if (field.required) "${field.label} *" else field.label
-                when (field.type) {
-                    ReportFieldType.SHORT_TEXT,
-                    ReportFieldType.LONG_TEXT,
-                    ReportFieldType.NUMBER,
-                    ReportFieldType.DATE,
-                    -> OutlinedTextField(
-                        value = value,
-                        onValueChange = { values = values + (field.fieldId to it) },
-                        label = { Text(label) },
-                        singleLine = field.type != ReportFieldType.LONG_TEXT,
-                        minLines = if (field.type == ReportFieldType.LONG_TEXT) 3 else 1,
-                        enabled = !saving,
-                        modifier = Modifier.fillMaxWidth().testTag("report-field-${field.fieldId}"),
-                    )
-                    ReportFieldType.SINGLE_CHOICE -> Column {
-                        Text(label, style = MaterialTheme.typography.labelLarge)
-                        field.options.forEach { option ->
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                RadioButton(
-                                    selected = value == option.id,
-                                    onClick = { values = values + (field.fieldId to option.id) },
-                                    enabled = !saving,
-                                    modifier = Modifier.testTag(
-                                        "report-field-${field.fieldId}-option-${option.id}",
-                                    ),
-                                )
-                                Text(option.label)
-                            }
-                        }
-                    }
-                    ReportFieldType.CHECKLIST, ReportFieldType.MULTIPLE_CHOICE -> if (field.hasPerItemResponses) {
-                        ChecklistResponseEditor(
-                            field, label, value, !saving, "report-field-option-${field.fieldId}",
-                        ) { values = values + (field.fieldId to it) }
-                    } else Column {
-                        Text(label, style = MaterialTheme.typography.labelLarge)
-                        val selected = value.split(',').filter(String::isNotBlank).toSet()
-                        field.options.forEach { option ->
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(
-                                    checked = option.id in selected,
-                                    onCheckedChange = { checked ->
-                                        val next = if (checked) selected + option.id else selected - option.id
-                                        values = values + (field.fieldId to next.sorted().joinToString(","))
-                                    },
-                                    enabled = !saving,
-                                    modifier = Modifier.testTag(
-                                        "report-field-option-${field.fieldId}-${option.id}",
-                                    ),
-                                )
-                                Text(option.label)
-                            }
-                        }
-                    }
-                    ReportFieldType.REPEATABLE_ROW -> RepeatableRowsFieldEditor(
-                        field = field,
-                        value = value,
-                        enabled = !saving,
-                        tagPrefix = "report-field-${field.fieldId}",
-                        onValueChange = { values = values + (field.fieldId to it) },
-                    )
-                    ReportFieldType.BOOLEAN -> Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(label, modifier = Modifier.weight(1f))
-                        Switch(
-                            checked = value == "true",
-                            onCheckedChange = { checked ->
-                                values = values + (field.fieldId to checked.toString())
-                            },
-                            enabled = !saving,
-                            modifier = Modifier
-                                .testTag("report-field-${field.fieldId}")
-                                .semantics { contentDescription = label },
-                        )
-                    }
-                }
-            }
-            error?.let {
-                Text(
-                    it,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.testTag("report-field-error").semantics {
-                        liveRegion = LiveRegionMode.Polite
-                    },
-                )
-            }
-            Button(
-                onClick = { onSave(values) },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("report-field-save"),
-            ) { Text(if (saving) "Menyimpan…" else "Simpan informasi") }
-            OutlinedButton(
-                onClick = {
-                    values = savedValues.toMap()
-                    editing = false
-                },
-                enabled = !saving,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) { Text("Batal") }
-        } else {
-            fields.forEach { field ->
-                val value = values[field.fieldId].orEmpty()
-                Text("${field.label}: ${if (value.isBlank()) "Belum diisi" else ReportFieldValueCodec.displayValue(field, value)}")
-            }
-            OutlinedButton(
-                onClick = { editing = true },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("edit-report-fields"),
-            ) { Text("Isi informasi tambahan") }
-        }
-    }
-}
-
-@Composable
 private fun FotoLaporBottomNavigation(
     selectedDestination: String,
     onSelect: (String) -> Unit,
@@ -3724,12 +3239,18 @@ private fun FotoLaporBottomNavigation(
 private fun PhotoViewerScreen(
     photo: PhotoEntity,
     photoRepository: PhotoRepository,
+    index: Int,
+    photoCount: Int,
     categoryOptions: List<TemplatePhotoCategory>,
     onCategoryChange: (String?) -> Unit,
     onCaptionSave: (String?) -> Unit,
     pairCandidates: List<PhotoEntity>,
     onPairPhoto: (String) -> Unit,
     onUnpairPhoto: () -> Unit,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+    onPlacementChange: (PhotoPlacementV1) -> Unit,
+    onWatermarkSettings: () -> Unit,
     onClose: () -> Unit,
     onDelete: () -> Unit,
 ) {
@@ -3737,6 +3258,7 @@ private fun PhotoViewerScreen(
         mutableStateOf(photo.caption.orEmpty())
     }
     var pairMenuExpanded by rememberSaveable(photo.id) { mutableStateOf(false) }
+    var placementOpen by rememberSaveable(photo.id) { mutableStateOf(false) }
     val pairableRole = photo.categoryId == "BEFORE" || photo.categoryId == "AFTER"
     Surface(modifier = Modifier.fillMaxSize().testTag("photo-viewer"), color = Color(0xFF0B0B0B)) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -3774,7 +3296,9 @@ private fun PhotoViewerScreen(
                 )
             }
             Column(
-                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 16.dp),
+                modifier = Modifier.fillMaxWidth()
+                    .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                    .padding(start = 12.dp, end = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 if (categoryOptions.isNotEmpty()) {
@@ -3786,7 +3310,7 @@ private fun PhotoViewerScreen(
                             val selected = photo.categoryId == option.categoryId
                             TextButton(
                                 onClick = { onCategoryChange(option.categoryId) },
-                                modifier = Modifier
+                                modifier = Modifier.heightIn(min = 48.dp)
                                     .background(
                                         if (selected) Color(0xFF0F7B5A) else Color(0xFF1C1C1C),
                                         RoundedCornerShape(14.dp),
@@ -3801,6 +3325,32 @@ private fun PhotoViewerScreen(
                             }
                         }
                     }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        "Foto ${index + 1} dari $photoCount",
+                        color = Color(0xFFB8C0CC),
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(
+                        onClick = onMoveUp,
+                        enabled = index > 0,
+                        modifier = Modifier.testTag("photo-viewer-up"),
+                    ) { Text("Naik") }
+                    TextButton(
+                        onClick = onMoveDown,
+                        enabled = index < photoCount - 1,
+                        modifier = Modifier.testTag("photo-viewer-down"),
+                    ) { Text("Turun") }
+                    TextButton(
+                        onClick = { placementOpen = true },
+                        modifier = Modifier.testTag("photo-viewer-placement"),
+                    ) { Text("Tampilan") }
                 }
                 EvidenceStatusLine(photo = photo, repository = photoRepository)
                 if (pairableRole) {
@@ -3857,6 +3407,62 @@ private fun PhotoViewerScreen(
                         onClick = { onCaptionSave(captionDraft.trim().takeIf { it.isNotEmpty() }) },
                         modifier = Modifier.testTag("photo-viewer-caption-save"),
                     ) { Text("Simpan") }
+                }
+            }
+            if (placementOpen) {
+                val placement = runCatching { PhotoPlacementJson.decode(photo.layoutPlacementJson) }
+                    .getOrDefault(com.fotolapor.poc.report.data.PhotoPlacementV1())
+                com.fotolapor.poc.report.ui.AppSheet(onDismiss = { placementOpen = false }) {
+                    Text("Tampilan foto", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "Atur bagaimana foto mengisi halaman laporan.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { onPlacementChange(placement.withFitMode(PhotoFitMode.CONTAIN)) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Penuh") }
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.withFitMode(PhotoFitMode.COVER)) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Isi bingkai") }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.adjustZoom(-250)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Perkecil") }
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.adjustZoom(250)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Perbesar") }
+                    }
+                    Text("Geser fokus", style = MaterialTheme.typography.labelLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaX = -500)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Kiri") }
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaY = -500)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Atas") }
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaY = 500)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Bawah") }
+                        OutlinedButton(
+                            onClick = { onPlacementChange(placement.moveFocalPoint(deltaX = 500)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text("Kanan") }
+                    }
+                    TextButton(onClick = onWatermarkSettings, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Pengaturan watermark foto")
+                    }
                 }
             }
             Row(Modifier.fillMaxWidth().padding(12.dp)) {

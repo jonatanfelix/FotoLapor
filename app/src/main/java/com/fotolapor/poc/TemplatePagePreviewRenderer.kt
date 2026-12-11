@@ -40,7 +40,7 @@ internal object TemplatePagePreviewRenderer {
                 strokeWidth = tokens.photoFrameStroke
             }
             val photoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.rgb(238, 241, 244)
+                color = android.graphics.Color.rgb(247, 248, 250)
                 style = Paint.Style.FILL
             }
             val photoImagePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)

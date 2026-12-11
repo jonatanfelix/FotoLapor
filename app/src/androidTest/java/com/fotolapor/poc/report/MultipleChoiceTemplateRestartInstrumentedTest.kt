@@ -273,7 +273,7 @@ class MultipleChoiceTemplateRestartInstrumentedTest {
         composeRule.waitUntil(20_000L) {
             runCatching {
                 composeRule.onNodeWithTag("report-home-list")
-                    .performScrollToNode(hasTestTag("edit-report-fields"))
+                    .performScrollToNode(hasTestTag("edit-report-details"))
             }.isSuccess
         }
         composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(expectedFieldSummary))

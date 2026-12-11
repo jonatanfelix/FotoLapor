@@ -758,20 +758,26 @@ internal fun CameraCaptureScreen(
                     )
                 }
                 Text("Posisi watermark", style = MaterialTheme.typography.titleSmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(
-                        PhotoWatermarkCorner.TOP_LEFT to "Kiri atas",
-                        PhotoWatermarkCorner.TOP_RIGHT to "Kanan atas",
-                        PhotoWatermarkCorner.BOTTOM_LEFT to "Kiri bawah",
-                        PhotoWatermarkCorner.BOTTOM_RIGHT to "Kanan bawah",
-                    ).forEach { (corner, label) ->
-                        FilterChip(
-                            selected = wmCorner == corner,
-                            onClick = { wmCorner = corner },
-                            label = { Text(label) },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                                .testTag("camera-watermark-corner-${corner.name.lowercase()}"),
-                        )
+                // Two per row: at 360dp a single row squeezes the fourth label out of view.
+                listOf(
+                    PhotoWatermarkCorner.TOP_LEFT to "Kiri atas",
+                    PhotoWatermarkCorner.TOP_RIGHT to "Kanan atas",
+                    PhotoWatermarkCorner.BOTTOM_LEFT to "Kiri bawah",
+                    PhotoWatermarkCorner.BOTTOM_RIGHT to "Kanan bawah",
+                ).chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        pair.forEach { (corner, label) ->
+                            FilterChip(
+                                selected = wmCorner == corner,
+                                onClick = { wmCorner = corner },
+                                label = { Text(label, maxLines = 1) },
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                    .testTag("camera-watermark-corner-${corner.name.lowercase()}"),
+                            )
+                        }
                     }
                 }
                 wmError?.let { message ->

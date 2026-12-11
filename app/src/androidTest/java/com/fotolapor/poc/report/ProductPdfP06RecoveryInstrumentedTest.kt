@@ -132,7 +132,9 @@ class ProductPdfP06RecoveryInstrumentedTest {
         val sourceHash = sha256(source)
 
         composeRule.onNodeWithText(reportTitle).performClick()
-        awaitVisible("Preview laporan")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
         awaitPreviewPage()
         acceptVisibleWarnings()
@@ -205,7 +207,9 @@ class ProductPdfP06RecoveryInstrumentedTest {
         assertEquals(reportTitle, report.title)
 
         composeRule.onNodeWithText(reportTitle).performClick()
-        awaitVisible("Preview laporan")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
         awaitPreviewPage()
         acceptVisibleWarnings()

@@ -140,8 +140,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             }
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
             composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
-            awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+            }
             awaitPreviewPage()
             acceptVisibleWarnings()
             composeRule.onNodeWithTag("product-pdf-export").performScrollTo().performClick()
@@ -398,8 +400,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             val sourceHashes = photos.associate { it.id to sha256(File(context.filesDir, it.sourceRelativePath)) }
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
             composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
-            awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+            }
             awaitPreviewPage()
             acceptVisibleWarnings()
             composeRule.onNodeWithTag("product-pdf-export").performScrollTo().performClick()
@@ -541,8 +545,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             }
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
             composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
-            awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+            }
             awaitPreviewPage()
             acceptVisibleWarnings()
             composeRule.onNodeWithTag("product-pdf-export").performScrollTo().performClick()
@@ -822,8 +828,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
 
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
             composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
-            awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+            }
             awaitPreviewPage()
             acceptVisibleWarnings()
             val exportStartedAtMs = android.os.SystemClock.elapsedRealtime()
@@ -970,8 +978,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             val sourceHashes = sources.associate { it.id to sha256(File(context.filesDir, it.sourceRelativePath)) }
 
             composeRule.onNodeWithText(reportTitle).performClick()
-            awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+            }
             awaitPreviewPage()
             acceptVisibleWarnings()
             saveScreenshot("story19-preview-before-export.png")

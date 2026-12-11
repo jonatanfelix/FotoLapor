@@ -1894,7 +1894,7 @@ internal fun CustomTemplateEditorScreen(
                 shape = RoundedCornerShape(16.dp),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Urutan blok template", style = MaterialTheme.typography.titleSmall)
+                    Text("Susunan halaman", style = MaterialTheme.typography.titleSmall)
                     if (blocks.isEmpty()) {
                         Text("Belum ada blok. Tambahkan blok sebelum menyimpan.")
                     } else {
@@ -1958,7 +1958,7 @@ internal fun CustomTemplateEditorScreen(
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                     .testTag("template-editor-open-controls"),
                 shape = RoundedCornerShape(14.dp),
-            ) { Text("Tambah Blok") }
+            ) { Text("Tambah") }
             TextButton(
                 onClick = {
                     keyboardController?.hide()
@@ -1966,13 +1966,13 @@ internal fun CustomTemplateEditorScreen(
                         tryFillDocument = compileDraft()
                         tryFillError = null
                     } catch (failure: IllegalArgumentException) {
-                        tryFillError = failure.message ?: "Periksa blok template sebelum mencoba isian."
+                        tryFillError = failure.message ?: "Periksa susunan template sebelum mencoba isian."
                     }
                 },
                 enabled = !isSaving,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                     .testTag("template-editor-try-fill"),
-            ) { Text("Coba Isi") }
+            ) { Text("Pratinjau isi") }
         }
         tryFillError?.let { message ->
             AlertDialog(
@@ -2001,7 +2001,7 @@ internal fun CustomTemplateEditorScreen(
                 } catch (failure: TemplateStoreException) {
                     failure.message ?: "Periksa nama template sebelum menyimpan."
                 } catch (failure: IllegalArgumentException) {
-                    failure.message ?: "Periksa isi blok template sebelum menyimpan."
+                    failure.message ?: "Periksa isi template sebelum menyimpan."
                 }
                 showSaveReview = true
             },
@@ -2013,7 +2013,7 @@ internal fun CustomTemplateEditorScreen(
                 containerColor = studioAccent(),
                 contentColor = if (studioLight()) Color.White else MaterialTheme.colorScheme.onPrimary,
             ),
-        ) { Text(if (isSaving) "Menyimpan…" else "Periksa & simpan") }
+        ) { Text(if (isSaving) "Menyimpan…" else "Simpan") }
 
     }
     if (showSaveReview) {
@@ -2110,7 +2110,7 @@ internal fun CustomTemplateEditorScreen(
                     Text(
                         when {
                             firstFieldEditor -> "Tambah kolom data"
-                            focusBlockOnly -> "Edit blok"
+                            focusBlockOnly -> "Sesuaikan"
                             else -> "Blok template"
                         },
                         style = MaterialTheme.typography.titleLarge,
@@ -2127,7 +2127,7 @@ internal fun CustomTemplateEditorScreen(
                                 },
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                     .testTag("template-editor-show-order"),
-                            ) { Text("Urutan blok") }
+                            ) { Text("Susunan halaman") }
                         } else if (!firstFieldEditor) {
                             OutlinedButton(
                                 onClick = { addMenuExpanded = true },
@@ -2253,10 +2253,10 @@ internal fun CustomTemplateEditorScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
             if (focusBlockOnly) {
-                Text("Properti elemen", style = MaterialTheme.typography.titleMedium)
+                Text("Sesuaikan elemen", style = MaterialTheme.typography.titleMedium)
             } else if (!firstFieldEditor) {
                 TemplateEditorStepHeading(
-                    "03", "Urutan blok", "Seret pegangan untuk mengurutkan, atau pilih blok dan gunakan Naik/Turun.",
+                    "03", "Susunan halaman", "Seret pegangan untuk mengurutkan, atau pilih blok dan gunakan Naik/Turun.",
                 )
                 TemplateBlockOutline(
                     blocks = blocks,

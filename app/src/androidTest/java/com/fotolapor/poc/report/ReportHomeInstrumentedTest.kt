@@ -1217,7 +1217,9 @@ class ReportHomeInstrumentedTest {
             assertTrue("Both CameraX photos must be placed by the saved DOCX template.", layoutPhotoIds
                 .containsAll(finalPhotos.map { it.id }))
 
-            composeRule.onNodeWithTag("product-pdf-export")
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export")
                 .performScrollTo().assertIsEnabled().performClick()
             composeRule.waitUntil(90_000L) {
                 composeRule.onAllNodesWithTag("product-pdf-ready")
@@ -1283,8 +1285,7 @@ class ReportHomeInstrumentedTest {
 
             composeRule.onNodeWithTag("preview-back").performScrollTo().performClick()
             awaitVisible("Template: $templateName")
-            reportList.performScrollToNode(hasText("Kembali ke laporan"))
-            composeRule.onNodeWithText("Kembali ke laporan")
+            composeRule.onNodeWithContentDescription("Kembali ke proyek").performClick()
                 .assertIsDisplayed().performClick()
             awaitVisible(reportTitle)
             composeRule.onNodeWithTag("report-home-list")
@@ -1700,7 +1701,9 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
         composeRule.onNodeWithTag("open-report-preview").performClick()
-        awaitVisible("Preview laporan")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("report-preview-screen").assertIsDisplayed()
         composeRule.onNodeWithTag("preview-template-name").assertIsDisplayed()
         awaitVisible("Template: Checklist Gedung")
@@ -1756,13 +1759,13 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
         awaitVisible("Template: Inspeksi Dinamis")
         composeRule.waitUntil(10_000L) {
-            composeRule.onAllNodesWithTag("edit-report-fields").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("edit-report-fields").performScrollTo().performClick()
+        composeRule.onNodeWithTag("edit-report-details").performScrollTo().performClick()
         val fieldValue = "Baik — tidak ada kerusakan"
         composeRule.onNodeWithTag("report-field-${block.fieldId}")
             .performScrollTo().performTextReplacement(fieldValue)
-        composeRule.onNodeWithTag("report-field-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         composeRule.waitUntil(10_000L) {
             runBlocking {
                 repository.reportFieldValues(
@@ -1781,7 +1784,9 @@ class ReportHomeInstrumentedTest {
             .performScrollToNode(hasTestTag("open-report-preview"))
         composeRule.onNodeWithTag("open-report-preview").performClick()
         composeRule.onNodeWithTag("report-preview-screen").assertIsDisplayed()
-        awaitVisible("Preview laporan")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.waitUntil(30_000L) {
             composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
         }
@@ -1801,6 +1806,7 @@ class ReportHomeInstrumentedTest {
             }
         val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
         val workManager = androidx.work.WorkManager.getInstance(context)
+        acceptPreviewWarnings()
         composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
         composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
         val pointer = requireNotNull(jobStore.loadPointer(report.id))
@@ -2202,13 +2208,13 @@ class ReportHomeInstrumentedTest {
             .performScrollToNode(hasTestTag("report-row-${report.id}"))
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("edit-report-fields"))
-        composeRule.onNodeWithTag("edit-report-fields").performClick()
+            .performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").performClick()
         optionIds.indices.filter { it != 0 }.forEach { index ->
             composeRule.onNodeWithTag("report-field-option-${field.fieldId}-${optionIds[index]}")
                 .performScrollTo().performClick()
         }
-        composeRule.onNodeWithTag("report-field-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         composeRule.waitUntil(10_000L) {
             runBlocking {
                 repository.reportFieldValues(report.id, listOf(field))[field.fieldId]
@@ -2252,6 +2258,7 @@ class ReportHomeInstrumentedTest {
 
         val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
         val workManager = androidx.work.WorkManager.getInstance(context)
+        acceptPreviewWarnings()
         composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
         composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
         val pointer = requireNotNull(jobStore.loadPointer(report.id))
@@ -2499,15 +2506,18 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasText(report.title))
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
-        awaitVisible("Template: ${original.name}")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
         composeRule.onNodeWithTag("open-report-preview").performClick()
-        awaitVisible("Preview laporan")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.waitUntil(30_000L) {
             composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
         }
-        awaitVisible("Template: ${original.name}")
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos").forEach { warningId ->
             val warningTag = "preview-warning-accept-$warningId"
             if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
@@ -2519,6 +2529,7 @@ class ReportHomeInstrumentedTest {
         assertTrue(cacheExportRoot.isDirectory || cacheExportRoot.mkdirs())
         val exportBlocker = File(cacheExportRoot, report.id)
         assertTrue("The isolated report export path must start free", exportBlocker.createNewFile())
+        acceptPreviewWarnings()
         composeRule.onNodeWithTag("product-pdf-export")
             .performScrollTo().assertIsEnabled().performClick()
 
@@ -3228,7 +3239,9 @@ class ReportHomeInstrumentedTest {
             }
             val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
             val workManager = androidx.work.WorkManager.getInstance(context)
-            composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
             composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
             val pointer = requireNotNull(jobStore.loadPointer(report.id))
             val attemptTag = ProductPdfExportCoordinator.attemptTag(pointer.attemptId)
@@ -3372,8 +3385,8 @@ class ReportHomeInstrumentedTest {
             .performScrollToNode(hasTestTag("report-row-${report.id}"))
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("edit-report-fields"))
-        composeRule.onNodeWithTag("edit-report-fields").performClick()
+            .performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").performClick()
         val tablePrefix = "report-field-${tableField.fieldId}"
         composeRule.onNodeWithTag("$tablePrefix-add-row").performScrollTo().performClick()
         composeRule.onNodeWithTag("$tablePrefix-cell-0-0")
@@ -3382,7 +3395,7 @@ class ReportHomeInstrumentedTest {
             .performScrollTo().performTextReplacement("Selesai")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("report-field-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         composeRule.waitUntil(10_000L) {
             runBlocking {
                 val value = repository.reportFieldValues(report.id, pinned.document.formFields)[tableField.fieldId]
@@ -3417,6 +3430,7 @@ class ReportHomeInstrumentedTest {
         }
         val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
         val workManager = androidx.work.WorkManager.getInstance(context)
+        acceptPreviewWarnings()
         composeRule.onNodeWithTag("product-pdf-export").performScrollTo().performClick()
         composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
         val pointer = requireNotNull(jobStore.loadPointer(report.id))
@@ -3659,7 +3673,7 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag(reportRowTag).assertIsDisplayed().performClick()
         try {
             composeRule.waitUntil(15_000L) {
-                composeRule.onAllNodesWithTag("edit-report-fields").fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
             }
         } catch (failure: Throwable) {
             composeRule.onRoot(useUnmergedTree = true).printToLog("QuickBuilderReportTemplateFieldsNotLoaded")
@@ -3667,8 +3681,8 @@ class ReportHomeInstrumentedTest {
             throw failure
         }
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("edit-report-fields"))
-        composeRule.onNodeWithTag("edit-report-fields").assertIsDisplayed().performClick()
+            .performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").assertIsDisplayed().performClick()
         val formFields = pinnedRevision.document.formFields
         val customField = formFields.single { it.label == "Kondisi Rak" }
         val numberField = formFields.single { it.label == "Jumlah Rak" }
@@ -3684,17 +3698,22 @@ class ReportHomeInstrumentedTest {
             saveScreenshot("quick-builder-report-fields-missing")
             throw failure
         }
-        composeRule.onNodeWithTag(choiceTag).performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-detail-scroll").performScrollToNode(hasTestTag(choiceTag))
+        composeRule.onNodeWithTag(choiceTag).performClick()
         val numberValue = "12"
+        composeRule.onNodeWithTag("report-detail-scroll")
+            .performScrollToNode(hasTestTag("report-field-${numberField.fieldId}"))
         composeRule.onNodeWithTag("report-field-${numberField.fieldId}")
-            .performScrollTo().performTextReplacement(numberValue)
+            .performTextReplacement(numberValue)
         val selectedOptionIds = checklistField.options.take(2).map { it.id }
         selectedOptionIds.forEach { optionId ->
+            composeRule.onNodeWithTag("report-detail-scroll")
+                .performScrollToNode(hasTestTag("report-field-option-${checklistField.fieldId}-$optionId"))
             composeRule.onNodeWithTag(
                 "report-field-option-${checklistField.fieldId}-$optionId",
-            ).performScrollTo().performClick()
+            ).performClick()
         }
-        composeRule.onNodeWithTag("report-field-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         composeRule.waitUntil(10_000L) {
             runBlocking {
                 val values = repository.reportFieldValues(report.id, formFields)
@@ -3745,7 +3764,9 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("open-report-preview"))
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
             composeRule.waitUntil(30_000L) {
                 composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty() &&
                     composeRule.onAllNodesWithTag("preview-page-loading").fetchSemanticsNodes().isEmpty()
@@ -3757,8 +3778,6 @@ class ReportHomeInstrumentedTest {
             assertTrue(previewDescription.contains(checklistField.options[0].label))
             assertTrue(previewDescription.contains(numberValue))
             assertTrue(previewDescription.contains("Gudang A, Palembang"))
-            composeRule.onNodeWithText("Template: Inspeksi Gudang").assertIsDisplayed()
-
             val pageBounds = composeRule.onNodeWithTag("preview-page").fetchSemanticsNode().boundsInRoot
             val viewportBounds = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
             val visiblePageHeight = (
@@ -3789,7 +3808,9 @@ class ReportHomeInstrumentedTest {
             saveScreenshot("quick-builder-report-preview")
             val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
             val workManager = androidx.work.WorkManager.getInstance(context)
-            composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
             composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
             val pointer = requireNotNull(jobStore.loadPointer(report.id))
             val attemptTag = ProductPdfExportCoordinator.attemptTag(pointer.attemptId)
@@ -4258,8 +4279,8 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag(reportRowTag).performClick()
         awaitVisible("Template: $templateName")
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("edit-report-fields"))
-        composeRule.onNodeWithTag("edit-report-fields").performClick()
+            .performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").performClick()
 
         val longText = "Ada satu temuan minor. Rak penyimpanan perlu dirapikan."
         val dateValue = "2026-10-30"
@@ -4276,7 +4297,7 @@ class ReportHomeInstrumentedTest {
             "Perlu Tindak Lanjut",
             booleanControl.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single(),
         )
-        composeRule.onNodeWithTag("report-field-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
 
         val expectedValues = mapOf(
             longTextField.fieldId to longText,
@@ -4321,6 +4342,7 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithText("Memeriksa status ekspor tersimpan…")
                 .fetchSemanticsNodes().isEmpty()
         }
+        acceptPreviewWarnings()
         composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
         composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
         val pointer = requireNotNull(jobStore.loadPointer(report.id))
@@ -4455,14 +4477,14 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag(reportRowTag).performClick()
         awaitVisible("Template: $templateName")
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("edit-report-fields"))
-        composeRule.onNodeWithTag("edit-report-fields").performClick()
+            .performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").performClick()
 
         val firstOptionTag = "report-field-option-${field.fieldId}-choice-1"
         val thirdOptionTag = "report-field-option-${field.fieldId}-choice-3"
         composeRule.onNodeWithTag(firstOptionTag).performScrollTo().performClick().assertIsOn()
         composeRule.onNodeWithTag(thirdOptionTag).performScrollTo().performClick().assertIsOn()
-        composeRule.onNodeWithTag("report-field-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         val expectedValue = "choice-1,choice-3"
         composeRule.waitUntil(10_000L) {
             runBlocking {
@@ -4498,6 +4520,7 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithText("Memeriksa status ekspor tersimpan…")
                 .fetchSemanticsNodes().isEmpty()
         }
+        acceptPreviewWarnings()
         composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
         composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
         val pointer = requireNotNull(jobStore.loadPointer(report.id))
@@ -5097,7 +5120,9 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("report-row-${report.id}").performClick()
             awaitVisible(report.title)
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
             composeRule.waitUntil(30_000L) {
                 composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
             }
@@ -5127,7 +5152,9 @@ class ReportHomeInstrumentedTest {
 
             val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
             val workManager = androidx.work.WorkManager.getInstance(context)
-            composeRule.onNodeWithTag("product-pdf-export").performScrollTo().performClick()
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export").performScrollTo().performClick()
             composeRule.waitUntil(30_000L) {
                 jobStore.loadPointer(report.id) != null ||
                     composeRule.onAllNodesWithTag("product-pdf-action-error")
@@ -5913,7 +5940,7 @@ class ReportHomeInstrumentedTest {
             .performScrollTo().performTextReplacement("Jakarta, Blok A")
         composeRule.onNodeWithTag("report-edit-notes")
             .performScrollTo().performTextReplacement("Checklist selesai; tekanan normal.")
-        composeRule.onNodeWithTag("report-details-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         awaitVisible("Tanggal tidak valid. Gunakan format YYYY-MM-DD, lalu simpan kembali.")
         saveScreenshot("screen-e-report-details-invalid-date.png")
 
@@ -5936,7 +5963,7 @@ class ReportHomeInstrumentedTest {
 
         composeRule.onNodeWithTag("report-edit-date")
             .performScrollTo().performTextReplacement("2026-11-09")
-        composeRule.onNodeWithTag("report-details-save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-details-save").performClick()
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasText("Laporan diperbarui"))
         composeRule.onNodeWithText("Laporan diperbarui").assertIsDisplayed()
@@ -5978,7 +6005,9 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
         composeRule.onNodeWithTag("open-report-preview").performClick()
-        awaitVisible("Preview laporan")
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
 
         composeRule.onNodeWithTag("preview-warning-accept-no-photos")
             .performScrollTo().assertIsDisplayed().performClick()
@@ -6389,7 +6418,7 @@ class ReportHomeInstrumentedTest {
                 .performScrollTo().performTextReplacement(exportedReportTitle)
             composeRule.onNodeWithTag("report-edit-notes")
                 .performScrollTo().performTextReplacement("Ada 1 temuan minor untuk ditindaklanjuti.")
-            composeRule.onNodeWithTag("report-details-save").performScrollTo().performClick()
+            composeRule.onNodeWithTag("report-details-save").performClick()
             awaitVisible(exportedReportTitle)
             saveScreenshot("story18-report-details-note-saved.png")
 
@@ -6429,7 +6458,9 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("open-report-preview"))
             composeRule.onNodeWithTag("open-report-preview").assertIsDisplayed().performClick()
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
             composeRule.waitUntil(60_000L) {
                 try {
                     composeRule.onNodeWithTag("preview-page").assertExists()
@@ -6461,7 +6492,9 @@ class ReportHomeInstrumentedTest {
             }
             assertTrue("The camera photo must appear in the visible Live Report preview", previewPageVisible)
             saveScreenshot("story18-webcam-live-report-layout.png")
-            composeRule.onNodeWithTag("product-pdf-export")
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export")
                 .performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
             composeRule.waitUntil(90_000L) {
                 try {
@@ -6730,7 +6763,9 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("open-report-preview"))
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
             composeRule.onNodeWithTag("report-preview-screen").performTouchInput { swipeUp() }
             try {
                 composeRule.waitUntil(30_000L) {
@@ -7089,9 +7124,13 @@ class ReportHomeInstrumentedTest {
             runBlocking { activeStore.set(id) }
 
             composeRule.onNodeWithText(reportTitle).performClick()
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
-            awaitVisible("Preview laporan")
+            composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
+        }
             composeRule.waitUntil(60_000L) {
                 try {
                     composeRule.onNodeWithTag("preview-page").assertExists()
@@ -7158,7 +7197,9 @@ class ReportHomeInstrumentedTest {
                 freeBytes in 1..(targetFreeBytes + 256L * 1024),
             )
 
-            composeRule.onNodeWithTag("product-pdf-export")
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export")
                 .performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
             composeRule.waitUntil(120_000L) {
                 try {
@@ -7419,16 +7460,17 @@ class ReportHomeInstrumentedTest {
                 .performScrollToNode(hasText(reportTitle))
             composeRule.onNodeWithText(reportTitle).performClick()
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("edit-report-fields"))
-            composeRule.onNodeWithTag("edit-report-fields").performScrollTo()
+                .performScrollToNode(hasTestTag("edit-report-details"))
+            composeRule.onNodeWithTag("edit-report-details").performScrollTo()
                 .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             composeRule.waitUntil(10_000L) {
                 composeRule.onAllNodesWithTag("report-field-$noteFieldId").fetchSemanticsNodes().isNotEmpty()
             }
+            composeRule.onNodeWithTag("report-detail-scroll")
+                .performScrollToNode(hasTestTag("report-field-$noteFieldId"))
             composeRule.onNodeWithTag("report-field-$noteFieldId")
-                .performScrollTo()
                 .performTextReplacement(reportNote)
-            composeRule.onNodeWithTag("report-field-save").performScrollTo()
+            composeRule.onNodeWithTag("report-details-save")
                 .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             // Field save persisted below.
             composeRule.waitUntil(10_000L) {
@@ -7448,9 +7490,7 @@ class ReportHomeInstrumentedTest {
             assertEquals(report.id, runBlocking { repository.activeReportId() })
             saveDiagnosticScreenshotToMediaStore("fotolapor-journey-report-saved-$testToken.png")
 
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Kembali ke laporan"))
-            composeRule.onNodeWithText("Kembali ke laporan").performClick()
+            composeRule.onNodeWithContentDescription("Kembali ke proyek").performClick()
             grantCameraPermissionIfDeclared()
             composeRule.onNodeWithTag("bottom-nav-camera").performClick()
             composeRule.waitUntil(30_000L) {
@@ -7489,8 +7529,10 @@ class ReportHomeInstrumentedTest {
                 .performScrollToNode(hasTestTag("report-row-${report.id}"))
             saveDiagnosticScreenshotToMediaStore("fotolapor-journey-project-detail-$testToken.png")
             composeRule.onNodeWithTag("report-row-${report.id}").performClick()
-            awaitVisible("Template: $templateName")
-            composeRule.onNodeWithTag("report-project-breadcrumb").assertTextEquals("Proyek: $projectName")
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("edit-report-details").assertIsDisplayed()
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("open-report-preview"))
             composeRule.onNodeWithTag("open-report-preview").performClick()
@@ -7504,7 +7546,8 @@ class ReportHomeInstrumentedTest {
                         composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
                     }
                 }
-            composeRule.onNodeWithTag("preview-open-fullscreen").performScrollTo().performClick()
+            composeRule.onNodeWithTag("preview-more").performClick()
+            composeRule.onNodeWithTag("preview-open-fullscreen").performClick()
             composeRule.waitUntil(30_000L) {
                 composeRule.onAllNodesWithTag("preview-fullscreen-page").fetchSemanticsNodes().isNotEmpty()
             }
@@ -7514,8 +7557,12 @@ class ReportHomeInstrumentedTest {
             saveDiagnosticScreenshotToMediaStore("fotolapor-journey-report-preview-page-$testToken.png")
             composeRule.onNodeWithTag("preview-fullscreen-close").performClick()
 
-            composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled()
-            composeRule.onNodeWithTag("product-pdf-export").performClick()
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled()
+            acceptPreviewWarnings()
+            acceptPreviewWarnings()
+        composeRule.onNodeWithTag("product-pdf-export").performClick()
             composeRule.waitUntil(10_000L) {
                 listOf("product-pdf-exporting", "product-pdf-ready", "product-pdf-error", "product-pdf-action-error")
                     .any { composeRule.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty() }
@@ -7791,7 +7838,8 @@ class ReportHomeInstrumentedTest {
             previewPage.performScrollTo().assertIsDisplayed()
             saveScreenshot("story18-preview-photo-page-3.png")
             saveDiagnosticScreenshotToMediaStore("story18-preview-photo-page-3.png")
-            composeRule.onNodeWithTag("preview-open-fullscreen").performScrollTo().performClick()
+            composeRule.onNodeWithTag("preview-more").performClick()
+            composeRule.onNodeWithTag("preview-open-fullscreen").performClick()
             composeRule.waitUntil(30_000L) {
                 composeRule.onAllNodesWithTag("preview-fullscreen-page")
                     .fetchSemanticsNodes().isNotEmpty()
@@ -8100,6 +8148,24 @@ class ReportHomeInstrumentedTest {
         return output.toByteArray()
     }
 
+
+
+    /**
+     * Preview warnings now live in one review sheet; accept them there so the
+     * verified export path stays reachable without hunting cards in the scroll.
+     */
+    private fun acceptPreviewWarnings() {
+        if (composeRule.onAllNodesWithText("Tinjau").fetchSemanticsNodes().isEmpty()) return
+        composeRule.onNodeWithText("Tinjau").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Terima semua peringatan").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Terima semua peringatan").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Terima semua peringatan").fetchSemanticsNodes().isEmpty()
+        }
+        composeRule.waitForIdle()
+    }
 
     private fun awaitVisible(text: String, substring: Boolean = false) {
         composeRule.waitUntil(30_000L) {
