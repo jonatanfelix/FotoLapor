@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performClick
@@ -27,6 +28,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.swipeDown
 import androidx.test.platform.app.InstrumentationRegistry
@@ -61,6 +63,10 @@ class ReportHomeFontScaleInstrumentedTest {
     private val activeKey = "active_report_test_$testToken"
     private val templateStoreDirectoryName = "templates_test_$testToken"
     private lateinit var database: ReportDatabase
+    private var seededReportId: String? = null
+    private var seededRowTag: String? = null
+    private var seededCommittedPhotos: List<com.fotolapor.poc.report.data.PhotoEntity> = emptyList()
+    private var seededOriginalPhotos: List<com.fotolapor.poc.report.data.PhotoEntity> = emptyList()
 
     private val composeRule = createAndroidComposeRule<ReportHomeTestActivity>()
     private val testSetupRule = TestRule { base, description ->
@@ -71,6 +77,9 @@ class ReportHomeFontScaleInstrumentedTest {
                 ReportHomeTestActivity.testTemplateStoreDirectoryName = templateStoreDirectoryName
                 ReportHomeTestActivity.testFontScaleOverride =
                     if (description.methodName.contains("130Percent")) 1.3f else 2.0f
+                if (description.methodName == "reportEditorControlsRemainAccessibleAt200PercentFontScale") {
+                    seedEditorFixture()
+                }
                 try {
                     base.evaluate()
                 } finally {
@@ -93,6 +102,62 @@ class ReportHomeFontScaleInstrumentedTest {
 
     @After fun tearDown() {
         database.close()
+    }
+
+    // Seeds the editor fixture before the activity launches so the UI loads it
+    // on first composition. Avoids scenario.recreate(), which loses the
+    // compose test owner on API 24 (semantics queries then throw IllegalState).
+    private fun seedEditorFixture() {
+        val seedDatabase = ReportDatabase.open(context, databaseName)
+        try {
+            val reportRepository = ReportRepository(
+                seedDatabase.reportDao(),
+                PreferenceActiveReportStore(context, activeKey),
+            )
+            val report = runBlocking {
+                reportRepository.createDraft(
+                    projectId = reportRepository.createProject("Fixture project").id,
+                    template = BuiltInTemplates.all.single { it.id == "builtin.ac" },
+                    title = "Editor aksesibel",
+                    jobDate = "2026-10-25",
+                    staffName = "Rina",
+                    locationText = null,
+                )
+            }
+            seededReportId = report.id
+            seededRowTag = "report-row-${report.id}"
+            val photoRepository = PhotoRepository(seedDatabase, context.filesDir)
+            val committed = mutableListOf<com.fotolapor.poc.report.data.PhotoEntity>()
+            repeat(2) { index ->
+                val pending = photoRepository.createCaptureTempFile()
+                val bitmap = Bitmap.createBitmap(
+                    if (index == 0) 96 else 64,
+                    if (index == 0) 64 else 96,
+                    Bitmap.Config.ARGB_8888,
+                )
+                try {
+                    bitmap.eraseColor(if (index == 0) 0xff336699.toInt() else 0xff936442.toInt())
+                    FileOutputStream(pending).use { output ->
+                        assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output))
+                    }
+                    committed += runBlocking {
+                        photoRepository.commitCapturedFile(
+                            reportId = report.id,
+                            temporaryFile = pending,
+                            captureTimeUtcEpochMs = 1_760_000_000_000L + index,
+                        ).photo
+                    }
+                } finally {
+                    bitmap.recycle()
+                    photoRepository.deleteCaptureTempFile(pending)
+                }
+            }
+            seededCommittedPhotos = committed
+            seededOriginalPhotos = runBlocking { photoRepository.photosForReport(report.id) }
+            assertEquals(2, seededOriginalPhotos.size)
+        } finally {
+            seedDatabase.close()
+        }
     }
 
     @Test fun templateAndSaveActionsExpandAt130PercentFontScale() {
@@ -125,24 +190,27 @@ class ReportHomeFontScaleInstrumentedTest {
         assertQuickBuilderControlsAtFontScale(2f, "quick-builder-controls-font-scale-200.png")
     }
     private fun ensureProjectSelected() {
+        // Create/select through the real UI. Avoids scenario.recreate(), which
+        // loses the compose test owner on API 24 (semantics queries then throw).
         val reportRepository = ReportRepository(
             database.reportDao(),
             PreferenceActiveReportStore(context, activeKey),
         )
-        val projectId = runBlocking { reportRepository.allProjects().firstOrNull()?.id }
-            ?: runBlocking { reportRepository.createProject("Proyek uji").id }
-        // The project is seeded directly in the repository, so the already-started
-        // UI has not loaded it; recreate so the project list reloads from the
-        // database before interacting with it (mirrors createDraft in
-        // ReportHomeInstrumentedTest).
-        composeRule.activityRule.scenario.recreate()
-        composeRule.waitUntil(10_000L) {
-            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        composeRule.onNodeWithTag("bottom-nav-projects").performClick()
+        if (runBlocking { reportRepository.allProjects() }.isEmpty()) {
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("+ Proyek"))
+            composeRule.onNodeWithTag("project-create").performClick()
+            composeRule.onNodeWithTag("project-name").performTextReplacement("Proyek uji")
+            composeRule.onNodeWithTag("project-save").performClick()
+            awaitVisible("Proyek aktif: Proyek uji")
+        } else {
+            val projectId = runBlocking { reportRepository.allProjects().first().id }
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasTestTag("project-open-$projectId"))
+            composeRule.onNodeWithTag("project-open-$projectId").performClick()
+            composeRule.onNodeWithTag("project-detail-back").performClick()
         }
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("project-open-$projectId"))
-        composeRule.onNodeWithTag("project-open-$projectId").performClick()
-        composeRule.onNodeWithTag("project-detail-back").performClick()
+        composeRule.onNodeWithTag("bottom-nav-home").performClick()
         composeRule.waitForIdle()
     }
 
@@ -302,58 +370,13 @@ class ReportHomeFontScaleInstrumentedTest {
             "Report editor accessibility check must use 200% system font scale",
             composeRule.activity.resources.configuration.fontScale >= 1.99f,
         )
-        awaitVisible("Belum ada laporan")
-        val reportRepository = ReportRepository(
-            database.reportDao(),
-            PreferenceActiveReportStore(context, activeKey),
-        )
-        val report = runBlocking {
-            reportRepository.createDraft(
-                projectId = reportRepository.createProject("Fixture project").id,
-                template = BuiltInTemplates.all.single { it.id == "builtin.ac" },
-                title = "Editor aksesibel",
-                jobDate = "2026-10-25",
-                staffName = "Rina",
-                locationText = null,
-            )
-        }
-        val reportId = report.id
-        val reportRowTag = "report-row-$reportId"
+        val reportId = requireNotNull(seededReportId)
+        val reportRowTag = requireNotNull(seededRowTag)
         val photoRepository = PhotoRepository(database, context.filesDir)
-        val committedPhotos = mutableListOf<PhotoEntity>()
+        val committedPhotos = seededCommittedPhotos
+        val originalPhotos = seededOriginalPhotos
         try {
-            repeat(2) { index ->
-                val pending = photoRepository.createCaptureTempFile()
-                val bitmap = Bitmap.createBitmap(
-                    if (index == 0) 96 else 64,
-                    if (index == 0) 64 else 96,
-                    Bitmap.Config.ARGB_8888,
-                )
-                try {
-                    bitmap.eraseColor(if (index == 0) 0xff336699.toInt() else 0xff936442.toInt())
-                    FileOutputStream(pending).use { output ->
-                        assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output))
-                    }
-                    committedPhotos += runBlocking {
-                        photoRepository.commitCapturedFile(
-                            reportId = reportId,
-                            temporaryFile = pending,
-                            captureTimeUtcEpochMs = 1_760_000_000_000L + index,
-                        ).photo
-                    }
-                } finally {
-                    bitmap.recycle()
-                    photoRepository.deleteCaptureTempFile(pending)
-                }
-            }
-            val originalPhotos = runBlocking { photoRepository.photosForReport(reportId) }
-            assertEquals(2, originalPhotos.size)
-            composeRule.activityRule.scenario.recreate()
-            assertTrue(
-                "Report editor accessibility check must retain 200% system font scale after test fixture reload",
-                composeRule.activity.resources.configuration.fontScale >= 1.99f,
-            )
-            awaitVisible(report.title)
+            awaitVisible("Editor aksesibel")
             val reportList = composeRule.onNodeWithTag("report-home-list")
             reportList.performScrollToNode(hasTestTag(reportRowTag))
             composeRule.onNodeWithTag(reportRowTag).performClick()
@@ -362,7 +385,7 @@ class ReportHomeFontScaleInstrumentedTest {
             fun assertActionableTarget(testTag: String) {
                 reportList.performScrollToNode(hasTestTag(testTag))
                 val control = composeRule.onNodeWithTag(testTag)
-                control.assertIsDisplayed()
+                control.performScrollTo().assertIsDisplayed()
                 val node = control.fetchSemanticsNode()
                 assertEquals("$testTag role", Role.Button, node.config[SemanticsProperties.Role])
                 assertTrue(
@@ -377,7 +400,7 @@ class ReportHomeFontScaleInstrumentedTest {
             fun assertEditableField(testTag: String) {
                 reportList.performScrollToNode(hasTestTag(testTag))
                 val field = composeRule.onNodeWithTag(testTag)
-                field.assertIsDisplayed()
+                field.performScrollTo().assertIsDisplayed()
                 val node = field.fetchSemanticsNode()
                 assertTrue(
                     "$testTag must expose editable text semantics",
@@ -937,6 +960,14 @@ class ReportHomeFontScaleInstrumentedTest {
             ) {
                 true
             } else if (runCatching {
+                    // Forward-only scroll actions lose targets above the folded
+                    // header; reset to the first item before searching downward.
+                    composeRule.onNodeWithTag("report-home-list").performScrollToIndex(0)
+                    composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
+                }.isSuccess
+            ) {
+                true
+            } else if (runCatching {
                     composeRule.onNodeWithTag("report-home-list")
                         .performScrollToNode(hasText(text, substring = substring))
                     composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
@@ -962,8 +993,6 @@ class ReportHomeFontScaleInstrumentedTest {
         }
         } catch (failure: Throwable) {
             saveScreenshot("fontscale-timeout.png")
-            runCatching { composeRule.onRoot().printToLog("FONTSCALE_DUMP") }
-            // (Diagnostic DB dump removed; screenshot retained for timeouts.)
             throw failure
         }
     }
