@@ -1,8 +1,8 @@
+d3b8275 feat(ui): wire workspace, detail form, preview and tests (follow-up)
+f0bf347 feat(ui): photo-first report workspace, document-first preview
 5e36832 feat(qa-mcp): 27 audited QA tools behind the existing OAuth endpoint
 3c75991 fix(mcp): normalize Accept so ChatGPT negotiates streamable HTTP
 c3de390 fix(mcp): real-IP rate limiting + body cap; document residual risk
 46e3f09 ops: OAuth-gated MCP bridge for the FotoLapor emulator
 081ac03 docs(openspec): record closed gates in archived 06 tasks
 3209d7b docs(openspec): complete archive rename for 06-simplify-app-navigation
-19c91c0 fix(api24): replace java.time with SimpleDateFormat (minSdk 24)
-6707daf test(fontscale): remove recreate dependency, strengthen waits
