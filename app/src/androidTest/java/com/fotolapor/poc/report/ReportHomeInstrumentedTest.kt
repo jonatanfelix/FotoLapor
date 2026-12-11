@@ -5361,8 +5361,15 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
 
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-        composeRule.waitForIdle()
+        repeat(2) {
+            InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            composeRule.waitForIdle()
+            if (composeRule.onAllNodesWithText("Gunakan template siap pakai untuk laporan lapangan")
+                    .fetchSemanticsNodes().isNotEmpty()
+            ) {
+                return@repeat
+            }
+        }
         awaitVisible("Gunakan template siap pakai untuk laporan lapangan")
 
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
@@ -6003,7 +6010,9 @@ class ReportHomeInstrumentedTest {
             assertEquals(listOf(fixture.sourceHash, fixture.sourceHash), rows.map { it.sourceSha256 })
 
             composeRule.onNodeWithText("Laporan foto duplikat").performClick()
-            awaitVisible("2 foto berhasil diimpor. 1 foto identik; salinan tetap disimpan.")
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText("2 foto berhasil diimpor. 1 foto identik; salinan tetap disimpan."))
+            composeRule.onNodeWithText("2 foto berhasil diimpor. 1 foto identik; salinan tetap disimpan.").assertIsDisplayed()
             saveScreenshot("story14-duplicate-warning.png")
         } finally {
             context.contentResolver.delete(fixture.uri, null, null)

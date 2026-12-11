@@ -1501,10 +1501,9 @@ internal fun ReportHome(
         val customTemplate = selectedCustomTemplate?.takeIf { it.id == selectedTemplateId }
         val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
         val focus = androidx.compose.ui.platform.LocalFocusManager.current
-        androidx.activity.compose.BackHandler(enabled = true) {
-            keyboard?.hide()
-            focus.clearFocus()
-        }
+        // No local BackHandler here: an always-enabled handler that only hides
+        // the keyboard would shadow the top-level handler and trap system
+        // BACK in the form. Navigation back is handled at the top level.
         Column(
             modifier = Modifier.fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)

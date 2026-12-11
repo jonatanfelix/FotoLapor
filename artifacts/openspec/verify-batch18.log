@@ -1,0 +1,43 @@
+
+com.fotolapor.poc.AppLaunchTest:...
+com.fotolapor.poc.report.CanvasTemplateUiTest:
+Error in canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText(CanvasTemplateUiTest.kt:64)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText$default(CanvasTemplateUiTest.kt:63)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:90)
+
+com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
+Error in systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7978)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7977)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5366)
+
+
+Time: 60.506
+There were 2 failures:
+1) canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText(CanvasTemplateUiTest.kt:64)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText$default(CanvasTemplateUiTest.kt:63)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:90)
+2) systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7978)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7977)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5366)
+
+FAILURES!!!
+Tests run: 7,  Failures: 2
+
+

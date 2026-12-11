@@ -1,0 +1,52 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
+Error in systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7978)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7977)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5366)
+
+com.fotolapor.poc.AppLaunchTest:..
+Error in importsReviewsConfirmsSaveAndReopensTheStoredTemplate(com.fotolapor.poc.AppLaunchTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Simpan template?' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.AppLaunchTest.importsReviewsConfirmsSaveAndReopensTheStoredTemplate(AppLaunchTest.kt:57)
+
+com.fotolapor.poc.report.CanvasTemplateUiTest:
+Error in canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText(CanvasTemplateUiTest.kt:64)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText$default(CanvasTemplateUiTest.kt:63)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:90)
+
+com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest:.
+
+Time: 60.166
+There were 3 failures:
+1) systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7978)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7977)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5366)
+2) importsReviewsConfirmsSaveAndReopensTheStoredTemplate(com.fotolapor.poc.AppLaunchTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Simpan template?' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.AppLaunchTest.importsReviewsConfirmsSaveAndReopensTheStoredTemplate(AppLaunchTest.kt:57)
+3) canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText(CanvasTemplateUiTest.kt:64)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText$default(CanvasTemplateUiTest.kt:63)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:90)
+
+FAILURES!!!
+Tests run: 7,  Failures: 3
+
+

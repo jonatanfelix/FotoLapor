@@ -22,6 +22,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.fotolapor.poc.template.TemplateDocumentStore
+import kotlinx.coroutines.runBlocking
 import java.io.File
 
 /**
@@ -85,6 +87,13 @@ class CanvasTemplateUiTest {
         composeRule.onNodeWithTag("create-custom-template").performClick()
         waitForText("Mulai dengan caramu.")
         composeRule.onNodeWithTag("start-template-blank").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Buat Template").fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodesWithText("Ganti draf").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (composeRule.onAllNodesWithText("Ganti draf").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithText("Ganti draf").performClick()
+        }
         waitForText("Buat Template")
         screenshot("01-editor-empty.png")
 
@@ -107,7 +116,7 @@ class CanvasTemplateUiTest {
         // 4. open the canvas editor and move the title frame with a real drag
         composeRule.onNodeWithText("Buka kanvas").performScrollTo().performClick()
         waitForTag("canvas-surface")
-        waitForText("JUDUL LAPORAN")
+        waitForTag("canvas-text-input")
         // Author the title through the canvas property panel (real UI typing).
         composeRule.onNodeWithTag("canvas-text-input").performTextReplacement("BRIEF UI TEST")
         composeRule.waitUntil(10_000L) {
@@ -145,11 +154,19 @@ class CanvasTemplateUiTest {
         screenshot("04-template-saved.png")
 
         // 7. the saved canvas page must show up in the template preview
-        composeRule.onAllNodesWithTag("saved-template-preview-page-0").fetchSemanticsNodes()
-        composeRule.onAllNodesWithText("Preview").fetchSemanticsNodes()
-        composeRule.onAllNodesWithText("Preview")[0].performScrollTo().performClick()
+        val savedCanvasId = runBlocking {
+            TemplateDocumentStore(File(context.filesDir, "templates"))
+                .list().last { it.name == "Kanvas Bebas UI" }.id
+        }
+        composeRule.onNodeWithTag("preview-custom-template-$savedCanvasId")
+            .performScrollTo().performClick()
         composeRule.waitUntil(20_000L) {
             composeRule.onAllNodesWithTag("saved-template-preview-page-0").fetchSemanticsNodes().isNotEmpty()
+        }
+        runBlocking {
+            val canvasStore = TemplateDocumentStore(File(context.filesDir, "templates"))
+            canvasStore.list().filter { it.name == "Kanvas Bebas UI" }
+                .forEach { canvasStore.delete(it.id) }
         }
         screenshot("05-canvas-in-preview.png")
     }

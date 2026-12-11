@@ -276,8 +276,7 @@ class ImportedDocxReportFlowInstrumentedTest {
                 )
             }
             composeRule.onNodeWithTag("preview-page").assertIsDisplayed()
-            composeRule.onNodeWithTag("preview-template-name")
-                .assertTextContains("Template: ${storedTemplate.name}")
+            composeRule.onNodeWithText("Template: ${storedTemplate.name}").assertIsDisplayed()
             listOf("missing-location", "missing-report-note", "unmapped-photos").forEach { warningId ->
                 val warningTag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {

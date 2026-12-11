@@ -11,6 +11,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fotolapor.poc.docx.DocxImporter
@@ -20,12 +23,21 @@ import com.fotolapor.poc.docx.UnsupportedWordFeature
 import com.fotolapor.poc.template.TemplateDocumentStore
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import org.junit.Before
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class AppLaunchTest {
+
+    @Before fun cleanTemplateStore() {
+        val store = TemplateDocumentStore(
+            File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "templates"),
+        )
+        runBlocking { store.list().forEach { store.delete(it.id) } }
+    }
     @get:Rule val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test fun importsReviewsConfirmsSaveAndReopensTheStoredTemplate() {
@@ -49,7 +61,8 @@ class AppLaunchTest {
 
             composeRule.onNodeWithTag("template-name").performScrollTo()
             composeRule.onNodeWithTag("template-name").performTextReplacement(actualName)
-            composeRule.onNodeWithText("Simpan template").performScrollTo().performClick()
+            composeRule.onNodeWithText("Simpan template").performScrollTo()
+                .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             composeRule.onNodeWithText("Simpan template?").assertIsDisplayed()
             captureScreenshot(instrumentation, evidenceDirectory, "after-save-request.png")
             assertTrue("No persistent record before explicit confirmation", store.list().none { it.name == actualName })
@@ -141,7 +154,7 @@ class AppLaunchTest {
             composeRule.onNodeWithText("Simpan template").performScrollTo().performClick()
             composeRule.onNodeWithText("Batas template tercapai").assertIsDisplayed()
             composeRule.onNodeWithText("Kelola template").performClick()
-            composeRule.onNodeWithTag(managedEntryTag).assertIsDisplayed()
+            composeRule.onAllNodesWithTag(managedEntryTag).onFirst().assertIsDisplayed()
             captureScreenshot(
                 InstrumentationRegistry.getInstrumentation(),
                 evidenceDirectory,

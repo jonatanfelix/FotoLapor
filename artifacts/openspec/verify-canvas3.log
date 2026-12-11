@@ -1,0 +1,25 @@
+
+com.fotolapor.poc.report.CanvasTemplateUiTest:
+Error in canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText(CanvasTemplateUiTest.kt:64)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText$default(CanvasTemplateUiTest.kt:63)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:90)
+
+
+Time: 23.477
+There was 1 failure:
+1) canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText(CanvasTemplateUiTest.kt:64)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.waitForText$default(CanvasTemplateUiTest.kt:63)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:90)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
