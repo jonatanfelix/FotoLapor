@@ -1311,9 +1311,20 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             return@withContext false
         }
 
+        val gpsConsentChanged = existing.allowDeviceGps != allowDeviceGps ||
+            existing.readExifGps != readExifGps || existing.watermarkGps != watermarkGps
         photoDao.photosForReport(reportId)
             .mapNotNull(PhotoEntity::derivativeRelativePath)
-            .forEach(::deleteDerivative)
+            .forEach { path ->
+                if (gpsConsentChanged && path.startsWith("photo-evidence-derivatives/")) {
+                    val evidenceFile = resolvePrivatePath(path)
+                    if (evidenceFile.exists() && !evidenceFile.delete()) {
+                        throw IOException("Turunan segel bukti tidak dapat dihapus.")
+                    }
+                } else {
+                    deleteDerivative(path)
+                }
+            }
 
         val changed = database.withTransaction {
             val current = database.reportDao().byId(reportId)
@@ -1375,13 +1386,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     private fun deleteDerivative(relativePath: String) {
         // Settings invalidation may delete sealed derivatives (revocation);
         // cache-cleanup callers guard by prefix before invoking this.
-        if (relativePath.startsWith("photo-evidence-derivatives/")) {
-            val evidenceFile = resolvePrivatePath(relativePath)
-            if (evidenceFile.exists() && !evidenceFile.delete()) {
-                throw IOException("Turunan segel bukti tidak dapat dihapus.")
-            }
-            return
-        }
+        if (relativePath.startsWith("photo-evidence-derivatives/")) return
         if (!relativePath.startsWith("photo-derivatives/")) {
             throw IOException("Path turunan foto tidak valid.")
         }

@@ -184,7 +184,21 @@ internal fun TemplateSelectionFlowScreen(
     }
     var photosPerPage by rememberSaveable { mutableStateOf(restoredDraft?.photosPerPage) }
     var documentPalette by rememberSaveable { mutableStateOf(restoredDraft?.documentPalette ?: DocumentPalette.DEFAULT) }
-    var logo by remember { mutableStateOf(restoredDraft?.logo) }
+    var logo by rememberSaveable(
+        stateSaver = androidx.compose.runtime.saveable.listSaver(
+            save = { listOf(it?.partName, it?.bytes?.toList()) },
+            restore = { saved ->
+                val partName = saved.getOrNull(0) as? String
+                val bytes = (saved.getOrNull(1) as? List<*>)
+                    ?.map { (it as Number).toByte() }?.toByteArray()
+                if (partName != null && bytes != null) {
+                    com.fotolapor.poc.docx.TemplateImage(partName, bytes)
+                } else {
+                    null
+                }
+            },
+        ),
+    ) { mutableStateOf(restoredDraft?.logo) }
     var editingTemplateId by rememberSaveable { mutableStateOf(restoredDraft?.templateId) }
     var expectedContentRevision by rememberSaveable {
         mutableStateOf(restoredDraft?.expectedContentRevision)

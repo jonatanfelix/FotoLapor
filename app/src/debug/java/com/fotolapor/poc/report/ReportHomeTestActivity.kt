@@ -60,6 +60,15 @@ class ReportHomeTestActivity : ReportHomeActivity() {
                 testSaveGate?.await()
                 return delegate.insert(report)
             }
+            // createDraft goes through the @Transaction default method below, whose
+            // internal insert() self-call dispatches on the Room delegate (Kotlin
+            // delegation forwards the default method to it), bypassing the gated
+            // insert() override above. Gate here so the whole transaction waits.
+            override suspend fun insertDraftForActiveProject(report: ReportEntity): ReportEntity {
+                testSaveGate?.await()
+                return delegate.insertDraftForActiveProject(report)
+            }
+
 
             override suspend fun archivedProjects() = delegate.archivedProjects()
 
