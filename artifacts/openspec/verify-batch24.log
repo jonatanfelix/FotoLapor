@@ -1,0 +1,50 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3605)
+.
+Error in reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'edit-report-details')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5892)
+
+Error in quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(ReportHomeInstrumentedTest.kt:2990)
+
+com.fotolapor.poc.report.CanvasPdfExportTest:..
+
+Time: 51.01
+There were 3 failures:
+1) quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3605)
+2) reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'edit-report-details')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5892)
+3) quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(ReportHomeInstrumentedTest.kt:2990)
+
+FAILURES!!!
+Tests run: 6,  Failures: 3
+
+

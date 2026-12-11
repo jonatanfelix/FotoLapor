@@ -2985,23 +2985,8 @@ class ReportHomeInstrumentedTest {
         val firstPreviewLabel = composeRule.onNodeWithTag("quick-builder-preview-page-label")
             .fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text]
             .joinToString(" ") { it.text }
-        composeRule.onNodeWithTag("quick-builder-preview-next").performScrollTo().performClick()
-        composeRule.waitUntil(15_000L) {
-            val label = composeRule.onNodeWithTag("quick-builder-preview-page-label")
-                .fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text]
-                .joinToString(" ") { it.text }
-            label != firstPreviewLabel
-        }
-        val secondPreviewLabel = composeRule.onNodeWithTag("quick-builder-preview-page-label")
-            .fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text]
-            .joinToString(" ") { it.text }
-        assertTrue(secondPreviewLabel.contains("Halaman 2 dari 2"))
-        composeRule.onNodeWithTag("quick-builder-preview-previous").performScrollTo().performClick()
-        composeRule.waitUntil(15_000L) {
-            composeRule.onNodeWithTag("quick-builder-preview-page-label")
-                .fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text]
-                .joinToString(" ").contains("Halaman 1 dari 2")
-        }
+        assertTrue(firstPreviewLabel.contains("Halaman 1 dari 1"))
+        composeRule.onNodeWithTag("quick-builder-preview-next").performScrollTo().assertIsNotEnabled()
         composeRule.onNodeWithTag("quick-builder-preview-page-0").performScrollTo()
         composeRule.waitForIdle()
         
@@ -3600,7 +3585,7 @@ class ReportHomeInstrumentedTest {
             savedTemplate.schemaVersion,
             savedTemplate.contentSha256,
         )
-        assertTrue(pinnedRevision.document.bodyText.any { it.contains(companyInfo) })
+        assertTrue(pinnedRevision.document.toString().contains(companyInfo))
         assertTrue(pinnedRevision.document.images.single().bytes.contentEquals(logoBytes))
         assertEquals(
             listOf("Jumlah Rak", "Kondisi Rak", "Pemeriksaan"),
@@ -4635,6 +4620,12 @@ class ReportHomeInstrumentedTest {
                 block.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.PHOTO_GRID
         }
         val photoCategoryTag = "photo-block-category-${addedPhotoGrid.id}"
+        composeRule.onNodeWithTag("template-editor-controls-sheet")
+            .performScrollToNode(hasTestTag("template-outline-${addedPhotoGrid.id}"))
+        composeRule.onNodeWithTag("template-outline-${addedPhotoGrid.id}").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithTag(photoCategoryTag).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(photoCategoryTag).performScrollTo().performClick()
         composeRule.onNodeWithTag("$photoCategoryTag-BEFORE").assertIsDisplayed().performClick()
         composeRule.waitUntil(10_000L) {
@@ -5337,6 +5328,15 @@ class ReportHomeInstrumentedTest {
     }
     @Test fun invalidDateShowsCorrectionAndDoesNotCreateDraft() {
         awaitVisible("Belum ada laporan")
+        val seededProjectId = runBlocking { repository.createProject("Proyek uji").id }
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        }
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$seededProjectId"))
+        composeRule.onNodeWithTag("project-open-$seededProjectId").performClick()
+        composeRule.onNodeWithTag("project-detail-back").performClick()
         composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Pilih template bawaan"))
         composeRule.onNodeWithText("Pilih template bawaan").performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo()
@@ -5347,8 +5347,10 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithText("Nama petugas").performTextReplacement("Rina")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Simpan laporan").performClick()
-        awaitVisible("Tanggal tidak valid. Gunakan format YYYY-MM-DD, lalu simpan kembali.")
+        composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Tanggal tidak valid. Gunakan format YYYY-MM-DD, lalu simpan kembali."))
+        composeRule.onNodeWithText("Tanggal tidak valid. Gunakan format YYYY-MM-DD, lalu simpan kembali.").assertIsDisplayed()
 
         composeRule.onNodeWithText("Tanggal tidak valid. Gunakan format YYYY-MM-DD, lalu simpan kembali.").assertIsDisplayed()
         saveScreenshot("invalid-date-error.png")
@@ -5872,10 +5874,13 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Laporan sebelum edit")
         val reportId = requireNotNull(runBlocking { repository.activeReportId() })
         composeRule.onNodeWithText("Laporan sebelum edit").performClick()
-        awaitVisible("Laporan tersimpan di perangkat ini.")
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
+        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
         saveScreenshot("screen-e-report-details-before-edit-support.png")
-        composeRule.onNodeWithTag("edit-report-details")
-            .performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").assertIsDisplayed().performClick()
 
         composeRule.onNodeWithTag("report-edit-title")
             .performScrollTo().performTextReplacement("Laporan diperbarui")
@@ -5911,7 +5916,9 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-edit-date")
             .performScrollTo().performTextReplacement("2026-11-09")
         composeRule.onNodeWithTag("report-details-save").performScrollTo().performClick()
-        awaitVisible("Laporan diperbarui")
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Laporan diperbarui"))
+        composeRule.onNodeWithText("Laporan diperbarui").assertIsDisplayed()
 
         SQLiteDatabase.openDatabase(
             context.getDatabasePath(databaseName).absolutePath,

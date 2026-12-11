@@ -1,0 +1,52 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8059)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8058)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5915)
+.
+Error in customTemplateEditorExplainsSetupAndShowsItsLivePage(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'photo-block-category-92075ab4-bad3-4837-ba30-b21063507b66' in scrollable container
+Semantics of the node:
+Node #1960 at (l=0.0, t=694.0, r=720.0, b=1232.0)px, Tag: 'template-editor-controls-sheet'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@30a0819'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=1044.0, reverseScrolling=false)'
+Actions = [ScrollBy, ScrollByOffset]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'template-editor-controls-sheet')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorExplainsSetupAndShowsItsLivePage(ReportHomeInstrumentedTest.kt:4624)
+
+
+Time: 32.155
+There were 2 failures:
+1) reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8059)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8058)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5915)
+2) customTemplateEditorExplainsSetupAndShowsItsLivePage(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches TestTag = 'photo-block-category-92075ab4-bad3-4837-ba30-b21063507b66' in scrollable container
+Semantics of the node:
+Node #1960 at (l=0.0, t=694.0, r=720.0, b=1232.0)px, Tag: 'template-editor-controls-sheet'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@30a0819'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=1044.0, reverseScrolling=false)'
+Actions = [ScrollBy, ScrollByOffset]
+Has 5 children, 1 sibling
+Selector used: (TestTag = 'template-editor-controls-sheet')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorExplainsSetupAndShowsItsLivePage(ReportHomeInstrumentedTest.kt:4624)
+
+FAILURES!!!
+Tests run: 3,  Failures: 2
+
+

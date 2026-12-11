@@ -107,13 +107,22 @@ class CanvasPdfExportTest {
 
     @Test
     fun savedCanvasPageReachesThePdfAtItsNudgedPosition() {
-        val store = TemplateDocumentStore(File(context.filesDir, "templates"))
-        val saved = store.list().single { it.name == "Kanvas Bebas UI" }
-        val document = store.load(saved.id)
-        assertEquals(11, document.schemaVersion)
+        val directory = File(context.cacheDir, "canvas-pdf-${UUID.randomUUID()}").apply { check(mkdir()) }
+        try {
+            val elements = listOf(
+                CanvasElement("title", CanvasElementKind.TEXT, 56f, 64f, 400f, 44f, text = "BRIEF UI TEST"),
+                CanvasElement("body", CanvasElementKind.TEXT, 48f, 120f, 300f, 60f, text = "Isi dokumen kampanye"),
+            )
+            val document = CustomTemplateDocumentFactory.create(
+                listOf(CustomTemplateBlock("canvas", CustomTemplateBlockKind.CANVAS, canvasElements = elements)),
+            )
+            val store = TemplateDocumentStore(directory)
+            store.save("Kanvas PDF mandiri", document)
+            val loaded = store.load(store.list().single().id)
+            assertEquals(elements, loaded.canvasPages.single().elements)
 
-        val plan = LayoutPlanner.create(document, emptyList())
-        val page = plan.pages.first()
+            val plan = LayoutPlanner.create(loaded, emptyList())
+            val page = plan.pages.first()
         val texts = page.elements.filterIsInstance<LayoutElement.Text>()
         val title = texts.first { it.text.contains("BRIEF UI TEST") }
         assertEquals("canvas title nudged right once", 56f, title.bounds.left, 0.5f)
@@ -148,6 +157,9 @@ class CanvasPdfExportTest {
                     assertTrue("PDF must contain the canvas title at the nudged x=56 ($ink ink px)", ink > 40)
                 }
             }
+        }
+        } finally {
+            directory.deleteRecursively()
         }
     }
 }

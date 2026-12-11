@@ -1,0 +1,41 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
+Error in customTemplateEditorExplainsSetupAndShowsItsLivePage(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed: performScrollToNode(TestTag = 'photo-block-category-4c821a5e-1ac0-4f0c-acf1-11daf6f04964')
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (isRoot)
+Nodes found:
+1) Node #814 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+2) Node #1267 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:276)
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:235)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorExplainsSetupAndShowsItsLivePage(ReportHomeInstrumentedTest.kt:4623)
+
+
+Time: 17.169
+There was 1 failure:
+1) customTemplateEditorExplainsSetupAndShowsItsLivePage(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed: performScrollToNode(TestTag = 'photo-block-category-4c821a5e-1ac0-4f0c-acf1-11daf6f04964')
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (isRoot)
+Nodes found:
+1) Node #814 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+2) Node #1267 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:276)
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:235)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorExplainsSetupAndShowsItsLivePage(ReportHomeInstrumentedTest.kt:4623)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
