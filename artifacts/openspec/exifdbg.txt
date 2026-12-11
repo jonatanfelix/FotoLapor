@@ -1,0 +1,7 @@
+--------- beginning of main
+12-11 16:08:28.243  9735  9750 I EXIFDBG : gpsChanged=true existingReadExif=false newReadExif=true existingWm=false newWm=true
+12-11 16:08:28.485  9735  9760 I EXIFDBG : gpsChanged=true existingReadExif=true newReadExif=false existingWm=true newWm=true
+12-11 16:08:28.487  9735  9760 I EXIFDBG : deriv path=photo-evidence-derivatives/02a20ad5-849e-494e-8f96-ccb5762463e4.jpg
+12-11 16:08:28.487  9735  9760 I EXIFDBG : evidence delete exists=true path=/data/data/com.fotolapor.poc/files/photo-evidence-derivatives/02a20ad5-849e-494e-8f96-ccb5762463e4.jpg
+12-11 16:08:28.487  9735  9760 I EXIFDBG : deriv path=photo-derivatives/fa15f203-b83d-41c5-ac85-60ef5852e95f/07edeabb-b980-4a46-b1e7-83814c472f91-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+12-11 16:08:28.488  9735  9760 I EXIFDBG : plain delete done path=photo-derivatives/fa15f203-b83d-41c5-ac85-60ef5852e95f/07edeabb-b980-4a46-b1e7-83814c472f91-6e34743668d2c6dfb3f1f25c5a351aa3.jpg existsAfter=false

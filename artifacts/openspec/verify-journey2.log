@@ -1,29 +1,8 @@
 
-com.fotolapor.poc.report.ReportHomeInstrumentedTest:
-Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-add-block')
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
 
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
-	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7292)
+Time: 31.833
 
-
-Time: 15.179
-There was 1 failure:
-1) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-add-block')
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
-	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7292)
-
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 

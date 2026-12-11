@@ -7409,6 +7409,12 @@ class ReportHomeInstrumentedTest {
                 )
             }
             assertEquals("The local journey fixture should persist its report note.", reportNote, reportWithNote.notes)
+            // Direct repository update bypasses UI state; recreate so the
+            // detail editor loads the current revision (optimistic lock).
+            composeRule.activityRule.scenario.recreate()
+            composeRule.waitUntil(10_000L) {
+                runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+            }
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasText(reportTitle))
             composeRule.onNodeWithText(reportTitle).performClick()
@@ -7424,6 +7430,7 @@ class ReportHomeInstrumentedTest {
                 .performTextReplacement(reportNote)
             composeRule.onNodeWithTag("report-field-save").performScrollTo()
                 .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            // Field save persisted below.
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     database.reportDao().fieldValues(report.id)
@@ -8317,6 +8324,17 @@ class ReportHomeInstrumentedTest {
 
     private fun seedClassicEditorBlocks() {
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
+        // openNewDraft resolves asynchronously and may first ask to replace a
+        // leftover local draft; confirm replacement, then wait for the draft.
+        composeRule.waitUntil(15_000L) {
+            if (viewModel.customTemplateEditorDraft != null) {
+                true
+            } else {
+                runCatching { composeRule.onNodeWithText("Ganti draf").performClick() }
+                composeRule.waitForIdle()
+                viewModel.customTemplateEditorDraft != null
+            }
+        }
         val draft = requireNotNull(viewModel.customTemplateEditorDraft)
         fun block(kind: CustomTemplateBlockKind, field: String = "JUDUL", label: String = "",
             content: String = "") = CustomTemplateBlock(

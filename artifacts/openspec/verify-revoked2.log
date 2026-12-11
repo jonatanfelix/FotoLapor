@@ -1,0 +1,23 @@
+
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+Error in revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 90000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1216)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:640)
+
+
+Time: 102.922
+There was 1 failure:
+1) revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 90000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1216)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:640)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

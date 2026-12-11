@@ -780,6 +780,10 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             watermarkLines(report, photo, currentConfig)
     }.getOrDefault(false)
 
+    private fun reportSettingsFingerprint(report: ReportEntity): String =
+        report.photoWatermarkConfigJson + "|" + report.allowDeviceGps + "|" +
+            report.readExifGps + "|" + report.watermarkGps
+
     suspend fun frozenWatermarkLinesForReport(reportId: String): Map<String, List<String>> =
         withContext(Dispatchers.IO) {
             val report = database.reportDao().byId(reportId) ?: return@withContext emptyMap()
@@ -860,6 +864,16 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             }
             val derivativeSha256 = sha256(destination)
             val derivativeBytes = destination.length()
+            val freshReport = database.reportDao().byId(photo.reportId)
+            if (freshReport == null ||
+                !evidenceMatchesCurrentSettings(freshReport, photo, evidence)
+            ) {
+                // Settings changed while sealing; the just-written derivative
+                // reflects revoked/stale context. Drop it and stay pending so
+                // no resurrected derivative is linked after invalidation.
+                destination.delete()
+                return@withContext
+            }
             val signer = PhotoSealKey.signingKey()
             val fingerprint = PhotoSeal.fingerprint(signer.public)
             val fields = evidenceFields(evidence, derivativeSha256, derivativeBytes, fingerprint)
@@ -1696,6 +1710,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     suspend fun thumbnail(photo: PhotoEntity): Bitmap? = withContext(Dispatchers.IO) {
         val current = photoDao.photoForReport(photo.reportId, photo.id) ?: return@withContext null
         val report = database.reportDao().byId(photo.reportId) ?: return@withContext null
+        val settingsFingerprint = reportSettingsFingerprint(report)
         if (report.deleteState != "ACTIVE") return@withContext null
         val evidence = photoDao.evidenceForPhoto(current.id)
         if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
@@ -1706,7 +1721,11 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             if (sealedFile.isFile && sealedFile.length() == evidence.derivativeBytes &&
                 sha256(sealedFile) == evidence.derivativeSha256
             ) {
-                if (current.derivativeRelativePath != evidence.derivativeRelativePath) {
+                val freshReport = database.reportDao().byId(report.id)
+                if (freshReport != null &&
+                    reportSettingsFingerprint(freshReport) == settingsFingerprint &&
+                    current.derivativeRelativePath != evidence.derivativeRelativePath
+                ) {
                     check(
                         photoDao.saveDerivative(
                             report.id,
@@ -1745,6 +1764,13 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         if (derivative.isFile) {
             decodeSampledFile(derivative, 0, THUMBNAIL_EDGE)?.let { cached ->
                 if (current.derivativeRelativePath == relativePath) return@withContext cached
+                val freshReport = database.reportDao().byId(report.id)
+                if (freshReport == null ||
+                    reportSettingsFingerprint(freshReport) != settingsFingerprint
+                ) {
+                    derivative.delete()
+                    return@withContext cached
+                }
                 check(photoDao.saveDerivative(report.id, current.id, relativePath) == 1) {
                     "Turunan watermark foto tidak dapat disimpan."
                 }
@@ -1756,13 +1782,23 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             if (!derivative.delete()) throw IOException("Cache watermark foto rusak dan tidak dapat dihapus.")
         }
         if (!writeWatermarkDerivative(current, lines, derivative, config.style)) return@withContext null
+        val decoded = decodeSampledFile(derivative, 0, THUMBNAIL_EDGE)
+        val freshReport = database.reportDao().byId(report.id)
+        if (freshReport == null ||
+            reportSettingsFingerprint(freshReport) != settingsFingerprint
+        ) {
+            // Settings changed during generation; serve the bitmap for this
+            // call only and drop the file instead of resurrecting a stale link.
+            derivative.delete()
+            return@withContext decoded
+        }
         check(photoDao.saveDerivative(report.id, current.id, relativePath) == 1) {
             "Turunan watermark foto tidak dapat disimpan."
         }
         current.derivativeRelativePath
             ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
             ?.let(::deleteDerivative)
-        decodeSampledFile(derivative, 0, THUMBNAIL_EDGE)
+        decoded
     }
 
     /** Decodes one verified, sampled original for PDF rendering; caller owns and recycles the bitmap. */

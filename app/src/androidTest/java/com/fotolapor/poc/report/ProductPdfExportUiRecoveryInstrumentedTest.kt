@@ -21,6 +21,8 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -636,7 +638,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             } finally {
                 lifecycleMonitor.removeLifecycleCallback(lifecycleCallback)
             }
-            InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            // Instrumentation BACK reaches only our paused activity; shell
+            // input targets the focused DocumentsUI window so the picker cancels.
+            InstrumentationRegistry.getInstrumentation().uiAutomation
+                .executeShellCommand("input keyevent KEYCODE_BACK").use { it.close() }
             awaitPreviewPage()
             val afterPickerCancel = requireNotNull(destinationStore.load(id, pointer!!.jobId))
             assertEquals(ProductPdfDestinationStatus.AWAITING_DESTINATION, afterPickerCancel.status)
@@ -1217,7 +1222,9 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             try {
                 composeRule.onNodeWithTag("preview-page").assertExists()
                 true
-            } catch (_: AssertionError) {
+            } catch (_: Exception) {
+                // Hierarchy can be transiently absent during activity
+                // recreation/navigation; treat as not-ready, keep waiting.
                 false
             }
         }

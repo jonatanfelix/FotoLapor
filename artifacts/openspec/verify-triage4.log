@@ -1,0 +1,92 @@
+
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+Error in revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:106)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage$lambda$0(ProductPdfExportUiRecoveryInstrumentedTest.kt:1218)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.$r8$lambda$xRnHC6-WhpasrDlHOxS-vA3D_Ss(Unknown Source:0)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:879)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1216)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:640)
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in fourthCustomTemplateIsBlockedWithoutDeletingExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.seedClassicEditorBlocks(ReportHomeInstrumentedTest.kt:8320)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fourthCustomTemplateIsBlockedWithoutDeletingExistingTemplates(ReportHomeInstrumentedTest.kt:2764)
+
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7427)
+
+com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest:
+Error in importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest):
+java.lang.AssertionError: old derivative must be deleted: /data/user/0/com.fotolapor.poc/files/photo-derivatives/759a520b-d505-429b-8977-3f12aba06819/b8d483b9-7244-4684-844a-91b5aaddee89-6e34743668d2c6dfb3f1f25c5a351aa3.jpg parent=b8d483b9-7244-4684-844a-91b5aaddee89-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:136)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+
+Time: 47.046
+There were 4 failures:
+1) revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:106)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage$lambda$0(ProductPdfExportUiRecoveryInstrumentedTest.kt:1218)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.$r8$lambda$xRnHC6-WhpasrDlHOxS-vA3D_Ss(Unknown Source:0)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:879)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1216)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:640)
+2) fourthCustomTemplateIsBlockedWithoutDeletingExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.seedClassicEditorBlocks(ReportHomeInstrumentedTest.kt:8320)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fourthCustomTemplateIsBlockedWithoutDeletingExistingTemplates(ReportHomeInstrumentedTest.kt:2764)
+3) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7427)
+4) importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest)
+java.lang.AssertionError: old derivative must be deleted: /data/user/0/com.fotolapor.poc/files/photo-derivatives/759a520b-d505-429b-8977-3f12aba06819/b8d483b9-7244-4684-844a-91b5aaddee89-6e34743668d2c6dfb3f1f25c5a351aa3.jpg parent=b8d483b9-7244-4684-844a-91b5aaddee89-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:136)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+FAILURES!!!
+Tests run: 4,  Failures: 4
+
+
