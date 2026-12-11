@@ -1,0 +1,965 @@
+
+com.fotolapor.poc.AppLaunchTest:.
+Error in saveAtThreeCustomTemplatesShowsManagementChoiceWithoutDeletingAny(com.fotolapor.poc.AppLaunchTest):
+java.lang.AssertionError: Failed to perform checkIsDisplayed check: Expected at most 1 node but found 3 nodes that satisfy (TestTag = 'saved-template-name-Kanvas Bebas UI')
+	at androidx.compose.ui.test.AndroidAssertions_androidKt.checkIsDisplayed(AndroidAssertions.android.kt:35)
+	at androidx.compose.ui.test.AssertionsKt.isDisplayed(Assertions.kt:351)
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:33)
+	at com.fotolapor.poc.AppLaunchTest.saveAtThreeCustomTemplatesShowsManagementChoiceWithoutDeletingAny(AppLaunchTest.kt:144)
+
+Error in importsReviewsConfirmsSaveAndReopensTheStoredTemplate(com.fotolapor.poc.AppLaunchTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Simpan template?' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.AppLaunchTest.importsReviewsConfirmsSaveAndReopensTheStoredTemplate(AppLaunchTest.kt:53)
+
+com.fotolapor.poc.Gate2InstrumentedTest:............................................................
+com.fotolapor.poc.PhotoWatermarkInstrumentedTest:...
+com.fotolapor.poc.docx.DocxImporterReachabilityInstrumentedTest:..
+com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest:.
+Error in holdsRealPdfRenderUntilHostKillsProcess(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.holdsRealPdfRenderUntilHostKillsProcess(Gate2ExportRecoveryInstrumentedTest.kt:116)
+
+Error in recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(Gate2ExportRecoveryInstrumentedTest.kt:156)
+
+com.fotolapor.poc.pdf.Gate2SafCopyInstrumentedTest:...
+com.fotolapor.poc.report.ActiveReportPreferenceCorruptionInstrumentedTest:.
+com.fotolapor.poc.report.BackupExclusionInstrumentedTest:.
+com.fotolapor.poc.report.CameraC02InstrumentedTest:....
+com.fotolapor.poc.report.CameraMultiReportRestartInstrumentedTest:
+com.fotolapor.poc.report.CameraMultiReportRestartInstrumentedTest:
+com.fotolapor.poc.report.CanvasEditorRenderTest:...
+com.fotolapor.poc.report.CanvasPdfExportTest:
+Error in savedCanvasPageReachesThePdfAtItsNudgedPosition(com.fotolapor.poc.report.CanvasPdfExportTest):
+java.lang.IllegalArgumentException: Collection contains more than one matching element.
+	at com.fotolapor.poc.report.CanvasPdfExportTest.savedCanvasPageReachesThePdfAtItsNudgedPosition(CanvasPdfExportTest.kt:172)
+.
+com.fotolapor.poc.report.CanvasTemplateUiTest:
+Error in canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Can't retrieve node at index '0' of 'Text + InputText + EditableText contains 'Preview' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:150)
+
+com.fotolapor.poc.report.CaptureEvidenceInstrumentedTest:.
+com.fotolapor.poc.report.DocxTemplateMappingScreenInstrumentedTest:.
+com.fotolapor.poc.report.EvidencePackageInstrumentedTest:...
+com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest:.....
+com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest:
+Error in savedImportedDocxCreatesPinnedReportPreviewAndPdf(com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest):
+java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Template: QA DOCX 4a5cefdac54a40bbbce2c217846982d9' (ignoreCase: false))
+Semantics of the node:
+Node #3682 at (l=64.0, t=372.0, r=656.0, b=452.0)px, Tag: 'preview-template-name'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
+Has 1 child, 3 siblings
+Selector used: (TestTag = 'preview-template-name')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+	at com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest.savedImportedDocxCreatesPinnedReportPreviewAndPdf(ImportedDocxReportFlowInstrumentedTest.kt:280)
+
+com.fotolapor.poc.report.InspectionBaselinePdfTest:...............
+com.fotolapor.poc.report.MultipleChoiceTemplateRestartInstrumentedTest:
+com.fotolapor.poc.report.MultipleChoiceTemplateRestartInstrumentedTest:
+com.fotolapor.poc.report.PaletteIsolationInstrumentedTest:..
+com.fotolapor.poc.report.PdfmeWebViewPocTest:
+com.fotolapor.poc.report.PdfmeWebViewPocTest:
+com.fotolapor.poc.report.PhotoOrderingRepositoryInstrumentedTest:..
+com.fotolapor.poc.report.PhotoProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.PhotoProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfExportJobInstrumentedTest:......
+com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest:
+Error in reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:200)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(ProductPdfExportRecoveryInstrumentedTest.kt:199)
+..
+Error in deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.AssertionError: Notification permission must be configured by the emulator test launcher expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:425)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.access$assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:43)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:91)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(ProductPdfExportRecoveryInstrumentedTest.kt:90)
+.
+com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest:
+Error in offlineReportExportStressMatrixCapturesBaselines(com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest):
+org.junit.ComparisonFailure: Wi-Fi must stay disabled for this offline run expected:<[0]> but was:<[1]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest$offlineReportExportStressMatrixCapturesBaselines$1.invokeSuspend(ProductPdfExportStressInstrumentedTest.kt:95)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:832)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+Error in revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:106)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage$lambda$0(ProductPdfExportUiRecoveryInstrumentedTest.kt:1218)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.$r8$lambda$xRnHC6-WhpasrDlHOxS-vA3D_Ss(Unknown Source:0)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:879)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1216)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:640)
+....
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfPersistedGrantRebootInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfPersistedGrantRebootInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest:
+Error in runRequestedPhase(com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest$runRequestedPhase$1.invokeSuspend(ProductPdfUniqueBenchmarkInstrumentedTest.kt:77)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest.runRequestedPhase(ProductPdfUniqueBenchmarkInstrumentedTest.kt:75)
+
+com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest:......
+com.fotolapor.poc.report.ProjectReportProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProjectReportProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest:......
+com.fotolapor.poc.report.QuickTemplateBuilderLogoInstrumentedTest:.
+com.fotolapor.poc.report.RepeatableRowsFieldEditorInstrumentedTest:..
+com.fotolapor.poc.report.RepeatableRowsPdfInstrumentedTest:.
+com.fotolapor.poc.report.ReportDeletionInstrumentedTest:.......
+com.fotolapor.poc.report.ReportDynamicFieldsInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest:
+Error in activeSessionLookupFailureKeepsSavedListAndAllowsRetry(com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.awaitVisible(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:116)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.activeSessionLookupFailureKeepsSavedListAndAllowsRetry(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:71)
+
+com.fotolapor.poc.report.ReportHomeActiveSwitchErrorInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:..............
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2381)
+..
+Error in customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1645)
+................
+Error in customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1699)
+.
+Error in switchingActiveReportIsExplicitAndKeepsOtherDrafts(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'bottom-nav-reports' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.switchingActiveReportIsExplicitAndKeepsOtherDrafts(ReportHomeInstrumentedTest.kt:5387)
+
+Error in selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+org.junit.ComparisonFailure: expected:<[SOURCE_SAVED]> but was:<[DERIVATIVE_READY]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(ReportHomeInstrumentedTest.kt:5454)
+
+Error in productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7571)
+.
+Error in photoPlacementUsesAccessibleControlsAndPersistsReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-placement-toggle-9c4699b0-0e4e-4816-bf99-6dbacc44950e')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoPlacementUsesAccessibleControlsAndPersistsReportRevision(ReportHomeInstrumentedTest.kt:5601)
+.
+Error in builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(ReportHomeInstrumentedTest.kt:4620)
+....
+Error in postCommitPreviewFailureStillReportsThePhotoAsSaved(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Buka kamera' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.postCommitPreviewFailureStillReportsThePhotoAsSaved(ReportHomeInstrumentedTest.kt:6532)
+
+Error in quickBuilderMultipleChoiceReachesTheProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<9> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderMultipleChoiceReachesTheProductPdf(ReportHomeInstrumentedTest.kt:4377)
+
+Error in quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3560)
+.
+Error in cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'select-active-ddd2a0d1-6167-40a8-9862-441b9385ec2a' in scrollable container
+Semantics of the node:
+Node #48898 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@7f9aa8c'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5945)
+
+Error in invalidDateShowsCorrectionAndDoesNotCreateDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.invalidDateShowsCorrectionAndDoesNotCreateDraft(ReportHomeInstrumentedTest.kt:5307)
+
+Error in acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Preview foto 1' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5723)
+
+Error in customTemplateEditorShowsLivePreviewOfManualChanges(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Block controls must stay compact so the live document remains a useful editing target: sheet=Rect.fromLTRB(0.0, 694.0, 720.0, 1232.0) screenHeight=1280.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorShowsLivePreviewOfManualChanges(ReportHomeInstrumentedTest.kt:4678)
+
+Error in leavingCameraDuringCaptureLeavesNoPendingFileOrBrokenPhotoRow(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.leavingCameraDuringCaptureLeavesNoPendingFileOrBrokenPhotoRow(ReportHomeInstrumentedTest.kt:6802)
+
+Error in quickBuilderRepeatableTableRowsReachTheProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<7> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRepeatableTableRowsReachTheProductPdf(ReportHomeInstrumentedTest.kt:3307)
+
+Error in templateLibraryPresentsCustomDesignAndRealTemplatePurpose(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Built-in document thumbnails should use most of the available width: Rect.fromLTRB(64.0, 526.0, 324.0, 712.0) in Rect.fromLTRB(0.0, 0.0, 720.0, 1280.0)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLibraryPresentsCustomDesignAndRealTemplatePurpose(ReportHomeInstrumentedTest.kt:2866)
+...
+Error in templateGallerySearchFiltersBuiltInCardsAndRecoversOnClear(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to perform text input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-gallery-search')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:124)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:119)
+	at androidx.compose.ui.test.TextActionsKt.performTextInput(TextActions.kt:39)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateGallerySearchFiltersBuiltInCardsAndRecoversOnClear(ReportHomeInstrumentedTest.kt:2790)
+
+Error in reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5792)
+.
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-field-label-8d9855a0-a14d-477d-aae9-4c7714a87ea4')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf$addFieldBlock(ReportHomeInstrumentedTest.kt:7177)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7182)
+
+Error in identicalPhotoImportWarnsAndKeepsBothRows(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.identicalPhotoImportWarnsAndKeepsBothRows(ReportHomeInstrumentedTest.kt:5930)
+
+Error in systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5322)
+
+Error in templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to assert count of nodes.
+Reason: Expected '8' nodes but could not find any node that satisfies: (Text + InputText + EditableText contains 'Bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assertCountEquals(Assertions.kt:282)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:649)
+
+Error in quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<8> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(ReportHomeInstrumentedTest.kt:3096)
+
+Error in templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1567)
+.
+Error in webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6253)
+
+Error in unavailablePhotoProviderIsReportedAndRemainingBatchContinues(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.unavailablePhotoProviderIsReportedAndRemainingBatchContinues(ReportHomeInstrumentedTest.kt:5563)
+
+Error in quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(ReportHomeInstrumentedTest.kt:2952)
+.
+Error in unsavedDraftMetadataSurvivesActivityRecreation(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.unsavedDraftMetadataSurvivesActivityRecreation(ReportHomeInstrumentedTest.kt:5355)
+..
+Error in importActionOpensOfficialPhotoPickerAndReturnsToReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.importActionOpensOfficialPhotoPickerAndReturnsToReport(ReportHomeInstrumentedTest.kt:5407)
+.
+Error in wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.IllegalArgumentException: Run with the name of the synthetic DOCX staged in emulator Downloads.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:666)
+
+Error in customTemplateEditorExplainsSetupAndShowsItsLivePage(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-block-category-5afcefcf-0853-448e-878f-c670909d3207')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorExplainsSetupAndShowsItsLivePage(ReportHomeInstrumentedTest.kt:4595)
+.
+Error in templatePickerOffersProductDocxImportEntryPoint(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'import-docx-template')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerOffersProductDocxImportEntryPoint(ReportHomeInstrumentedTest.kt:661)
+
+com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest:
+Error in unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:69)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:63)
+
+com.fotolapor.poc.report.ReportHomeProcessRestartTest:
+com.fotolapor.poc.report.ReportHomeProcessRestartTest:
+com.fotolapor.poc.report.ReportHomeProjectInstrumentedTest:.............
+com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest:
+Error in backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.fillDraftForm(ReportHomeSaveLifecycleInstrumentedTest.kt:113)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:77)
+
+Error in saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.fillDraftForm(ReportHomeSaveLifecycleInstrumentedTest.kt:113)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:97)
+
+com.fotolapor.poc.report.ReportRepositoryInstrumentedTest:..........
+com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest:.
+Error in rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest$rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting$1.invokeSuspend(ReportTemplateSchemaInstrumentedTest.kt:114)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest.rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(ReportTemplateSchemaInstrumentedTest.kt:96)
+..
+com.fotolapor.poc.report.TemplateDraftFileTest:..
+com.fotolapor.poc.report.TemplateFamilySamplesInstrumentedTest:.
+com.fotolapor.poc.report.TemplateLibraryInstrumentedTest:................
+com.fotolapor.poc.report.data.PhotoCaptureTempCleanupInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoCommitCancellationInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoDeviceLocationConsentInstrumentedTest:
+com.fotolapor.poc.report.data.PhotoDeviceLocationConsentInstrumentedTest:..
+com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest:
+Error in importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest):
+java.lang.AssertionError: The metadata stamp must be visible inside the photo
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:111)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+com.fotolapor.poc.report.data.PhotoPlacementCodecInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoSchemaMigrationInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoSchemaV2ToV3InstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest:..
+com.fotolapor.poc.report.data.ReportDatabaseMigrationTest:....
+com.fotolapor.poc.report.data.ReportDetailsMigrationInstrumentedTest:.
+
+Time: 936.314
+There were 52 failures:
+1) saveAtThreeCustomTemplatesShowsManagementChoiceWithoutDeletingAny(com.fotolapor.poc.AppLaunchTest)
+java.lang.AssertionError: Failed to perform checkIsDisplayed check: Expected at most 1 node but found 3 nodes that satisfy (TestTag = 'saved-template-name-Kanvas Bebas UI')
+	at androidx.compose.ui.test.AndroidAssertions_androidKt.checkIsDisplayed(AndroidAssertions.android.kt:35)
+	at androidx.compose.ui.test.AssertionsKt.isDisplayed(Assertions.kt:351)
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:33)
+	at com.fotolapor.poc.AppLaunchTest.saveAtThreeCustomTemplatesShowsManagementChoiceWithoutDeletingAny(AppLaunchTest.kt:144)
+2) importsReviewsConfirmsSaveAndReopensTheStoredTemplate(com.fotolapor.poc.AppLaunchTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Simpan template?' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.AppLaunchTest.importsReviewsConfirmsSaveAndReopensTheStoredTemplate(AppLaunchTest.kt:53)
+3) holdsRealPdfRenderUntilHostKillsProcess(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.holdsRealPdfRenderUntilHostKillsProcess(Gate2ExportRecoveryInstrumentedTest.kt:116)
+4) recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(Gate2ExportRecoveryInstrumentedTest.kt:156)
+5) savedCanvasPageReachesThePdfAtItsNudgedPosition(com.fotolapor.poc.report.CanvasPdfExportTest)
+java.lang.IllegalArgumentException: Collection contains more than one matching element.
+	at com.fotolapor.poc.report.CanvasPdfExportTest.savedCanvasPageReachesThePdfAtItsNudgedPosition(CanvasPdfExportTest.kt:172)
+6) canvasTemplateIsBuiltMovedAndSavedThroughTheUi(com.fotolapor.poc.report.CanvasTemplateUiTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Can't retrieve node at index '0' of 'Text + InputText + EditableText contains 'Preview' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.CanvasTemplateUiTest.canvasTemplateIsBuiltMovedAndSavedThroughTheUi(CanvasTemplateUiTest.kt:150)
+7) savedImportedDocxCreatesPinnedReportPreviewAndPdf(com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest)
+java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Template: QA DOCX 4a5cefdac54a40bbbce2c217846982d9' (ignoreCase: false))
+Semantics of the node:
+Node #3682 at (l=64.0, t=372.0, r=656.0, b=452.0)px, Tag: 'preview-template-name'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
+Has 1 child, 3 siblings
+Selector used: (TestTag = 'preview-template-name')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+	at com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest.savedImportedDocxCreatesPinnedReportPreviewAndPdf(ImportedDocxReportFlowInstrumentedTest.kt:280)
+8) reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:200)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(ProductPdfExportRecoveryInstrumentedTest.kt:199)
+9) deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest)
+java.lang.AssertionError: Notification permission must be configured by the emulator test launcher expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:425)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.access$assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:43)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:91)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(ProductPdfExportRecoveryInstrumentedTest.kt:90)
+10) offlineReportExportStressMatrixCapturesBaselines(com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest)
+org.junit.ComparisonFailure: Wi-Fi must stay disabled for this offline run expected:<[0]> but was:<[1]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest$offlineReportExportStressMatrixCapturesBaselines$1.invokeSuspend(ProductPdfExportStressInstrumentedTest.kt:95)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:832)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+11) revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:106)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage$lambda$0(ProductPdfExportUiRecoveryInstrumentedTest.kt:1218)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.$r8$lambda$xRnHC6-WhpasrDlHOxS-vA3D_Ss(Unknown Source:0)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:879)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1216)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:640)
+12) runRequestedPhase(com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest$runRequestedPhase$1.invokeSuspend(ProductPdfUniqueBenchmarkInstrumentedTest.kt:77)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest.runRequestedPhase(ProductPdfUniqueBenchmarkInstrumentedTest.kt:75)
+13) activeSessionLookupFailureKeepsSavedListAndAllowsRetry(com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.awaitVisible(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:116)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.activeSessionLookupFailureKeepsSavedListAndAllowsRetry(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:71)
+14) editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2381)
+15) customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1645)
+16) customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1699)
+17) switchingActiveReportIsExplicitAndKeepsOtherDrafts(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'bottom-nav-reports' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.switchingActiveReportIsExplicitAndKeepsOtherDrafts(ReportHomeInstrumentedTest.kt:5387)
+18) selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+org.junit.ComparisonFailure: expected:<[SOURCE_SAVED]> but was:<[DERIVATIVE_READY]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(ReportHomeInstrumentedTest.kt:5454)
+19) productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7571)
+20) photoPlacementUsesAccessibleControlsAndPersistsReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-placement-toggle-9c4699b0-0e4e-4816-bf99-6dbacc44950e')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoPlacementUsesAccessibleControlsAndPersistsReportRevision(ReportHomeInstrumentedTest.kt:5601)
+21) builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(ReportHomeInstrumentedTest.kt:4620)
+22) postCommitPreviewFailureStillReportsThePhotoAsSaved(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Buka kamera' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.postCommitPreviewFailureStillReportsThePhotoAsSaved(ReportHomeInstrumentedTest.kt:6532)
+23) quickBuilderMultipleChoiceReachesTheProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: expected:<9> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderMultipleChoiceReachesTheProductPdf(ReportHomeInstrumentedTest.kt:4377)
+24) quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3560)
+25) cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches TestTag = 'select-active-ddd2a0d1-6167-40a8-9862-441b9385ec2a' in scrollable container
+Semantics of the node:
+Node #48898 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@7f9aa8c'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5945)
+26) invalidDateShowsCorrectionAndDoesNotCreateDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.invalidDateShowsCorrectionAndDoesNotCreateDraft(ReportHomeInstrumentedTest.kt:5307)
+27) acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Preview foto 1' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5723)
+28) customTemplateEditorShowsLivePreviewOfManualChanges(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Block controls must stay compact so the live document remains a useful editing target: sheet=Rect.fromLTRB(0.0, 694.0, 720.0, 1232.0) screenHeight=1280.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorShowsLivePreviewOfManualChanges(ReportHomeInstrumentedTest.kt:4678)
+29) leavingCameraDuringCaptureLeavesNoPendingFileOrBrokenPhotoRow(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.leavingCameraDuringCaptureLeavesNoPendingFileOrBrokenPhotoRow(ReportHomeInstrumentedTest.kt:6802)
+30) quickBuilderRepeatableTableRowsReachTheProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: expected:<7> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRepeatableTableRowsReachTheProductPdf(ReportHomeInstrumentedTest.kt:3307)
+31) templateLibraryPresentsCustomDesignAndRealTemplatePurpose(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Built-in document thumbnails should use most of the available width: Rect.fromLTRB(64.0, 526.0, 324.0, 712.0) in Rect.fromLTRB(0.0, 0.0, 720.0, 1280.0)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLibraryPresentsCustomDesignAndRealTemplatePurpose(ReportHomeInstrumentedTest.kt:2866)
+32) templateGallerySearchFiltersBuiltInCardsAndRecoversOnClear(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed to perform text input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-gallery-search')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:124)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:119)
+	at androidx.compose.ui.test.TextActionsKt.performTextInput(TextActions.kt:39)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateGallerySearchFiltersBuiltInCardsAndRecoversOnClear(ReportHomeInstrumentedTest.kt:2790)
+33) reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5792)
+34) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-field-label-8d9855a0-a14d-477d-aae9-4c7714a87ea4')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf$addFieldBlock(ReportHomeInstrumentedTest.kt:7177)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7182)
+35) identicalPhotoImportWarnsAndKeepsBothRows(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.identicalPhotoImportWarnsAndKeepsBothRows(ReportHomeInstrumentedTest.kt:5930)
+36) systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5322)
+37) templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed to assert count of nodes.
+Reason: Expected '8' nodes but could not find any node that satisfies: (Text + InputText + EditableText contains 'Bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assertCountEquals(Assertions.kt:282)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:649)
+38) quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: expected:<8> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(ReportHomeInstrumentedTest.kt:3096)
+39) templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1567)
+40) webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6253)
+41) unavailablePhotoProviderIsReportedAndRemainingBatchContinues(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.unavailablePhotoProviderIsReportedAndRemainingBatchContinues(ReportHomeInstrumentedTest.kt:5563)
+42) quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(ReportHomeInstrumentedTest.kt:2952)
+43) unsavedDraftMetadataSurvivesActivityRecreation(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.unsavedDraftMetadataSurvivesActivityRecreation(ReportHomeInstrumentedTest.kt:5355)
+44) importActionOpensOfficialPhotoPickerAndReturnsToReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7891)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7890)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.importActionOpensOfficialPhotoPickerAndReturnsToReport(ReportHomeInstrumentedTest.kt:5407)
+45) wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.IllegalArgumentException: Run with the name of the synthetic DOCX staged in emulator Downloads.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:666)
+46) customTemplateEditorExplainsSetupAndShowsItsLivePage(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-block-category-5afcefcf-0853-448e-878f-c670909d3207')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorExplainsSetupAndShowsItsLivePage(ReportHomeInstrumentedTest.kt:4595)
+47) templatePickerOffersProductDocxImportEntryPoint(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'import-docx-template')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerOffersProductDocxImportEntryPoint(ReportHomeInstrumentedTest.kt:661)
+48) unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:69)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:63)
+49) backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.fillDraftForm(ReportHomeSaveLifecycleInstrumentedTest.kt:113)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:77)
+50) saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.fillDraftForm(ReportHomeSaveLifecycleInstrumentedTest.kt:113)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:97)
+51) rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest$rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting$1.invokeSuspend(ReportTemplateSchemaInstrumentedTest.kt:114)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest.rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(ReportTemplateSchemaInstrumentedTest.kt:96)
+52) importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest)
+java.lang.AssertionError: The metadata stamp must be visible inside the photo
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:111)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+FAILURES!!!
+Tests run: 323,  Failures: 52
+
+
