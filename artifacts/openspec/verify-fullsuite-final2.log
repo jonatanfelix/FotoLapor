@@ -1,0 +1,354 @@
+
+com.fotolapor.poc.AppLaunchTest:...
+com.fotolapor.poc.Gate2InstrumentedTest:............................................................
+com.fotolapor.poc.PhotoWatermarkInstrumentedTest:...
+com.fotolapor.poc.docx.DocxImporterReachabilityInstrumentedTest:..
+com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest:.
+Error in holdsRealPdfRenderUntilHostKillsProcess(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.holdsRealPdfRenderUntilHostKillsProcess(Gate2ExportRecoveryInstrumentedTest.kt:116)
+
+Error in recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(Gate2ExportRecoveryInstrumentedTest.kt:156)
+
+com.fotolapor.poc.pdf.Gate2SafCopyInstrumentedTest:...
+com.fotolapor.poc.report.ActiveReportPreferenceCorruptionInstrumentedTest:.
+com.fotolapor.poc.report.BackupExclusionInstrumentedTest:.
+com.fotolapor.poc.report.CameraC02InstrumentedTest:....
+com.fotolapor.poc.report.CameraMultiReportRestartInstrumentedTest:
+com.fotolapor.poc.report.CameraMultiReportRestartInstrumentedTest:
+com.fotolapor.poc.report.CanvasEditorRenderTest:...
+com.fotolapor.poc.report.CanvasPdfExportTest:..
+com.fotolapor.poc.report.CanvasTemplateUiTest:.
+com.fotolapor.poc.report.CaptureEvidenceInstrumentedTest:.
+com.fotolapor.poc.report.DocxTemplateMappingScreenInstrumentedTest:.
+com.fotolapor.poc.report.EvidencePackageInstrumentedTest:...
+com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest:.....
+com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest:.
+com.fotolapor.poc.report.InspectionBaselinePdfTest:...............
+com.fotolapor.poc.report.MultipleChoiceTemplateRestartInstrumentedTest:
+com.fotolapor.poc.report.MultipleChoiceTemplateRestartInstrumentedTest:
+com.fotolapor.poc.report.PaletteIsolationInstrumentedTest:..
+com.fotolapor.poc.report.PdfmeWebViewPocTest:
+com.fotolapor.poc.report.PdfmeWebViewPocTest:
+com.fotolapor.poc.report.PhotoOrderingRepositoryInstrumentedTest:..
+com.fotolapor.poc.report.PhotoProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.PhotoProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfExportJobInstrumentedTest:......
+com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest:
+Error in reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:214)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(ProductPdfExportRecoveryInstrumentedTest.kt:213)
+..
+Error in deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.AssertionError: Notification permission must be configured by the emulator test launcher expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:439)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.access$assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:43)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:91)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(ProductPdfExportRecoveryInstrumentedTest.kt:90)
+.
+com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest:
+Error in offlineReportExportStressMatrixCapturesBaselines(com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest):
+org.junit.ComparisonFailure: Wi-Fi must stay disabled for this offline run expected:<[0]> but was:<[2]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest$offlineReportExportStressMatrixCapturesBaselines$1.invokeSuspend(ProductPdfExportStressInstrumentedTest.kt:95)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:832)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:.
+Error in backgroundExportProgressCancelAndReopenRestoreSameSnapshot(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'preview-page')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage$lambda$0(ProductPdfExportUiRecoveryInstrumentedTest.kt:1223)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.$r8$lambda$xRnHC6-WhpasrDlHOxS-vA3D_Ss(Unknown Source:0)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:879)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1221)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.backgroundExportProgressCancelAndReopenRestoreSameSnapshot(ProductPdfExportUiRecoveryInstrumentedTest.kt:971)
+
+Error in failedDestinationProviderKeepsVerifiedPdfAndHidesShare(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Story 1.10 provider failure' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.failedDestinationProviderKeepsVerifiedPdfAndHidesShare(ProductPdfExportUiRecoveryInstrumentedTest.kt:398)
+.
+Error in foregroundExportContinuesAfterActivityMovesToBackground(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Story 1.9 background export' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.foregroundExportContinuesAfterActivityMovesToBackground(ProductPdfExportUiRecoveryInstrumentedTest.kt:820)
+
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfPersistedGrantRebootInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfPersistedGrantRebootInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest:
+Error in runRequestedPhase(com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest$runRequestedPhase$1.invokeSuspend(ProductPdfUniqueBenchmarkInstrumentedTest.kt:77)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest.runRequestedPhase(ProductPdfUniqueBenchmarkInstrumentedTest.kt:75)
+
+com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest:......
+com.fotolapor.poc.report.ProjectReportProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProjectReportProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest:......
+com.fotolapor.poc.report.QuickTemplateBuilderLogoInstrumentedTest:.
+com.fotolapor.poc.report.RepeatableRowsFieldEditorInstrumentedTest:..
+com.fotolapor.poc.report.RepeatableRowsPdfInstrumentedTest:.
+com.fotolapor.poc.report.ReportDeletionInstrumentedTest:.......
+com.fotolapor.poc.report.ReportDynamicFieldsInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeActiveSwitchErrorInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:..............
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:...........
+Error in tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Kondisi Rak wajib diisi.])
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-sandbox-field-error-ff68316e-c21e-4538-a20a-9aa897c03d0b')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:262)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:1929)
+............
+Error in productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7779)
+.........................................
+Error in wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.IllegalArgumentException: Run with the name of the synthetic DOCX staged in emulator Downloads.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:671)
+...
+com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeProcessRestartTest:
+com.fotolapor.poc.report.ReportHomeProcessRestartTest:
+com.fotolapor.poc.report.ReportHomeProjectInstrumentedTest:.............
+com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest:..
+com.fotolapor.poc.report.ReportRepositoryInstrumentedTest:..........
+com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest:....
+com.fotolapor.poc.report.TemplateDraftFileTest:..
+com.fotolapor.poc.report.TemplateFamilySamplesInstrumentedTest:.
+com.fotolapor.poc.report.TemplateLibraryInstrumentedTest:................
+com.fotolapor.poc.report.data.PhotoCaptureTempCleanupInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoCommitCancellationInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoDeviceLocationConsentInstrumentedTest:
+com.fotolapor.poc.report.data.PhotoDeviceLocationConsentInstrumentedTest:..
+com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest:
+Error in importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest):
+java.lang.AssertionError: old derivative must be deleted: /data/user/0/com.fotolapor.poc/files/photo-derivatives/ede862b7-661e-464c-a9bc-78d35eb46b80/61cd019c-81e0-4fcd-8157-f260baa94033-6e34743668d2c6dfb3f1f25c5a351aa3.jpg parent=61cd019c-81e0-4fcd-8157-f260baa94033-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:136)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+com.fotolapor.poc.report.data.PhotoPlacementCodecInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoSchemaMigrationInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoSchemaV2ToV3InstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest:..
+com.fotolapor.poc.report.data.ReportDatabaseMigrationTest:....
+com.fotolapor.poc.report.data.ReportDetailsMigrationInstrumentedTest:.
+
+Time: 910.626
+There were 13 failures:
+1) holdsRealPdfRenderUntilHostKillsProcess(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.holdsRealPdfRenderUntilHostKillsProcess(Gate2ExportRecoveryInstrumentedTest.kt:116)
+2) recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(Gate2ExportRecoveryInstrumentedTest.kt:156)
+3) reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:214)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(ProductPdfExportRecoveryInstrumentedTest.kt:213)
+4) deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest)
+java.lang.AssertionError: Notification permission must be configured by the emulator test launcher expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:439)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.access$assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:43)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:91)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(ProductPdfExportRecoveryInstrumentedTest.kt:90)
+5) offlineReportExportStressMatrixCapturesBaselines(com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest)
+org.junit.ComparisonFailure: Wi-Fi must stay disabled for this offline run expected:<[0]> but was:<[2]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest$offlineReportExportStressMatrixCapturesBaselines$1.invokeSuspend(ProductPdfExportStressInstrumentedTest.kt:95)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:832)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+6) backgroundExportProgressCancelAndReopenRestoreSameSnapshot(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest)
+java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'preview-page')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage$lambda$0(ProductPdfExportUiRecoveryInstrumentedTest.kt:1223)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.$r8$lambda$xRnHC6-WhpasrDlHOxS-vA3D_Ss(Unknown Source:0)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:879)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.awaitPreviewPage(ProductPdfExportUiRecoveryInstrumentedTest.kt:1221)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.backgroundExportProgressCancelAndReopenRestoreSameSnapshot(ProductPdfExportUiRecoveryInstrumentedTest.kt:971)
+7) failedDestinationProviderKeepsVerifiedPdfAndHidesShare(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Story 1.10 provider failure' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.failedDestinationProviderKeepsVerifiedPdfAndHidesShare(ProductPdfExportUiRecoveryInstrumentedTest.kt:398)
+8) foregroundExportContinuesAfterActivityMovesToBackground(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Story 1.9 background export' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.foregroundExportContinuesAfterActivityMovesToBackground(ProductPdfExportUiRecoveryInstrumentedTest.kt:820)
+9) runRequestedPhase(com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest$runRequestedPhase$1.invokeSuspend(ProductPdfUniqueBenchmarkInstrumentedTest.kt:77)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest.runRequestedPhase(ProductPdfUniqueBenchmarkInstrumentedTest.kt:75)
+10) tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Kondisi Rak wajib diisi.])
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-sandbox-field-error-ff68316e-c21e-4538-a20a-9aa897c03d0b')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:262)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:1929)
+11) productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7779)
+12) wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.IllegalArgumentException: Run with the name of the synthetic DOCX staged in emulator Downloads.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.wordSavedDocxCanBePickedReviewedAndSavedThroughProductFlow(ReportHomeInstrumentedTest.kt:671)
+13) importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest)
+java.lang.AssertionError: old derivative must be deleted: /data/user/0/com.fotolapor.poc/files/photo-derivatives/ede862b7-661e-464c-a9bc-78d35eb46b80/61cd019c-81e0-4fcd-8157-f260baa94033-6e34743668d2c6dfb3f1f25c5a351aa3.jpg parent=61cd019c-81e0-4fcd-8157-f260baa94033-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:136)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+FAILURES!!!
+Tests run: 323,  Failures: 13
+
+

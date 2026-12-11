@@ -138,7 +138,8 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             val sourceHashes = photos.associate { photo ->
                 photo.id to sha256(File(context.filesDir, photo.sourceRelativePath))
             }
-            composeRule.onNodeWithText(title).performClick()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
+            composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
             awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
             awaitPreviewPage()
@@ -395,7 +396,8 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             reportId = id
             val photos = seedRealisticPhotos(id, count = 1)
             val sourceHashes = photos.associate { it.id to sha256(File(context.filesDir, it.sourceRelativePath)) }
-            composeRule.onNodeWithText(title).performClick()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
+            composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
             awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
             awaitPreviewPage()
@@ -537,7 +539,8 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             val sourceHashes = photos.associate { photo ->
                 photo.id to sha256(File(context.filesDir, photo.sourceRelativePath))
             }
-            composeRule.onNodeWithText(title).performClick()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
+            composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
             awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
             awaitPreviewPage()
@@ -817,7 +820,8 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
                 photo.id to sha256(File(context.filesDir, photo.sourceRelativePath))
             }
 
-            composeRule.onNodeWithText(title).performClick()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText(title))
+            composeRule.onNodeWithText(title, useUnmergedTree = true).performClick()
             awaitVisible("Preview laporan")
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
             awaitPreviewPage()
@@ -1222,7 +1226,7 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
             try {
                 composeRule.onNodeWithTag("preview-page").assertExists()
                 true
-            } catch (_: Exception) {
+            } catch (_: Throwable) {
                 // Hierarchy can be transiently absent during activity
                 // recreation/navigation; treat as not-ready, keep waiting.
                 false

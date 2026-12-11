@@ -97,8 +97,14 @@ class PhotoExifLocationConsentInstrumentedTest {
             try {
                 val cached = requireNotNull(database.photoDao().photoForReport(report.id, second.id))
                 assertEquals("DERIVATIVE_READY", cached.processingStatus)
-                val derivative = File(context.filesDir, requireNotNull(cached.derivativeRelativePath))
+                var derivative = File(context.filesDir, requireNotNull(cached.derivativeRelativePath))
                 assertEquals(true, derivative.isFile)
+                // Async seal may supersede the plain derivative at any moment;
+                // always re-read the currently linked derivative before use.
+                derivative = File(
+                    context.filesDir,
+                    requireNotNull(database.photoDao().photoForReport(report.id, second.id)?.derivativeRelativePath),
+                )
                 val coordinates = FloatArray(2)
                 assertEquals(false, ExifInterface(derivative.absolutePath).getLatLong(coordinates))
                 assertEquals(originalBeforePreview.toList(), original.readBytes().toList())
@@ -109,7 +115,10 @@ class PhotoExifLocationConsentInstrumentedTest {
                     }
                 }
                 assertTrue("The metadata stamp must be visible inside the photo", stampVisible)
-                val oldDerivativePath = requireNotNull(cached.derivativeRelativePath)
+                val oldDerivativePath = requireNotNull(
+                    database.photoDao().photoForReport(report.id, second.id)?.derivativeRelativePath,
+                )
+                derivative = File(context.filesDir, oldDerivativePath)
                 val gpsTextPixels = brightPixelsInWatermarkBand(derivative)
                 val revisionBeforeRevocation =
                     requireNotNull(database.reportDao().byId(report.id)).revision

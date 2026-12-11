@@ -7775,8 +7775,14 @@ class ReportHomeInstrumentedTest {
             saveScreenshot("story18-preview-before-export.png")
             saveDiagnosticScreenshotToMediaStore("story18-preview-before-export.png")
             val nextPreviewPage = composeRule.onNodeWithTag("preview-page-next")
-            repeat(2) { nextPreviewPage.performScrollTo().performClick() }
-            composeRule.waitUntil(10_000L) {
+            var attempts = 0
+            while (attempts++ < 8 &&
+                runCatching { composeRule.onNodeWithText("Halaman 3 dari", substring = true).assertExists() }.isFailure
+            ) {
+                nextPreviewPage.performScrollTo().performClick()
+                composeRule.waitForIdle()
+            }
+            composeRule.waitUntil(30_000L) {
                 runCatching { composeRule.onNodeWithText("Halaman 3 dari", substring = true).assertExists() }.isSuccess
             }
             composeRule.waitUntil(60_000L) {

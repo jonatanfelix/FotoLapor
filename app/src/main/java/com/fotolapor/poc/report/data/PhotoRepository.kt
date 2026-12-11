@@ -277,6 +277,23 @@ interface PhotoDao {
     )
     suspend fun saveDerivative(reportId: String, photoId: String, relativePath: String): Int
 
+    @Query(
+        "UPDATE photos SET derivativeRelativePath = :relativePath, processingStatus = 'DERIVATIVE_READY' " +
+            "WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE' AND EXISTS (" +
+            "SELECT 1 FROM reports WHERE id = :reportId AND deleteState = 'ACTIVE' " +
+            "AND photoWatermarkConfigJson = :configJson AND allowDeviceGps = :allowDeviceGps " +
+            "AND readExifGps = :readExifGps AND watermarkGps = :watermarkGps)",
+    )
+    suspend fun saveDerivativeIfSettingsMatch(
+        reportId: String,
+        photoId: String,
+        relativePath: String,
+        configJson: String,
+        allowDeviceGps: Boolean,
+        readExifGps: Boolean,
+        watermarkGps: Boolean,
+    ): Int
+
     @Query("UPDATE photos SET sortOrder = -sortOrder - 1 WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
     suspend fun stageManualOrder(reportId: String): Int
 
@@ -906,15 +923,32 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                 }
             }
             if (updated == 1) {
-                // Link the sealed derivative as the photo's derivative so
-                // processingStatus/derivativeRelativePath reflect the sealed
-                // artifact (ready immediately, not only after a thumbnail).
-                check(photoDao.saveDerivative(photo.reportId, photoId, relativePath) == 1) {
-                    "Turunan segel tidak dapat ditautkan ke foto."
+                // Link atomically only if report settings still match the
+                // freshly verified context; a concurrent revocation wins and
+                // the seal stays pending instead of resurrecting a derivative.
+                val linked = photoDao.saveDerivativeIfSettingsMatch(
+                    photo.reportId,
+                    photoId,
+                    relativePath,
+                    freshReport.photoWatermarkConfigJson,
+                    freshReport.allowDeviceGps,
+                    freshReport.readExifGps,
+                    freshReport.watermarkGps,
+                )
+                if (linked != 1) {
+                    destination.delete()
+                    photoDao.updateEvidenceState(
+                        photoId, "PENDING", null, System.currentTimeMillis(),
+                    )
+                    return@withContext
                 }
-                photoDao.photoForReport(photo.reportId, photoId)?.derivativeRelativePath
+                // Drop any plain thumbnail derivative superseded by the sealed
+                // one (snapshot path and the deterministic plain path).
+                photo.derivativeRelativePath
                     ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
                     ?.let(::deleteDerivative)
+                val plainPath = derivativeRelativePath(photo.reportId, photo, lines, config.style)
+                if (plainPath != relativePath) deleteDerivative(plainPath)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -1726,18 +1760,20 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                     reportSettingsFingerprint(freshReport) == settingsFingerprint &&
                     current.derivativeRelativePath != evidence.derivativeRelativePath
                 ) {
-                    check(
-                        photoDao.saveDerivative(
-                            report.id,
-                            current.id,
-                            evidence.derivativeRelativePath,
-                        ) == 1,
-                    ) {
-                        "Turunan segel tidak dapat ditautkan ke foto."
+                    val linked = photoDao.saveDerivativeIfSettingsMatch(
+                        report.id,
+                        current.id,
+                        evidence.derivativeRelativePath,
+                        report.photoWatermarkConfigJson,
+                        report.allowDeviceGps,
+                        report.readExifGps,
+                        report.watermarkGps,
+                    )
+                    if (linked == 1) {
+                        current.derivativeRelativePath
+                            ?.takeIf { it.startsWith("photo-derivatives/") }
+                            ?.let(::deleteDerivative)
                     }
-                    current.derivativeRelativePath
-                        ?.takeIf { it.startsWith("photo-derivatives/") }
-                        ?.let(::deleteDerivative)
                 }
                 return@withContext decodeSampledFile(sealedFile, 0, THUMBNAIL_EDGE)
             }
@@ -1771,8 +1807,18 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                     derivative.delete()
                     return@withContext cached
                 }
-                check(photoDao.saveDerivative(report.id, current.id, relativePath) == 1) {
-                    "Turunan watermark foto tidak dapat disimpan."
+                val linked = photoDao.saveDerivativeIfSettingsMatch(
+                    report.id,
+                    current.id,
+                    relativePath,
+                    report.photoWatermarkConfigJson,
+                    report.allowDeviceGps,
+                    report.readExifGps,
+                    report.watermarkGps,
+                )
+                if (linked != 1) {
+                    derivative.delete()
+                    return@withContext cached
                 }
                 current.derivativeRelativePath
                     ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
@@ -1792,8 +1838,18 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             derivative.delete()
             return@withContext decoded
         }
-        check(photoDao.saveDerivative(report.id, current.id, relativePath) == 1) {
-            "Turunan watermark foto tidak dapat disimpan."
+        val linked = photoDao.saveDerivativeIfSettingsMatch(
+            report.id,
+            current.id,
+            relativePath,
+            report.photoWatermarkConfigJson,
+            report.allowDeviceGps,
+            report.readExifGps,
+            report.watermarkGps,
+        )
+        if (linked != 1) {
+            derivative.delete()
+            return@withContext decoded
         }
         current.derivativeRelativePath
             ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
