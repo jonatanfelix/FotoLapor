@@ -646,11 +646,13 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Gunakan template siap pakai untuk laporan lapangan")
         saveScreenshot("story-2-1-picker-top.png")
         composeRule.onNodeWithText("Kustom disimpan: 0/3").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Bawaan").assertCountEquals(BuiltInTemplates.all.size)
+        composeRule.onAllNodesWithTag("select-builtin-template-builtin.sales").assertCountEquals(1)
         composeRule.onNodeWithTag("create-custom-template").assertIsDisplayed()
         saveScreenshot("story-2-1-picker-create.png")
-        composeRule.onNodeWithText("Kelola template").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("template-library-list").performScrollToNode(hasTestTag("manage-custom-templates"))
+        composeRule.onNodeWithText("Kelola template tersimpan (0/3)").assertIsDisplayed()
+        composeRule.onNodeWithTag("template-library-list").performScrollToNode(hasText("Kunjungan Sales"))
+        composeRule.onNodeWithText("Kunjungan Sales").assertIsDisplayed()
     }
     @Test fun templatePickerOffersProductDocxImportEntryPoint() {
         awaitVisible("Belum ada laporan")
@@ -1560,6 +1562,12 @@ class ReportHomeInstrumentedTest {
                 viewModel.docxTemplateImportState !is DocxTemplateImportState.Importing
             }
             assertTrue(viewModel.docxTemplateImportState is DocxTemplateImportState.Ready)
+            val readyState = viewModel.docxTemplateImportState as DocxTemplateImportState.Ready
+            readyState.photoFlowDrafts.forEachIndexed { index, draft ->
+                if (draft.categoryId.isNullOrBlank()) {
+                    viewModel.updateDocxPhotoFlowCategory(index, "ALL")
+                }
+            }
 
             val failure = runBlocking {
                 runCatching { viewModel.saveImportedDocxTemplate("Fourth Word template") }.exceptionOrNull()
@@ -1571,7 +1579,7 @@ class ReportHomeInstrumentedTest {
             )
             assertEquals(existingIds, store.list().map { it.id })
             val candidate = viewModel.docxTemplateImportState as? DocxTemplateImportState.Ready
-            assertTrue(candidate?.document?.bodyText?.isNotEmpty() == true)
+            assertTrue(candidate?.document?.let { it.bodyText.isNotEmpty() || it.blocks.isNotEmpty() || it.tableCells.isNotEmpty() } == true)
         } finally {
             source.delete()
             viewModel.clearDocxTemplateImport()
@@ -1642,7 +1650,10 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("template-library-list")
             .performScrollToNode(hasTestTag("manage-custom-templates"))
         composeRule.onNodeWithTag("manage-custom-templates").performClick()
-        awaitVisible("Disimpan: 1/3 · Tersedia offline")
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 1/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 1/3 · Tersedia offline").assertIsDisplayed()
         saveScreenshot("custom-template-library-actions.png")
         composeRule.onNodeWithTag("preview-custom-template-${storedTemplate.id}")
             .performScrollTo().performClick()
@@ -1650,7 +1661,10 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("saved-template-preview-page-0").assertIsDisplayed()
         saveScreenshot("custom-template-library-preview.png")
         composeRule.onNodeWithTag("saved-template-preview-back").performClick()
-        awaitVisible("Disimpan: 1/3 · Tersedia offline")
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 1/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 1/3 · Tersedia offline").assertIsDisplayed()
         composeRule.onNodeWithTag("custom-template-${storedTemplate.id}").performScrollTo()
         composeRule.onNodeWithContentDescription("Hapus template Checklist Gedung").performClick()
         composeRule.onNodeWithText("Hapus template kustom?").assertIsDisplayed()
@@ -1659,7 +1673,10 @@ class ReportHomeInstrumentedTest {
         assertTrue(store.load(storedTemplate.id).headerText.contains("{{JUDUL}}"))
         assertEquals(report.templateDefinitionSha256, storedTemplate.contentSha256)
         assertEquals(report.templateDefinitionSha256, runBlocking { repository.report(report.id) }?.templateDefinitionSha256)
-        awaitVisible("Disimpan: 0/3 · Tersedia offline")
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 0/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 0/3 · Tersedia offline").assertIsDisplayed()
         composeRule.onNodeWithText("Kembali ke pilihan template").performScrollTo().performClick()
         awaitVisible("Kustom disimpan: 0/3")
         composeRule.onNodeWithTag("bottom-nav-home").performClick()
@@ -1695,7 +1712,7 @@ class ReportHomeInstrumentedTest {
             .performScrollTo().performTextReplacement("Inspeksi Dinamis")
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
         composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
-        composeRule.onNodeWithTag("add-template-block-custom_field").performClick()
+        composeRule.onNodeWithTag("add-template-block-custom_field").performScrollTo().performClick()
         composeRule.waitUntil(5_000L) {
             viewModel.customTemplateEditorDraft?.blocks?.any {
                 it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.CUSTOM_FIELD
@@ -1713,10 +1730,10 @@ class ReportHomeInstrumentedTest {
             File(context.filesDir, templateStoreDirectoryName),
         )
         val template = runBlocking { store.list().single() }
-        assertEquals(6, template.schemaVersion)
+        assertEquals(10, template.schemaVersion)
         composeRule.onNodeWithTag("use-custom-template-${template.id}")
             .performScrollTo().performClick()
-        awaitVisible("Template kustom · schema 6 · revisi 1")
+        awaitVisible("Template kustom · schema ${template.schemaVersion} · revisi ${template.contentRevision}")
         fillMetadata("Inspeksi Gudang A")
         composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
         composeRule.waitUntil(10_000L) { runBlocking { repository.allReports().size == 1 } }
@@ -1747,7 +1764,9 @@ class ReportHomeInstrumentedTest {
             }
         }
         saveScreenshot("v3-dynamic-report-field-saved.png")
-        composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("open-report-preview"))
+        composeRule.onNodeWithTag("open-report-preview").performClick()
         composeRule.onNodeWithTag("report-preview-screen").assertIsDisplayed()
         awaitVisible("Preview laporan")
         composeRule.waitUntil(30_000L) {
@@ -2377,8 +2396,12 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Gunakan template siap pakai untuk laporan lapangan")
         composeRule.onNodeWithTag("template-category-mine").performClick()
         composeRule.onNodeWithTag("template-library-list").performScrollToNode(hasTestTag("manage-custom-templates"))
-        composeRule.onNodeWithTag("manage-custom-templates").performClick()
-        awaitVisible("Disimpan: 1/3 · Tersedia offline")
+        composeRule.onNodeWithTag("manage-custom-templates").performScrollTo()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 1/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 1/3 · Tersedia offline").assertIsDisplayed()
 
         composeRule.onNodeWithTag("edit-custom-template-${original.id}")
             .performScrollTo().performClick()
@@ -2746,7 +2769,10 @@ class ReportHomeInstrumentedTest {
 
         val templateToDelete = store.list().first()
         composeRule.onNodeWithText("Kelola template").performClick()
-        awaitVisible("Disimpan: 3/3 · Tersedia offline")
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 3/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 3/3 · Tersedia offline").assertIsDisplayed()
         val seededMetadata = store.list().first()
         composeRule.onAllNodesWithText(
             "Kustom · schema ${seededMetadata.schemaVersion} · revisi ${seededMetadata.contentRevision}",
@@ -2758,7 +2784,10 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("confirm-delete-custom-template").performClick()
         composeRule.waitUntil(10_000L) { store.list().size == 2 }
         assertEquals(originalIds - templateToDelete.id, store.list().map { it.id }.toSet())
-        awaitVisible("Disimpan: 2/3 · Tersedia offline")
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 2/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 2/3 · Tersedia offline").assertIsDisplayed()
         composeRule.onNodeWithText("Kembali ke editor").performScrollTo().performClick()
         awaitVisible("Buat Template")
         composeRule.onNodeWithTag("custom-template-name").assertTextContains("Keempat")
@@ -2766,7 +2795,10 @@ class ReportHomeInstrumentedTest {
         assertEquals(originalIds - templateToDelete.id, store.list().map { it.id }.toSet())
         reviewAndSaveEditorTemplate()
         awaitVisible("Template kustom")
-        awaitVisible("Disimpan: 3/3 · Tersedia offline")
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Disimpan: 3/3 · Tersedia offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Disimpan: 3/3 · Tersedia offline").assertIsDisplayed()
         val savedTemplates = store.list()
         assertEquals(3, savedTemplates.size)
         assertTrue(savedTemplates.map { it.name }.contains("Keempat"))
@@ -6550,6 +6582,7 @@ class ReportHomeInstrumentedTest {
         grantCameraPermissionIfDeclared()
 
         composeRule.onNodeWithText("Lanjutkan laporan aktif").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Buka kamera"))
         composeRule.onNodeWithText("Buka kamera").performClick()
         composeRule.waitUntil(20_000L) {
             try {

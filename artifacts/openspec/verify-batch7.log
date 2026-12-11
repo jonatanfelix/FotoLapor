@@ -1,0 +1,74 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains 'Disimpan: 1/3 · Tersedia offline' (ignoreCase: false))
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-library-list')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:276)
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:235)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2384)
+
+Error in customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1702)
+.
+Error in templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Kelola template' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:652)
+
+Error in templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1567)
+
+
+Time: 28.911
+There were 4 failures:
+1) editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains 'Disimpan: 1/3 · Tersedia offline' (ignoreCase: false))
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-library-list')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:276)
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:235)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2384)
+2) customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1702)
+3) templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Kelola template' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:652)
+4) templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1567)
+
+FAILURES!!!
+Tests run: 5,  Failures: 4
+
+

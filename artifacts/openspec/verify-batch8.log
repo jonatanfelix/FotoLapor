@@ -1,0 +1,78 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2391)
+
+Error in customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<6> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1726)
+
+Error in templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Kelola template' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #2195 at (l=0.0, t=48.0, r=720.0, b=1070.0)px, Tag: 'template-library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'RectangleShape'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2820.0, maxValue=2820.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 4 children, 2 siblings
+Selector used: (TestTag = 'template-library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:652)
+
+Error in templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1568)
+
+
+Time: 29.744
+There were 4 failures:
+1) editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2391)
+2) customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: expected:<6> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1726)
+3) templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Kelola template' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #2195 at (l=0.0, t=48.0, r=720.0, b=1070.0)px, Tag: 'template-library-list'
+CollectionInfo = 'CollectionInfo(rowCount=9, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'RectangleShape'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2820.0, maxValue=2820.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 4 children, 2 siblings
+Selector used: (TestTag = 'template-library-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:652)
+4) templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1568)
+
+FAILURES!!!
+Tests run: 4,  Failures: 4
+
+
