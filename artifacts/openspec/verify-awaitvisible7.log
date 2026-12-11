@@ -1,0 +1,45 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5187)
+
+Error in tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'template-editor-try-fill' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:1841)
+
+Error in reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(ReportHomeInstrumentedTest.kt:6609)
+
+
+Time: 53.049
+There were 3 failures:
+1) photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5187)
+2) tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'template-editor-try-fill' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:1841)
+3) reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(ReportHomeInstrumentedTest.kt:6609)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+

@@ -24,9 +24,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.swipeDown
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -1166,6 +1170,21 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
 
     private fun createDraft(title: String) {
         awaitVisible("Belum ada laporan")
+        // Saving requires a selected project: seed one and select it through the
+        // real UI (mirrors ReportHomeInstrumentedTest.createDraft).
+        if (runBlocking { repository.allProjects() }.isEmpty()) {
+            runBlocking { repository.createProject("Proyek uji") }
+        }
+        val projectId = runBlocking { repository.allProjects().first().id }
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        }
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$projectId"))
+        composeRule.onNodeWithTag("project-open-$projectId").performClick()
+        composeRule.onNodeWithTag("project-detail-back").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Pilih template bawaan"))
         composeRule.onNodeWithText("Pilih template bawaan").performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
@@ -1208,10 +1227,11 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
         repeat(16) {
             if (!displayed) {
                 displayed = try {
+                    page.performScrollTo()
                     page.assertIsDisplayed()
                     true
                 } catch (_: AssertionError) {
-                    screen.performTouchInput { swipeUp() }
+                    screen.performTouchInput { swipeDown() }
                     false
                 }
             }

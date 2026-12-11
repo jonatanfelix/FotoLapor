@@ -1,0 +1,120 @@
+
+com.fotolapor.poc.report.ReportDeletionInstrumentedTest:
+Error in confirmedPhotoDeletionPreservesImportedSourceOutsideTheReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.awaitVisible(ReportDeletionInstrumentedTest.kt:680)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.confirmedPhotoDeletionPreservesImportedSourceOutsideTheReport(ReportDeletionInstrumentedTest.kt:417)
+.
+Error in failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'delete-report')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(ReportDeletionInstrumentedTest.kt:606)
+
+Error in reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.awaitVisible(ReportDeletionInstrumentedTest.kt:680)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(ReportDeletionInstrumentedTest.kt:94)
+...
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:.
+Error in customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:586)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:483)
+.
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-create-report')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:607)
+...
+Error in cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-create-report')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:156)
+.
+Error in customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:586)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:487)
+....
+
+Time: 111.745
+There were 7 failures:
+1) confirmedPhotoDeletionPreservesImportedSourceOutsideTheReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.awaitVisible(ReportDeletionInstrumentedTest.kt:680)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.confirmedPhotoDeletionPreservesImportedSourceOutsideTheReport(ReportDeletionInstrumentedTest.kt:417)
+2) failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'delete-report')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(ReportDeletionInstrumentedTest.kt:606)
+3) reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(com.fotolapor.poc.report.ReportDeletionInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.awaitVisible(ReportDeletionInstrumentedTest.kt:680)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(ReportDeletionInstrumentedTest.kt:94)
+4) customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:586)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:483)
+5) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-create-report')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:607)
+6) cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-create-report')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:156)
+7) customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:586)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:487)
+
+FAILURES!!!
+Tests run: 21,  Failures: 7
+
+

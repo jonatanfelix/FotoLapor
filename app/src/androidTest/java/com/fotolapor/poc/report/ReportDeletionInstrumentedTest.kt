@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -90,10 +91,13 @@ class ReportDeletionInstrumentedTest {
     @Test fun reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved() {
         createReport("Story 1.11 hapus")
         composeRule.onNodeWithText("Story 1.11 hapus").performClick()
-        awaitVisible("Laporan tersimpan di perangkat ini.")
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
+        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
 
-        composeRule.onNodeWithTag("delete-report").assertIsDisplayed()
-        composeRule.onNodeWithTag("delete-report").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("delete-report"))
+        composeRule.onNodeWithTag("delete-report").performScrollTo().assertIsDisplayed().performClick()
         awaitVisible("Hapus laporan")
         awaitVisible("FotoLapor akan menghapus foto asli yang disimpan FotoLapor")
         awaitVisible("gambar turunan FotoLapor")
@@ -104,6 +108,8 @@ class ReportDeletionInstrumentedTest {
         composeRule.onNodeWithText("Batal").assertIsDisplayed()
         composeRule.onNodeWithText("Batal").performClick()
 
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Story 1.11 hapus"))
         composeRule.onNodeWithText("Story 1.11 hapus").assertIsDisplayed()
         runBlocking { assertNotNull(repository.report(requireNotNull(repository.activeReportId()))) }
     }
@@ -403,10 +409,20 @@ class ReportDeletionInstrumentedTest {
             assertTrue("Imported report copy must exist before deletion", privateCopy.isFile)
             assertArrayEquals(externalSourceBytes, privateCopy.readBytes())
             composeRule.activityRule.scenario.recreate()
-            awaitVisible(title)
+            // Title sits below the fold in the lazy home list; scroll it into
+            // composition instead of waiting for a node that is not yet composed.
+            composeRule.waitUntil(10_000L) {
+                runCatching {
+                    composeRule.onNodeWithTag("report-home-list")
+                        .performScrollToNode(hasText(title))
+                    composeRule.onNodeWithText(title).assertIsDisplayed()
+                }.isSuccess
+            }
 
             composeRule.onNodeWithText(title).performClick()
-            awaitVisible("Laporan tersimpan di perangkat ini.")
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
+            composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasText("Foto 1"))
             awaitVisible("Foto 1")
@@ -595,12 +611,14 @@ class ReportDeletionInstrumentedTest {
         blocker.writeText("test-only cleanup obstruction")
         try {
             composeRule.onNodeWithText("Story 1.11 recovery").performClick()
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasTestTag("delete-report"))
             composeRule.onNodeWithTag("delete-report").performScrollTo().performClick()
             composeRule.onNodeWithTag("confirm-delete-report").performClick()
 
             assertEquals(WorkInfo.State.FAILED, awaitDeletionState(reportId, WorkInfo.State.FAILED).state)
             awaitVisible("Penghapusan gagal. Periksa penyimpanan")
-            composeRule.onNodeWithTag("retry-deletion-$reportId").assertIsDisplayed()
+            composeRule.onNodeWithTag("retry-deletion-$reportId").performScrollTo().assertIsDisplayed()
             assertEquals("DELETE_PENDING", runBlocking { repository.report(reportId)?.deleteState })
             assertNotNull(runBlocking { repository.report(unrelated.id) })
 
@@ -624,15 +642,49 @@ class ReportDeletionInstrumentedTest {
     }
 
     private fun createReport(title: String) {
-        awaitVisible("Belum ada laporan")
-        composeRule.onNodeWithText("Pilih template bawaan").performClick()
-        composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
+        // Mirror ReportHomeInstrumentedTest.createDraft: saving a report now
+        // requires a selected project, the template entry sits below the fold
+        // in the lazy home list, and saving does not activate the report.
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        }
+        val existingProjects = runBlocking { repository.allProjects() }
+        val projectId = existingProjects.firstOrNull()?.id
+            ?: runBlocking { repository.createProject("Proyek uji").id }
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        }
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$projectId"))
+        composeRule.onNodeWithTag("project-open-$projectId").performClick()
+        composeRule.onNodeWithTag("project-detail-back").performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Pilih template bawaan"))
+        composeRule.onNodeWithText("Pilih template bawaan").assertIsDisplayed().performClick()
+        composeRule.openTemplatePreview("select-builtin-template-builtin.sales")
         composeRule.confirmTemplatePreviewIfOpen()
+        val reportList = composeRule.onNodeWithTag("report-home-list")
+        reportList.performScrollToNode(hasText("Judul"))
         composeRule.onNodeWithText("Judul").performTextReplacement(title)
+        reportList.performScrollToNode(hasText("Tanggal"))
         composeRule.onNodeWithText("Tanggal").performTextReplacement("2026-10-26")
-        composeRule.onNodeWithText("Nama petugas").performTextReplacement("QA")
-        composeRule.onNodeWithText("Simpan laporan").performClick()
+        reportList.performScrollToNode(hasTestTag("new-report-staff"))
+        composeRule.onNodeWithTag("new-report-staff").performTextReplacement("QA")
+        composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
         awaitVisible(title)
+        composeRule.waitUntil(20_000L) {
+            runBlocking { repository.allReports().any { it.title == title } }
+        }
+        val createdId = runBlocking { repository.allReports().single { it.title == title }.id }
+        if (runBlocking { repository.activeReportId() } != createdId) {
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasTestTag("select-active-$createdId"))
+            composeRule.onNodeWithTag("select-active-$createdId").performClick()
+            composeRule.waitUntil(10_000L) {
+                runBlocking { repository.activeReportId() == createdId }
+            }
+        }
     }
     private fun awaitVisible(text: String) {
         composeRule.waitUntil(10_000L) {

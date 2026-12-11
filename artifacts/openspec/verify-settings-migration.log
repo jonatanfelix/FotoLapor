@@ -1,0 +1,108 @@
+
+com.fotolapor.poc.report.data.PhotoSchemaMigrationInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoSchemaV2ToV3InstrumentedTest:.
+com.fotolapor.poc.report.data.ReportDetailsMigrationInstrumentedTest:.
+com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest:.
+Error in newReportPersistsTemplateWatermarkSnapshotAndRetryDoesNotReplaceIt(com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest):
+java.lang.AssertionError: expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest$newReportPersistsTemplateWatermarkSnapshotAndRetryDoesNotReplaceIt$1.invokeSuspend(PhotoWatermarkConsentMigrationInstrumentedTest.kt:106)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest.newReportPersistsTemplateWatermarkSnapshotAndRetryDoesNotReplaceIt(PhotoWatermarkConsentMigrationInstrumentedTest.kt:73)
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
+Error in dashboardSettingsSaveAndPrefillDefaultStaffName(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7871)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7870)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardSettingsSaveAndPrefillDefaultStaffName(ReportHomeInstrumentedTest.kt:354)
+
+Error in settingsPersistDefaultPdfImageQuality(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsPersistDefaultPdfImageQuality(ReportHomeInstrumentedTest.kt:387)
+
+Error in settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'dashboard-settings' in scrollable container
+Semantics of the node:
+Node #1953 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@eae8c25'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(ReportHomeInstrumentedTest.kt:501)
+
+
+Time: 37.768
+There were 4 failures:
+1) newReportPersistsTemplateWatermarkSnapshotAndRetryDoesNotReplaceIt(com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest)
+java.lang.AssertionError: expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest$newReportPersistsTemplateWatermarkSnapshotAndRetryDoesNotReplaceIt$1.invokeSuspend(PhotoWatermarkConsentMigrationInstrumentedTest.kt:106)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoWatermarkConsentMigrationInstrumentedTest.newReportPersistsTemplateWatermarkSnapshotAndRetryDoesNotReplaceIt(PhotoWatermarkConsentMigrationInstrumentedTest.kt:73)
+2) dashboardSettingsSaveAndPrefillDefaultStaffName(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7871)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7870)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardSettingsSaveAndPrefillDefaultStaffName(ReportHomeInstrumentedTest.kt:354)
+3) settingsPersistDefaultPdfImageQuality(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsPersistDefaultPdfImageQuality(ReportHomeInstrumentedTest.kt:387)
+4) settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches TestTag = 'dashboard-settings' in scrollable container
+Semantics of the node:
+Node #1953 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@eae8c25'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(ReportHomeInstrumentedTest.kt:501)
+
+FAILURES!!!
+Tests run: 9,  Failures: 4
+
+

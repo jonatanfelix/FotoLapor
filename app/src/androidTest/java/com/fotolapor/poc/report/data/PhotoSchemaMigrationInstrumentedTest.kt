@@ -54,7 +54,7 @@ class PhotoSchemaMigrationInstrumentedTest {
             }
             migrated.openHelper.writableDatabase.query("PRAGMA user_version").use { cursor ->
                 check(cursor.moveToFirst())
-                assertEquals(7, cursor.getInt(0))
+                assertEquals(11, cursor.getInt(0))
             }
         } finally {
             migrated.close()

@@ -25,7 +25,7 @@ class PhotoWatermarkConsentMigrationInstrumentedTest {
             val db = migrated.openHelper.writableDatabase
             db.query("PRAGMA user_version").use { cursor ->
                 check(cursor.moveToFirst())
-                assertEquals(7, cursor.getInt(0))
+                assertEquals(11, cursor.getInt(0))
             }
             assertEquals("Laporan lama", runBlocking { migrated.reportDao().byId("legacy-report")?.title })
 
@@ -103,7 +103,7 @@ class PhotoWatermarkConsentMigrationInstrumentedTest {
                 assertEquals(1, config.getInt("version"))
                 assertEquals(true, config.getBoolean("enabled"))
                 assertEquals(true, config.getBoolean("includeDate"))
-                assertEquals(false, config.getBoolean("includeTime"))
+                assertEquals(true, config.getBoolean("includeTime"))
                 assertEquals(false, config.getBoolean("includeLocation"))
                 assertEquals(false, config.getBoolean("includeStaff"))
                 assertEquals(false, config.getBoolean("includeJob"))

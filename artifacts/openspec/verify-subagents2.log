@@ -1,0 +1,47 @@
+
+com.fotolapor.poc.report.ReportDeletionInstrumentedTest:..
+Error in failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'retry-deletion-c46af7ab-674e-4767-8fc9-1430a91832b4' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(ReportDeletionInstrumentedTest.kt:619)
+
+Error in reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Story 1.11 hapus' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(ReportDeletionInstrumentedTest.kt:111)
+...
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:...
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'preview-page' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:674)
+...
+Error in cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'camera-report-context' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:198)
+......
+
+Time: 87.869
+There were 4 failures:
+1) failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'retry-deletion-c46af7ab-674e-4767-8fc9-1430a91832b4' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(ReportDeletionInstrumentedTest.kt:619)
+2) reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(com.fotolapor.poc.report.ReportDeletionInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Story 1.11 hapus' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(ReportDeletionInstrumentedTest.kt:111)
+3) reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'preview-page' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:674)
+4) cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with TestTag = 'camera-report-context' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:198)
+
+FAILURES!!!
+Tests run: 21,  Failures: 4
+
+

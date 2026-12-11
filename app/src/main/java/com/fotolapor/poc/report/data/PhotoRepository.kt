@@ -853,6 +853,17 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                     throw IOException("Segel tidak dapat disimpan; foto mungkin telah dihapus.")
                 }
             }
+            if (updated == 1) {
+                // Link the sealed derivative as the photo's derivative so
+                // processingStatus/derivativeRelativePath reflect the sealed
+                // artifact (ready immediately, not only after a thumbnail).
+                check(photoDao.saveDerivative(photo.reportId, photoId, relativePath) == 1) {
+                    "Turunan segel tidak dapat ditautkan ke foto."
+                }
+                photo.derivativeRelativePath
+                    ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
+                    ?.let(::deleteDerivative)
+            }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (failure: Exception) {
@@ -1242,6 +1253,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         watermarkGps: Boolean,
     ): Boolean = withContext(Dispatchers.IO) {
         require(SAFE_REPORT_ID.matches(reportId)) { "ID laporan tidak valid." }
+
         val configJson = ReportPhotoWatermarkConfigJson.encode(config)
         val existing = database.reportDao().byId(reportId)
             ?: throw IllegalArgumentException("Laporan tidak ditemukan.")
@@ -1323,6 +1335,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     }
 
     private fun deleteDerivative(relativePath: String) {
+        // Sealed evidence artifacts are never cache: unlinking/replacing the
+        // photo's derivative reference must not delete the sealed bytes.
+        if (relativePath.startsWith("photo-evidence-derivatives/")) return
         if (!relativePath.startsWith("photo-derivatives/")) {
             throw IOException("Path turunan foto tidak valid.")
         }
@@ -1641,6 +1656,20 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             if (sealedFile.isFile && sealedFile.length() == evidence.derivativeBytes &&
                 sha256(sealedFile) == evidence.derivativeSha256
             ) {
+                if (current.derivativeRelativePath != evidence.derivativeRelativePath) {
+                    check(
+                        photoDao.saveDerivative(
+                            report.id,
+                            current.id,
+                            evidence.derivativeRelativePath,
+                        ) == 1,
+                    ) {
+                        "Turunan segel tidak dapat ditautkan ke foto."
+                    }
+                    current.derivativeRelativePath
+                        ?.takeIf { it.startsWith("photo-derivatives/") }
+                        ?.let(::deleteDerivative)
+                }
                 return@withContext decodeSampledFile(sealedFile, 0, THUMBNAIL_EDGE)
             }
         }

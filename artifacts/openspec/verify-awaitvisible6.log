@@ -1,0 +1,47 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7786)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7785)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5162)
+
+Error in tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:96)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:1840)
+.
+Error in reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(ReportHomeInstrumentedTest.kt:6585)
+
+
+Time: 74.825
+There were 3 failures:
+1) photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7786)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7785)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5162)
+2) tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:96)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:1840)
+3) reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(ReportHomeInstrumentedTest.kt:6585)
+
+FAILURES!!!
+Tests run: 4,  Failures: 3
+
+

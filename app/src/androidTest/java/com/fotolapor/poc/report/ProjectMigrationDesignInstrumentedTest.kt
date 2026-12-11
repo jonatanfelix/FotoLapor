@@ -107,12 +107,7 @@ class ProjectMigrationDesignInstrumentedTest {
 
     @Test
     fun emptyV7FixtureDoesNotSeedAnUnattachedLegacyProjectInCandidate() {
-        val room = ReportDatabase.open(context, databaseName)
-        try {
-            assertTrue(runBlocking { room.reportDao().all().isEmpty() })
-        } finally {
-            room.close()
-        }
+        createV7Database(emptyList(), emptyList())
 
         val raw = openWritableFixture()
         try {
@@ -497,14 +492,85 @@ class ProjectMigrationDesignInstrumentedTest {
         val activeReportId = reports.first().id
         PreferenceActiveReportStore(context, activeKey).set(activeReportId)
 
-        val room = ReportDatabase.open(context, databaseName)
-        try {
-            reports.forEach { room.reportDao().insert(it) }
-            photos.forEach { room.photoDao().insert(it) }
-        } finally {
-            room.close()
-        }
+        createV7Database(reports, photos)
         Fixture(reports, photos, photoFiles, templateFiles, exportFile, activeReportId)
+    }
+
+    /**
+     * Builds a genuine Room-v7 database file with raw SQL (DDL mirrors
+     * app/schemas/.../7.json). Creating the fixture through today's Room would
+     * produce the current schema (projects table + FK), not the v7 shape these
+     * candidate-migration tests exercise.
+     */
+    private fun createV7Database(reports: List<ReportEntity>, photos: List<PhotoEntity>) {
+        val path = context.getDatabasePath(databaseName).absolutePath
+        File(path).delete()
+        File("$path-wal").delete()
+        File("$path-shm").delete()
+        File("$path-journal").delete()
+        SQLiteDatabase.openOrCreateDatabase(path, null).use { db ->
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `reports` (`id` TEXT NOT NULL, `templateId` TEXT NOT NULL, " +
+                    "`templateSchemaVersion` INTEGER NOT NULL, `templateContentRevision` INTEGER NOT NULL, " +
+                    "`templateDefinitionSha256` TEXT NOT NULL, `templateName` TEXT NOT NULL, `title` TEXT NOT NULL, " +
+                    "`jobDate` TEXT NOT NULL, `staffName` TEXT NOT NULL, `locationText` TEXT, " +
+                    "`createdAtEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, " +
+                    "`revision` INTEGER NOT NULL, `status` TEXT NOT NULL, `deleteState` TEXT NOT NULL, " +
+                    "`photoOrderMode` TEXT NOT NULL DEFAULT 'AUTO', `photoWatermarkConfigVersion` INTEGER NOT NULL DEFAULT 1, " +
+                    "`photoWatermarkConfigJson` TEXT NOT NULL DEFAULT '{\"version\":1,\"enabled\":true,\"includeDate\":true,\"includeTime\":false,\"includeLocation\":false,\"includeStaff\":false,\"includeJob\":false,\"includeNote\":false,\"customNote\":\"\"}', " +
+                    "`allowDeviceGps` INTEGER NOT NULL DEFAULT 0, `readExifGps` INTEGER NOT NULL DEFAULT 0, " +
+                    "`watermarkGps` INTEGER NOT NULL DEFAULT 0, `locationPolicyVersion` INTEGER NOT NULL DEFAULT 1, " +
+                    "`notes` TEXT NOT NULL DEFAULT '', PRIMARY KEY(`id`))",
+            )
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_reports_jobDate` ON `reports` (`jobDate`)")
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `photos` (`id` TEXT NOT NULL, `reportId` TEXT NOT NULL, " +
+                    "`sourceRelativePath` TEXT NOT NULL, `sourceKind` TEXT NOT NULL, `sourceSha256` TEXT NOT NULL, " +
+                    "`mimeType` TEXT NOT NULL, `byteSize` INTEGER NOT NULL, `pixelWidth` INTEGER NOT NULL, " +
+                    "`pixelHeight` INTEGER NOT NULL, `captureTimeUtcEpochMs` INTEGER, `importedAtEpochMs` INTEGER NOT NULL, " +
+                    "`orientationDegrees` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, `processingStatus` TEXT NOT NULL, " +
+                    "`categoryId` TEXT, `caption` TEXT, " +
+                    "`layoutPlacementJson` TEXT NOT NULL DEFAULT '{\"version\":1,\"fitMode\":\"CONTAIN\",\"focalX\":5000,\"focalY\":5000,\"zoomPermille\":1000}', " +
+                    "`latitude` REAL, `longitude` REAL, `locationAccuracyMeters` REAL, `locationCapturedAtEpochMs` INTEGER, " +
+                    "`locationSource` TEXT, `derivativeRelativePath` TEXT, `deleteState` TEXT NOT NULL DEFAULT 'ACTIVE', " +
+                    "PRIMARY KEY(`id`), FOREIGN KEY(`reportId`) REFERENCES `reports`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+            )
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_photos_reportId_sortOrder` ON `photos` (`reportId`, `sortOrder`)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_photos_reportId_captureTimeUtcEpochMs` ON `photos` (`reportId`, `captureTimeUtcEpochMs`)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_photos_sourceSha256` ON `photos` (`sourceSha256`)")
+            reports.forEach { r ->
+                db.execSQL(
+                    "INSERT INTO reports(id, templateId, templateSchemaVersion, templateContentRevision, " +
+                        "templateDefinitionSha256, templateName, title, jobDate, staffName, locationText, " +
+                        "createdAtEpochMs, updatedAtEpochMs, revision, status, deleteState, photoOrderMode, " +
+                        "allowDeviceGps, readExifGps, watermarkGps, notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    arrayOf<Any?>(
+                        r.id, r.templateId, r.templateSchemaVersion, r.templateContentRevision,
+                        r.templateDefinitionSha256, r.templateName, r.title, r.jobDate, r.staffName,
+                        r.locationText, r.createdAtEpochMs, r.updatedAtEpochMs, r.revision, r.status,
+                        r.deleteState, r.photoOrderMode, if (r.allowDeviceGps) 1 else 0,
+                        if (r.readExifGps) 1 else 0, if (r.watermarkGps) 1 else 0, r.notes,
+                    ),
+                )
+            }
+            photos.forEach { p ->
+                db.execSQL(
+                    "INSERT INTO photos(id, reportId, sourceRelativePath, sourceKind, sourceSha256, mimeType, " +
+                        "byteSize, pixelWidth, pixelHeight, captureTimeUtcEpochMs, importedAtEpochMs, " +
+                        "orientationDegrees, sortOrder, processingStatus, categoryId, caption, latitude, longitude, " +
+                        "locationAccuracyMeters, locationCapturedAtEpochMs, locationSource, derivativeRelativePath, " +
+                        "deleteState) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    arrayOf<Any?>(
+                        p.id, p.reportId, p.sourceRelativePath, p.sourceKind, p.sourceSha256, p.mimeType,
+                        p.byteSize, p.pixelWidth, p.pixelHeight, p.captureTimeUtcEpochMs, p.importedAtEpochMs,
+                        p.orientationDegrees, p.sortOrder, p.processingStatus, p.categoryId, p.caption,
+                        p.latitude, p.longitude, p.locationAccuracyMeters, p.locationCapturedAtEpochMs,
+                        p.locationSource, p.derivativeRelativePath, p.deleteState,
+                    ),
+                )
+            }
+            db.version = 7
+        }
     }
 
     private fun report(

@@ -1,0 +1,39 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
+Error in settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'dashboard-settings' in scrollable container
+Semantics of the node:
+Node #1505 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@7104106'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(ReportHomeInstrumentedTest.kt:514)
+
+
+Time: 12.731
+There was 1 failure:
+1) settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches TestTag = 'dashboard-settings' in scrollable container
+Semantics of the node:
+Node #1505 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@7104106'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsExposeDefaultPhotoWatermarkPreferencesForNewReports(ReportHomeInstrumentedTest.kt:514)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+

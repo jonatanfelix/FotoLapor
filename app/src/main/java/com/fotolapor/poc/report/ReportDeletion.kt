@@ -206,7 +206,7 @@ internal class ReportDeletionWorker(
             return try {
                 if (report.deleteState == DELETE_PENDING) {
                     if (relatedWorkRunning(workManager, destinationStore, reportId)) return Result.retry()
-                    cleaner.deleteReport(reportId)
+                    cleaner.deleteReport(reportId, database.photoDao().photosForReport(reportId))
                     database.withTransaction {
                         val latest = database.reportDao().byId(reportId) ?: return@withTransaction
                         if (latest.deleteState != DELETE_PENDING) return@withTransaction
@@ -296,19 +296,30 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
         File(filesRoot, "product-pdf-destinations"),
     )
 
-    fun deleteReport(reportId: String) {
+    fun deleteReport(reportId: String, photos: List<PhotoEntity> = emptyList()) {
         validateReportId(reportId)
         deleteOwnedTree(filesRoot, "photos/$reportId")
         deleteOwnedTree(filesRoot, "photo-derivatives/$reportId")
+        photos.forEach { photo ->
+            photo.derivativeRelativePath
+                ?.takeIf { it.startsWith("photo-evidence-derivatives/") }
+                ?.let { deleteEvidenceDerivative(photo.id, it) }
+        }
         deleteExportArtifacts(reportId)
-        verifyReportFilesAbsent(reportId)
+        verifyReportFilesAbsent(reportId, photos)
     }
 
     fun deletePhoto(reportId: String, photo: PhotoEntity) {
         validateReportId(reportId)
         require(photo.reportId == reportId && photo.id.isNotBlank()) { "Foto tidak cocok dengan laporan." }
         deletePhotoFile(reportId, photo.sourceRelativePath, "photos")
-        photo.derivativeRelativePath?.let { deletePhotoFile(reportId, it, "photo-derivatives") }
+        photo.derivativeRelativePath?.let { relativePath ->
+            if (relativePath.startsWith("photo-evidence-derivatives/")) {
+                deleteEvidenceDerivative(photo.id, relativePath)
+            } else {
+                deletePhotoFile(reportId, relativePath, "photo-derivatives")
+            }
+        }
         deleteExportArtifacts(reportId)
         verifyPhotoAbsent(reportId, photo)
     }
@@ -343,9 +354,18 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
         check(exportJobs.snapshotJobIdsForReport(reportId).isEmpty())
     }
 
-    private fun verifyReportFilesAbsent(reportId: String) {
+    private fun verifyReportFilesAbsent(reportId: String, photos: List<PhotoEntity> = emptyList()) {
         check(!File(filesRoot, "photos/$reportId").exists())
         check(!File(filesRoot, "photo-derivatives/$reportId").exists())
+        photos.forEach { photo ->
+            photo.derivativeRelativePath
+                ?.takeIf { it.startsWith("photo-evidence-derivatives/") }
+                ?.let { relativePath ->
+                    check(!File(filesRoot, relativePath).exists()) {
+                        "Turunan segel bukti masih tersedia setelah laporan dihapus."
+                    }
+                }
+        }
         verifyExportArtifactsAbsent(reportId)
     }
 
@@ -358,6 +378,16 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
         ensureInside(filesRoot, parent)
         val file = File(parent, segments[2])
         deleteDirectFile(parent, file)
+    }
+
+    private fun deleteEvidenceDerivative(photoId: String, relativePath: String) {
+        val segments = relativePath.split('/')
+        if (segments.size != 2 || segments[0] != "photo-evidence-derivatives" ||
+            segments[1] != "$photoId.jpg"
+        ) throw IOException("Path turunan segel tidak berada di direktori privat FotoLapor yang diizinkan.")
+        val parent = File(filesRoot, "photo-evidence-derivatives").canonicalFile
+        ensureInside(filesRoot, parent)
+        deleteDirectFile(parent, File(parent, segments[1]))
     }
 
     private fun deleteOwnedTree(root: File, relativePath: String) {

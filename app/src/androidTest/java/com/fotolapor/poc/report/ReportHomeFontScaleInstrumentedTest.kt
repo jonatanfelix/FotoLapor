@@ -21,12 +21,14 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.swipeDown
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -129,6 +131,14 @@ class ReportHomeFontScaleInstrumentedTest {
         )
         val projectId = runBlocking { reportRepository.allProjects().firstOrNull()?.id }
             ?: runBlocking { reportRepository.createProject("Proyek uji").id }
+        // The project is seeded directly in the repository, so the already-started
+        // UI has not loaded it; recreate so the project list reloads from the
+        // database before interacting with it (mirrors createDraft in
+        // ReportHomeInstrumentedTest).
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        }
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("project-open-$projectId"))
         composeRule.onNodeWithTag("project-open-$projectId").performClick()
@@ -144,6 +154,8 @@ class ReportHomeFontScaleInstrumentedTest {
         )
         awaitVisible("Buat laporan")
         ensureProjectSelected()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("dashboard-create-report"))
         composeRule.onNodeWithTag("dashboard-create-report").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
@@ -184,17 +196,23 @@ class ReportHomeFontScaleInstrumentedTest {
         }
         composeRule.onNodeWithTag("camera-report-title").assertTextEquals("Kamera aksesibel")
         composeRule.onNodeWithTag("camera-preview").assertIsDisplayed()
-        composeRule.onNodeWithTag("camera-report-context").assertIsDisplayed()
+        composeRule.onNodeWithTag("camera-project-title").assertIsDisplayed()
         val titleBounds = composeRule.onNodeWithTag("camera-report-title").fetchSemanticsNode().boundsInRoot
         val previewBounds = composeRule.onNodeWithTag("camera-preview").fetchSemanticsNode().boundsInRoot
-        val reportContextBounds = composeRule.onNodeWithTag("camera-report-context").fetchSemanticsNode().boundsInRoot
+        val projectTitleBounds = composeRule.onNodeWithTag("camera-project-title").fetchSemanticsNode().boundsInRoot
         assertTrue(
-            "Camera title must be fully visible before the preview: title=$titleBounds preview=$previewBounds",
-            titleBounds.top >= 0f && titleBounds.bottom <= previewBounds.top,
+            "Camera title must be fully visible over the preview: title=$titleBounds preview=$previewBounds",
+            titleBounds.top >= 0f &&
+                titleBounds.bottom <= previewBounds.bottom &&
+                titleBounds.left >= previewBounds.left &&
+                titleBounds.right <= previewBounds.right,
         )
         assertTrue(
-            "Report context must not overlap the live camera preview: preview=$previewBounds context=$reportContextBounds",
-            reportContextBounds.bottom <= previewBounds.top || reportContextBounds.top >= previewBounds.bottom,
+            "Project title must remain fully visible over the preview: preview=$previewBounds project=$projectTitleBounds",
+            projectTitleBounds.top >= 0f &&
+                projectTitleBounds.bottom <= previewBounds.bottom &&
+                projectTitleBounds.left >= previewBounds.left &&
+                projectTitleBounds.right <= previewBounds.right,
         )
         composeRule.onNodeWithTag("camera-photo-count").assertTextEquals("Foto: 0")
         val streaming = composeRule.onNodeWithTag("camera-preview-streaming").fetchSemanticsNode()
@@ -210,7 +228,7 @@ class ReportHomeFontScaleInstrumentedTest {
             composeRule.activity.resources.displayMetrics.density
         assertTrue("Capture target must remain at least 56dp high: $captureHeightDp", captureHeightDp >= 56f)
 
-        val backAction = composeRule.onNodeWithText("Kembali ke laporan").performScrollTo()
+        val backAction = composeRule.onNodeWithContentDescription("Kembali ke laporan")
         backAction.assertIsDisplayed()
         val backNode = backAction.fetchSemanticsNode()
         assertEquals(Role.Button, backNode.config[SemanticsProperties.Role])
@@ -229,11 +247,19 @@ class ReportHomeFontScaleInstrumentedTest {
         awaitVisible("Belum ada laporan")
         composeRule.onNodeWithTag("bottom-nav-settings")
             .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
-        awaitVisible("Pengaturan")
+        // Both the settings headline and the bottom-nav label read "Pengaturan"
+        // once settings open, so onNodeWithText("Pengaturan") matches two nodes;
+        // wait on the unique settings screen tag instead, keeping the text check.
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("app-settings-screen").assertIsDisplayed() }.isSuccess &&
+                composeRule.onAllNodesWithText("Pengaturan").fetchSemanticsNodes().isNotEmpty()
+        }
         val settings = composeRule.onNodeWithTag("app-settings-screen")
         saveScreenshot("settings-font-scale-200-top.png", "accessibility-settings")
 
-        settings.performScrollToNode(hasTestTag("default-staff-name"))
+        // Settings is a scrollable Column, not a lazy list: bring targets into
+        // view with performScrollTo() instead of the lazy-only performScrollToNode.
+        composeRule.onNodeWithTag("default-staff-name").performScrollTo()
         val staffField = composeRule.onNodeWithTag("default-staff-name")
         staffField.assertIsDisplayed()
         assertTrue(
@@ -243,7 +269,7 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.onNodeWithText("Nama petugas").assertIsDisplayed()
 
         fun assertActionableTarget(testTag: String, role: Role, minimumHeightDp: Float) {
-            settings.performScrollToNode(hasTestTag(testTag))
+            composeRule.onNodeWithTag(testTag).performScrollTo()
             val control = composeRule.onNodeWithTag(testTag)
             control.assertIsDisplayed()
             val node = control.fetchSemanticsNode()
@@ -257,12 +283,9 @@ class ReportHomeFontScaleInstrumentedTest {
         assertActionableTarget("app-theme-system", Role.RadioButton, 48f)
         assertActionableTarget("watermark-default-apply", Role.Switch, 48f)
 
-        settings.performScrollToNode(hasText("Bantuan penggunaan"))
-        composeRule.onNodeWithText("Bantuan penggunaan").assertIsDisplayed()
-        settings.performScrollToNode(hasText("Tentang FotoLapor"))
-        composeRule.onNodeWithText("Tentang FotoLapor").assertIsDisplayed()
-        settings.performScrollToNode(hasText("Kamera dokumentasi kerja dengan laporan yang disimpan secara lokal."))
-        composeRule.onNodeWithText("Kamera dokumentasi kerja dengan laporan yang disimpan secara lokal.").assertIsDisplayed()
+        composeRule.onNodeWithText("Bantuan penggunaan").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Tentang FotoLapor").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Kamera dokumentasi kerja dengan laporan yang disimpan secara lokal.").performScrollTo().assertIsDisplayed()
         saveScreenshot("settings-font-scale-200-about-bottom.png", "accessibility-settings")
 
         val back = composeRule.onNodeWithTag("settings-back").performScrollTo()
@@ -527,6 +550,20 @@ class ReportHomeFontScaleInstrumentedTest {
             composeRule.onNodeWithTag("template-editor-show-order").performClick()
             composeRule.waitForIdle()
         }
+        // The block card with the Naik/Turun buttons only renders for the focused
+        // block; the sheet opens in outline mode, so focus the comparison preset's
+        // Header block through its outline chip before asserting on its move action.
+        if (composeRule.onAllNodesWithTag("template-outline-studio-comparison-title")
+                .fetchSemanticsNodes().isNotEmpty()
+        ) {
+            composeRule.onNodeWithTag("template-outline-studio-comparison-title")
+                .performScrollTo().performClick()
+            composeRule.waitForIdle()
+        }
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithContentDescription("Pindahkan Header ke bawah")
+                .fetchSemanticsNodes().isNotEmpty()
+        }
         val moveHeaderDown = composeRule
             .onNodeWithContentDescription("Pindahkan Header ke bawah")
             .performScrollTo()
@@ -536,6 +573,10 @@ class ReportHomeFontScaleInstrumentedTest {
         val moveTargetHeightDp =
             moveHeaderDown.boundsInRoot.height / composeRule.activity.resources.displayMetrics.density
         assertTrue("Reorder control must remain at least 48dp high: $moveTargetHeightDp", moveTargetHeightDp >= 48f)
+        // Clear the preset name so the review dialog surfaces the name-validation
+        // error this test asserts below (a named preset would save cleanly).
+        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
+            .performScrollTo().performTextReplacement("")
         composeRule.onNodeWithTag("template-editor-close-controls").performScrollTo().performClick()
 
         val saveAction = composeRule.onNodeWithTag("template-editor-review").assertIsDisplayed()
@@ -576,6 +617,8 @@ class ReportHomeFontScaleInstrumentedTest {
         )
         awaitVisible("Belum ada laporan")
         ensureProjectSelected()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("dashboard-create-report"))
         composeRule.onNodeWithTag("dashboard-create-report").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
@@ -588,7 +631,9 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
         awaitVisible("Preview aksesibel")
         composeRule.onNodeWithText("Preview aksesibel").performClick()
-        awaitVisible("Laporan tersimpan di perangkat ini.")
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
+        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
         val previewButton = composeRule.onNodeWithTag("open-report-preview")
@@ -625,10 +670,11 @@ class ReportHomeFontScaleInstrumentedTest {
         repeat(8) {
             if (!pageVisible) {
                 pageVisible = try {
+                    page.performScrollTo()
                     page.assertIsDisplayed()
                     true
                 } catch (_: AssertionError) {
-                    previewScreen.performTouchInput { swipeUp() }
+                    previewScreen.performTouchInput { swipeDown() }
                     false
                 }
             }

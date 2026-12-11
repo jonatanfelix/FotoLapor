@@ -83,7 +83,7 @@ class PhotoSchemaV2ToV3InstrumentedTest {
             migrated.openHelper.writableDatabase.query("PRAGMA user_version").use { cursor ->
                 assertNotNull(cursor)
                 check(cursor.moveToFirst())
-                assertEquals(7, cursor.getInt(0))
+                assertEquals(11, cursor.getInt(0))
             }
         } finally {
             migrated.close()
