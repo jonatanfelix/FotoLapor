@@ -993,6 +993,23 @@ class ReportHomeFontScaleInstrumentedTest {
         }
         } catch (failure: Throwable) {
             saveScreenshot("fontscale-timeout.png")
+            runCatching {
+                val probe = runCatching {
+                    composeRule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true)
+                        .fetchSemanticsNodes(atLeastOneRootRequired = false).size
+                }.exceptionOrNull()
+                android.util.Log.i(
+                    "FONTSCALE_DUMP",
+                    "probe=" + (probe?.let { it.javaClass.name + ": " + it.message } ?: "OK"),
+                )
+                val listNode = runCatching {
+                    composeRule.onNodeWithTag("report-home-list", useUnmergedTree = true).fetchSemanticsNode()
+                }
+                android.util.Log.i(
+                    "FONTSCALE_DUMP",
+                    "listNode=" + (listNode.exceptionOrNull()?.let { it.javaClass.name + ": " + it.message } ?: "OK"),
+                )
+            }
             throw failure
         }
     }

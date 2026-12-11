@@ -207,8 +207,10 @@ internal object ReportFieldValueCodec {
                     val value = cell.trim()
                     val valid = value.isEmpty() || when (columnTypes[column.id]) {
                         com.fotolapor.poc.docx.TableColumnType.NUMBER -> value.replace(',', '.').toBigDecimalOrNull() != null
-                        com.fotolapor.poc.docx.TableColumnType.DATE ->
-                            runCatching { java.time.LocalDate.parse(value) }.isSuccess
+                        com.fotolapor.poc.docx.TableColumnType.DATE -> runCatching {
+                            val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
+                            fmt.format(checkNotNull(fmt.parse(value))) == value
+                        }.getOrDefault(false)
                         com.fotolapor.poc.docx.TableColumnType.BOOLEAN ->
                             value.equals("Ya", true) || value.equals("Tidak", true)
                         else -> true

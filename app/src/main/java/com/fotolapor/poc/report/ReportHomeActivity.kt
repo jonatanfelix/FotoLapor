@@ -369,7 +369,7 @@ internal fun ReportHome(
 
     LaunchedEffect(selectedTemplateId) {
         if (selectedTemplateId != null) {
-            if (date.isBlank()) date = java.time.LocalDate.now().toString()
+            if (date.isBlank()) date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
             if (staff.isBlank()) staff = defaultStaffName
         }
     }
@@ -3929,16 +3929,20 @@ private fun PhotoFullPreview(
 }
 
 private fun dayLabel(isoDate: String): String {
-    val parsed = runCatching { java.time.LocalDate.parse(isoDate) }.getOrNull() ?: return isoDate
-    val today = java.time.LocalDate.now()
-    val formatter = java.time.format.DateTimeFormatter.ofPattern(
-        "d MMM yyyy",
-        java.util.Locale("id", "ID"),
+    // java.time requires API 26+; minSdk is 24, so parse/format with SimpleDateFormat.
+    val parser = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
+    val parsed = runCatching { parser.parse(isoDate) }.getOrNull() ?: return isoDate
+    val formatter = SimpleDateFormat("d MMM yyyy", Locale("id", "ID"))
+    val label = formatter.format(parsed)
+    val isoFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    val parsedIso = isoFormat.format(parsed)
+    val todayIso = isoFormat.format(Date())
+    val yesterdayIso = isoFormat.format(
+        java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, -1) }.time,
     )
-    val label = parsed.format(formatter)
-    return when (parsed) {
-        today -> "Hari ini · $label"
-        today.minusDays(1) -> "Kemarin · $label"
+    return when (parsedIso) {
+        todayIso -> "Hari ini · $label"
+        yesterdayIso -> "Kemarin · $label"
         else -> label
     }
 }
