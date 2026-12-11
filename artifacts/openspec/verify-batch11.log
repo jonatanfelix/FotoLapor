@@ -1,0 +1,114 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1653)
+
+Error in productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7625)
+
+Error in photoPlacementUsesAccessibleControlsAndPersistsReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-placement-toggle-f5c58dbd-a4e5-435f-ac6a-0c122f106ff3')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoPlacementUsesAccessibleControlsAndPersistsReportRevision(ReportHomeInstrumentedTest.kt:5654)
+
+Error in builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7945)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7944)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(ReportHomeInstrumentedTest.kt:4659)
+
+Error in cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'select-active-34eb29a6-57a8-48ed-886a-192d4e742790' in scrollable container
+Semantics of the node:
+Node #3729 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@9edfab7'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5998)
+
+Error in acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Preview foto 1' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5776)
+
+
+Time: 61.733
+There were 6 failures:
+1) customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1653)
+2) productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7625)
+3) photoPlacementUsesAccessibleControlsAndPersistsReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'photo-placement-toggle-f5c58dbd-a4e5-435f-ac6a-0c122f106ff3')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoPlacementUsesAccessibleControlsAndPersistsReportRevision(ReportHomeInstrumentedTest.kt:5654)
+4) builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7945)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7944)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(ReportHomeInstrumentedTest.kt:4659)
+5) cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: No node found that matches TestTag = 'select-active-34eb29a6-57a8-48ed-886a-192d4e742790' in scrollable container
+Semantics of the node:
+Node #3729 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=3, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@9edfab7'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 3 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5998)
+6) acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Preview foto 1' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5776)
+
+FAILURES!!!
+Tests run: 6,  Failures: 6
+
+

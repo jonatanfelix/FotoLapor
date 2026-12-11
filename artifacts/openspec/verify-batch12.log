@@ -1,0 +1,69 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:.
+Error in productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7641)
+..
+Error in cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Kembali])
+Semantics of the node:
+Node #4869 at (l=40.0, t=1018.0, r=152.0, b=1130.0)px, Tag: 'camera-review-photos'
+ContentDescription = '[Lihat 0 foto laporan]'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
+Text = '[Foto]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 5 siblings
+Selector used: (TestTag = 'camera-review-photos')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:6031)
+
+Error in acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Laporan editor AC' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5824)
+.
+
+Time: 57.008
+There were 3 failures:
+1) productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7641)
+2) cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Kembali])
+Semantics of the node:
+Node #4869 at (l=40.0, t=1018.0, r=152.0, b=1130.0)px, Tag: 'camera-review-photos'
+ContentDescription = '[Lihat 0 foto laporan]'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
+Text = '[Foto]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 5 siblings
+Selector used: (TestTag = 'camera-review-photos')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:6031)
+3) acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Laporan editor AC' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5824)
+
+FAILURES!!!
+Tests run: 7,  Failures: 3
+
+

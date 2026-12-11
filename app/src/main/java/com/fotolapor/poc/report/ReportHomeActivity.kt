@@ -1999,6 +1999,10 @@ internal fun ReportHome(
                                 onBack = ::closeCamera,
                                 onOpenPhoto = { photoId ->
                                     detailReportId = cameraReport.id
+                                    // Refresh detailPhotos: capture added a photo after the
+                                    // detail list was loaded, and the viewer resolves the
+                                    // photo from detailPhotos (stale-empty here otherwise).
+                                    photoReload++
                                     photoViewerPhotoId = photoId
                                 },
                             )
