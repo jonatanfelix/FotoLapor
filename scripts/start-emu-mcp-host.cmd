@@ -15,6 +15,9 @@ REM Republish the adb port (idempotent) for remote ADB and the MCP backend.
 tailscale serve --bg --tcp 5555 tcp://127.0.0.1:5555 >nul 2>&1
 tailscale serve --bg --tcp 39282 tcp://127.0.0.1:39282 >nul 2>&1
 
-REM Supergateway: stdio mobile-mcp -> streamable HTTP on loopback only.
+REM Supergateway: stdio QA MCP -> streamable HTTP on loopback only.
+REM scripts\qa_mcp_server.py exposes 27 audited tools (no raw adb shell).
 cd /d C:\Users\jonatan\Documents\FotoLapor-overnight
-npx -y supergateway --stdio "npx -y mobile-mcp" --host 127.0.0.1 --port 39282 --outputTransport streamableHttp --sessionTimeout 3600000 >> artifacts\mcp-supergateway.log 2>&1
+set QA_REPO=C:\Users\jonatan\Documents\FotoLapor-overnight
+set QA_ADB=C:\Android\Sdk\platform-tools\adb.exe
+npx -y supergateway --stdio "python scripts\qa_mcp_server.py" --host 127.0.0.1 --port 39282 --outputTransport streamableHttp --sessionTimeout 3600000 >> artifacts\qa-mcp\supergateway.log 2>&1

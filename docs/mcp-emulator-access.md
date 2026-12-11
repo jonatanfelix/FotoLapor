@@ -40,6 +40,27 @@ MiniPC services:
 - Logs: `sudo journalctl -u fotolapor-emu-mcp -u cloudflared-fotolapor-emu-mcp -f`
 - Health: `curl -s https://mcp.projectnkmtop.my.id/.well-known/oauth-protected-resource`
 
+
+## Tool surface (27 tools, `scripts/qa_mcp_server.py`)
+
+Interaction: `mobile_init`, `mobile_device_info`, `mobile_list_devices`, `mobile_select_device`,
+`mobile_dump_ui`, `mobile_screenshot`, `mobile_tap`, `mobile_swipe`, `mobile_type`,
+`mobile_key_press`, `mobile_list_packages`, `mobile_open_app`.
+
+Diagnosis and regression: `mobile_app_info`, `mobile_logcat` (capped, filter/clear), `mobile_install_apk`
+(repo build outputs only), `mobile_run_instrumentation` (FotoLapor classes only), `mobile_force_stop`,
+`mobile_clear_app_data` (needs `confirm="yes-delete-app-data"`), `mobile_set_permission`
+(allowlisted permissions), `mobile_set_font_scale` (0.85–2.0), `mobile_set_orientation`,
+`mobile_set_network` (offline/online/airplane), `mobile_performance_stats` (PSS/heap/frames/jank),
+`mobile_pull_artifact` (app external dir + QA temp only), `mobile_push_fixture` (repo fixtures ≤64 MiB),
+`mobile_record_screen` (3–120 s), `mobile_camera_fixture` (virtual-scene wall/table texture).
+
+No tool accepts a shell string: every call maps to a fixed adb invocation with validated
+arguments. Guards: device allowlist (`emulator-5554/5556/5558`), package allowlist
+(`com.fotolapor.poc`, `com.fotolapor.poc.test`), repo-scoped APK/fixture paths, device path
+prefix allowlist, output caps, 4 MiB proxy body cap, and an append-only audit trail at
+`artifacts/qa-mcp/audit.jsonl` (tool, args, status, duration, device).
+
 ## Security posture
 
 Verified 2026-12-11:
