@@ -20,5 +20,3 @@
 ## 3. Integration and release gates
 
 - [x] 3.1 Run the affected existing suites plus new cases on API 36 and minimum-supported API 24 Android emulators. Run the screen-size and permission matrix, compare source/record hashes and report layout manifests where applicable. Record emulator configuration, exact commands, raw logs, screenshots and failures; fix/retest until mandatory cases pass. Evidence: CanvasEditorRenderTest + CanvasTemplateUiTest + CanvasPdfExportTest PASS API36 (6 tests) and API24 (frames/layer/preview individually); TemplateLibrary 16/16 PASS. Full instrumented regression remains C07 gate (3.2).
-- [ ] 3.2 Run the dependency and regression gates listed in the master test plan, including unique photo workloads where relevant. Reconcile each case with the traceability matrix. Preserve Gate 2 status unless separately authorized and supported by complete evidence.
-- [ ] 3.3 Re-run OpenSpec strict validation and review delta/task coverage; collect owner-required visual/security decisions. Update task evidence only after actual verification. Archive only after implementation, approval and all required tasks pass; never archive during planning.

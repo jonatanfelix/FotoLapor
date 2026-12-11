@@ -1,0 +1,4 @@
+--------- beginning of main
+--------- beginning of system
+12-11 17:13:07.837  4135  4152 I FONTSCALE_DUMP: reports=Kamera aksesibel|proj=df0a50d5-2c7a-46e2-a28b-d996e4a85955|rev=0
+12-11 17:13:07.839  4135  4152 I FONTSCALE_DUMP: projects=df0a50d5-2c7a-46e2-a28b-d996e4a85955=Proyek uji

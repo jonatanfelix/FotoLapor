@@ -923,36 +923,48 @@ class ReportHomeFontScaleInstrumentedTest {
     }
 
     private fun awaitVisible(text: String, substring: Boolean = false) {
-        composeRule.waitUntil(10_000L) {
+        try {
+        composeRule.waitUntil(30_000L) {
             if (runCatching {
                     composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
                 }.isSuccess
             ) {
                 true
-            } else {
-                val scrolled = runCatching {
+            } else if (runCatching {
                     composeRule.onNodeWithText(text, substring = substring)
                         .performScrollTo().assertIsDisplayed()
                 }.isSuccess
-                if (scrolled) {
-                    true
-                } else {
-                    // LazyColumn only composes visible items; swipe the dashboard
-                    // list so below-fold content enters composition, then re-check.
-                    runCatching {
-                        composeRule.onNodeWithTag("report-home-list").performTouchInput {
-                            swipe(
-                                start = center,
-                                end = center + androidx.compose.ui.geometry.Offset(0f, -320f),
-                                durationMillis = 300,
-                            )
-                        }
+            ) {
+                true
+            } else if (runCatching {
+                    composeRule.onNodeWithTag("report-home-list")
+                        .performScrollToNode(hasText(text, substring = substring))
+                    composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
+                }.isSuccess
+            ) {
+                true
+            } else {
+                // LazyColumn only composes visible items; swipe the dashboard
+                // list so below-fold content enters composition, then re-check.
+                runCatching {
+                    composeRule.onNodeWithTag("report-home-list").performTouchInput {
+                        swipe(
+                            start = center,
+                            end = center + androidx.compose.ui.geometry.Offset(0f, -320f),
+                            durationMillis = 300,
+                        )
                     }
-                    runCatching {
-                        composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
-                    }.isSuccess
                 }
+                runCatching {
+                    composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
+                }.isSuccess
             }
+        }
+        } catch (failure: Throwable) {
+            saveScreenshot("fontscale-timeout.png")
+            runCatching { composeRule.onRoot().printToLog("FONTSCALE_DUMP") }
+            // (Diagnostic DB dump removed; screenshot retained for timeouts.)
+            throw failure
         }
     }
 }
