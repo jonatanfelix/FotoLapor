@@ -1,23 +1,50 @@
 
 com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest:
 Error in unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest):
+java.lang.AssertionError: Failed to assert count of nodes.
+Reason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains 'Belum ada laporan' (ignoreCase: false))
+Node found:
+Node #79 at (l=80.0, t=-51.0, r=312.0, b=-18.0)px
+Text = '[Belum ada laporan]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 4 siblings
+
+	at androidx.compose.ui.test.AssertionsKt.assertCountEquals(Assertions.kt:282)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:67)
+
+com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
 androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:66)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8077)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8076)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6369)
 
 
-Time: 12.673
-There was 1 failure:
+Time: 28.393
+There were 2 failures:
 1) unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
+java.lang.AssertionError: Failed to assert count of nodes.
+Reason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains 'Belum ada laporan' (ignoreCase: false))
+Node found:
+Node #79 at (l=80.0, t=-51.0, r=312.0, b=-18.0)px
+Text = '[Belum ada laporan]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 4 siblings
+
+	at androidx.compose.ui.test.AssertionsKt.assertCountEquals(Assertions.kt:282)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:67)
+2) webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
 androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:66)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8077)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8076)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6369)
 
 FAILURES!!!
-Tests run: 1,  Failures: 1
+Tests run: 3,  Failures: 2
 
 

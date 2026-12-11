@@ -1,0 +1,1092 @@
+--------- beginning of main
+12-11 15:24:07.043  1071  1210 D ImsResolver: maybeAddedImsService, packageName: com.fotolapor.poc.test
+12-11 15:24:07.043  1071  1210 V ImsResolver: searchForImsServices: package=com.fotolapor.poc.test, users=[UserHandle{0}]
+12-11 15:24:07.044  1071  1210 V ImsResolver: searchForImsServices: package=com.fotolapor.poc.test, users=[UserHandle{0}]
+12-11 15:24:07.044   721  2307 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+12-11 15:24:07.045  1071  1071 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain com.fotolapor.poc.test
+12-11 15:24:07.046   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.046   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.046   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.046   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.046   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.046   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.047   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.047   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.047   721   721 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:07.051   721  2307 I system_server: AssetManager2(0x71cd0dd22398) locale list changing from [] to [en-US]
+12-11 15:24:07.053   721  2307 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+12-11 15:24:07.055  1071  1071 D SatelliteController: packageStateChanged: package:com.fotolapor.poc.test DefaultSmsPackageName:com.google.android.apps.messaging
+12-11 15:24:07.055  1071  1071 V SatelliteController: Neither SMS or SatelliteGateway package
+12-11 15:24:07.131   721   736 I system_server: Background concurrent mark compact GC freed 18MB AllocSpace bytes, 54(1452KB) LOS objects, 40% free, 35MB/59MB, paused 1.414ms,1.835ms total 307.793ms
+12-11 15:24:07.190  4859  4859 W libprocessgroup: A JoinCgroup action in the SystemMemoryProcess profile is used for controller memory in the cgroup v2 hierarchy and will be ignored
+12-11 15:24:07.190  4859  4859 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/cpuctl/top-app/tasks: Permission denied
+12-11 15:24:07.190  4859  4859 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/blkio/tasks: Permission denied
+12-11 15:24:07.191  4859  4859 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 15:24:07.272  4857  4857 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 15:24:07.277  4857  4857 I AndroidRuntime: Using default boot image
+12-11 15:24:07.277  4857  4857 I AndroidRuntime: Leaving lock profiling enabled
+12-11 15:24:07.280  4857  4857 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 15:24:07.281  4857  4857 I app_process: Using CollectorTypeCMC GC.
+12-11 15:24:07.333  1449  1449 W MediaProvider: WorkProfileOwnerApps cache is empty
+12-11 15:24:07.333  1449  1449 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@513185[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-11 15:24:07.333  1449  1449 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@513185[Locked by thread main]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-11 15:24:07.334  1449  1449 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@513185[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-11 15:24:07.337  1477  1477 I faht    : (REDACTED) O received %s
+--------- beginning of system
+12-11 15:24:07.342   721  1903 D ActivityManager: sync unfroze 4005 com.google.android.googlequicksearchbox:search for 6
+12-11 15:24:07.343   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:07.345  1477  1477 I faht    : (REDACTED) O received %s
+12-11 15:24:07.350  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcef718) locale list changing from [] to [en-US]
+12-11 15:24:07.351   721  1570 D ActivityManager: sync unfroze 1698 com.google.android.gms for 6
+12-11 15:24:07.351  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf1fb8) locale list changing from [] to [en-US]
+12-11 15:24:07.353  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfd818) locale list changing from [] to [en-US]
+12-11 15:24:07.353  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0b918) locale list changing from [] to [en-US]
+12-11 15:24:07.354  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dced7d8) locale list changing from [] to [en-US]
+12-11 15:24:07.355  1698  1698 D ActivityThread: Package [com.fotolapor.poc.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-11 15:24:07.356  1477  1477 I faht    : (REDACTED) O received %s
+12-11 15:24:07.358  4857  4857 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 15:24:07.358  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfb298) locale list changing from [] to [en-US]
+12-11 15:24:07.361  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd04898) locale list changing from [] to [en-US]
+12-11 15:24:07.364  4005  4005 D ActivityThread: Package [com.fotolapor.poc.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-11 15:24:07.371  4857  4857 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-11 15:24:07.371  4857  4857 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/9/icu") succeeded. 
+12-11 15:24:07.371  4857  4857 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt76l.dat
+12-11 15:24:07.371  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd083f8) locale list changing from [] to [en-US]
+12-11 15:24:07.372  4857  4857 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-11 15:24:07.373  4857  4857 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-11 15:24:07.374  4857  4857 W app_process: Unexpected CPU variant for x86: x86_64.
+12-11 15:24:07.374  4857  4857 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-11 15:24:07.380  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd04bb8) locale list changing from [] to [en-US]
+12-11 15:24:07.382  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd15558) locale list changing from [] to [en-US]
+12-11 15:24:07.403  4857  4857 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-11 15:24:07.404  4857  4857 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-11 15:24:07.405  4857  4857 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-11 15:24:07.405  4857  4857 I AconfigPackage: com.google.android.settings.simplemode.flags is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.google.android.systemui is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.google.android.apps.nexuslauncher is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.android.settings.accessibility is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.android.settings.flags is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.google.android.apps.miphone.aiai.matchmaker.overview.ui is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.google.android.settings.flags is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.android.launcher3 is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.android.wallpaper is mapped to system_ext
+12-11 15:24:07.406  4857  4857 I AconfigPackage: com.android.settings.media_drm is mapped to system_ext
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.systemui.accessibility.accessibilitymenu is mapped to system_ext
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.settings.keyboard is mapped to system_ext
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.server.policy.feature.flags is mapped to system_ext
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.settings.factory_reset is mapped to system_ext
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.google.android.haptics.flags is mapped to system_ext
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-11 15:24:07.407  4857  4857 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-11 15:24:07.408  4857  4857 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-11 15:24:07.408  4857  4857 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-11 15:24:07.408  4857  4857 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-11 15:24:07.408  4857  4857 I AconfigPackage: com.android.nfc.flags is mapped to system
+12-11 15:24:07.408  4857  4857 I AconfigPackage: android.app.admin.flags is mapped to system
+12-11 15:24:07.408  4857  4857 I AconfigPackage: android.database.sqlite is mapped to system
+12-11 15:24:07.408  4857  4857 I AconfigPackage: com.android.providers.calendar is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.server.power.feature.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.media.performance.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.app.contextualsearch.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.app.ondeviceintelligence.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.media.projection.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.companion is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.service.controls.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.text.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.providers.contactkeys.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.intentresolver is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.companion.virtualdevice.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.uprobestats.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: com.android.net.thread.platform.flags is mapped to system
+12-11 15:24:07.409  4857  4857 I AconfigPackage: android.view.contentprotection.flags is mapped to system
+12-11 15:24:07.410  4857  4857 I AconfigPackage: com.android.server.dreams is mapped to system
+12-11 15:24:07.410  4857  4857 I AconfigPackage: com.android.graphics.surfaceflinger.flags is mapped to system
+12-11 15:24:07.410  4857  4857 I AconfigPackage: com.android.hardware.input is mapped to system
+12-11 15:24:07.410  4857  4857 I AconfigPackage: android.sdk is mapped to system
+12-11 15:24:07.412  4857  4857 I AconfigPackage: com.android.input.flags is mapped to system
+12-11 15:24:07.412  4857  4857 I AconfigPackage: android.tracing is mapped to system
+12-11 15:24:07.412  4857  4857 I AconfigPackage: com.android.server.biometrics is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.view.contentcapture.flags is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.app.job is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.content.res is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.net.platform.flags is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: com.android.aconfig.flags is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: com.android.graphics.flags is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.server.app is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.speech.flags is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: com.android.server.stats is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.hardware.biometrics is mapped to system
+12-11 15:24:07.413  4857  4857 I AconfigPackage: android.car.feature is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: android.adpf is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: android.location.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.settingslib.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.managedprovisioning.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: android.app.assist.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.server.net is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.settingslib.widget.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.internal.camera.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.hardware.libsensor.flags is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.internal.jank is mapped to system
+12-11 15:24:07.414  4857  4857 I AconfigPackage: com.android.providers.settings is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: android.multiuser is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.server.power.optimization is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.calllogbackup is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.media.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.server.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.graphics.libvulkan.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: android.app.appfunctions.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: android.app.smartspace.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.providers.contacts.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.shell.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.android.media.aaudio is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: android.hardware.radio is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: com.google.wear.services.infra.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: suspend_service.flags is mapped to system
+12-11 15:24:07.415  4857  4857 I AconfigPackage: android.media.midi is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.settingslib.widget.selectorwithwidgetpreference.flags is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: android.service.notification is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.systemui.shared is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: android.app.jank is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: android.app.wearable is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.media.audio is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: android.service.chooser is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.server.compat is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.server.alarm is mapped to system
+12-11 15:24:07.416  4857  4857 I AconfigPackage: com.android.apex.flags is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.service.quickaccesswallet is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.app.usage is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: com.android.server.accessibility is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.app.supervision.flags is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: com.android.server.utils is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.chre.flags is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.content.flags is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.media.codec is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: com.android.internal.os is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: com.android.nfc.nci.flags is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.app is mapped to system
+12-11 15:24:07.417  4857  4857 I AconfigPackage: android.security.keystore2 is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: android.crashrecovery.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.android.tradeinmode.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: android.hardware.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.android.server.telecom.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.android.settingslib.media.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.android.server.policy is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: android.media.audiopolicy is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.android.egg.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.android.internal.compat.flags is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: android.security is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: android.service.autofill is mapped to system
+12-11 15:24:07.418  4857  4857 I AconfigPackage: com.example.android.aconfig.demo.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: android.view.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: android.companion.virtual.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.aconfig_new_storage is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.server.feature.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.systemui is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.server.power.batterysaver is mapped to system
+12-11 15:24:07.419  1698  4887 I Auth    : [SupervisedAccountIntentOperationV2] onHandleIntent: android.intent.action.PACKAGE_ADDED [CONTEXT service_id=42 ]
+12-11 15:24:07.419  4857  4857 I AconfigPackage: android.widget.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.media.editing.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.media.codec.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.server.powerstats is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.graphics.egl.flags is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.media.audioserver is mapped to system
+12-11 15:24:07.419  4857  4857 I AconfigPackage: com.android.server.deviceidle is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.nfc is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.permission.flags is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.service.voice.flags is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.content.pm is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: com.android.server.power.hint is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.os is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.service.dreams is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: com.android.graphics.libgui.flags is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.hardware.usb.flags is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: android.provider is mapped to system
+12-11 15:24:07.420  4857  4857 I AconfigPackage: com.android.server.job is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.internal.foldables.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.internal.telephony.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.webkit is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.credentials.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.server.display.feature.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.server.notification is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.appwidget.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.frameworks.sensorservice.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.printspooler.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.window.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.adaptiveauth is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.net.wifi.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.media.tv.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: com.android.server.usb.flags is mapped to system
+12-11 15:24:07.421  4857  4857 I AconfigPackage: android.os.vibrator is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: android.hardware.devicestate.feature.flags is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.server.usage is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: android.server is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.wm.shell is mapped to system
+12-11 15:24:07.422  1228  4878 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-11 15:24:07.422  4857  4857 I AconfigPackage: android.view.inputmethod is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.graphics.hwui.flags is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.server.backup is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.internal.pm.pkg.component.flags is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: android.view.accessibility is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.google.wear.sdk is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: android.media.audio is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.server.am is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.media.playback.flags is mapped to system
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-11 15:24:07.422  4857  4857 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-11 15:24:07.423  4857  4857 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-11 15:24:07.423  4857  4857 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-11 15:24:07.423  4857  4857 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-11 15:24:07.423  4857  4857 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-11 15:24:07.423  4857  4857 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-11 15:24:07.423  4857  4857 I AconfigPackage: com.google.android.input.twoshay.flags is mapped to vendor
+12-11 15:24:07.424  4857  4857 I AconfigPackage: libgooglecamerahal.flags is mapped to vendor
+12-11 15:24:07.424  4857  4857 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-11 15:24:07.424  4857  4857 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-11 15:24:07.424  4857  4857 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-11 15:24:07.424  4857  4857 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-11 15:24:07.424  4857  4857 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-11 15:24:07.424  4857  4857 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-11 15:24:07.425  4857  4857 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-11 15:24:07.425  4857  4857 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-11 15:24:07.425  4857  4857 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-11 15:24:07.426  4857  4857 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-11 15:24:07.426  4857  4857 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-11 15:24:07.426  4857  4857 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-11 15:24:07.426  4857  4857 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-11 15:24:07.427  4857  4857 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-11 15:24:07.428  4857  4857 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-11 15:24:07.428  4857  4857 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-11 15:24:07.428  4857  4857 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-11 15:24:07.430  4857  4857 D UiAutomationConnection: Created on user UserHandle{0}
+12-11 15:24:07.430  1228  4878 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.fotolapor.poc.test
+12-11 15:24:07.436   721  1903 I ActivityManager: Force stopping com.fotolapor.poc appid=10216 user=0: start instr
+12-11 15:24:07.453  1228  4878 I FontLog : Package com.fotolapor.poc.test has no metadata [CONTEXT service_id=132 ]
+12-11 15:24:07.463  4005  4045 W achh    : Abort, client detached.
+12-11 15:24:07.464  4005  4045 W achh    : Abort, client detached.
+12-11 15:24:07.471   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:07.471   721  1903 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10216, packageName = null, attributionTag = null, token = android.os.Binder@97519ab, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:24:07.478   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:07.483   510   510 D Zygote  : Forked child process 4900
+12-11 15:24:07.486  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd01698) locale list changing from [] to [en-US]
+12-11 15:24:07.487  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf6478) locale list changing from [] to [en-US]
+12-11 15:24:07.488   721   757 I ActivityManager: Start proc 4900:com.fotolapor.poc/u0a216 for added application com.fotolapor.poc
+12-11 15:24:07.488   721   757 I ActivityManager: ProcessObserver broadcast disabled
+12-11 15:24:07.493  1228  1248 I .gms.persistent: Waiting for a blocking GC ProfileSaver
+12-11 15:24:07.494  1698  4882 W SQLiteLog: (28) double-quoted string literal: "com.fotolapor.poc.test"
+12-11 15:24:07.495  4005  4045 W achh    : Abort, client detached.
+12-11 15:24:07.497  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd10418) locale list changing from [] to [en-US]
+12-11 15:24:07.515  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf9678) locale list changing from [] to [en-US]
+12-11 15:24:07.517  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce9958) locale list changing from [] to [en-US]
+12-11 15:24:07.517  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf25f8) locale list changing from [] to [en-US]
+12-11 15:24:07.519  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf89f8) locale list changing from [] to [en-US]
+12-11 15:24:07.527  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf83b8) locale list changing from [] to [en-US]
+12-11 15:24:07.534  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce7a18) locale list changing from [] to [en-US]
+12-11 15:24:07.535  4900  4900 I m.fotolapor.poc: Late-enabling -Xcheck:jni
+12-11 15:24:07.544  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd01058) locale list changing from [] to [en-US]
+12-11 15:24:07.549  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce89b8) locale list changing from [] to [en-US]
+12-11 15:24:07.550  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0f478) locale list changing from [] to [en-US]
+12-11 15:24:07.556  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd15238) locale list changing from [] to [en-US]
+12-11 15:24:07.562  1228  1248 I .gms.persistent: WaitForGcToComplete blocked ProfileSaver on Background for 69.131ms
+12-11 15:24:07.565  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf9038) locale list changing from [] to [en-US]
+12-11 15:24:07.565  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0cef8) locale list changing from [] to [en-US]
+12-11 15:24:07.566  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfc558) locale list changing from [] to [en-US]
+12-11 15:24:07.569  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce8cd8) locale list changing from [] to [en-US]
+12-11 15:24:07.573  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd161d8) locale list changing from [] to [en-US]
+12-11 15:24:07.579  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce4b38) locale list changing from [] to [en-US]
+12-11 15:24:07.582  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf4b78) locale list changing from [] to [en-US]
+12-11 15:24:07.588  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd12678) locale list changing from [] to [en-US]
+12-11 15:24:07.591  4900  4900 I m.fotolapor.poc: Using CollectorTypeCMC GC.
+12-11 15:24:07.593  4900  4900 W m.fotolapor.poc: Unexpected CPU variant for x86: x86_64.
+12-11 15:24:07.593  4900  4900 W m.fotolapor.poc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-11 15:24:07.594  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0d538) locale list changing from [] to [en-US]
+12-11 15:24:07.596  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfac58) locale list changing from [] to [en-US]
+12-11 15:24:07.601   586   606 I adbd    : jdwp connection from 4900
+12-11 15:24:07.614  4900  4900 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-11 15:24:07.618  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd02958) locale list changing from [] to [en-US]
+12-11 15:24:07.620  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf4538) locale list changing from [] to [en-US]
+12-11 15:24:07.624  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dceedb8) locale list changing from [] to [en-US]
+12-11 15:24:07.625  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcff758) locale list changing from [] to [en-US]
+12-11 15:24:07.627  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0de98) locale list changing from [] to [en-US]
+12-11 15:24:07.649  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd08d58) locale list changing from [] to [en-US]
+12-11 15:24:07.663  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd05e78) locale list changing from [] to [en-US]
+12-11 15:24:07.663  4900  4900 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[com.fotolapor.poc]: x86_64, null instrumentation[com.fotolapor.poc.test]: null, null
+12-11 15:24:07.664  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd05b58) locale list changing from [] to [en-US]
+12-11 15:24:07.665  4900  4900 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-11 15:24:07.665  4900  4900 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-11 15:24:07.665  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd08a38) locale list changing from [] to [en-US]
+12-11 15:24:07.665  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd161d8) locale list changing from [] to [en-US]
+12-11 15:24:07.666  4900  4900 W m.fotolapor.poc: ClassLoaderContext classpath element mismatch. expected=/system/framework/android.test.base.jar, found=/system_ext/framework/androidx.window.extensions.jar (PCL[]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]} | PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+12-11 15:24:07.666  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd038f8) locale list changing from [] to [en-US]
+12-11 15:24:07.667  4900  4900 W m.fotolapor.poc: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*895143020]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+12-11 15:24:07.667  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce8cd8) locale list changing from [] to [en-US]
+12-11 15:24:07.667  4900  4900 W m.fotolapor.poc: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*895143020:/system/framework/android.test.mock.jar*3361312393]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+12-11 15:24:07.668  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfcb98) locale list changing from [] to [en-US]
+12-11 15:24:07.669  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfc558) locale list changing from [] to [en-US]
+12-11 15:24:07.670  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0cef8) locale list changing from [] to [en-US]
+12-11 15:24:07.671  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0eb18) locale list changing from [] to [en-US]
+12-11 15:24:07.672  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf9038) locale list changing from [] to [en-US]
+12-11 15:24:07.673  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0c8b8) locale list changing from [] to [en-US]
+12-11 15:24:07.673  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0f478) locale list changing from [] to [en-US]
+12-11 15:24:07.674  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce7a18) locale list changing from [] to [en-US]
+12-11 15:24:07.674  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0d858) locale list changing from [] to [en-US]
+12-11 15:24:07.675  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcff118) locale list changing from [] to [en-US]
+12-11 15:24:07.675  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf25f8) locale list changing from [] to [en-US]
+12-11 15:24:07.676  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce9958) locale list changing from [] to [en-US]
+12-11 15:24:07.694  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf9678) locale list changing from [] to [en-US]
+12-11 15:24:07.695  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf6478) locale list changing from [] to [en-US]
+12-11 15:24:07.696  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd10418) locale list changing from [] to [en-US]
+12-11 15:24:07.697  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd15558) locale list changing from [] to [en-US]
+12-11 15:24:07.698  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd04898) locale list changing from [] to [en-US]
+12-11 15:24:07.698  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfbf18) locale list changing from [] to [en-US]
+12-11 15:24:07.699  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfb298) locale list changing from [] to [en-US]
+12-11 15:24:07.700  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd083f8) locale list changing from [] to [en-US]
+12-11 15:24:07.701  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd02c78) locale list changing from [] to [en-US]
+12-11 15:24:07.701  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0b918) locale list changing from [] to [en-US]
+12-11 15:24:07.702  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcef718) locale list changing from [] to [en-US]
+12-11 15:24:07.703  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf7a58) locale list changing from [] to [en-US]
+12-11 15:24:07.703  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcef0d8) locale list changing from [] to [en-US]
+12-11 15:24:07.704  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfc878) locale list changing from [] to [en-US]
+12-11 15:24:07.705  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd019b8) locale list changing from [] to [en-US]
+12-11 15:24:07.705  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd03c18) locale list changing from [] to [en-US]
+12-11 15:24:07.706  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcea2b8) locale list changing from [] to [en-US]
+12-11 15:24:07.706  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0a658) locale list changing from [] to [en-US]
+12-11 15:24:07.707  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcea5d8) locale list changing from [] to [en-US]
+12-11 15:24:07.707  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf0078) locale list changing from [] to [en-US]
+12-11 15:24:07.710  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd13f78) locale list changing from [] to [en-US]
+12-11 15:24:07.710  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfe498) locale list changing from [] to [en-US]
+12-11 15:24:07.711  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd04578) locale list changing from [] to [en-US]
+12-11 15:24:07.711  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0bf58) locale list changing from [] to [en-US]
+12-11 15:24:07.712  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0ac98) locale list changing from [] to [en-US]
+12-11 15:24:07.713  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0a338) locale list changing from [] to [en-US]
+12-11 15:24:07.714  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd080d8) locale list changing from [] to [en-US]
+12-11 15:24:07.716  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfead8) locale list changing from [] to [en-US]
+12-11 15:24:07.717  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0e7f8) locale list changing from [] to [en-US]
+12-11 15:24:07.718  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0b2d8) locale list changing from [] to [en-US]
+12-11 15:24:07.719  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce0038) locale list changing from [] to [en-US]
+12-11 15:24:07.720  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0fdd8) locale list changing from [] to [en-US]
+12-11 15:24:07.723  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcefa38) locale list changing from [] to [en-US]
+12-11 15:24:07.726  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf8098) locale list changing from [] to [en-US]
+12-11 15:24:07.727  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf1338) locale list changing from [] to [en-US]
+12-11 15:24:07.729  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcebbb8) locale list changing from [] to [en-US]
+12-11 15:24:07.730  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfaf78) locale list changing from [] to [en-US]
+12-11 15:24:07.731  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf54d8) locale list changing from [] to [en-US]
+12-11 15:24:07.733  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd11d18) locale list changing from [] to [en-US]
+12-11 15:24:07.735  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf06b8) locale list changing from [] to [en-US]
+12-11 15:24:07.736  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf09d8) locale list changing from [] to [en-US]
+12-11 15:24:07.741  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf0cf8) locale list changing from [] to [en-US]
+12-11 15:24:07.742  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0a018) locale list changing from [] to [en-US]
+12-11 15:24:07.745  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd03f38) locale list changing from [] to [en-US]
+12-11 15:24:07.750  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfa938) locale list changing from [] to [en-US]
+12-11 15:24:07.751  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf7418) locale list changing from [] to [en-US]
+12-11 15:24:07.753  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd16818) locale list changing from [] to [en-US]
+12-11 15:24:07.757  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd11098) locale list changing from [] to [en-US]
+12-11 15:24:07.759  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf1c98) locale list changing from [] to [en-US]
+12-11 15:24:07.773  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dceac18) locale list changing from [] to [en-US]
+12-11 15:24:07.774  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd100f8) locale list changing from [] to [en-US]
+12-11 15:24:07.775  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfd1d8) locale list changing from [] to [en-US]
+12-11 15:24:07.776  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf22d8) locale list changing from [] to [en-US]
+12-11 15:24:07.777  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce9638) locale list changing from [] to [en-US]
+12-11 15:24:07.778  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcee138) locale list changing from [] to [en-US]
+12-11 15:24:07.780  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd064b8) locale list changing from [] to [en-US]
+12-11 15:24:07.781  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcfa2f8) locale list changing from [] to [en-US]
+12-11 15:24:07.781  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dced198) locale list changing from [] to [en-US]
+12-11 15:24:07.783  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf5e38) locale list changing from [] to [en-US]
+12-11 15:24:07.785  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd02638) locale list changing from [] to [en-US]
+12-11 15:24:07.786  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd15878) locale list changing from [] to [en-US]
+12-11 15:24:07.788  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd01cd8) locale list changing from [] to [en-US]
+12-11 15:24:07.791  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcede18) locale list changing from [] to [en-US]
+12-11 15:24:07.794  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd01378) locale list changing from [] to [en-US]
+12-11 15:24:07.795  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd0e1b8) locale list changing from [] to [en-US]
+12-11 15:24:07.796  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dcf1018) locale list changing from [] to [en-US]
+12-11 15:24:07.797  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dd099d8) locale list changing from [] to [en-US]
+12-11 15:24:07.798  1412  1560 I .apps.wellbeing: AssetManager2(0x71cd0dce9c78) locale list changing from [] to [en-US]
+12-11 15:24:07.847   721  1355 E AppOps  : attributionTag VCN not declared in manifest of android
+12-11 15:24:08.083  4900  4900 D nativeloader: Configuring clns-9 for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/base.apk:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/lib/x86_64:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/lib/x86_64:/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/base.apk!/lib/x86_64:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fotolapor.poc
+12-11 15:24:08.101  4900  4900 I m.fotolapor.poc: AssetManager2(0x71cd0dce6a78) locale list changing from [] to [en-US]
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment: Currently set values for:
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment: com.fotolapor.poc is not listed in per-application setting
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment: com.fotolapor.poc is not listed in ANGLE allowlist or settings, returning default
+12-11 15:24:08.110  4900  4900 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 15:24:08.114  4900  4900 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 15:24:08.116  4900  4900 D nativeloader: Configuring clns-10 for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/lib/x86_64:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-11 15:24:08.118  4900  4900 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 15:24:08.120  4900  4900 D nativeloader: Configuring clns-11 for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/lib/x86_64:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-11 15:24:08.126  4900  4900 W m.fotolapor.poc: ClassLoaderContext shared library size mismatch. Expected=2, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]} | PCL[]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]#PCL[/system/framework/android.test.runner.jar*895143020]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]}};PCL[/system/framework/android.test.runner.jar*895143020:/system/framework/android.test.mock.jar*3361312393:/system/framework/android.test.base.jar*2789897741:/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/base.apk*3228599564:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/base.apk*4286709880]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+12-11 15:24:08.128  4900  4900 W m.fotolapor.poc: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*895143020]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]#PCL[/system/framework/android.test.runner.jar*895143020]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]}};PCL[/system/framework/android.test.runner.jar*895143020:/system/framework/android.test.mock.jar*3361312393:/system/framework/android.test.base.jar*2789897741:/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/base.apk*3228599564:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/base.apk*4286709880]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+12-11 15:24:08.130  4900  4900 W m.fotolapor.poc: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*895143020:/system/framework/android.test.mock.jar*3361312393]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]#PCL[/system/framework/android.test.runner.jar*895143020]{PCL[/system/framework/android.test.base.jar*2789897741]#PCL[/system/framework/android.test.mock.jar*3361312393]}};PCL[/system/framework/android.test.runner.jar*895143020:/system/framework/android.test.mock.jar*3361312393:/system/framework/android.test.base.jar*2789897741:/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/base.apk*3228599564:/data/app/~~10UXSqawgHPOIO9YCnn7lA==/com.fotolapor.poc-SxTsQwqgt-EFskJU-KyEPg==/base.apk*4286709880]{PCL[/system_ext/framework/androidx.window.extensions.jar*1030441313]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3860983653]})
+12-11 15:24:08.509  4900  4900 I m.fotolapor.poc: AssetManager2(0x71cd0dcef3f8) locale list changing from [] to [en-US]
+12-11 15:24:08.523  4900  4900 I AndroidJUnitRunner: newApplication android.app.Application
+12-11 15:24:08.569  4900  4900 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-11 15:24:08.715  4900  4900 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-11 15:24:08.724  4900  4913 D WM-ForceStopRunnable: The default process name was not specified.
+12-11 15:24:08.726  4900  4913 D WM-ForceStopRunnable: Performing cleanup operations.
+12-11 15:24:08.750  4900  4900 I AndroidJUnitRunner: onCreate Bundle[mParcelledData.dataSize=152]
+12-11 15:24:08.751  4900  4900 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-11 15:24:08.753  4900  4913 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-11 15:24:08.774  4900  4913 D WM-SystemJobScheduler: Reconciling jobs
+12-11 15:24:08.777  4900  4900 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-11 15:24:08.778  4900  4915 D AndroidJUnitRunner: onStart is called.
+12-11 15:24:08.787  4900  4915 I InstrConnection: Could not send broadcast or register receiver (isolatedProcess?)
+12-11 15:24:08.829  4900  4915 I TestRunner: run started: 1 tests
+12-11 15:24:08.831  4900  4915 I TestRunner: started: unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
+12-11 15:24:08.839   507   550 I netd    : tetherGetStats() -> {[]} <0.44ms>
+12-11 15:24:08.841  4900  4913 D WM-ForceStopRunnable: Application was force-stopped, rescheduling.
+12-11 15:24:08.974  4900  4915 W FileTestStorage: Output properties is not supported.
+12-11 15:24:08.975  4900  4915 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+12-11 15:24:08.997  4900  4900 D EventInjectionStrategy: Creating injection strategy with input manager.
+12-11 15:24:08.997  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden method Landroid/hardware/input/InputManager;->getInstance()Landroid/hardware/input/InputManager; (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/test/espresso/base/InputManagerEventInjectionStrategy; (domain=app) using reflection: allowed
+12-11 15:24:08.998  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/test/espresso/base/InputManagerEventInjectionStrategy; (domain=app) using reflection: allowed
+12-11 15:24:08.999  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden field Landroid/hardware/input/InputManager;->INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH:I (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/test/espresso/base/InputManagerEventInjectionStrategy; (domain=app) using reflection: allowed
+12-11 15:24:09.010  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/test/espresso/base/Interrogator; (domain=app) using reflection: allowed
+12-11 15:24:09.011  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/test/espresso/base/Interrogator; (domain=app) using reflection: allowed
+12-11 15:24:09.011  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/test/espresso/base/Interrogator; (domain=app) using reflection: allowed
+12-11 15:24:09.012  4900  4915 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@ae92af2]
+12-11 15:24:09.045  4900  4915 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-11 15:24:09.050   721  1355 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10216, packageName = null, attributionTag = null, token = android.os.Binder@97519ab, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:24:09.051   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-11 15:24:09.051   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-11 15:24:09.051   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-11 15:24:09.051   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-11 15:24:09.056   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-11 15:24:09.056   581   613 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:24:09.059   721  1875 D CompatChangeReporter: Compat change id reported: 377864165; UID 10216; state: ENABLED
+12-11 15:24:09.060   961  1056 V WindowManagerShell: Transition requested (#3546): android.os.BinderProxy@d06c51 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=3286 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fotolapor.poc/.report.ReportHomeTestActivity } baseActivity=ComponentInfo{com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity} topActivity=ComponentInfo{com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity} origActivity=null realActivity=ComponentInfo{com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity} numActivities=1 lastActiveTime=16079902 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@164fcb6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{7c33db7 com.fotolapor.poc.report.ReportHomeTestActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(142, 280 - 579, 1000) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1280) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 3546 }
+12-11 15:24:09.060   721  1355 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 xflg=0x4 cmp=com.fotolapor.poc/.report.ReportHomeTestActivity} with LAUNCH_MULTIPLE from uid 10216 (BAL_ALLOW_PERMISSION) result code=0
+12-11 15:24:09.060   961  1056 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+12-11 15:24:09.062   643  2368 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:09.062   961  1128 D SplashScreenView: Build android.window.SplashScreenView{d793924 V.E...... ......ID 0,0-0,0}
+12-11 15:24:09.062   961  1128 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-11 15:24:09.062   961  1128 D SplashScreenView: Branding: view: android.view.View{1de7c8d G.ED..... ......I. 0,0-0,0 #1020541 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-11 15:24:09.065  1083  1083 W SplitSelectStateCtor: Missing session instanceIds
+12-11 15:24:09.065  1083  1083 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-11 15:24:09.065   961  1056 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=350
+12-11 15:24:09.066   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:09.067   721  1936 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-11 15:24:09.070   581   581 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:24:09.081  4900  4919 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-11 15:24:09.085   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:09.085   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:09.086   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:09.091  4900  4900 I m.fotolapor.poc: AssetManager2(0x71cd0dce7a18) locale list changing from [] to [en-US]
+12-11 15:24:09.122   721   747 V WindowManager: Sent Transition (#3546) createdAt=12-11 15:24:09.052 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=3286 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fotolapor.poc/.report.ReportHomeTestActivity } baseActivity=ComponentInfo{com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity} topActivity=ComponentInfo{com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity} origActivity=null realActivity=ComponentInfo{com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity} numActivities=1 lastActiveTime=16079902 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{4aa8e66 Task{c482024 #3286 type=standard A=10216:com.fotolapor.poc}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{ce5e5a7 com.fotolapor.poc.report.ReportHomeTestActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(142, 280 - 579, 1000) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1280) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 3546 }
+12-11 15:24:09.123   721   747 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-11 15:24:09.123   961  1952 V WindowManagerShell: onTransitionReady(transaction=3096671569548)
+12-11 15:24:09.123   721   747 V WindowManager:     info={id=3546 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-11 15:24:09.123   721   747 V WindowManager:         {WCT{RemoteToken{4aa8e66 Task{c482024 #3286 type=standard A=10216:com.fotolapor.poc}}} m=OPEN f=NONE leash=Surface(name=Task=3286)/@0xadaba8 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:09.123   721   747 V WindowManager:         {WCT{RemoteToken{908da22 Task{3e11219 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x35a396c sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:09.123   721   747 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0x8d2721f sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}
+12-11 15:24:09.123   721   747 V WindowManager:     ]}
+12-11 15:24:09.123   961  1056 V WindowManagerShell: onTransitionReady (#3546) android.os.BinderProxy@d06c51: {id=3546 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-11 15:24:09.123   961  1056 V WindowManagerShell:         {m=OPEN f=NONE leash=Surface(name=Task=3286)/@0x5a5439a sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:09.123   961  1056 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x512e4cb sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:09.123   961  1056 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0xac374a8 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}
+12-11 15:24:09.123   961  1056 V WindowManagerShell:     ]}
+12-11 15:24:09.123   961  1056 V WindowManagerShell: Playing animation for (#3546) android.os.BinderProxy@d06c51@0
+12-11 15:24:09.123   961  1056 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-11 15:24:09.124   961  1056 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=3546 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=3286)/@0x5a5439a sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x512e4cb sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0xac374a8 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}]}
+12-11 15:24:09.124   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@81537c2 windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a1209d3, appThread = android.app.IApplicationThread$Stub$Proxy@4dea910, debugName = overlayBackTransition }}
+12-11 15:24:09.124   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cb10c09, appThread = android.app.IApplicationThread$Stub$Proxy@1030e0e, debugName = LauncherToDream }}
+12-11 15:24:09.124   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@969702f, appThread = android.app.IApplicationThread$Stub$Proxy@56d463c, debugName = QuickstepLaunchHome }}
+12-11 15:24:09.124   961  1056 V WindowManagerShell:  Delegate animation for (#3546) to null
+12-11 15:24:09.124   961  1056 V WindowManagerShell: start default transition animation, info = {id=3546 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=3286)/@0x5a5439a sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x512e4cb sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0xac374a8 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}]}
+12-11 15:24:09.124   961  1056 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@2e902a7 animAttr=0x13 type=OPEN isEntrance=false
+12-11 15:24:09.125  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: PRE_ON_CREATE
+12-11 15:24:09.125  4900  4900 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-11 15:24:09.130   961  1056 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ff630c0 animAttr=0x12 type=OPEN isEntrance=true
+12-11 15:24:09.131  4900  4919 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-11 15:24:09.131  4900  4919 I EGL_emulation: Opening libGLESv2_emulation.so
+12-11 15:24:09.141   961  1056 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@62e20d4
+12-11 15:24:09.142  4900  4919 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 15:24:09.168   961  1056 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#3546) android.os.BinderProxy@d06c51@0
+12-11 15:24:09.172   721   747 V WindowManager: Finish Transition (#3546): created at 12-11 15:24:09.052 collect-started=0.033ms request-sent=7.41ms started=11.605ms ready=25.785ms sent=66.854ms commit=22.234ms finished=120.166ms
+12-11 15:24:09.174  1083  1083 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 15:24:09.174   961  1056 V WindowManagerShell: Track 0 became idle
+12-11 15:24:09.174   961  1056 V WindowManagerShell: All active transition animations finished
+12-11 15:24:09.181  1083  1083 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-11 15:24:09.190   721  1354 W ActivityTaskManager: takeTaskSnapshot: taskId=31 not found or not visible
+12-11 15:24:09.192   721  1354 W HWUI    : Image decoding logging dropped!
+12-11 15:24:09.279  4900  4900 D CompatChangeReporter: Compat change id reported: 377864165; UID 10216; state: ENABLED
+12-11 15:24:09.280  4900  4900 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-11 15:24:09.295  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: CREATED
+12-11 15:24:09.295  4900  4900 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.fotolapor.poc.report.ReportHomeTestActivity@d51f533
+12-11 15:24:09.295  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: STARTED
+12-11 15:24:09.296  4900  4900 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.fotolapor.poc.report.ReportHomeTestActivity@d51f533
+12-11 15:24:09.301  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: RESUMED
+12-11 15:24:09.301  4900  4900 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.fotolapor.poc.report.ReportHomeTestActivity@d51f533
+12-11 15:24:09.316  4900  4900 W HWUI    : Unknown dataspace 0
+--------- beginning of kernel
+12-11 15:24:09.296     0     0 I servicemanager: Caller(pid=4900,uid=10216,sid=u:r:untrusted_app:s0:c216,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-11 15:24:09.298     0     0 I servicemanager: Caller(pid=4900,uid=10216,sid=u:r:untrusted_app:s0:c216,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-11 15:24:09.301     0     0 I servicemanager: Caller(pid=4900,uid=10216,sid=u:r:untrusted_app:s0:c216,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+12-11 15:24:09.417   721  1936 D CoreBackPreview: Window{1d206d u0 com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@449f533, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-11 15:24:09.633  4900  4904 I m.fotolapor.poc: Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+12-11 15:24:09.747  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app) using reflection: allowed
+12-11 15:24:09.955   721   868 D WifiClientModeImpl[17917:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-11 15:24:09.956   721   868 D WifiDataStall: tx tput in kbps: 37000
+12-11 15:24:09.956   721   868 D WifiDataStall: rx tput in kbps: 37000
+12-11 15:24:09.956   721   868 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:09.956   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:09.957   721   868 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 2140191911 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-11 15:24:09.957   721   868 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-11 15:24:09.957   721   868 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1940942538 RSSI -50 txSpeed -1
+12-11 15:24:09.957   721   868 D WifiClientModeImpl[17917:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3012] from screen [on:0 period:1681120229] score=60
+12-11 15:24:10.941  4900  4900 I Choreographer: Skipped 87 frames!  The application may be doing too much work on its main thread.
+12-11 15:24:10.944   721   747 I ActivityTaskManager: Displayed com.fotolapor.poc/.report.ReportHomeTestActivity for user 0: +1s892ms
+12-11 15:24:10.947  1083  1083 D BaseDepthController: setSurface:
+12-11 15:24:10.947  1083  1083 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-11 15:24:10.947  1083  1083 D BaseDepthController: 	mBaseSurface: null
+12-11 15:24:10.948  1083  1083 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-11 15:24:10.948  1083  1083 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-11 15:24:10.948  1083  1083 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:4)
+12-11 15:24:10.948  1083  1083 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:1)
+12-11 15:24:10.948  1083  1083 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:34)
+12-11 15:24:10.951  1083  1083 D StatsLog: LAUNCHER_ONSTOP
+12-11 15:24:10.952  1083  1083 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-11 15:24:10.952   721  1936 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-11 15:24:10.955  1228  2212 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-11 15:24:10.956  1228  2212 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-11 15:24:10.957  1228  2212 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-11 15:24:10.980  1228  1689 I FontLog : Pulling font file for id = 163, cache size = 5 [CONTEXT service_id=132 ]
+12-11 15:24:10.982  4900  4918 I HWUI    : Davey! duration=1534ms; Flags=1, FrameTimelineVsyncId=2947879, IntendedVsync=16080248948106, Vsync=16080248948106, InputEventId=0, HandleInputStart=16080258504200, AnimationStart=16080258519700, PerformTraversalsStart=16080258542500, DrawStart=16081378756400, FrameDeadline=16080265614772, FrameStartTime=16080258494700, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=16081406734700, SyncStart=16081407013600, IssueDrawCommandsStart=16081407094400, SwapBuffers=16081681836200, FrameCompleted=16081783231100, DequeueBufferDuration=19000, QueueBufferDuration=459700, GpuCompleted=16081783118300, SwapBuffersCompleted=16081783231100, DisplayPresentTime=0, CommandSubmissionCompleted=16081681836200, 
+12-11 15:24:10.985   507   550 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-11 15:24:10.985   721   839 I ImeTracker: com.fotolapor.poc:e865e522: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 15:24:10.989  1228  1689 I FontLog : Pulling font file for id = 163, cache size = 5 [CONTEXT service_id=132 ]
+12-11 15:24:10.997   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:11.005   643  2297 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:11.009  4900  4900 D InsetsController: hide(ime(), fromIme=false)
+12-11 15:24:11.009  4900  4900 I ImeTracker: com.fotolapor.poc:e865e522: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-11 15:24:11.017  1389  1389 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043 
+12-11 15:24:11.018  1389  1389 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+12-11 15:24:11.018   721  1356 I ImeTracker: system_server:3de01237: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-11 15:24:11.019  1389  1389 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.fotolapor.poc, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-11 15:24:11.019   721   750 I ImeTracker: system_server:3de01237: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:24:11.019  1389  1389 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+12-11 15:24:11.020   721  1875 W PackageConfigPersister: App-specific configuration not found for packageName: com.fotolapor.poc and userId: 0
+12-11 15:24:11.048  1046  1174 D ApfFilter: (wlan0): Adding RA fe80::2 -> ff02::1 1800s fec0::/64 86400s/14400s DNS 1200000s fec0::3 
+12-11 15:24:11.055   721   868 D WifiVendorHal: installPacketFilter filter length 1893
+12-11 15:24:11.056   721   868 D WifiClientModeImpl[17917:wlan0]:  ClientModeImpl$ConnectableState screen=on len=1893
+12-11 15:24:11.361  4900  4900 I m.fotolapor.poc: hiddenapi: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app) using reflection: allowed
+12-11 15:24:11.796  4900  4904 I m.fotolapor.poc: Method exceeds compiler instruction limit: 16931 in void com.fotolapor.poc.report.ReportHomeActivityKt.ReportHome(com.fotolapor.poc.report.ReportHomeViewModel, androidx.lifecycle.LifecycleOwner, java.io.File, boolean, kotlin.jvm.functions.Function3, com.fotolapor.poc.report.AppThemeMode, java.lang.String, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-11 15:24:12.586   721  1546 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-11 15:24:12.967   721   868 D WifiClientModeImpl[17917:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-11 15:24:12.968   721   868 D WifiDataStall: tx tput in kbps: 37000
+12-11 15:24:12.968   721   868 D WifiDataStall: rx tput in kbps: 37000
+12-11 15:24:12.968   721   868 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:12.968   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:12.969   721   868 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 2140191911 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-11 15:24:12.969   721   868 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-11 15:24:12.969   721   868 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1940942538 RSSI -50 txSpeed -1
+12-11 15:24:12.970   721   868 D WifiClientModeImpl[17917:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.2 bcn=0 [on:0 tx:0 rx:0 period:3013] from screen [on:0 period:1681123242] score=60
+12-11 15:24:14.525  4900  4939 D ProfileInstaller: Installing profile for com.fotolapor.poc
+12-11 15:24:15.987   721   868 D WifiClientModeImpl[17917:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-11 15:24:15.987   721   868 D WifiDataStall: tx tput in kbps: 37000
+12-11 15:24:15.987   721   868 D WifiDataStall: rx tput in kbps: 37000
+12-11 15:24:15.987   721   868 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:15.988   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:15.989   721   868 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 2140191911 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-11 15:24:15.989   721   868 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-11 15:24:15.989   721   868 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1940942538 RSSI -50 txSpeed -1
+12-11 15:24:15.990   721   868 D WifiClientModeImpl[17917:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3020] from screen [on:0 period:1681126262] score=60
+12-11 15:24:17.043   507   550 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-11 15:24:17.521   721   819 D ActivityManager: freezing 4005 com.google.android.googlequicksearchbox:search
+12-11 15:24:17.811     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-11 15:24:19.006   721   868 D WifiClientModeImpl[17917:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+12-11 15:24:19.006   721   868 D WifiDataStall: tx tput in kbps: 37000
+12-11 15:24:19.006   721   868 D WifiDataStall: rx tput in kbps: 37000
+12-11 15:24:19.006   721   868 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-11 15:24:19.007   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:19.007   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:19.007   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:19.007   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:19.007   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:19.007   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:19.008   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:19.008   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:19.008   721   868 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 2140191911 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-11 15:24:19.008   721   868 D WifiScoreCard: txRate: 1 txSpeed: 6
+12-11 15:24:19.008   721   868 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1940942538 RSSI -50 txSpeed -1
+12-11 15:24:19.009   721   868 D WifiClientModeImpl[17917:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=6 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3019] from screen [on:0 period:1681129281] score=60
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP: printToLog:
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP: Printing with useUnmergedTree = 'false'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP: Node #1 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:  |-Node #2 at (l=0.0, t=0.0, r=720.0, b=1280.0)px, Tag: 'app-theme-surface'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:    IsContainer = 'true'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:    Shape = 'RectangleShape'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |-Node #5 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     | CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     | IsTraversalGroup = 'true'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     | Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@b32ab3a'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     | VerticalScrollAxisRange = 'ScrollAxisRange(value=1676.0, maxValue=1776.0, reverseScrolling=false)'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |-Node #73 at (l=48.0, t=-80.0, r=672.0, b=302.0)px
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | IsContainer = 'true'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 20.0.dp), topEnd = CornerSize(size = 20.0.dp), bottomEnd = CornerSize(size = 20.0.dp), bottomStart = CornerSize(size = 20.0.dp))'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  |-Node #76 at (l=80.0, t=-48.0, r=245.0, b=-23.0)px
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Text = '[LAPORAN BARU]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  |-Node #77 at (l=80.0, t=-7.0, r=414.0, b=31.0)px
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Text = '[Mulai laporan lapangan]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  |-Node #78 at (l=80.0, t=47.0, r=640.0, b=109.0)px
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Text = '[Pilih template, isi detail pekerjaan, lalu lanjutkan dengan kamera.]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  |-Node #79 at (l=80.0, t=125.0, r=312.0, b=158.0)px
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Text = '[Belum ada laporan]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |  |-Node #80 at (l=80.0, t=174.0, r=640.0, b=270.0)px, Tag: 'dashboard-create-report'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |    Focused = 'false'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |    Role = 'Button'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |    Shape = 'RoundedCornerShape(topStart = CornerSize(size = 12.0.dp), topEnd = CornerSize(size = 12.0.dp), bottomEnd = CornerSize(size = 12.0.dp), bottomStart = CornerSize(size = 12.0.dp))'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |    Text = '[Buat laporan]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |    MergeDescendants = 'true'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |-Node #84 at (l=48.0, t=326.0, r=672.0, b=422.0)px, Tag: 'dashboard-capture'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Focused = 'false'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Role = 'Button'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Text = '[Ambil foto · pilih laporan dulu]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | MergeDescendants = 'true'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |-Node #88 at (l=48.0, t=446.0, r=672.0, b=542.0)px, Tag: 'dashboard-all-reports'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Focused = 'false'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Role = 'Button'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Text = '[Lihat semua laporan]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | MergeDescendants = 'true'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  |-Node #92 at (l=48.0, t=566.0, r=672.0, b=662.0)px, Tag: 'dashboard-template-library'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Focused = 'false'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Role = 'Button'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Text = '[Template]'
+12-11 15:24:21.665  4900  4915 D LOADERR_DUMP:     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | MergeDescendants = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  |-Node #96 at (l=48.0, t=686.0, r=672.0, b=782.0)px, Tag: 'dashboard-settings'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Focused = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Role = 'Button'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Text = '[Pengaturan]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | MergeDescendants = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  |-Node #100 at (l=48.0, t=806.0, r=672.0, b=902.0)px, Tag: 'dashboard-storage-status'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Text = '[Data disimpan di perangkat ini dan fitur inti tersedia offline.]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |  |-Node #106 at (l=48.0, t=926.0, r=672.0, b=1260.0)px
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |    IsContainer = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |    Shape = 'RoundedCornerShape(topStart = CornerSize(size = 18.0.dp), topEnd = CornerSize(size = 18.0.dp), bottomEnd = CornerSize(size = 18.0.dp), bottomStart = CornerSize(size = 18.0.dp))'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     |-Node #109 at (l=80.0, t=958.0, r=347.0, b=996.0)px
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     | Text = '[Belum ada laporan]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     |-Node #110 at (l=80.0, t=1012.0, r=640.0, b=1108.0)px
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     | Text = '[Buat laporan dari template bawaan. Draft tersimpan di perangkat ini.]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |     |-Node #111 at (l=80.0, t=1124.0, r=640.0, b=1228.0)px
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |       Focused = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |       Role = 'Button'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |       Shape = 'RoundedCornerShape(topStart = CornerSize(size = 16.0.dp), topEnd = CornerSize(size = 16.0.dp), bottomEnd = CornerSize(size = 16.0.dp), bottomStart = CornerSize(size = 16.0.dp))'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |       Text = '[Pilih template bawaan]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |       MergeDescendants = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:     |-Node #8 at (l=0.0, t=1072.0, r=720.0, b=1280.0)px, Tag: 'bottom-navigation'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:       IsContainer = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:       Shape = 'RectangleShape'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:        |-Node #9 at (l=0.0, t=1072.0, r=720.0, b=1232.0)px
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:          [SelectableGroup]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           |-Node #10 at (l=0.0, t=1072.0, r=132.0, b=1232.0)px, Tag: 'bottom-nav-home'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Focused = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Role = 'Tab'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Selected = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Text = '[Beranda]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | MergeDescendants = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           |-Node #19 at (l=148.0, t=1072.0, r=279.0, b=1232.0)px, Tag: 'bottom-nav-projects'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Focused = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Role = 'Tab'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Selected = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Text = '[Proyek]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | MergeDescendants = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           |-Node #28 at (l=295.0, t=1072.0, r=426.0, b=1232.0)px, Tag: 'bottom-nav-camera'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | ContentDescription = '[Ambil foto untuk laporan aktif]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Focused = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Role = 'Tab'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Selected = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Text = '[Kamera]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | MergeDescendants = 'true'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           |-Node #39 at (l=442.0, t=1072.0, r=573.0, b=1232.0)px, Tag: 'bottom-nav-templates'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Focused = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Role = 'Tab'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Selected = 'false'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Text = '[Template]'
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.668  4900  4915 D LOADERR_DUMP:           | MergeDescendants = 'true'
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:           |-Node #48 at (l=589.0, t=1072.0, r=720.0, b=1232.0)px, Tag: 'bottom-nav-settings'
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:             Focused = 'false'
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:             Role = 'Tab'
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:             Selected = 'false'
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:             Text = '[Pengaturan]'
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:             Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+12-11 15:24:21.671  4900  4915 D LOADERR_DUMP:             MergeDescendants = 'true'
+12-11 15:24:21.683   721  1355 I system_server: AssetManager2(0x71cd0dd13938) locale list changing from [] to [en-US]
+12-11 15:24:21.684   721  1355 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10217, packageName = null, attributionTag = null, token = android.os.Binder@97519ab, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:24:21.684   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-11 15:24:21.684   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-11 15:24:21.684   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-11 15:24:21.685   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-11 15:24:21.688   721  1355 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-11 15:24:21.696   721  1355 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} with LAUNCH_MULTIPLE from uid 10216 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-11 15:24:21.696   961  1127 I ndroid.systemui: AssetManager2(0x71cd0dd42738) locale list changing from [] to [en-US]
+12-11 15:24:21.697   721  1355 D CompatChangeReporter: Compat change id reported: 377864165; UID 10217; state: ENABLED
+12-11 15:24:21.699   961  1128 D SplashScreenView: Build android.window.SplashScreenView{7301984 V.E...... ......ID 0,0-0,0}
+12-11 15:24:21.699   961  1128 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-11 15:24:21.699   961  1128 D SplashScreenView: Branding: view: android.view.View{759456d G.ED..... ......I. 0,0-0,0 #1020541 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-11 15:24:21.701  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: PAUSED
+12-11 15:24:21.701  4900  4900 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.fotolapor.poc.report.ReportHomeTestActivity@d51f533
+12-11 15:24:21.702   721   750 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10217, packageName = null, attributionTag = null, token = android.os.Binder@97519ab, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:24:21.710   581   613 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:24:21.713   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:21.713   643  2297 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.714   961  1056 V WindowManagerShell: Transition requested (#3547): android.os.BinderProxy@e5749f0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=3287 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity } baseActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} topActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} origActivity=null realActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} numActivities=1 lastActiveTime=16092537 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@351cb69} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{203c9ee androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(142, 280 - 579, 1000) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1280) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 3547 }
+12-11 15:24:21.714   961  1056 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+12-11 15:24:21.715   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.715   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.716   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.716   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.717   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.718   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.718   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.718   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.718   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.719   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.719   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.719   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.719   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.722   510   510 D Zygote  : Forked child process 4940
+12-11 15:24:21.723   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.723   581   581 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:24:21.724   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.724   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.724   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.725   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.725   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.725   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.726   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.726   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.726   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.726   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.726   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.729   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.729   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.730   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.730   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.730   507   550 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-11 15:24:21.731   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.731   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.731   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.731   721   750 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:21.736   721   757 I ActivityManager: Start proc 4940:com.fotolapor.poc.test/u0a217 for next-top-activity {com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}
+12-11 15:24:21.737   721   757 I ActivityManager: ProcessObserver broadcast disabled
+12-11 15:24:21.740  4940  4940 I olapor.poc.test: Late-enabling -Xcheck:jni
+12-11 15:24:21.748   961  1952 V WindowManagerShell: onTransitionReady(transaction=3096671569584)
+12-11 15:24:21.760   961  1056 V WindowManagerShell: onTransitionReady (#3547) android.os.BinderProxy@e5749f0: {id=3547 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-11 15:24:21.760   961  1056 V WindowManagerShell:         {m=OPEN f=NONE leash=Surface(name=Task=3287)/@0xb7e7ea1 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:21.760   961  1056 V WindowManagerShell:         {m=TO_BACK f=NONE leash=Surface(name=Task=3286)/@0xf728c6 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1}
+12-11 15:24:21.760   961  1056 V WindowManagerShell:     ]}
+12-11 15:24:21.761   961  1056 V WindowManagerShell: Playing animation for (#3547) android.os.BinderProxy@e5749f0@0
+12-11 15:24:21.761   721   747 V WindowManager: Sent Transition (#3547) createdAt=12-11 15:24:21.685 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=3287 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity } baseActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} topActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} origActivity=null realActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} numActivities=1 lastActiveTime=16092537 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{eeb96b6 Task{fae863 #3287 type=standard A=10217:com.fotolapor.poc.test}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{8fecfb7 androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(142, 280 - 579, 1000) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1280) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 3547 }
+12-11 15:24:21.761   961  1056 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-11 15:24:21.761   721   747 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-11 15:24:21.761   961  1056 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=3547 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=3287)/@0xb7e7ea1 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_BACK f=NONE leash=Surface(name=Task=3286)/@0xf728c6 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1}]}
+12-11 15:24:21.761   721   747 V WindowManager:     info={id=3547 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-11 15:24:21.761   721   747 V WindowManager:         {WCT{RemoteToken{eeb96b6 Task{fae863 #3287 type=standard A=10217:com.fotolapor.poc.test}}} m=OPEN f=NONE leash=Surface(name=Task=3287)/@0x85b00db sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:21.761   721   747 V WindowManager:         {WCT{RemoteToken{4aa8e66 Task{c482024 #3286 type=standard A=10216:com.fotolapor.poc}}} m=TO_BACK f=NONE leash=Surface(name=Task=3286)/@0xadaba8 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1}
+12-11 15:24:21.761   721   747 V WindowManager:     ]}
+12-11 15:24:21.761   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@81537c2 windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a1209d3, appThread = android.app.IApplicationThread$Stub$Proxy@4dea910, debugName = overlayBackTransition }}
+12-11 15:24:21.762   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cb10c09, appThread = android.app.IApplicationThread$Stub$Proxy@1030e0e, debugName = LauncherToDream }}
+12-11 15:24:21.762   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@969702f, appThread = android.app.IApplicationThread$Stub$Proxy@56d463c, debugName = QuickstepLaunchHome }}
+12-11 15:24:21.762   961  1056 V WindowManagerShell:  Delegate animation for (#3547) to null
+12-11 15:24:21.762   961  1056 V WindowManagerShell: start default transition animation, info = {id=3547 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=3287)/@0xb7e7ea1 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_BACK f=NONE leash=Surface(name=Task=3286)/@0xf728c6 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1}]}
+12-11 15:24:21.762   961  1056 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@28cfe23 animAttr=0x9 type=OPEN isEntrance=false
+12-11 15:24:21.763   961  1056 I ndroid.systemui: AssetManager2(0x71cd0dd404d8) locale list changing from [] to [en-US]
+12-11 15:24:21.772   961  1056 I ndroid.systemui: AssetManager2(0x71cd0dcf06b8) locale list changing from [] to [en-US]
+12-11 15:24:21.772   961  1056 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@c735211 animAttr=0x8 type=OPEN isEntrance=true
+12-11 15:24:21.773   961  1056 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@62e20d4
+12-11 15:24:21.780  4940  4940 I olapor.poc.test: Using CollectorTypeCMC GC.
+12-11 15:24:21.781  4940  4940 W olapor.poc.test: Unexpected CPU variant for x86: x86_64.
+12-11 15:24:21.781  4940  4940 W olapor.poc.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-11 15:24:21.791   586   606 I adbd    : jdwp connection from 4940
+12-11 15:24:21.793   961  1056 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#3547) android.os.BinderProxy@e5749f0@0
+12-11 15:24:21.794   721   747 V WindowManager: Finish Transition (#3547): created at 12-11 15:24:21.685 collect-started=0.038ms request-sent=9.798ms started=31.973ms ready=55.586ms sent=61.522ms commit=39.087ms finished=109.046ms
+12-11 15:24:21.795   961  1056 V WindowManagerShell: Track 0 became idle
+12-11 15:24:21.796   961  1056 V WindowManagerShell: All active transition animations finished
+12-11 15:24:21.799  4900  4900 D VRI[ReportHomeTestActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 15:24:21.807  4940  4940 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-11 15:24:21.826   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:21.853  4940  4940 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 15:24:21.856  4940  4940 D nativeloader: Configuring clns-9 for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fotolapor.poc.test
+12-11 15:24:21.861  4940  4940 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 15:24:21.865  4940  4940 D nativeloader: Configuring clns-10 for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fotolapor.poc.test
+12-11 15:24:21.927  4940  4940 D nativeloader: Configuring clns-11 for other apk /data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~-4AHUM25WZJg-CMcV25C7w==/com.fotolapor.poc.test-hy3Cqg2hXnTM2tOVvXx3cQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fotolapor.poc.test
+12-11 15:24:21.932  4940  4940 I olapor.poc.test: AssetManager2(0x71cd0dce7a18) locale list changing from [] to [en-US]
+12-11 15:24:21.939  4940  4940 V GraphicsEnvironment: Currently set values for:
+12-11 15:24:21.939  4940  4940 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-11 15:24:21.939  4940  4940 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-11 15:24:21.939  4940  4940 V GraphicsEnvironment: com.fotolapor.poc.test is not listed in per-application setting
+12-11 15:24:21.939  4940  4940 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-11 15:24:21.939  4940  4940 V GraphicsEnvironment: com.fotolapor.poc.test is not listed in ANGLE allowlist or settings, returning default
+12-11 15:24:21.940  4940  4940 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 15:24:21.950   721  1570 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-11 15:24:21.953   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:21.953   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:21.958  4940  4955 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-11 15:24:21.961  4940  4940 I olapor.poc.test: AssetManager2(0x71cd0dce12f8) locale list changing from [] to [en-US]
+12-11 15:24:21.967  4940  4940 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-11 15:24:21.992  4940  4940 D CompatChangeReporter: Compat change id reported: 377864165; UID 10217; state: ENABLED
+12-11 15:24:21.994  4940  4940 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-11 15:24:21.997  4940  4955 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-11 15:24:21.998  4940  4955 I EGL_emulation: Opening libGLESv2_emulation.so
+12-11 15:24:22.007  4940  4955 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 15:24:22.018   721   868 D WifiClientModeImpl[17917:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+12-11 15:24:22.018   721   868 D WifiDataStall: tx tput in kbps: 37000
+12-11 15:24:22.018   721   868 D WifiDataStall: rx tput in kbps: 37000
+12-11 15:24:22.018   721   868 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-11 15:24:22.018   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:22.018   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:22.018   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:22.018   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:22.019   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:22.019   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:22.019   721   868 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-11 15:24:22.019   721   868 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-11 15:24:22.019   721   868 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 2140191911 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-11 15:24:22.019   721   868 D WifiScoreCard: txRate: 1 txSpeed: 6
+12-11 15:24:22.019   721   868 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1940942538 RSSI -50 txSpeed -1
+12-11 15:24:22.020   721   868 D WifiClientModeImpl[17917:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=6 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3011] from screen [on:0 period:1681132292] score=60
+12-11 15:24:22.033  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: STOPPED
+12-11 15:24:22.033  4900  4900 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.fotolapor.poc.report.ReportHomeTestActivity@d51f533
+12-11 15:24:22.036  4940  4940 W HWUI    : Unknown dataspace 0
+12-11 15:24:22.017     0     0 I servicemanager: Caller(pid=4940,uid=10217,sid=u:r:untrusted_app:s0:c217,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-11 15:24:22.018     0     0 I servicemanager: Caller(pid=4940,uid=10217,sid=u:r:untrusted_app:s0:c217,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-11 15:24:22.023     0     0 I servicemanager: Caller(pid=4940,uid=10217,sid=u:r:untrusted_app:s0:c217,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+12-11 15:24:22.052   961  1056 V WindowManagerShell: Transition requested (#3548): android.os.BinderProxy@8c9b613 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=3287 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} numActivities=0 lastActiveTime=16092794 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@90e8050} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(142, 280 - 579, 1000) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 3548 }
+12-11 15:24:22.053   581  1143 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:24:22.064   581   581 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:24:22.067   721  1570 D CoreBackPreview: Window{b78a3ee u0 com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6e8d725, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-11 15:24:22.128  4900  4900 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@6b34068
+12-11 15:24:22.128  4900  4900 D LifecycleMonitor: Lifecycle status change: com.fotolapor.poc.report.ReportHomeTestActivity@d51f533 in: DESTROYED
+12-11 15:24:22.128   721  1570 D CoreBackPreview: Window{1d206d u0 com.fotolapor.poc/com.fotolapor.poc.report.ReportHomeTestActivity}: Setting back callback null
+12-11 15:24:22.128  4900  4900 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-11 15:24:22.142  4900  4900 D ViewRootImpl: Skipping stats log for color mode
+12-11 15:24:22.145   721  1570 I ImeTracker: system_server:ab8bdad1: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-11 15:24:22.145   721   750 I ImeTracker: system_server:ab8bdad1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:24:22.148   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:22.156  1083  1083 D RecentsView: onTaskRemoved: 3286, not handling task stack changes
+12-11 15:24:22.173  1083  1083 D RecentsView: onTaskRemoved: 3286, not handling task stack changes
+12-11 15:24:22.180  4900  4915 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@ae92af2]
+12-11 15:24:22.212  1083  1083 D ViewRootImpl: Skipping stats log for color mode
+12-11 15:24:22.212   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:22.214   721  1355 I AppWidgetServiceImpl: startListening() 0
+12-11 15:24:22.214  4900  4915 E TestRunner: failed: unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
+12-11 15:24:22.215  1083  1083 D StatsLog: LAUNCHER_ONRESUME
+12-11 15:24:22.215   961  1056 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=350
+12-11 15:24:22.217   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:22.217  4900  4915 E TestRunner: ----- begin exception -----
+12-11 15:24:22.217  4900  4915 E TestRunner: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:72)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:418)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:438)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(Unknown Source:8)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(Unknown Source:4)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:682)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(Unknown Source:8)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(Unknown Source:2)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:679)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(Unknown Source:8)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(Unknown Source:4)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:318)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:99)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:327)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:310)
+12-11 15:24:22.217  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source:1)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:168)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source:1)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:658)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:438)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest$testSetupRule$1$1.evaluate(ReportHomeLoadErrorInstrumentedTest.kt:47)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-11 15:24:22.219  4900  4915 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+12-11 15:24:22.219  4900  4915 E TestRunner: ----- end exception -----
+12-11 15:24:22.221   721   920 D BackgroundInstallControlService: Package event received: 0
+12-11 15:24:22.223  1083  1125 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-11 15:24:22.224  4900  4915 I TestRunner: finished: unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
+12-11 15:24:22.228  1472  1700 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-11 15:24:22.228  1472  1700 I AiAiEcho: EchoTargets: 
+12-11 15:24:22.228  1472  1700 I AiAiEcho: Filtered by AiAi flag check: 
+12-11 15:24:22.228  1472  1700 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-11 15:24:22.229  1472  1700 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-11 15:24:22.229  1472  1700 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-11 15:24:22.234  1083  1083 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-11 15:24:22.246  4900  4915 I TestRunner: run finished: 1 tests, 1 failed, 0 ignored
+12-11 15:24:22.260   721  1355 I ActivityManager: Force stopping com.fotolapor.poc appid=10216 user=0: finished inst
+12-11 15:24:22.260  1083  1083 D BaseDepthController: setSurface:
+12-11 15:24:22.260  1083  1083 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-11 15:24:22.260  1083  1083 D BaseDepthController: 	mBaseSurface: Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)/@0x39ecd57
+12-11 15:24:22.262   721  1355 E ActivityManager: Unable to freeze binder for 4900: -11
+12-11 15:24:22.240     0     0 I binder  : 721:1355 ioctl 400c620e 71cac31d71ec returned -11
+12-11 15:24:22.240     0     0 I binder  : 721:1355 ioctl 400c620e 71cac31d71ec returned -11
+12-11 15:24:22.277   721  1355 I ActivityManager: Killing 4900:com.fotolapor.poc/u0a216 (adj 0): stop com.fotolapor.poc due to finished inst
+12-11 15:24:22.278  4857  4857 I app_process: System.exit called, status: 0
+12-11 15:24:22.278  4857  4857 I AndroidRuntime: VM exiting with result code 0.
+12-11 15:24:22.304  1083  1083 I NotificationListener: Handling notification state refresh for android#0
+12-11 15:24:22.304  1083  1083 D SsBaseTemplateCard: No text view can be set up
+12-11 15:24:22.304  1083  1083 D SsBaseTemplateCard: Passed-in item info is null
+12-11 15:24:22.304  1083  1083 D SsBaseTemplateCard: Passed-in item info is null
+12-11 15:24:22.304  1083  1083 D SsBaseTemplateCard: Passed-in item info is null
+12-11 15:24:22.304  1083  1083 I SsBaseTemplateCard: Secondary card pane is null
+12-11 15:24:22.308   961  1269 V WindowManagerShell: onTransitionReady(transaction=3096671569610)
+12-11 15:24:22.308   961  1056 V WindowManagerShell: onTransitionReady (#3548) android.os.BinderProxy@8c9b613: {id=3548 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-11 15:24:22.308   961  1056 V WindowManagerShell:         {m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x4253249 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:22.308   961  1056 V WindowManagerShell:         {m=CLOSE f=NONE leash=Surface(name=Task=3287)/@0x69ed74e sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:22.308   961  1056 V WindowManagerShell:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0xb8fa06f sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}
+12-11 15:24:22.308   961  1056 V WindowManagerShell:     ]}
+12-11 15:24:22.308   961  1056 V WindowManagerShell: Playing animation for (#3548) android.os.BinderProxy@8c9b613@0
+12-11 15:24:22.308   961  1056 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-11 15:24:22.308   961  1056 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=3548 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x4253249 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=CLOSE f=NONE leash=Surface(name=Task=3287)/@0x69ed74e sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},{m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0xb8fa06f sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}]}
+12-11 15:24:22.318   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@81537c2 windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a1209d3, appThread = android.app.IApplicationThread$Stub$Proxy@4dea910, debugName = overlayBackTransition }}
+12-11 15:24:22.318   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cb10c09, appThread = android.app.IApplicationThread$Stub$Proxy@1030e0e, debugName = LauncherToDream }}
+12-11 15:24:22.318   961  1056 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@969702f, appThread = android.app.IApplicationThread$Stub$Proxy@56d463c, debugName = QuickstepLaunchHome }}
+12-11 15:24:22.319   961  1056 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@969702f, appThread = android.app.IApplicationThread$Stub$Proxy@56d463c, debugName = QuickstepLaunchHome }}
+12-11 15:24:22.319   961  1056 V WindowManagerShell:  Delegate animation for (#3548) to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@969702f, appThread = android.app.IApplicationThread$Stub$Proxy@56d463c, debugName = QuickstepLaunchHome }
+12-11 15:24:22.320   721   747 V WindowManager: Sent Transition (#3548) createdAt=12-11 15:24:22.049 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=3287 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} numActivities=0 lastActiveTime=16092794 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{eeb96b6 Task{fae863 #3287 type=standard A=10217:com.fotolapor.poc.test}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(142, 280 - 579, 1000) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 3548 }
+12-11 15:24:22.320   721   747 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-11 15:24:22.320   721   747 V WindowManager:     info={id=3548 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-11 15:24:22.320   721   747 V WindowManager:         {WCT{RemoteToken{908da22 Task{3e11219 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x35a396c sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:22.320   721   747 V WindowManager:         {WCT{RemoteToken{eeb96b6 Task{fae863 #3287 type=standard A=10217:com.fotolapor.poc.test}}} m=CLOSE f=NONE leash=Surface(name=Task=3287)/@0x85b00db sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-11 15:24:22.320   721   747 V WindowManager:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{92e3d13 showWhenLocked=false})/@0x8d2721f sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0}
+12-11 15:24:22.320   721   747 V WindowManager:     ]}
+12-11 15:24:22.321   961  1056 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@c505739
+12-11 15:24:22.322  1083  1083 D StateManager: createAtomicAnimation - fromState: Background, toState: Normal, partial trace:
+12-11 15:24:22.322  1083  1083 D StateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:22)
+12-11 15:24:22.322  1083  1083 D StateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:11)
+12-11 15:24:22.322  1083  1083 D StateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:339)
+12-11 15:24:22.323   721  1936 V ActivityManager: Got obituary of 4900:com.fotolapor.poc
+12-11 15:24:22.302     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-11 15:24:22.303     0     0 I binder  : undelivered transaction 7357444, process died.
+12-11 15:24:22.327   721  1978 I ImeTracker: com.fotolapor.poc:6f189f57: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-11 15:24:22.327   721  1978 I ImeTracker: com.fotolapor.poc:6f189f57: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:24:22.332  1083  1083 D b/311077782: LauncherAnimationRunner.setAnimation
+12-11 15:24:22.335  1083  1083 D WorkspaceRevealAnim: onAnimationEnd: workspace alpha = 1.0
+12-11 15:24:22.346   721   750 W ActivityManager: setHasOverlayUi called on unknown pid: 4900
+12-11 15:24:22.347   586   586 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-11 15:24:22.350   721   758 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10216/pid_4900
+12-11 15:24:22.364   961  1056 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#3548) android.os.BinderProxy@8c9b613@0
+12-11 15:24:22.370   643  2368 W IPCThreadState: Sending oneway calls to frozen process.
+12-11 15:24:22.374   721   747 V WindowManager: Finish Transition (#3548): created at 12-11 15:24:22.049 collect-started=0.04ms request-sent=0.097ms started=3.315ms ready=256.678ms sent=257.741ms commit=21.253ms finished=316.758ms
+12-11 15:24:22.375   721   839 I ImeTracker: com.google.android.apps.nexuslauncher:bf55d955: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 15:24:22.380   961  1056 V WindowManagerShell: Track 0 became idle
+12-11 15:24:22.381   961  1056 V WindowManagerShell: All active transition animations finished
+12-11 15:24:22.386   510   510 I Zygote  : Process 4900 exited due to signal 9 (Killed)
+12-11 15:24:22.391  4940  4940 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@b596fc4
+12-11 15:24:22.392   721  1355 D CoreBackPreview: Window{b78a3ee u0 com.fotolapor.poc.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}: Setting back callback null
+12-11 15:24:22.402   961  1056 W Looper  : Slow dispatch took 37ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@d725414 m=0
+12-11 15:24:22.402  1389  1389 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043 
+12-11 15:24:22.403   961  1056 W Looper  : Slow delivery took 37ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=null m=2
+12-11 15:24:22.403  1389  1389 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+12-11 15:24:22.405  1389  1389 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-11 15:24:22.409  1083  1083 D InsetsController: hide(ime(), fromIme=false)
+12-11 15:24:22.409  1083  1083 I ImeTracker: com.google.android.apps.nexuslauncher:bf55d955: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-11 15:24:22.414  1389  1389 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+12-11 15:24:22.415   721  1355 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-11 15:24:22.423  4940  4940 D ViewRootImpl: Skipping stats log for color mode
+12-11 15:24:22.417     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4966 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-11 15:24:22.454   721  1974 I ImeTracker: system_server:61e30f65: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false

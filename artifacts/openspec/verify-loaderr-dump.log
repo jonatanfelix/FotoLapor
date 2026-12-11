@@ -1,0 +1,23 @@
+
+com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest:
+Error in unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:72)
+
+
+Time: 13.75
+There was 1 failure:
+1) unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:72)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

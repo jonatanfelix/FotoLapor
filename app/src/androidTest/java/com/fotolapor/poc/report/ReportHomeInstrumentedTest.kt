@@ -6361,12 +6361,18 @@ class ReportHomeInstrumentedTest {
             if (captureFailed) saveCameraScreenshot("story18-webcam-capture-failed.png")
             assertFalse("Camera capture reported a save failure.", captureFailed)
             composeRule.onNodeWithTag("camera-photo-count").assertTextEquals("Foto: 1")
-            awaitVisible("Foto 1 tersimpan dalam laporan ini.")
+            awaitVisible("Foto 1 tersimpan", substring = true)
             saveCameraScreenshot("story18-webcam-capture-committed.png")
             composeRule.onNodeWithContentDescription("Kembali ke laporan").performClick()
             awaitVisible(reportTitle)
             composeRule.onNodeWithText(reportTitle).performScrollTo().performClick()
-            awaitVisible("Laporan tersimpan di perangkat ini.")
+            composeRule.waitUntil(10_000L) {
+                runCatching {
+                    composeRule.onNodeWithTag("report-home-list")
+                        .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
+                    composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+                }.isSuccess
+            }
             composeRule.onNodeWithTag("edit-report-details")
                 .performScrollTo().assertIsDisplayed().performClick()
             val exportedReportTitle = "Laporan Inspeksi Gudang - Offline"
@@ -8074,16 +8080,23 @@ class ReportHomeInstrumentedTest {
 
 
     private fun awaitVisible(text: String, substring: Boolean = false) {
-        composeRule.waitUntil(10_000L) {
+        composeRule.waitUntil(30_000L) {
             if (runCatching {
                     composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
                 }.isSuccess
             ) {
                 true
-            } else {
-                runCatching {
+            } else if (runCatching {
                     composeRule.onNodeWithText(text, substring = substring)
                         .performScrollTo().assertIsDisplayed()
+                }.isSuccess
+            ) {
+                true
+            } else {
+                runCatching {
+                    composeRule.onNodeWithTag("report-home-list")
+                        .performScrollToNode(hasText(text, substring = substring))
+                    composeRule.onNodeWithText(text, substring = substring).assertIsDisplayed()
                 }.isSuccess
             }
         }

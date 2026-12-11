@@ -1,0 +1,122 @@
+printToLog:
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+ |-Node #2 at (l=0.0, t=0.0, r=720.0, b=1280.0)px, Tag: 'app-theme-surface'
+   IsContainer = 'true'
+   Shape = 'RectangleShape'
+    |-Node #5 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+    | CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+    | IsTraversalGroup = 'true'
+    | Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@b32ab3a'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=1676.0, maxValue=1776.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #73 at (l=48.0, t=-80.0, r=672.0, b=302.0)px
+    |  | IsContainer = 'true'
+    |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 20.0.dp), topEnd = CornerSize(size = 20.0.dp), bottomEnd = CornerSize(size = 20.0.dp), bottomStart = CornerSize(size = 20.0.dp))'
+    |  |  |-Node #76 at (l=80.0, t=-48.0, r=245.0, b=-23.0)px
+    |  |  | Text = '[LAPORAN BARU]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #77 at (l=80.0, t=-7.0, r=414.0, b=31.0)px
+    |  |  | Text = '[Mulai laporan lapangan]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #78 at (l=80.0, t=47.0, r=640.0, b=109.0)px
+    |  |  | Text = '[Pilih template, isi detail pekerjaan, lalu lanjutkan dengan kamera.]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #79 at (l=80.0, t=125.0, r=312.0, b=158.0)px
+    |  |  | Text = '[Belum ada laporan]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #80 at (l=80.0, t=174.0, r=640.0, b=270.0)px, Tag: 'dashboard-create-report'
+    |  |    Focused = 'false'
+    |  |    Role = 'Button'
+    |  |    Shape = 'RoundedCornerShape(topStart = CornerSize(size = 12.0.dp), topEnd = CornerSize(size = 12.0.dp), bottomEnd = CornerSize(size = 12.0.dp), bottomStart = CornerSize(size = 12.0.dp))'
+    |  |    Text = '[Buat laporan]'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #84 at (l=48.0, t=326.0, r=672.0, b=422.0)px, Tag: 'dashboard-capture'
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+    |  | Text = '[Ambil foto · pilih laporan dulu]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #88 at (l=48.0, t=446.0, r=672.0, b=542.0)px, Tag: 'dashboard-all-reports'
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+    |  | Text = '[Lihat semua laporan]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #92 at (l=48.0, t=566.0, r=672.0, b=662.0)px, Tag: 'dashboard-template-library'
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+    |  | Text = '[Template]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #96 at (l=48.0, t=686.0, r=672.0, b=782.0)px, Tag: 'dashboard-settings'
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+    |  | Text = '[Pengaturan]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #100 at (l=48.0, t=806.0, r=672.0, b=902.0)px, Tag: 'dashboard-storage-status'
+    |  | Text = '[Data disimpan di perangkat ini dan fitur inti tersedia offline.]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #106 at (l=48.0, t=926.0, r=672.0, b=1260.0)px
+    |    IsContainer = 'true'
+    |    Shape = 'RoundedCornerShape(topStart = CornerSize(size = 18.0.dp), topEnd = CornerSize(size = 18.0.dp), bottomEnd = CornerSize(size = 18.0.dp), bottomStart = CornerSize(size = 18.0.dp))'
+    |     |-Node #109 at (l=80.0, t=958.0, r=347.0, b=996.0)px
+    |     | Text = '[Belum ada laporan]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #110 at (l=80.0, t=1012.0, r=640.0, b=1108.0)px
+    |     | Text = '[Buat laporan dari template bawaan. Draft tersimpan di perangkat ini.]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #111 at (l=80.0, t=1124.0, r=640.0, b=1228.0)px
+    |       Focused = 'false'
+    |       Role = 'Button'
+    |       Shape = 'RoundedCornerShape(topStart = CornerSize(size = 16.0.dp), topEnd = CornerSize(size = 16.0.dp), bottomEnd = CornerSize(size = 16.0.dp), bottomStart = CornerSize(size = 16.0.dp))'
+    |       Text = '[Pilih template bawaan]'
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |       MergeDescendants = 'true'
+    |-Node #8 at (l=0.0, t=1072.0, r=720.0, b=1280.0)px, Tag: 'bottom-navigation'
+      IsContainer = 'true'
+      Shape = 'RectangleShape'
+       |-Node #9 at (l=0.0, t=1072.0, r=720.0, b=1232.0)px
+         [SelectableGroup]
+          |-Node #10 at (l=0.0, t=1072.0, r=132.0, b=1232.0)px, Tag: 'bottom-nav-home'
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'true'
+          | Text = '[Beranda]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #19 at (l=148.0, t=1072.0, r=279.0, b=1232.0)px, Tag: 'bottom-nav-projects'
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[Proyek]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #28 at (l=295.0, t=1072.0, r=426.0, b=1232.0)px, Tag: 'bottom-nav-camera'
+          | ContentDescription = '[Ambil foto untuk laporan aktif]'
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[Kamera]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #39 at (l=442.0, t=1072.0, r=573.0, b=1232.0)px, Tag: 'bottom-nav-templates'
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[Template]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #48 at (l=589.0, t=1072.0, r=720.0, b=1232.0)px, Tag: 'bottom-nav-settings'
+            Focused = 'false'
+            Role = 'Tab'
+            Selected = 'false'
+            Text = '[Pengaturan]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'

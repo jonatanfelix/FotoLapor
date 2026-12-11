@@ -4,20 +4,36 @@ Error in unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.po
 androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:66)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:73)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:70)
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8083)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8082)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6384)
 
 
-Time: 12.801
-There was 1 failure:
+Time: 37.25
+There were 2 failures:
 1) unreadableReportListShowsRetryInsteadOfFalseEmptyState(com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest)
 androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:76)
-	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:66)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.awaitVisible(ReportHomeLoadErrorInstrumentedTest.kt:73)
+	at com.fotolapor.poc.report.ReportHomeLoadErrorInstrumentedTest.unreadableReportListShowsRetryInsteadOfFalseEmptyState(ReportHomeLoadErrorInstrumentedTest.kt:70)
+2) webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8083)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8082)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6384)
 
 FAILURES!!!
-Tests run: 1,  Failures: 1
+Tests run: 2,  Failures: 2
 
 

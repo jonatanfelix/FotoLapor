@@ -115,7 +115,12 @@ class ReportHomeActiveSessionRecoveryInstrumentedTest {
     private fun awaitVisible(text: String) {
         composeRule.waitUntil(10_000L) {
             try {
-                composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+                try {
+                    composeRule.onNodeWithTag("report-home-list")
+                        .performScrollToNode(hasText(text))
+                } catch (_: AssertionError) {
+                }
+                composeRule.onNodeWithText(text).assertIsDisplayed()
                 true
             } catch (_: AssertionError) {
                 false
