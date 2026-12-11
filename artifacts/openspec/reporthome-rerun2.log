@@ -1,0 +1,478 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2296)
+
+Error in dashboardCaptureShortcutUsesThePersistedActiveReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardCaptureShortcutUsesThePersistedActiveReport(ReportHomeInstrumentedTest.kt:298)
+.
+Error in customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1591)
+
+Error in photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-95aeda10-7b47-4c1d-82ee-fe1d3ccf27a8' in scrollable container
+Semantics of the node:
+Node #3330 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5066)
+
+Error in cameraCaptureIsCommittedToPinnedActiveReportWithoutRewritingSource(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-b4d1b6d5-f894-4283-80b4-756fc5bd4d9c' in scrollable container
+Semantics of the node:
+Node #3438 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCaptureIsCommittedToPinnedActiveReportWithoutRewritingSource(ReportHomeInstrumentedTest.kt:5861)
+
+Error in quickBuilderTryFillRendersTypedControlsAndValidatesWithoutPersistence(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'quick-builder-checklist-label' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderTryFillRendersTypedControlsAndValidatesWithoutPersistence(ReportHomeInstrumentedTest.kt:1936)
+
+Error in settingsPersistDisplayThemeAndApplyPalette(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsPersistDisplayThemeAndApplyPalette(ReportHomeInstrumentedTest.kt:385)
+.
+Error in emptyFlowCreatesOnePinnedDraftAndRendersItInTheList(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.TemplateTestActionsKt.showBuiltInTemplate(TemplateTestActions.kt:24)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.emptyFlowCreatesOnePinnedDraftAndRendersItInTheList(ReportHomeInstrumentedTest.kt:547)
+.
+Error in tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:8237)
+
+Error in customFieldBuilderOffersChecklistTypeAndConfigurableOptions(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customFieldBuilderOffersChecklistTypeAndConfigurableOptions(ReportHomeInstrumentedTest.kt:8251)
+...
+Error in corruptImageIsRejectedAndLaterBatchPhotosRemainUsable(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-c5038bb9-9dbd-4ed2-9c48-3805900d924b' in scrollable container
+Semantics of the node:
+Node #7343 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.corruptImageIsRejectedAndLaterBatchPhotosRemainUsable(ReportHomeInstrumentedTest.kt:5354)
+
+Error in dashboardSettingsSaveAndPrefillDefaultStaffName(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardSettingsSaveAndPrefillDefaultStaffName(ReportHomeInstrumentedTest.kt:340)
+
+Error in reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-bb473ff1-d2ec-431e-a8c5-3e027b823299' in scrollable container
+Semantics of the node:
+Node #7537 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(ReportHomeInstrumentedTest.kt:6412)
+
+Error in settingsPersistDefaultPdfImageQuality(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsPersistDefaultPdfImageQuality(ReportHomeInstrumentedTest.kt:364)
+
+Error in customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1645)
+.
+Error in switchingActiveReportIsExplicitAndKeepsOtherDrafts(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'bottom-nav-reports' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.switchingActiveReportIsExplicitAndKeepsOtherDrafts(ReportHomeInstrumentedTest.kt:5245)
+
+Error in selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-c8035232-99eb-4681-b653-cacabf79a637' in scrollable container
+Semantics of the node:
+Node #9698 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(ReportHomeInstrumentedTest.kt:5286)
+
+Error in productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.NullPointerException: Attempt to invoke virtual method 'void android.graphics.Bitmap.recycle()' on a null object reference
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.saveDiagnosticScreenshotToMediaStore(ReportHomeInstrumentedTest.kt:7760)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7348)
+.
+Error in photoPlacementUsesAccessibleControlsAndPersistsReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-4b3434f4-8c80-46d3-b857-6c715978240f' in scrollable container
+Semantics of the node:
+Node #11331 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoPlacementUsesAccessibleControlsAndPersistsReportRevision(ReportHomeInstrumentedTest.kt:5443)
+.
+Error in builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(ReportHomeInstrumentedTest.kt:4535)
+....
+Error in postCommitPreviewFailureStillReportsThePhotoAsSaved(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-1df134d3-5942-4584-a151-e50ed8ea4941' in scrollable container
+Semantics of the node:
+Node #14242 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.postCommitPreviewFailureStillReportsThePhotoAsSaved(ReportHomeInstrumentedTest.kt:6370)
+
+Error in quickBuilderMultipleChoiceReachesTheProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<9> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderMultipleChoiceReachesTheProductPdf(ReportHomeInstrumentedTest.kt:4292)
+
+Error in quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3475)
+.
+Error in cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-25bb0216-9a69-49df-9b8f-4518053d4f6a' in scrollable container
+Semantics of the node:
+Node #15949 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraPhotoReviewIsReachableFromCaptureScreenWithoutScrolling(ReportHomeInstrumentedTest.kt:5797)
+
+Error in invalidDateShowsCorrectionAndDoesNotCreateDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.invalidDateShowsCorrectionAndDoesNotCreateDraft(ReportHomeInstrumentedTest.kt:5156)
+
+Error in acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-ebc49b94-ce5c-412c-bc5b-517856f84d49' in scrollable container
+Semantics of the node:
+Node #16143 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.acPhotoReviewEditsCategoryCaptionAndManualOrderAccessibly(ReportHomeInstrumentedTest.kt:5567)
+
+Error in customTemplateEditorShowsLivePreviewOfManualChanges(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Block controls must stay compact so the live document remains a useful editing target: sheet=Rect.fromLTRB(0.0, 694.0, 720.0, 1232.0) screenHeight=1280.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateEditorShowsLivePreviewOfManualChanges(ReportHomeInstrumentedTest.kt:4593)
+
+Error in leavingCameraDuringCaptureLeavesNoPendingFileOrBrokenPhotoRow(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-1cf0e05e-049b-4a7d-bf5f-c0aa016d4087' in scrollable container
+Semantics of the node:
+Node #16842 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.leavingCameraDuringCaptureLeavesNoPendingFileOrBrokenPhotoRow(ReportHomeInstrumentedTest.kt:6564)
+
+Error in quickBuilderRepeatableTableRowsReachTheProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<7> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRepeatableTableRowsReachTheProductPdf(ReportHomeInstrumentedTest.kt:3222)
+
+Error in templateLibraryPresentsCustomDesignAndRealTemplatePurpose(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Built-in document thumbnails should use most of the available width: Rect.fromLTRB(64.0, 526.0, 324.0, 712.0) in Rect.fromLTRB(0.0, 0.0, 720.0, 1280.0)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLibraryPresentsCustomDesignAndRealTemplatePurpose(ReportHomeInstrumentedTest.kt:2781)
+...
+Error in templateGallerySearchFiltersBuiltInCardsAndRecoversOnClear(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to perform text input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-gallery-search')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:124)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:119)
+	at androidx.compose.ui.test.TextActionsKt.performTextInput(TextActions.kt:39)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateGallerySearchFiltersBuiltInCardsAndRecoversOnClear(ReportHomeInstrumentedTest.kt:2705)
+
+Error in reportMetadataAndNotesAreEditableAndPersisted(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportMetadataAndNotesAreEditableAndPersisted(ReportHomeInstrumentedTest.kt:5650)
+
+Error in cameraRouteAndCaptureRemainReportScopedAfterLandscapeRotation(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-56dcc159-2e2f-409b-b9d5-89c204cf2559' in scrollable container
+Semantics of the node:
+Node #22801 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraRouteAndCaptureRemainReportScopedAfterLandscapeRotation(ReportHomeInstrumentedTest.kt:5958)
+
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.NullPointerException: Attempt to invoke virtual method 'void android.graphics.Bitmap.recycle()' on a null object reference
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.saveDiagnosticScreenshotToMediaStore(ReportHomeInstrumentedTest.kt:7760)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:6953)
+
+Error in identicalPhotoImportWarnsAndKeepsBothRows(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-0c2a67ec-a9bf-4c01-b5b2-2d7dbeaf78d6' in scrollable container
+Semantics of the node:
+Node #22995 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.identicalPhotoImportWarnsAndKeepsBothRows(ReportHomeInstrumentedTest.kt:5771)
+
+Error in systemBackStepsThroughFormAndPickerBeforeLeavingList(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.systemBackStepsThroughFormAndPickerBeforeLeavingList(ReportHomeInstrumentedTest.kt:5181)
+
+Error in templatePickerShowsBuiltInAndCustomLibraryEntryPoints(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templatePickerShowsBuiltInAndCustomLibraryEntryPoints(ReportHomeInstrumentedTest.kt:592)
+
+Error in quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: expected:<8> but was:<10>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderNamedPhotoAreasPersistAndRouteReportPhotosToProductPdf(ReportHomeInstrumentedTest.kt:3011)
+
+Error in templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.templateLimitFailureKeepsTheImportedCandidateInspectableAndPreservesExistingTemplates(ReportHomeInstrumentedTest.kt:1513)
+.
+Error in webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.webcamCameraCaptureFlowsThroughLivePreviewToOfflineBrandedPdf(ReportHomeInstrumentedTest.kt:6096)
+
+Error in unavailablePhotoProviderIsReportedAndRemainingBatchContinues(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-dc9c96bd-7424-462e-a201-7d15a51dc96e' in scrollable container
+Semantics of the node:
+Node #25792 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.unavailablePhotoProviderIsReportedAndRemainingBatchContinues(ReportHomeInstrumentedTest.kt:5398)
+
+Error in quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderPreviewsSandboxAndPersistsOneReusableTemplate(ReportHomeInstrumentedTest.kt:2867)
+.
+Error in unsavedDraftMetadataSurvivesActivityRecreation(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.unsavedDraftMetadataSurvivesActivityRecreation(ReportHomeInstrumentedTest.kt:5190)
+
+Error in cameraCaptureStatusUsesSharedAutoOrderAfterCommit(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-a158b679-d260-44f3-98b5-72e0b0400f1e' in scrollable container
+Semantics of the node:
+Node #26777 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@f82da6e'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7973)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCaptureStatusUsesSharedAutoOrderAfterCommit(ReportHomeInstrumentedTest.kt:6280)

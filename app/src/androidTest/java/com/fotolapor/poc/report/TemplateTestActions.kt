@@ -22,7 +22,10 @@ internal fun <R : TestRule, A : ComponentActivity> AndroidComposeTestRule<R, A>.
     onNodeWithTag("template-category-all").performClick()
     onNodeWithTag("template-category-$categoryId").performClick()
     waitUntil(10_000L) {
-        runCatching { onNodeWithTag(templateTag).assertIsDisplayed() }.isSuccess
+        runCatching {
+            onNodeWithTag("template-library-list").performScrollToNode(hasTestTag(templateTag))
+            onNodeWithTag(templateTag).assertIsDisplayed()
+        }.isSuccess
     }
 }
 

@@ -453,6 +453,8 @@ internal object ReportPreviewCompiler {
         customTemplate: StoredTemplateRevision? = null,
         reportFieldValues: Map<String, String> = emptyMap(),
         evidenceStates: Map<String, String> = emptyMap(),
+        frozenWatermarkLines: Map<String, List<String>> = emptyMap(),
+        preStampedPhotoIds: Set<String> = emptySet(),
     ): ReportPreviewCompilation {
         val builtInTemplate = BuiltInTemplates.resolve(
             report.templateId,
@@ -697,6 +699,8 @@ internal object ReportPreviewCompiler {
                 scalarValues = scalarValues,
                 reportWatermarkOverride = photoWatermarkConfig.rendererConfig(report.watermarkGps),
                 reportFieldValues = layoutFieldValues,
+                frozenWatermarkLines = frozenWatermarkLines,
+                preStampedPhotoIds = preStampedPhotoIds,
             )
         } catch (comparisonError: PhotoPairValidationException) {
             return blocked(when (comparisonError.issue) {

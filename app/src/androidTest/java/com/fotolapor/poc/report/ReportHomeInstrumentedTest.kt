@@ -578,7 +578,7 @@ class ReportHomeInstrumentedTest {
         assertEquals(1, rows.size)
         assertEquals("builtin.sales", rows.single().templateId)
         assertEquals(1, rows.single().templateSchemaVersion)
-        assertEquals(1, rows.single().templateContentRevision)
+        assertEquals(BuiltInTemplates.all.single { it.id == "builtin.sales" }.contentRevision, rows.single().templateContentRevision)
         assertEquals(64, rows.single().templateDefinitionSha256.length)
         assertEquals(BuiltInTemplates.all.single { it.id == "builtin.sales" }.sha256, rows.single().templateDefinitionSha256)
         assertTrue(rows.single().id.isNotBlank())
@@ -7744,6 +7744,7 @@ class ReportHomeInstrumentedTest {
         )
         val screenshot = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         try {
+            requireNotNull(screenshot) { "UiAutomation.takeScreenshot() returned null" }
             requireNotNull(context.contentResolver.openOutputStream(uri, "w")).use { output ->
                 assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output))
             }
@@ -7964,6 +7965,15 @@ class ReportHomeInstrumentedTest {
         composeRule.waitUntil(10_000L) {
             runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
         }
+        // Saving a report now requires a selected project (explicit project flow):
+        // seed one project and select it through the real UI before continuing.
+        val existingProjects = runBlocking { repository.allProjects() }
+        val projectId = existingProjects.firstOrNull()?.id
+            ?: runBlocking { repository.createProject("Proyek uji").id }
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$projectId"))
+        composeRule.onNodeWithTag("project-open-$projectId").performClick()
+        composeRule.onNodeWithTag("project-detail-back").performClick()
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasText("Pilih template bawaan"))
         composeRule.onNodeWithText("Pilih template bawaan").assertIsDisplayed().performClick()
@@ -7976,6 +7986,21 @@ class ReportHomeInstrumentedTest {
         fillMetadata(title)
         composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
         awaitVisible(title)
+        // Current product semantics: saving a report does not activate it. Select the
+        // new report explicitly so tests keep the active-session precondition they
+        // were written against (mirrors the real "Pilih sebagai laporan aktif" flow).
+        composeRule.waitUntil(20_000L) {
+            runBlocking { repository.allReports().any { it.title == title } }
+        }
+        val createdId = runBlocking { repository.allReports().single { it.title == title }.id }
+        if (runBlocking { repository.activeReportId() } != createdId) {
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasTestTag("select-active-$createdId"))
+            composeRule.onNodeWithTag("select-active-$createdId").performClick()
+            composeRule.waitUntil(10_000L) {
+                runBlocking { repository.activeReportId() == createdId }
+            }
+        }
     }
 
     private fun fillMetadata(title: String) {

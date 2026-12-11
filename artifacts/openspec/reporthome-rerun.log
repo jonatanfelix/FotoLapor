@@ -1,0 +1,46 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2296)
+
+Error in dashboardCaptureShortcutUsesThePersistedActiveReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardCaptureShortcutUsesThePersistedActiveReport(ReportHomeInstrumentedTest.kt:298)
+.
+Error in customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: PixelCopy failed to capture the activity window. expected:<0> but was:<2>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.captureWindowScreenshot(ReportHomeInstrumentedTest.kt:7881)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.saveScreenshot(ReportHomeInstrumentedTest.kt:7828)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1582)
+
+Error in photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7982)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5066)
+
+Error in cameraCaptureIsCommittedToPinnedActiveReportWithoutRewritingSource(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7982)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7963)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCaptureIsCommittedToPinnedActiveReportWithoutRewritingSource(ReportHomeInstrumentedTest.kt:5861)

@@ -505,6 +505,8 @@ internal fun ReportPreviewScreen(
                 val orderedPhotos = photoRepository.photosForReport(reportId)
                 val watermarkSettings = photoRepository.loadPhotoWatermarkSettings(reportId)
                 val evidenceStates = photoRepository.evidenceStatesForReport(reportId)
+                val frozenLines = photoRepository.frozenWatermarkLinesForReport(reportId)
+                val preStamped = photoRepository.preStampedPhotoIdsForReport(reportId)
                 val placements = try {
                     orderedPhotos.associate { photo ->
                         photo.id to PhotoPlacementJson.decode(photo.layoutPlacementJson)
@@ -554,6 +556,8 @@ internal fun ReportPreviewScreen(
                         customTemplate = customTemplate,
                         reportFieldValues = reportFieldValues,
                         evidenceStates = evidenceStates,
+                        frozenWatermarkLines = frozenLines,
+                        preStampedPhotoIds = preStamped,
                     )
                 }
                 if (compilation.isBlocking) {

@@ -461,6 +461,9 @@ internal fun CameraCaptureScreen(
                             statusMessage = "Mengambil foto…"
                             val destinationReportId = report.id
                             val destinationCategoryId = activeCategoryId
+                            val frozenConfigAtShutter = watermarkSettings?.config
+                            val frozenLinesAtShutter = watermarkLines
+                            val frozenLocationAtShutter = currentLocation
                             val captureTime = System.currentTimeMillis()
                             scope.launch captureSetup@{
                                 val setupJob = requireNotNull(currentCoroutineContext()[Job])
@@ -493,15 +496,15 @@ internal fun CameraCaptureScreen(
                                                     try {
                                                         val commit = try {
                                                             withContext(Dispatchers.IO) {
-                                                                val deviceLocation = locationManager?.let {
-                                                                    photoRepository.latestAllowedDeviceLocation(destinationReportId, it)
-                                                                }
+                                                                val deviceLocation = frozenLocationAtShutter
                                                                 photoRepository.commitCapturedFile(
                                                                     destinationReportId,
                                                                     temporaryFile,
                                                                     captureTime,
                                                                     deviceLocation = deviceLocation,
                                                                     categoryId = destinationCategoryId,
+                                                                    frozenWatermarkConfig = frozenConfigAtShutter,
+                                                                    frozenWatermarkLines = frozenLinesAtShutter,
                                                                 )
                                                             }
                                                         } catch (cancelled: CancellationException) {

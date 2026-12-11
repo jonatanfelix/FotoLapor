@@ -50,6 +50,7 @@ import com.fotolapor.poc.watermark.ReportPhotoWatermarkConfigV1
 import com.fotolapor.poc.watermark.ReportWatermarkSnapshot
 import com.fotolapor.poc.watermark.PhotoEvidenceSeal
 import com.fotolapor.poc.watermark.PhotoSeal
+import kotlinx.coroutines.runBlocking
 import com.fotolapor.poc.watermark.PhotoSealKey
 import java.util.Date
 import java.util.concurrent.CancellationException
@@ -335,6 +336,10 @@ internal class PhotoRepository(
     private val sealScope = kotlinx.coroutines.CoroutineScope(
         kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO,
     )
+    // Single-flight guard: concurrent seal attempts for the same photo (auto-launch,
+    // pending sweep, manual retry, worker) must never race on the same derivative
+    // file or DB row. The latecomer returns immediately; the owner finishes the job.
+    private val sealsInFlight = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
 suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoCategory> = withContext(Dispatchers.IO) {
         require(SAFE_REPORT_ID.matches(reportId)) { "ID laporan tidak valid." }
@@ -561,6 +566,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         captureTimeUtcEpochMs: Long,
         deviceLocation: PhotoLocation? = null,
         categoryId: String? = null,
+        frozenWatermarkConfig: ReportPhotoWatermarkConfigV1? = null,
+        frozenWatermarkLines: List<String>? = null,
     ): PhotoCommitResult = withContext(Dispatchers.IO) {
         val original = temporaryFile.canonicalFile
         if (original.parentFile != captureDirectory.canonicalFile || !original.isFile || original.length() < 3) {
@@ -597,6 +604,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             orientationDegrees = orientationDegrees,
             candidateLocation = deviceLocation,
             categoryId = categoryId,
+            frozenWatermarkConfig = frozenWatermarkConfig,
+            frozenWatermarkLines = frozenWatermarkLines,
         )
     }
 
@@ -612,6 +621,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         orientationDegrees: Int,
         candidateLocation: PhotoLocation?,
         categoryId: String? = null,
+        frozenWatermarkConfig: ReportPhotoWatermarkConfigV1? = null,
+        frozenWatermarkLines: List<String>? = null,
     ): PhotoCommitResult {
         if (!SAFE_REPORT_ID.matches(reportId)) throw IOException("ID laporan tidak valid.")
         val allowed = allowedDirectory.canonicalFile
@@ -682,8 +693,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                     // C03: freeze the watermark snapshot and persist a PENDING evidence
                     // record in the same transaction as the photo row. The derivative
                     // and signature are produced right after commit (see sealEvidence).
-                    val frozenConfig = ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
-                    val frozenLines = watermarkLines(report, photo, frozenConfig)
+                    val frozenConfig = frozenWatermarkConfig
+                        ?: ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
+                    val frozenLines = frozenWatermarkLines ?: watermarkLines(report, photo, frozenConfig)
                     photoDao.insertEvidence(
                         PhotoEvidenceEntity(
                             photoId = photo.id,
@@ -708,7 +720,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                             derivativeRelativePath = null,
                             derivativeSha256 = null,
                             derivativeBytes = null,
-                            watermarkConfigJson = report.photoWatermarkConfigJson,
+                            watermarkConfigJson = frozenWatermarkConfig?.let {
+                                ReportPhotoWatermarkConfigJson.encode(it)
+                            } ?: report.photoWatermarkConfigJson,
                             watermarkLinesJson = encodeWatermarkLines(frozenLines),
                             locationLatitude = location?.latitude,
                             locationLongitude = location?.longitude,
@@ -748,6 +762,21 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             photoDao.evidenceForReport(reportId).associate { it.photoId to it.state }
         }
 
+    suspend fun frozenWatermarkLinesForReport(reportId: String): Map<String, List<String>> =
+        withContext(Dispatchers.IO) {
+            photoDao.evidenceForReport(reportId)
+                .filter { it.watermarkLinesJson.isNotEmpty() }
+                .associate { it.photoId to decodeWatermarkLines(it.watermarkLinesJson) }
+        }
+
+    suspend fun preStampedPhotoIdsForReport(reportId: String): Set<String> =
+        withContext(Dispatchers.IO) {
+            photoDao.evidenceForReport(reportId)
+                .filter { it.state == "SEALED" }
+                .map { it.photoId }
+                .toSet()
+        }
+
     suspend fun sealPendingEvidence(limit: Int = 20) = withContext(Dispatchers.IO) {
         photoDao.pendingEvidence(limit).forEach { sealEvidence(it.photoId) }
     }
@@ -759,7 +788,16 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         sealEvidence(photoId)
     }
 
-    suspend fun sealEvidence(photoId: String) = withContext(Dispatchers.IO) {
+    suspend fun sealEvidence(photoId: String) {
+        if (!sealsInFlight.add(photoId)) return
+        try {
+            sealEvidenceInternal(photoId)
+        } finally {
+            sealsInFlight.remove(photoId)
+        }
+    }
+
+    private suspend fun sealEvidenceInternal(photoId: String) = withContext(Dispatchers.IO) {
         val evidence = photoDao.evidenceForPhoto(photoId) ?: return@withContext
         if (evidence.state == "SEALED") return@withContext
         try {
@@ -807,8 +845,13 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
             if (updated != 1) {
-                destination.delete()
-                throw IOException("Segel tidak dapat disimpan; foto mungkin telah dihapus.")
+                // Another worker may have sealed first (single-flight makes this a
+                // deletion race): never delete a derivative another job owns. Only
+                // clean up when the evidence row itself is gone (photo deleted).
+                if (photoDao.evidenceForPhoto(photoId) == null) {
+                    destination.delete()
+                    throw IOException("Segel tidak dapat disimpan; foto mungkin telah dihapus.")
+                }
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -1373,6 +1416,13 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             customTemplate = customTemplate,
             reportFieldValues = reportFieldValues,
             evidenceStates = evidences.mapValues { it.value.state },
+            frozenWatermarkLines = evidences.entries
+                .filter { it.value.watermarkLinesJson.isNotEmpty() }
+                .associate { it.key to decodeWatermarkLines(it.value.watermarkLinesJson) },
+            preStampedPhotoIds = evidences.entries
+                .filter { it.value.state == "SEALED" }
+                .map { it.key }
+                .toSet(),
         )
         if (compilation.isBlocking) {
             throw IOException(
@@ -1583,11 +1633,26 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         val current = photoDao.photoForReport(photo.reportId, photo.id) ?: return@withContext null
         val report = database.reportDao().byId(photo.reportId) ?: return@withContext null
         if (report.deleteState != "ACTIVE") return@withContext null
-        val config = ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
-        require(report.photoWatermarkConfigVersion == config.version) {
-            "Versi konfigurasi watermark laporan tidak cocok."
+        val evidence = photoDao.evidenceForPhoto(current.id)
+        if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
+            evidence.derivativeSha256 != null
+        ) {
+            val sealedFile = resolvePrivatePath(evidence.derivativeRelativePath)
+            if (sealedFile.isFile && sealedFile.length() == evidence.derivativeBytes &&
+                sha256(sealedFile) == evidence.derivativeSha256
+            ) {
+                return@withContext decodeSampledFile(sealedFile, 0, THUMBNAIL_EDGE)
+            }
         }
-        val lines = watermarkLines(report, current, config)
+        val config = evidence?.let { ReportPhotoWatermarkConfigJson.decode(it.watermarkConfigJson) }
+            ?: ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
+        if (evidence == null) {
+            require(report.photoWatermarkConfigVersion == config.version) {
+                "Versi konfigurasi watermark laporan tidak cocok."
+            }
+        }
+        val lines = evidence?.let { decodeWatermarkLines(it.watermarkLinesJson) }
+            ?: watermarkLines(report, current, config)
         val relativePath = derivativeRelativePath(report.id, current, lines, config.style)
         val derivative = resolvePrivatePath(relativePath)
         if (derivative.isFile) {
@@ -1626,6 +1691,21 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         ) {
             throw IOException("File asli foto tidak cocok dengan data laporan.")
         }
+        val evidence = runBlocking { photoDao.evidenceForPhoto(photo.id) }
+        if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
+            evidence.derivativeSha256 != null
+        ) {
+            val derivative = resolvePrivatePath(evidence.derivativeRelativePath)
+            if (derivative.isFile && derivative.length() == evidence.derivativeBytes &&
+                sha256(derivative) == evidence.derivativeSha256
+            ) {
+                return decodeSampledFile(
+                    derivative,
+                    0,
+                    maxEdgePixels.coerceIn(THUMBNAIL_EDGE, MAX_PDF_EXPORT_EDGE),
+                ) ?: throw IOException("Turunan tersegel tidak dapat dibaca.")
+            }
+        }
         return decodeSampledFile(
             source,
             photo.orientationDegrees,
@@ -1637,6 +1717,21 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         val current = photoDao.photoForReport(photo.reportId, photo.id) ?: return@withContext null
         val report = database.reportDao().byId(photo.reportId) ?: return@withContext null
         if (report.deleteState != "ACTIVE") return@withContext null
+        val evidence = photoDao.evidenceForPhoto(current.id)
+        if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
+            evidence.derivativeSha256 != null
+        ) {
+            val sealedFile = resolvePrivatePath(evidence.derivativeRelativePath)
+            if (sealedFile.isFile && sealedFile.length() == evidence.derivativeBytes &&
+                sha256(sealedFile) == evidence.derivativeSha256
+            ) {
+                return@withContext decodeSampledFile(
+                    sealedFile,
+                    0,
+                    maxEdgePixels.coerceIn(THUMBNAIL_EDGE, MAX_PREVIEW_IMAGE_EDGE),
+                )
+            }
+        }
         decodeSampledFile(
             resolvePrivatePath(current.sourceRelativePath),
             current.orientationDegrees,

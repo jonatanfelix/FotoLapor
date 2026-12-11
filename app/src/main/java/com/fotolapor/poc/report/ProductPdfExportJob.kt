@@ -84,7 +84,7 @@ internal data class ProductPdfExportRequestSnapshot(
         }
     }
 
-    fun compile(customTemplate: StoredTemplateRevision? = null, evidenceStates: Map<String, String> = emptyMap()): ReportPreviewCompilation {
+    fun compile(customTemplate: StoredTemplateRevision? = null, evidenceStates: Map<String, String> = emptyMap(), frozenWatermarkLines: Map<String, List<String>> = emptyMap(), preStampedPhotoIds: Set<String> = emptySet()): ReportPreviewCompilation {
         validateReference()
         val builtIn = BuiltInTemplates.resolve(
             report.templateId,
@@ -106,6 +106,8 @@ internal data class ProductPdfExportRequestSnapshot(
             customTemplate = customTemplate,
             reportFieldValues = reportFieldValues,
             evidenceStates = evidenceStates,
+            frozenWatermarkLines = frozenWatermarkLines,
+            preStampedPhotoIds = preStampedPhotoIds,
         )
         require(!compilation.isBlocking) {
             compilation.blockingError?.comparisonMessage ?: "Saved report snapshot cannot be laid out."
@@ -522,9 +524,14 @@ internal class ProductPdfExportWorker(
                 )
             }
             val database = ReportDatabase.open(applicationContext, databaseName)
-            val evidenceStates = PhotoRepository(database, applicationContext.filesDir)
-                .evidenceStatesForReport(snapshot.report.id)
-            val compilation = snapshot.compile(customTemplate, evidenceStates)
+            val exportPhotos = PhotoRepository(database, applicationContext.filesDir)
+            val evidenceStates = exportPhotos.evidenceStatesForReport(snapshot.report.id)
+            val compilation = snapshot.compile(
+                customTemplate,
+                evidenceStates,
+                exportPhotos.frozenWatermarkLinesForReport(snapshot.report.id),
+                exportPhotos.preStampedPhotoIdsForReport(snapshot.report.id),
+            )
             try {
                 val currentReport = database.reportDao().byId(reportId)
                 check(currentReport?.deleteState == "ACTIVE") {

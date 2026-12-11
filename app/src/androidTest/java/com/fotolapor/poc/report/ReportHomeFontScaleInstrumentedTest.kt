@@ -122,17 +122,28 @@ class ReportHomeFontScaleInstrumentedTest {
     @Test fun quickBuilderControlsRemainReachableAt200PercentFontScale() {
         assertQuickBuilderControlsAtFontScale(2f, "quick-builder-controls-font-scale-200.png")
     }
+    private fun ensureProjectSelected() {
+        val reportRepository = ReportRepository(
+            database.reportDao(),
+            PreferenceActiveReportStore(context, activeKey),
+        )
+        val projectId = runBlocking { reportRepository.allProjects().firstOrNull()?.id }
+            ?: runBlocking { reportRepository.createProject("Proyek uji").id }
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$projectId"))
+        composeRule.onNodeWithTag("project-open-$projectId").performClick()
+        composeRule.onNodeWithTag("project-detail-back").performClick()
+        composeRule.waitForIdle()
+    }
+
 
     @Test fun cameraControlsRemainAccessibleAt200PercentFontScale() {
         assertTrue(
             "Camera accessibility check must use 200% system font scale",
             composeRule.activity.resources.configuration.fontScale >= 1.99f,
         )
-        composeRule.waitUntil(10_000L) {
-            runCatching {
-                composeRule.onNodeWithTag("dashboard-create-report").assertIsDisplayed()
-            }.isSuccess
-        }
+        awaitVisible("Buat laporan")
+        ensureProjectSelected()
         composeRule.onNodeWithTag("dashboard-create-report").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
@@ -512,6 +523,10 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("template-editor-open-controls").assertIsDisplayed().performClick()
 
+        if (composeRule.onAllNodesWithTag("template-editor-show-order").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithTag("template-editor-show-order").performClick()
+            composeRule.waitForIdle()
+        }
         val moveHeaderDown = composeRule
             .onNodeWithContentDescription("Pindahkan Header ke bawah")
             .performScrollTo()
@@ -560,6 +575,7 @@ class ReportHomeFontScaleInstrumentedTest {
             composeRule.activity.resources.configuration.fontScale >= 1.99f,
         )
         awaitVisible("Belum ada laporan")
+        ensureProjectSelected()
         composeRule.onNodeWithTag("dashboard-create-report").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()

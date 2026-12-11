@@ -1,0 +1,923 @@
+
+com.fotolapor.poc.AppLaunchTest:...
+com.fotolapor.poc.Gate2InstrumentedTest:............................................................
+com.fotolapor.poc.PhotoWatermarkInstrumentedTest:...
+com.fotolapor.poc.docx.DocxImporterReachabilityInstrumentedTest:..
+com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest:.
+Error in holdsRealPdfRenderUntilHostKillsProcess(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.holdsRealPdfRenderUntilHostKillsProcess(Gate2ExportRecoveryInstrumentedTest.kt:116)
+
+Error in recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.pdf.Gate2ExportRecoveryInstrumentedTest.recoversAfterProcessDeathAndRetriesFromTheSameSnapshot(Gate2ExportRecoveryInstrumentedTest.kt:156)
+
+com.fotolapor.poc.pdf.Gate2SafCopyInstrumentedTest:...
+com.fotolapor.poc.report.ActiveReportPreferenceCorruptionInstrumentedTest:.
+com.fotolapor.poc.report.BackupExclusionInstrumentedTest:.
+com.fotolapor.poc.report.CameraC02InstrumentedTest:....
+com.fotolapor.poc.report.CameraMultiReportRestartInstrumentedTest:
+com.fotolapor.poc.report.CameraMultiReportRestartInstrumentedTest:
+com.fotolapor.poc.report.CanvasEditorRenderTest:...
+com.fotolapor.poc.report.CanvasPdfExportTest:
+Error in savedCanvasPageReachesThePdfAtItsNudgedPosition(com.fotolapor.poc.report.CanvasPdfExportTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.fotolapor.poc.report.CanvasPdfExportTest.savedCanvasPageReachesThePdfAtItsNudgedPosition(CanvasPdfExportTest.kt:177)
+.
+com.fotolapor.poc.report.CanvasTemplateUiTest:.
+com.fotolapor.poc.report.CaptureEvidenceInstrumentedTest:.
+com.fotolapor.poc.report.DocxTemplateMappingScreenInstrumentedTest:.
+com.fotolapor.poc.report.EvidencePackageInstrumentedTest:...
+com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest:
+Error in boundedBlockEditAndMoveUpdateTheRenderedLayoutPlanImmediately(com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 2000 ms
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.waitUntil(WindowCapture.android.kt:178)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.forceRedraw(WindowCapture.android.kt:124)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0$0(WindowCapture.android.kt:49)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$iHid2j_FY4377TREZHs4ymdKCqs(Unknown Source:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.withDrawingEnabled(WindowCapture.android.kt:89)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0(WindowCapture.android.kt:47)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$6o3qqV0K92AGppTKGudRnf5v27A(Unknown Source:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.runWithRetryWhenNoData(WindowCapture.android.kt:64)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage(WindowCapture.android.kt:45)
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:101)
+	at com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest.boundedBlockEditAndMoveUpdateTheRenderedLayoutPlanImmediately(G04TemplatePrototypeInstrumentedTest.kt:235)
+.
+Error in selectedDesignCanBePreviewedEditedReorderedAndSavedLocally(com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 2000 ms
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.waitUntil(WindowCapture.android.kt:178)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.forceRedraw(WindowCapture.android.kt:124)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0$0(WindowCapture.android.kt:49)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$iHid2j_FY4377TREZHs4ymdKCqs(Unknown Source:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.withDrawingEnabled(WindowCapture.android.kt:89)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage$lambda$0(WindowCapture.android.kt:47)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.$r8$lambda$6o3qqV0K92AGppTKGudRnf5v27A(Unknown Source:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.runWithRetryWhenNoData(WindowCapture.android.kt:64)
+	at androidx.compose.ui.test.android.WindowCapture_androidKt.captureRegionToImage(WindowCapture.android.kt:45)
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:101)
+	at com.fotolapor.poc.report.G04TemplatePrototypeInstrumentedTest.selectedDesignCanBePreviewedEditedReorderedAndSavedLocally(G04TemplatePrototypeInstrumentedTest.kt:146)
+..
+com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest:
+Error in savedImportedDocxCreatesPinnedReportPreviewAndPdf(com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest):
+java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Template: QA DOCX 49e4a3dddced48c0a90ca30e5b596f95' (ignoreCase: false))
+Semantics of the node:
+Node #3714 at (l=64.0, t=372.0, r=656.0, b=452.0)px, Tag: 'preview-template-name'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
+Has 1 child, 3 siblings
+Selector used: (TestTag = 'preview-template-name')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+	at com.fotolapor.poc.report.ImportedDocxReportFlowInstrumentedTest.savedImportedDocxCreatesPinnedReportPreviewAndPdf(ImportedDocxReportFlowInstrumentedTest.kt:280)
+
+com.fotolapor.poc.report.InspectionBaselinePdfTest:...............
+com.fotolapor.poc.report.MultipleChoiceTemplateRestartInstrumentedTest:
+com.fotolapor.poc.report.MultipleChoiceTemplateRestartInstrumentedTest:
+com.fotolapor.poc.report.PaletteIsolationInstrumentedTest:..
+com.fotolapor.poc.report.PdfmeWebViewPocTest:
+com.fotolapor.poc.report.PdfmeWebViewPocTest:
+com.fotolapor.poc.report.PhotoOrderingRepositoryInstrumentedTest:..
+com.fotolapor.poc.report.PhotoProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.PhotoProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfExportJobInstrumentedTest:......
+com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest:
+Error in reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:200)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.reopenedJobHasNoPartialSuccessAndCanRetrySameSnapshot(ProductPdfExportRecoveryInstrumentedTest.kt:199)
+..
+Error in deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest):
+java.lang.AssertionError: Notification permission must be configured by the emulator test launcher expected:<false> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:425)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.access$assumeNotificationPermissionSupported(ProductPdfExportRecoveryInstrumentedTest.kt:43)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest$deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf$1.invokeSuspend(ProductPdfExportRecoveryInstrumentedTest.kt:91)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfExportRecoveryInstrumentedTest.deniedNotificationPermissionStillLeavesDurableWorkStateAndVerifiedPdf(ProductPdfExportRecoveryInstrumentedTest.kt:90)
+.
+com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest:
+Error in offlineReportExportStressMatrixCapturesBaselines(com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest):
+org.junit.ComparisonFailure: Wi-Fi must stay disabled for this offline run expected:<[0]> but was:<[1]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fotolapor.poc.report.ProductPdfExportStressInstrumentedTest$offlineReportExportStressMatrixCapturesBaselines$1.invokeSuspend(ProductPdfExportStressInstrumentedTest.kt:95)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:832)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest:
+Error in revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.createDraft(ProductPdfExportUiRecoveryInstrumentedTest.kt:1169)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.revokedPersistableDestinationGrantKeepsPrivatePdfAndAllowsReselection(ProductPdfExportUiRecoveryInstrumentedTest.kt:527)
+
+Error in backgroundExportProgressCancelAndReopenRestoreSameSnapshot(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.createDraft(ProductPdfExportUiRecoveryInstrumentedTest.kt:1169)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.backgroundExportProgressCancelAndReopenRestoreSameSnapshot(ProductPdfExportUiRecoveryInstrumentedTest.kt:950)
+
+Error in failedDestinationProviderKeepsVerifiedPdfAndHidesShare(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.createDraft(ProductPdfExportUiRecoveryInstrumentedTest.kt:1169)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.failedDestinationProviderKeepsVerifiedPdfAndHidesShare(ProductPdfExportUiRecoveryInstrumentedTest.kt:387)
+.
+Error in foregroundExportContinuesAfterActivityMovesToBackground(com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.createDraft(ProductPdfExportUiRecoveryInstrumentedTest.kt:1169)
+	at com.fotolapor.poc.report.ProductPdfExportUiRecoveryInstrumentedTest.foregroundExportContinuesAfterActivityMovesToBackground(ProductPdfExportUiRecoveryInstrumentedTest.kt:802)
+
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfP06RecoveryInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfPersistedGrantRebootInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfPersistedGrantRebootInstrumentedTest:
+com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest:
+Error in runRequestedPhase(com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest$runRequestedPhase$1.invokeSuspend(ProductPdfUniqueBenchmarkInstrumentedTest.kt:77)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProductPdfUniqueBenchmarkInstrumentedTest.runRequestedPhase(ProductPdfUniqueBenchmarkInstrumentedTest.kt:75)
+
+com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest:
+Error in associationTableDoesNotEnforceExactlyOneProjectPerReport(com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest):
+android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:754)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:47)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insertAndReturnId(EntityInsertAdapter.kt:107)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.insert$lambda$0(ReportDao_Impl.kt:108)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.$r8$lambda$GfosArxEcSDdbD-QjEwwvMX2ka0(Unknown Source:0)
+	at com.fotolapor.poc.report.data.ReportDao_Impl$$ExternalSyntheticLambda14.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:2)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2188)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source:1)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+	at java.lang.Thread.run(Thread.java:1119)
+
+Error in directForeignKeyRebuildPreservesLegacyReportAndFileInvariants(com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest):
+android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:754)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:47)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insertAndReturnId(EntityInsertAdapter.kt:107)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.insert$lambda$0(ReportDao_Impl.kt:108)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.$r8$lambda$GfosArxEcSDdbD-QjEwwvMX2ka0(Unknown Source:0)
+	at com.fotolapor.poc.report.data.ReportDao_Impl$$ExternalSyntheticLambda14.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:2)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2188)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source:1)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+	at java.lang.Thread.run(Thread.java:1119)
+
+Error in emptyV7FixtureDoesNotSeedAnUnattachedLegacyProjectInCandidate(com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest):
+java.lang.AssertionError: expected:<7> but was:<11>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest.emptyV7FixtureDoesNotSeedAnUnattachedLegacyProjectInCandidate(ProjectMigrationDesignInstrumentedTest.kt:119)
+
+Error in directForeignKeyCandidatePreservesExtremePhotoOrdersAndUniqueConstraint(com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest):
+android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:754)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:47)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insertAndReturnId(EntityInsertAdapter.kt:107)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.insert$lambda$0(ReportDao_Impl.kt:108)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.$r8$lambda$GfosArxEcSDdbD-QjEwwvMX2ka0(Unknown Source:0)
+	at com.fotolapor.poc.report.data.ReportDao_Impl$$ExternalSyntheticLambda14.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:2)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2188)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source:1)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+	at java.lang.Thread.run(Thread.java:1119)
+
+Error in injectedFailureAfterStagingLeavesV7DatabaseReadable(com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest):
+android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:754)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:47)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insertAndReturnId(EntityInsertAdapter.kt:107)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.insert$lambda$0(ReportDao_Impl.kt:108)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.$r8$lambda$GfosArxEcSDdbD-QjEwwvMX2ka0(Unknown Source:0)
+	at com.fotolapor.poc.report.data.ReportDao_Impl$$ExternalSyntheticLambda14.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:2)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2188)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source:1)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+	at java.lang.Thread.run(Thread.java:1119)
+
+Error in checkpointedClosedWalV7CopyReopensAndPreservesRows(com.fotolapor.poc.report.ProjectMigrationDesignInstrumentedTest):
+android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:754)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:47)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insertAndReturnId(EntityInsertAdapter.kt:107)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.insert$lambda$0(ReportDao_Impl.kt:108)
+	at com.fotolapor.poc.report.data.ReportDao_Impl.$r8$lambda$GfosArxEcSDdbD-QjEwwvMX2ka0(Unknown Source:0)
+	at com.fotolapor.poc.report.data.ReportDao_Impl$$ExternalSyntheticLambda14.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(Unknown Source:2)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2188)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source:1)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(Unknown Source:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(Unknown Source:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+	at java.lang.Thread.run(Thread.java:1119)
+
+com.fotolapor.poc.report.ProjectReportProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProjectReportProcessRestartInstrumentedTest:
+com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest:
+Error in failureImmediatelyBeforeFirstSwapRollsBackStagedCopiesAndCanRetry(com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest):
+java.lang.AssertionError: The pre-swap failpoint must be reached after both copies are complete.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.failureImmediatelyBeforeFirstSwapRollsBackStagedCopiesAndCanRetry(ProjectRoomMigrationInstrumentedTest.kt:316)
+
+Error in injectedFailureAfterV8ToV9BodyLeavesFixtureReadableAndRetryable(com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest):
+java.lang.AssertionError: The injected v8-to-v9 failure must escape Room's migration transaction. Actual: java.lang.IllegalStateException: A migration from 8 to 11 was required but not found. Please provide the necessary Migration path via RoomDatabase.Builder.addMigration(...) or allow for destructive migrations via one of the RoomDatabase.Builder.fallbackToDestructiveMigration* functions.
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:224)
+	at androidx.room.RoomConnectionManager$SupportOpenHelperCallback.onUpgrade(RoomConnectionManager.android.kt:165)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:437)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:336)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.injectedFailureAfterV8ToV9BodyLeavesFixtureReadableAndRetryable(ProjectRoomMigrationInstrumentedTest.kt:228)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.injectedFailureAfterV8ToV9BodyLeavesFixtureReadableAndRetryable(ProjectRoomMigrationInstrumentedTest.kt:230)
+
+Error in emptyV7DatabaseMigratesWithoutCreatingALegacyProject(com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest):
+java.lang.AssertionError: expected:<9> but was:<11>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.emptyV7DatabaseMigratesWithoutCreatingALegacyProject(ProjectRoomMigrationInstrumentedTest.kt:136)
+
+Error in v8ToV9AddsReportFieldValuesWithoutChangingExistingRowsAndSupportsReopen(com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest):
+java.lang.AssertionError: expected:<9> but was:<11>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest$v8ToV9AddsReportFieldValuesWithoutChangingExistingRowsAndSupportsReopen$1.invokeSuspend(ProjectRoomMigrationInstrumentedTest.kt:160)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.v8ToV9AddsReportFieldValuesWithoutChangingExistingRowsAndSupportsReopen(ProjectRoomMigrationInstrumentedTest.kt:145)
+
+Error in everySupportedRoomVersionMigratesPopulatedReportsAndPhotosToV9(com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest):
+java.lang.AssertionError: expected:<9> but was:<11>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest$everySupportedRoomVersionMigratesPopulatedReportsAndPhotosToV9$1.invokeSuspend(ProjectRoomMigrationInstrumentedTest.kt:85)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.everySupportedRoomVersionMigratesPopulatedReportsAndPhotosToV9(ProjectRoomMigrationInstrumentedTest.kt:64)
+
+Error in insufficientStoragePreflightRefusesBeforeStagingAndPreservesV7ForRetry(com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest):
+java.lang.AssertionError: The preflight must inspect this disposable database path.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ProjectRoomMigrationInstrumentedTest.insufficientStoragePreflightRefusesBeforeStagingAndPreservesV7ForRetry(ProjectRoomMigrationInstrumentedTest.kt:506)
+
+com.fotolapor.poc.report.QuickTemplateBuilderLogoInstrumentedTest:.
+com.fotolapor.poc.report.RepeatableRowsFieldEditorInstrumentedTest:..
+com.fotolapor.poc.report.RepeatableRowsPdfInstrumentedTest:.
+com.fotolapor.poc.report.ReportDeletionInstrumentedTest:
+Error in confirmedPhotoDeletionPreservesImportedSourceOutsideTheReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.awaitVisible(ReportDeletionInstrumentedTest.kt:638)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.confirmedPhotoDeletionPreservesImportedSourceOutsideTheReport(ReportDeletionInstrumentedTest.kt:406)
+
+Error in confirmedPhotoDeletionRemovesOnlyThatPhotoAndPrivateExports(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.createReport(ReportDeletionInstrumentedTest.kt:628)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.confirmedPhotoDeletionRemovesOnlyThatPhotoAndPrivateExports(ReportDeletionInstrumentedTest.kt:439)
+
+Error in failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.createReport(ReportDeletionInstrumentedTest.kt:628)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.failedReportCleanupShowsRetryAndStartupRecoveryRemovesOnlyPendingReport(ReportDeletionInstrumentedTest.kt:579)
+
+Error in reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.createReport(ReportDeletionInstrumentedTest.kt:628)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved(ReportDeletionInstrumentedTest.kt:91)
+
+Error in photoRowOffersExplicitDeleteActionWithoutTouchingItsSource(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.createReport(ReportDeletionInstrumentedTest.kt:628)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.photoRowOffersExplicitDeleteActionWithoutTouchingItsSource(ReportDeletionInstrumentedTest.kt:112)
+
+Error in confirmedReportDeletionRemovesPrivateCopiesButPreservesPickerSourceAndSafPdf(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.createReport(ReportDeletionInstrumentedTest.kt:628)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.confirmedReportDeletionRemovesPrivateCopiesButPreservesPickerSourceAndSafPdf(ReportDeletionInstrumentedTest.kt:190)
+
+Error in pendingReportRejectsPinnedCaptureAtCommitAndPreservesStagedSource(com.fotolapor.poc.report.ReportDeletionInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.createReport(ReportDeletionInstrumentedTest.kt:628)
+	at com.fotolapor.poc.report.ReportDeletionInstrumentedTest.pendingReportRejectsPinnedCaptureAtCommitAndPreservesStagedSource(ReportDeletionInstrumentedTest.kt:154)
+
+com.fotolapor.poc.report.ReportDynamicFieldsInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest:
+Error in activeSessionLookupFailureKeepsSavedListAndAllowsRetry(com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.awaitVisible(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:116)
+	at com.fotolapor.poc.report.ReportHomeActiveSessionRecoveryInstrumentedTest.activeSessionLookupFailureKeepsSavedListAndAllowsRetry(ReportHomeActiveSessionRecoveryInstrumentedTest.kt:71)
+
+com.fotolapor.poc.report.ReportHomeActiveSwitchErrorInstrumentedTest:.
+com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest:.
+Error in customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Pindahkan Header ke bawah' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:532)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt130PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:469)
+.
+Error in reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-7835a461-8f07-4943-b56b-fc33396419ea' in scrollable container
+Semantics of the node:
+Node #7146 at (l=48.0, t=96.0, r=672.0, b=896.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=4156.0, maxValue=4156.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 2 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.ensureProjectSelected(ReportHomeFontScaleInstrumentedTest.kt:133)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:578)
+..
+Error in settingsControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible(ReportHomeFontScaleInstrumentedTest.kt:880)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.awaitVisible$default(ReportHomeFontScaleInstrumentedTest.kt:879)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.settingsControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:232)
+
+Error in cameraControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-e582290e-b4ff-4739-a693-a101b6383841' in scrollable container
+Semantics of the node:
+Node #8827 at (l=48.0, t=96.0, r=672.0, b=896.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=4156.0, maxValue=4156.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 2 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.ensureProjectSelected(ReportHomeFontScaleInstrumentedTest.kt:133)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.cameraControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:146)
+.
+Error in customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Pindahkan Header ke bawah' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.assertCustomTemplateEditorAccessible(ReportHomeFontScaleInstrumentedTest.kt:532)
+	at com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest.customTemplateEditorControlsRemainAccessibleAt200PercentFontScale(ReportHomeFontScaleInstrumentedTest.kt:473)
+....
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.editedCustomTemplateRevisionPreviewsAndExportsItsPinnedDefinition(ReportHomeInstrumentedTest.kt:2296)
+
+Error in dashboardCaptureShortcutUsesThePersistedActiveReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pilih template bawaan' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardCaptureShortcutUsesThePersistedActiveReport(ReportHomeInstrumentedTest.kt:298)
+.
+Error in customTemplateCanBeCreatedAndPinnedToOfflineReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTemplateCanBeCreatedAndPinnedToOfflineReport(ReportHomeInstrumentedTest.kt:1591)
+
+Error in photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-578fc86f-c2e0-429f-9464-4287e1e5c487' in scrollable container
+Semantics of the node:
+Node #15627 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7974)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7964)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoWatermarkActionOpensReportSettingsWithIndependentGpsChoices(ReportHomeInstrumentedTest.kt:5066)
+
+Error in cameraCaptureIsCommittedToPinnedActiveReportWithoutRewritingSource(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-54dc38c2-9571-4cd6-b3ab-a5eb4e885399' in scrollable container
+Semantics of the node:
+Node #15735 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7974)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7964)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.cameraCaptureIsCommittedToPinnedActiveReportWithoutRewritingSource(ReportHomeInstrumentedTest.kt:5861)
+
+Error in quickBuilderTryFillRendersTypedControlsAndValidatesWithoutPersistence(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'quick-builder-checklist-label' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderTryFillRendersTypedControlsAndValidatesWithoutPersistence(ReportHomeInstrumentedTest.kt:1936)
+
+Error in settingsPersistDisplayThemeAndApplyPalette(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsPersistDisplayThemeAndApplyPalette(ReportHomeInstrumentedTest.kt:385)
+...
+Error in tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.tryFillUsesEphemeralValuesWithoutCreatingReportOrSavingTemplate(ReportHomeInstrumentedTest.kt:8238)
+
+Error in customFieldBuilderOffersChecklistTypeAndConfigurableOptions(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customFieldBuilderOffersChecklistTypeAndConfigurableOptions(ReportHomeInstrumentedTest.kt:8252)
+...
+Error in corruptImageIsRejectedAndLaterBatchPhotosRemainUsable(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-3e6cea7a-27b2-46c5-b630-0454140b1fab' in scrollable container
+Semantics of the node:
+Node #20338 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7974)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7964)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.corruptImageIsRejectedAndLaterBatchPhotosRemainUsable(ReportHomeInstrumentedTest.kt:5354)
+
+Error in dashboardSettingsSaveAndPrefillDefaultStaffName(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.dashboardSettingsSaveAndPrefillDefaultStaffName(ReportHomeInstrumentedTest.kt:340)
+
+Error in reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-72af2910-ac3e-45cf-b781-0be55f42c6cf' in scrollable container
+Semantics of the node:
+Node #20532 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7974)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7964)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision(ReportHomeInstrumentedTest.kt:6412)
+
+Error in settingsPersistDefaultPdfImageQuality(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'dashboard-settings')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.settingsPersistDefaultPdfImageQuality(ReportHomeInstrumentedTest.kt:364)
+
+Error in customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview(ReportHomeInstrumentedTest.kt:1645)
+.
+Error in switchingActiveReportIsExplicitAndKeepsOtherDrafts(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Assert failed: The component with TestTag = 'bottom-nav-reports' is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.switchingActiveReportIsExplicitAndKeepsOtherDrafts(ReportHomeInstrumentedTest.kt:5245)
+
+Error in selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-a0cca560-79e9-43ba-8182-e3444999b391' in scrollable container
+Semantics of the node:
+Node #22693 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7974)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft$default(ReportHomeInstrumentedTest.kt:7964)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata(ReportHomeInstrumentedTest.kt:5286)
+
+Error in productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.productPreviewExportsTwentyPhotosOfflineAndRetriesStorageFailure(ReportHomeInstrumentedTest.kt:7397)
+.
+Error in photoPlacementUsesAccessibleControlsAndPersistsReportRevision(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: No node found that matches TestTag = 'project-open-577e7b35-bd17-40d1-bfe8-bf16265e045a' in scrollable container
+Semantics of the node:
+Node #24372 at (l=48.0, t=96.0, r=672.0, b=974.0)px, Tag: 'report-home-list'
+CollectionInfo = 'CollectionInfo(rowCount=10, columnCount=1)'
+IsTraversalGroup = 'true'
+Shape = 'androidx.compose.foundation.VerticalScrollableClipShape@8e96121'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=2056.0, maxValue=2056.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 6 children, 1 sibling
+Selector used: (TestTag = 'report-home-list')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:256)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.createDraft(ReportHomeInstrumentedTest.kt:7974)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.photoPlacementUsesAccessibleControlsAndPersistsReportRevision(ReportHomeInstrumentedTest.kt:5443)
+.
+Error in builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:7717)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:7716)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.builtInTemplateCanBeDuplicatedIntoAnEditableCustomDraft(ReportHomeInstrumentedTest.kt:4535)
+...

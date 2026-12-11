@@ -180,6 +180,8 @@ object LayoutPlanner {
         reportFieldValues: Map<String, String> = emptyMap(),
         allowMissingRequiredComparisonSample: Boolean = false,
         editOwners: LayoutEditOwners? = null,
+        frozenWatermarkLines: Map<String, List<String>> = emptyMap(),
+        preStampedPhotoIds: Set<String> = emptySet(),
     ): LayoutPlan {
         if (template.unknownTokens.isNotEmpty()) throw LayoutException("Template contains unsupported placeholders")
         if (photos.any { it.id.isBlank() || it.category.isBlank() || it.widthPixels <= 0 || it.heightPixels <= 0 }) {
@@ -218,6 +220,11 @@ object LayoutPlanner {
             template.photoWatermarkDefaults,
             reportWatermarkOverride
         )
+        fun watermarkLinesFor(photo: LayoutPhoto): List<String> = when {
+            photo.id in preStampedPhotoIds -> emptyList()
+            frozenWatermarkLines.containsKey(photo.id) -> frozenWatermarkLines.getValue(photo.id)
+            else -> reportWatermarkSnapshot.linesFor(photo.watermarkMetadata)
+        }
         val designTokens = DocumentDesignTokens.forSchema(template.schemaVersion, template.documentPalette)
         val basePhotoHeight = if (designTokens.version >= 2) PHOTO_HEIGHT_V2 else PHOTO_HEIGHT
         // Dense reports keep two gallery rows per page instead of leaving half a page empty.
@@ -528,7 +535,7 @@ object LayoutPlanner {
                         photo,
                         FitMode.valueOf(photo.placement.fitMode.name),
                         LayoutRect(x, cursor, right, cursor + frameHeight),
-                        reportWatermarkSnapshot.linesFor(photo.watermarkMetadata),
+                        watermarkLinesFor(photo),
                         showBorder = style?.showBorder,
                     )
                     val lines = captions[index]
@@ -732,7 +739,7 @@ object LayoutPlanner {
                             photo,
                             FitMode.valueOf(photo.placement.fitMode.name),
                             LayoutRect(left, rowTop + labelHeight + 4f, right, rowTop + labelHeight + 4f + photoHeight),
-                            reportWatermarkSnapshot.linesFor(photo.watermarkMetadata),
+                            watermarkLinesFor(photo),
                         )
                     } else {
                         page += LayoutElement.Text(
@@ -1007,7 +1014,7 @@ object LayoutPlanner {
                                         FitMode.valueOf(item.photo.placement.fitMode.name),
                                         LayoutRect(left + 5f, flowTop, left + cellWidth - 5f,
                                             flowTop + TABLE_PHOTO_HEIGHT),
-                                        reportWatermarkSnapshot.linesFor(item.photo.watermarkMetadata)
+                                        watermarkLinesFor(item.photo)
                                     )
                                     item.lines.forEachIndexed { lineIndex, line ->
                                         val top = flowTop + TABLE_PHOTO_HEIGHT +
@@ -1180,7 +1187,7 @@ object LayoutPlanner {
                 hero,
                 FitMode.valueOf(hero.placement.fitMode.name),
                 LayoutRect(contentLeft, cursor, contentLeft + heroWidth, cursor + heroHeight),
-                reportWatermarkSnapshot.linesFor(hero.watermarkMetadata),
+                watermarkLinesFor(hero),
             )
             heroCaption.forEachIndexed { index, line ->
                 val lineTop = cursor + heroHeight + 8f + index * CAPTION_LINE_HEIGHT
@@ -1196,7 +1203,7 @@ object LayoutPlanner {
                     photo,
                     FitMode.valueOf(photo.placement.fitMode.name),
                     LayoutRect(contentLeft + heroWidth + GAP, top, contentRight, top + cellHeight),
-                    reportWatermarkSnapshot.linesFor(photo.watermarkMetadata),
+                    watermarkLinesFor(photo),
                 )
             }
             var captionTop = cursor + heroHeight + 8f
@@ -1352,7 +1359,7 @@ object LayoutPlanner {
                                             photo,
                                             FitMode.COVER,
                                             rect,
-                                            reportWatermarkSnapshot.linesFor(photo.watermarkMetadata),
+                                            watermarkLinesFor(photo),
                                         )
                                         val caption = photo.caption.trim()
                                         if (caption.isNotEmpty() && rect.bottom + 2f + CAPTION_LINE_HEIGHT <= footerTop) {
