@@ -4,10 +4,13 @@ import android.content.Context
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performClick
+
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
@@ -110,6 +113,16 @@ class ReportHomeSaveLifecycleInstrumentedTest {
 
     private fun fillDraftForm(title: String) {
         awaitVisible("Belum ada laporan")
+        val seededProjectId = runBlocking { repository.createProject("Proyek uji").id }
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-home-list").assertIsDisplayed() }.isSuccess
+        }
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$seededProjectId"))
+        composeRule.onNodeWithTag("project-open-$seededProjectId").performClick()
+        composeRule.onNodeWithTag("project-detail-back").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Pilih template bawaan"))
         composeRule.onNodeWithText("Pilih template bawaan").performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
         composeRule.confirmTemplatePreviewIfOpen()
@@ -123,7 +136,8 @@ class ReportHomeSaveLifecycleInstrumentedTest {
     }
 
     private fun startSave() {
-        composeRule.onNodeWithText("Simpan laporan").performClick()
+        composeRule.onNodeWithText("Simpan laporan").performScrollTo()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         awaitVisible("Menyimpan…")
     }
 

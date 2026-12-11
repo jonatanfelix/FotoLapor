@@ -1,0 +1,45 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (isRoot)
+Nodes found:
+1) Node #1 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+2) Node #478 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
+	at androidx.compose.ui.test.OutputKt.printToString(Output.kt:45)
+	at androidx.compose.ui.test.OutputKt.printToLog(Output.kt:67)
+	at androidx.compose.ui.test.OutputKt.printToLog$default(Output.kt:62)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7315)
+
+
+Time: 16.574
+There was 1 failure:
+1) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (isRoot)
+Nodes found:
+1) Node #1 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+2) Node #478 at (l=0.0, t=0.0, r=720.0, b=1280.0)px
+Has 1 child
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
+	at androidx.compose.ui.test.OutputKt.printToString(Output.kt:45)
+	at androidx.compose.ui.test.OutputKt.printToLog(Output.kt:67)
+	at androidx.compose.ui.test.OutputKt.printToLog$default(Output.kt:62)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7315)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

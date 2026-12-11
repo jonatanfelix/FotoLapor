@@ -1,0 +1,17 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7352)
+
+
+Time: 19.212
+There was 1 failure:
+1) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.IllegalArgumentException: Required value was null.
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7352)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

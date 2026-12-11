@@ -1,0 +1,27 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: The custom PDF must render the notes value in its layout; layout=[LAPORAN INSPEKSI
+GUDANG
+Petugas lapangan: Budi Santoso
+Lokasi pekerjaan: Gudang A, Palembang].
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7503)
+
+
+Time: 26.89
+There was 1 failure:
+1) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: The custom PDF must render the notes value in its layout; layout=[LAPORAN INSPEKSI
+GUDANG
+Petugas lapangan: Budi Santoso
+Lokasi pekerjaan: Gudang A, Palembang].
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7503)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

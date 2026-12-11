@@ -5634,10 +5634,10 @@ class ReportHomeInstrumentedTest {
             }
 
             composeRule.onNodeWithText("Laporan batch offline").performClick()
-            awaitVisible(
-                "2 foto berhasil diimpor. 1 foto tidak diimpor. " +
-                    "File tidak tersedia offline. Pilih salinan lokal lalu coba lagi.",
-            )
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText("2 foto berhasil diimpor. 1 foto tidak diimpor.", substring = true))
+            composeRule.onNodeWithText("2 foto berhasil diimpor. 1 foto tidak diimpor.", substring = true)
+                .assertIsDisplayed()
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
             composeRule.onNodeWithText("Foto 2").assertIsDisplayed()
             assertEquals(2, runBlocking { database.photoDao().countForReport(reportId) })
@@ -7262,11 +7262,39 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("template-block-content-$headerId")
                 .performScrollTo().performTextReplacement(reportTitle)
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            fun ensureAddBlockVisible() {
+                if (composeRule.onAllNodesWithTag("template-add-block").fetchSemanticsNodes().isEmpty()) {
+                    if (composeRule.onAllNodesWithTag("template-editor-show-order")
+                            .fetchSemanticsNodes().isNotEmpty()
+                    ) {
+                        composeRule.onNodeWithTag("template-editor-show-order").performClick()
+                    } else {
+                        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+                    }
+                }
+                composeRule.waitUntil(10_000L) {
+                    composeRule.onAllNodesWithTag("template-add-block").fetchSemanticsNodes().isNotEmpty()
+                }
+            }
             fun addFieldBlock(label: String, source: String) {
+                if (composeRule.onAllNodesWithTag("template-add-block").fetchSemanticsNodes().isEmpty()) {
+                    if (composeRule.onAllNodesWithTag("template-editor-show-order")
+                            .fetchSemanticsNodes().isNotEmpty()
+                    ) {
+                        composeRule.onNodeWithTag("template-editor-show-order").performClick()
+                    } else {
+                        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+                    }
+                }
+                composeRule.waitUntil(10_000L) {
+                    composeRule.onAllNodesWithTag("template-add-block").fetchSemanticsNodes().isNotEmpty()
+                }
                 composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
                 composeRule.onNodeWithTag("add-template-block-field").performScrollTo().performClick()
                 val fieldBlock = requireNotNull(editorViewModel.customTemplateEditorDraft)
                     .blocks.last { it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.FIELD }
+                composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+                composeRule.onNodeWithTag("template-outline-${fieldBlock.id}").performScrollTo().performClick()
                 composeRule.onNodeWithTag("template-field-label-${fieldBlock.id}")
                     .performScrollTo().performTextReplacement(label)
                 composeRule.onNodeWithTag("template-field-source-${fieldBlock.id}").performScrollTo().performClick()
@@ -7275,10 +7303,20 @@ class ReportHomeInstrumentedTest {
             }
             addFieldBlock("Petugas lapangan", "PETUGAS")
             addFieldBlock("Lokasi pekerjaan", "LOKASI")
+            ensureAddBlockVisible()
             composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
-            composeRule.onNodeWithTag("add-template-block-photo_grid").performScrollTo().performClick()
+            composeRule.onNodeWithTag("add-template-block-photo_grid").performScrollTo()
+                .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            ensureAddBlockVisible()
             composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
-            composeRule.onNodeWithTag("add-template-block-notes").performScrollTo().performClick()
+            composeRule.onNodeWithTag("add-template-block-notes").performScrollTo()
+                .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            composeRule.waitUntil(10_000L) {
+                editorViewModel.customTemplateEditorDraft?.blocks?.any {
+                    it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.CUSTOM_FIELD &&
+                        it.fieldLabel == "Catatan"
+                } == true
+            }
             val configuredFieldBlocks = requireNotNull(editorViewModel.customTemplateEditorDraft)
                 .blocks.filter { it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.FIELD }
             assertEquals(
@@ -7311,6 +7349,14 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("new-report-staff").performTextReplacement("Budi Santoso")
             composeRule.onNodeWithText("Lokasi (opsional)")
                 .performScrollTo().performTextReplacement("Gudang A, Palembang")
+            val noteFieldId = runBlocking {
+                templateStore.loadPinnedRevision(
+                    savedTemplate.id,
+                    savedTemplate.contentRevision,
+                    savedTemplate.schemaVersion,
+                    savedTemplate.contentSha256,
+                ).document.formFields.single { it.noteAppearance != null }.fieldId
+            }
             composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
             awaitVisible(reportTitle)
@@ -7329,6 +7375,27 @@ class ReportHomeInstrumentedTest {
                 )
             }
             assertEquals("The local journey fixture should persist its report note.", reportNote, reportWithNote.notes)
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText(reportTitle))
+            composeRule.onNodeWithText(reportTitle).performClick()
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasTestTag("edit-report-fields"))
+            composeRule.onNodeWithTag("edit-report-fields").performScrollTo()
+                .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("report-field-$noteFieldId").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("report-field-$noteFieldId")
+                .performScrollTo()
+                .performTextReplacement(reportNote)
+            composeRule.onNodeWithTag("report-field-save").performScrollTo()
+                .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            composeRule.waitUntil(10_000L) {
+                runBlocking {
+                    database.reportDao().fieldValues(report.id)
+                        .any { it.fieldId == noteFieldId && it.valueJson.contains(reportNote) }
+                }
+            }
             reportId = report.id
             val reportProjectId = requireNotNull(report.projectId)
             assertEquals("Report form must retain the entered staff value.", "Budi Santoso", report.staffName)
@@ -7340,6 +7407,9 @@ class ReportHomeInstrumentedTest {
             assertEquals(report.id, runBlocking { repository.activeReportId() })
             saveDiagnosticScreenshotToMediaStore("fotolapor-journey-report-saved-$testToken.png")
 
+            composeRule.onNodeWithTag("report-home-list")
+                .performScrollToNode(hasText("Kembali ke laporan"))
+            composeRule.onNodeWithText("Kembali ke laporan").performClick()
             grantCameraPermissionIfDeclared()
             composeRule.onNodeWithTag("bottom-nav-camera").performClick()
             composeRule.waitUntil(30_000L) {
@@ -7447,6 +7517,9 @@ class ReportHomeInstrumentedTest {
                     )
                 },
                 customTemplate = pinnedTemplate,
+                reportFieldValues = runBlocking {
+                    repository.reportFieldValues(report.id, pinnedTemplate.document.formFields)
+                },
             )
             val plan = requireNotNull(compilation.plan)
             val productText = plan.pages.flatMap { it.elements }

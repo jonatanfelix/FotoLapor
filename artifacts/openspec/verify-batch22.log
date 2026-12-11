@@ -1,0 +1,62 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-add-block')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf$addFieldBlock(ReportHomeInstrumentedTest.kt:7266)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7279)
+
+com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest:
+Error in backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.awaitVisible(ReportHomeSaveLifecycleInstrumentedTest.kt:165)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.startSave(ReportHomeSaveLifecycleInstrumentedTest.kt:140)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:80)
+
+Error in saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.awaitVisible(ReportHomeSaveLifecycleInstrumentedTest.kt:165)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.startSave(ReportHomeSaveLifecycleInstrumentedTest.kt:140)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:100)
+
+
+Time: 39.566
+There were 3 failures:
+1) fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'template-add-block')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:80)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf$addFieldBlock(ReportHomeInstrumentedTest.kt:7266)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.fullUserJourneyCreatesProjectCustomTemplateCapturesAndExportsPdf(ReportHomeInstrumentedTest.kt:7279)
+2) backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.awaitVisible(ReportHomeSaveLifecycleInstrumentedTest.kt:165)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.startSave(ReportHomeSaveLifecycleInstrumentedTest.kt:140)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.backDuringSaveKeepsFormAndCompletesExactlyOneActiveDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:80)
+3) saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.awaitVisible(ReportHomeSaveLifecycleInstrumentedTest.kt:165)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.startSave(ReportHomeSaveLifecycleInstrumentedTest.kt:140)
+	at com.fotolapor.poc.report.ReportHomeSaveLifecycleInstrumentedTest.saveInProgressSurvivesActivityRecreationWithoutDuplicateDraft(ReportHomeSaveLifecycleInstrumentedTest.kt:100)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+
