@@ -42,12 +42,31 @@ MiniPC services:
 
 ## Security posture
 
-- `/mcp` without a bearer token → `401` + `WWW-Authenticate` pointing at the protected-resource metadata.
-- Tokens are opaque, hashed at rest, single-resource (`mcp:emu`), 1 h TTL; refresh tokens 30 days.
-- Login: 10 attempts / 15 min per client IP, constant-time comparisons, CSRF token on the consent form.
-- Raw Python/urllib user agents are blocked by the zone's bot protection (Cloudflare 1010); browsers,
-  curl and ChatGPT's connector traffic are allowed. If ChatGPT gets 403 at connect time, add a WAF
-  "Skip" rule for host `mcp.projectnkmtop.my.id` rather than disabling bot protection zone-wide.
+Verified 2026-12-11:
+
+| Control | State | Evidence |
+|---|---|---|
+| `/mcp` without token | `401` + `WWW-Authenticate` + resource metadata | public curl |
+| Tokens | opaque, SHA-256 at rest, bound to `mcp:emu`, 1 h TTL, refresh 30 d | `oauth.db` `tokens` rows store hashes only |
+| Login brute force | 10 tries / 15 min **per real client IP**, constant-time compare, CSRF | audit row records `203.0.113.7`, not `127.0.0.1` |
+| Spoofed client IP | Cloudflare strips client-supplied `CF-Connecting-IP` (`403` on spoof attempt) | public test |
+| Oversized bodies | rejected before buffering (`413`/reset, 4 MiB cap) | 5 MiB POST rejected; `initialize` still 200 |
+| Tunnel | outbound-only from MiniPC, no inbound port on either host | `cloudflared` connections to 4 CF edges |
+| Windows exposure | supergateway bound `127.0.0.1`, published to tailnet only via `tailscale serve` | `ss`/bind args |
+| Raw script UA | zone bot protection blocks `Python-urllib` (`1010`) | probe |
+| Emulator data | no Google account signed in, test fixtures only | `dumpsys account` shows authenticator definitions, no `Account{}` |
+
+Residual risks (accepted, with remedy):
+
+1. **Tailnet bypass.** `100.94.87.56:39282` (MCP) and `:5555` (adb shell) are reachable by every
+   device in the tailnet, skipping OAuth. All four devices belong to the same owner. Remedy:
+   Tailscale ACL `"dst": ["fotolapor-ws:39282"]` for the MiniPC node only, and drop the `5555`
+   publish when no longer needed (`tailscale serve --tcp 5555 off`).
+2. **Single shared password, no MFA.** Leak = full emulator control until rotation. Rotate via
+   the password/hash + restart recipe above; delete `data/oauth.db` to revoke every token.
+3. **No per-token revocation UI.** Deleting the DB is the blunt switch; the 1 h TTL bounds exposure.
+4. **Debug build on the AVD.** `run-as com.fotolapor.poc` yields app-private files; keep this AVD
+   free of personal accounts or media.
 
 ## Verifying without a browser
 
