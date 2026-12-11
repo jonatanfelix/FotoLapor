@@ -8,6 +8,7 @@ import com.fotolapor.poc.docx.TEMPLATE_FORM_SCHEMA_VERSION
 import com.fotolapor.poc.docx.TEMPLATE_PHOTO_CATEGORY_SCHEMA_VERSION
 import com.fotolapor.poc.docx.TEMPLATE_REPEATABLE_ROW_SCHEMA_VERSION
 import com.fotolapor.poc.docx.TEMPLATE_MULTIPLE_CHOICE_SCHEMA_VERSION
+import com.fotolapor.poc.docx.MAX_SUPPORTED_TEMPLATE_SCHEMA_VERSION
 import com.fotolapor.poc.report.data.PreferenceActiveReportStore
 import com.fotolapor.poc.report.data.ReportDatabase
 import com.fotolapor.poc.report.data.ReportRepository
@@ -100,7 +101,7 @@ class ReportTemplateSchemaInstrumentedTest {
                 template = ReportTemplateSnapshot(
                     id = "template.unknown",
                     name = "Versi tidak dikenal",
-                    schemaVersion = TEMPLATE_MULTIPLE_CHOICE_SCHEMA_VERSION + 1,
+                    schemaVersion = MAX_SUPPORTED_TEMPLATE_SCHEMA_VERSION + 1,
                     contentRevision = 1,
                     definitionSha256 = "f".repeat(64),
                 ),

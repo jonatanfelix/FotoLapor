@@ -762,17 +762,55 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             photoDao.evidenceForReport(reportId).associate { it.photoId to it.state }
         }
 
+    /**
+     * A sealed derivative may be served only while the frozen watermark
+     * context still matches the report's current settings. After a settings
+     * change (e.g. GPS revocation) the sealed bytes are stale for display
+     * and export, so callers fall back to source + current lines.
+     */
+    private fun evidenceMatchesCurrentSettings(
+        report: ReportEntity,
+        photo: PhotoEntity,
+        evidence: PhotoEvidenceEntity,
+    ): Boolean = runCatching {
+        val currentConfig = ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
+        val frozenConfig = ReportPhotoWatermarkConfigJson.decode(evidence.watermarkConfigJson)
+        frozenConfig == currentConfig &&
+            decodeWatermarkLines(evidence.watermarkLinesJson) ==
+            watermarkLines(report, photo, currentConfig)
+    }.getOrDefault(false)
+
     suspend fun frozenWatermarkLinesForReport(reportId: String): Map<String, List<String>> =
         withContext(Dispatchers.IO) {
+            val report = database.reportDao().byId(reportId) ?: return@withContext emptyMap()
+            val photosById = photoDao.photosForReport(reportId).associateBy { it.id }
+            val currentConfig = ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
             photoDao.evidenceForReport(reportId)
                 .filter { it.watermarkLinesJson.isNotEmpty() }
-                .associate { it.photoId to decodeWatermarkLines(it.watermarkLinesJson) }
+                .associate { evidence ->
+                    val photo = photosById[evidence.photoId]
+                    val lines = if (photo != null && evidenceMatchesCurrentSettings(report, photo, evidence)) {
+                        decodeWatermarkLines(evidence.watermarkLinesJson)
+                    } else if (photo != null) {
+                        watermarkLines(report, photo, currentConfig)
+                    } else {
+                        decodeWatermarkLines(evidence.watermarkLinesJson)
+                    }
+                    evidence.photoId to lines
+                }
         }
 
     suspend fun preStampedPhotoIdsForReport(reportId: String): Set<String> =
         withContext(Dispatchers.IO) {
+            val report = database.reportDao().byId(reportId) ?: return@withContext emptySet()
+            val photosById = photoDao.photosForReport(reportId).associateBy { it.id }
             photoDao.evidenceForReport(reportId)
                 .filter { it.state == "SEALED" }
+                .filter { evidence ->
+                    photosById[evidence.photoId]?.let { photo ->
+                        evidenceMatchesCurrentSettings(report, photo, evidence)
+                    } == true
+                }
                 .map { it.photoId }
                 .toSet()
         }
@@ -860,7 +898,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                 check(photoDao.saveDerivative(photo.reportId, photoId, relativePath) == 1) {
                     "Turunan segel tidak dapat ditautkan ke foto."
                 }
-                photo.derivativeRelativePath
+                photoDao.photoForReport(photo.reportId, photoId)?.derivativeRelativePath
                     ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
                     ?.let(::deleteDerivative)
             }
@@ -1335,9 +1373,15 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     }
 
     private fun deleteDerivative(relativePath: String) {
-        // Sealed evidence artifacts are never cache: unlinking/replacing the
-        // photo's derivative reference must not delete the sealed bytes.
-        if (relativePath.startsWith("photo-evidence-derivatives/")) return
+        // Settings invalidation may delete sealed derivatives (revocation);
+        // cache-cleanup callers guard by prefix before invoking this.
+        if (relativePath.startsWith("photo-evidence-derivatives/")) {
+            val evidenceFile = resolvePrivatePath(relativePath)
+            if (evidenceFile.exists() && !evidenceFile.delete()) {
+                throw IOException("Turunan segel bukti tidak dapat dihapus.")
+            }
+            return
+        }
         if (!relativePath.startsWith("photo-derivatives/")) {
             throw IOException("Path turunan foto tidak valid.")
         }
@@ -1650,7 +1694,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         if (report.deleteState != "ACTIVE") return@withContext null
         val evidence = photoDao.evidenceForPhoto(current.id)
         if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
-            evidence.derivativeSha256 != null
+            evidence.derivativeSha256 != null &&
+            evidenceMatchesCurrentSettings(report, current, evidence)
         ) {
             val sealedFile = resolvePrivatePath(evidence.derivativeRelativePath)
             if (sealedFile.isFile && sealedFile.length() == evidence.derivativeBytes &&
@@ -1673,15 +1718,23 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                 return@withContext decodeSampledFile(sealedFile, 0, THUMBNAIL_EDGE)
             }
         }
-        val config = evidence?.let { ReportPhotoWatermarkConfigJson.decode(it.watermarkConfigJson) }
-            ?: ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
+        val evidenceMatches = evidence != null &&
+            evidenceMatchesCurrentSettings(report, current, evidence)
+        val config = if (evidenceMatches) {
+            ReportPhotoWatermarkConfigJson.decode(checkNotNull(evidence).watermarkConfigJson)
+        } else {
+            ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
+        }
         if (evidence == null) {
             require(report.photoWatermarkConfigVersion == config.version) {
                 "Versi konfigurasi watermark laporan tidak cocok."
             }
         }
-        val lines = evidence?.let { decodeWatermarkLines(it.watermarkLinesJson) }
-            ?: watermarkLines(report, current, config)
+        val lines = if (evidenceMatches) {
+            decodeWatermarkLines(checkNotNull(evidence).watermarkLinesJson)
+        } else {
+            watermarkLines(report, current, config)
+        }
         val relativePath = derivativeRelativePath(report.id, current, lines, config.style)
         val derivative = resolvePrivatePath(relativePath)
         if (derivative.isFile) {
@@ -1690,7 +1743,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                 check(photoDao.saveDerivative(report.id, current.id, relativePath) == 1) {
                     "Turunan watermark foto tidak dapat disimpan."
                 }
-                current.derivativeRelativePath?.takeIf { it != relativePath }?.let(::deleteDerivative)
+                current.derivativeRelativePath
+                    ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
+                    ?.let(::deleteDerivative)
                 return@withContext cached
             }
             if (!derivative.delete()) throw IOException("Cache watermark foto rusak dan tidak dapat dihapus.")
@@ -1699,7 +1754,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         check(photoDao.saveDerivative(report.id, current.id, relativePath) == 1) {
             "Turunan watermark foto tidak dapat disimpan."
         }
-        current.derivativeRelativePath?.takeIf { it != relativePath }?.let(::deleteDerivative)
+        current.derivativeRelativePath
+            ?.takeIf { it != relativePath && it.startsWith("photo-derivatives/") }
+            ?.let(::deleteDerivative)
         decodeSampledFile(derivative, 0, THUMBNAIL_EDGE)
     }
 
@@ -1720,9 +1777,11 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         ) {
             throw IOException("File asli foto tidak cocok dengan data laporan.")
         }
+        val report = runBlocking { database.reportDao().byId(photo.reportId) }
         val evidence = runBlocking { photoDao.evidenceForPhoto(photo.id) }
-        if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
-            evidence.derivativeSha256 != null
+        if (report != null && evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
+            evidence.derivativeSha256 != null &&
+            evidenceMatchesCurrentSettings(report, photo, evidence)
         ) {
             val derivative = resolvePrivatePath(evidence.derivativeRelativePath)
             if (derivative.isFile && derivative.length() == evidence.derivativeBytes &&
@@ -1748,7 +1807,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         if (report.deleteState != "ACTIVE") return@withContext null
         val evidence = photoDao.evidenceForPhoto(current.id)
         if (evidence?.state == "SEALED" && evidence.derivativeRelativePath != null &&
-            evidence.derivativeSha256 != null
+            evidence.derivativeSha256 != null &&
+            evidenceMatchesCurrentSettings(report, current, evidence)
         ) {
             val sealedFile = resolvePrivatePath(evidence.derivativeRelativePath)
             if (sealedFile.isFile && sealedFile.length() == evidence.derivativeBytes &&

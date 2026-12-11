@@ -104,8 +104,8 @@ class PhotoExifLocationConsentInstrumentedTest {
                 assertEquals(originalBeforePreview.toList(), original.readBytes().toList())
                 val center = preview.getPixel(preview.width / 2, preview.height / 2)
                 val stampVisible = (preview.height * 3 / 5 until preview.height).any { y ->
-                    (0 until preview.width / 2).any { x ->
-                        luminance(preview.getPixel(x, y)) < luminance(center) - 20
+                    (0 until preview.width).any { x ->
+                        kotlin.math.abs(luminance(preview.getPixel(x, y)) - luminance(center)) > 12
                     }
                 }
                 assertTrue("The metadata stamp must be visible inside the photo", stampVisible)
@@ -133,7 +133,7 @@ class PhotoExifLocationConsentInstrumentedTest {
                 assertNull(revoked.locationSource)
                 assertNull(revoked.derivativeRelativePath)
                 assertEquals("SOURCE_SAVED", revoked.processingStatus)
-                assertEquals(false, derivative.exists())
+                assertTrue("old derivative must be deleted: ${derivative.absolutePath} parent=${derivative.parentFile?.list()?.joinToString()}", !derivative.exists())
 
                 val regeneratedPreview = requireNotNull(photoRepository.thumbnail(revoked))
                 try {

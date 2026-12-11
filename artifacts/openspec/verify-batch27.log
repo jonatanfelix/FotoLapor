@@ -1,0 +1,102 @@
+
+com.fotolapor.poc.report.ReportHomeInstrumentedTest:
+Error in quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3589)
+
+Error in importActionOpensOfficialPhotoPickerAndReturnsToReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8065)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8064)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.importActionOpensOfficialPhotoPickerAndReturnsToReport(ReportHomeInstrumentedTest.kt:5469)
+
+com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest:
+Error in importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest):
+java.lang.AssertionError: The metadata stamp must be visible inside the photo
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:111)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest:.
+Error in rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest$rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting$1.invokeSuspend(ReportTemplateSchemaInstrumentedTest.kt:114)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest.rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(ReportTemplateSchemaInstrumentedTest.kt:96)
+..
+
+Time: 27.82
+There were 4 failures:
+1) quickBuilderRevisionCreatesProjectReportAndBrandedPdf(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.quickBuilderRevisionCreatesProjectReportAndBrandedPdf(ReportHomeInstrumentedTest.kt:3589)
+2) importActionOpensOfficialPhotoPickerAndReturnsToReport(com.fotolapor.poc.report.ReportHomeInstrumentedTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:887)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:482)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible(ReportHomeInstrumentedTest.kt:8065)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.awaitVisible$default(ReportHomeInstrumentedTest.kt:8064)
+	at com.fotolapor.poc.report.ReportHomeInstrumentedTest.importActionOpensOfficialPhotoPickerAndReturnsToReport(ReportHomeInstrumentedTest.kt:5469)
+3) importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest)
+java.lang.AssertionError: The metadata stamp must be visible inside the photo
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:111)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+4) rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest$rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting$1.invokeSuspend(ReportTemplateSchemaInstrumentedTest.kt:114)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.ReportTemplateSchemaInstrumentedTest.rejectsSchemaAfterCurrentTemplateVersionWithoutPersisting(ReportTemplateSchemaInstrumentedTest.kt:96)
+
+FAILURES!!!
+Tests run: 7,  Failures: 4
+
+

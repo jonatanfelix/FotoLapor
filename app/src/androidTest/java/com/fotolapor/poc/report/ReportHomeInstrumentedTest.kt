@@ -5466,7 +5466,8 @@ class ReportHomeInstrumentedTest {
     @Test fun importActionOpensOfficialPhotoPickerAndReturnsToReport() {
         createDraft("Laporan pilih foto")
         composeRule.onNodeWithText("Laporan pilih foto").performClick()
-        awaitVisible("Impor foto")
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Impor foto"))
+        composeRule.onNodeWithText("Impor foto").assertIsDisplayed()
         composeRule.onNodeWithTag("import-photos").performClick()
 
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
@@ -5475,7 +5476,8 @@ class ReportHomeInstrumentedTest {
         }
         assertEquals("com.google.android.photopicker", automation.rootInActiveWindow?.packageName?.toString())
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-        awaitVisible("Laporan pilih foto")
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Laporan pilih foto"))
+        composeRule.onNodeWithText("Laporan pilih foto").assertIsDisplayed()
     }
 
     @Test fun selectedLocalPhotosAreCopiedPrivatelyAndPreserveMetadata() {

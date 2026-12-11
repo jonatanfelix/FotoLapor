@@ -1,0 +1,39 @@
+
+com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest:
+Error in importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest):
+java.lang.AssertionError: old derivative must be deleted: /data/user/0/com.fotolapor.poc/files/photo-derivatives/79668a32-3050-45e8-8a20-5edc6d90d06f/8969f3f3-36e7-4695-b68e-c3735ad2bf07-6e34743668d2c6dfb3f1f25c5a351aa3.jpg parent=8969f3f3-36e7-4695-b68e-c3735ad2bf07-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:136)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+
+Time: 1.121
+There was 1 failure:
+1) importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest)
+java.lang.AssertionError: old derivative must be deleted: /data/user/0/com.fotolapor.poc/files/photo-derivatives/79668a32-3050-45e8-8a20-5edc6d90d06f/8969f3f3-36e7-4695-b68e-c3735ad2bf07-6e34743668d2c6dfb3f1f25c5a351aa3.jpg parent=8969f3f3-36e7-4695-b68e-c3735ad2bf07-6e34743668d2c6dfb3f1f25c5a351aa3.jpg
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest$importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn$1.invokeSuspend(PhotoExifLocationConsentInstrumentedTest.kt:136)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.fotolapor.poc.report.data.PhotoExifLocationConsentInstrumentedTest.importedExifCoordinatesAreAbsentByDefaultAndStoredOnlyAfterExifOptIn(PhotoExifLocationConsentInstrumentedTest.kt:51)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
