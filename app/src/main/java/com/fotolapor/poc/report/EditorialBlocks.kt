@@ -16,8 +16,8 @@ internal fun editorialBlocks(design: EditorialDesign, sampleData: Boolean) = bui
     fun answer(label: String, field: String) = line(TokenBlock.Text("$label: "), TokenBlock.ReportField(field))
     fun pairs() = line(TokenBlock.PhotoPair("BEFORE", "AFTER"))
     fun timeline() = line(TokenBlock.PhotoTimeline(2))
-    fun sampleRows(vararg rows: List<String>) {
-        if (sampleData) add(TemplateBodyBlock.Table(rows.map { row ->
+    fun table(vararg rows: List<String>) {
+        add(TemplateBodyBlock.Table(rows.map { row ->
             row.map { TemplateCell(listOf(listOf(TokenBlock.Text(it)))) }
         }))
     }
@@ -52,7 +52,7 @@ internal fun editorialBlocks(design: EditorialDesign, sampleData: Boolean) = bui
             answer("Hambatan", "progress-kendala")
             answer("Rencana berikutnya", "progress-rencana")
             info("Catatan", "CATATAN")
-            sampleRows(
+            if (sampleData) table(
                 listOf("Paket pekerjaan", "Progres kumulatif", "Status"),
                 listOf("Struktur dan area kerja", "65%", "Berjalan"),
                 listOf("Inspeksi mutu", "80%", "Perlu tindak lanjut"),
@@ -61,13 +61,6 @@ internal fun editorialBlocks(design: EditorialDesign, sampleData: Boolean) = bui
             timeline()
         }
         EditorialDesign.INSPECTION -> {
-            // Do not claim that real sites have been checked without a bound answer.
-            sampleRows(
-                listOf("Kriteria", "Status", "Keterangan"),
-                listOf("Kebersihan", "Baik", "Area tertata"),
-                listOf("Keamanan", "Perlu tindak lanjut", "Satu temuan minor"),
-                listOf("Kondisi Rak", "Baik", "Stabil"),
-            )
             answer("ID temuan", "inspection-ref")
             answer("Area inspeksi", "inspection-area")
             answer("Temuan", "inspection-temuan")
@@ -78,6 +71,20 @@ internal fun editorialBlocks(design: EditorialDesign, sampleData: Boolean) = bui
             line(TokenBlock.ReportField("inspection-findings"))
             section("DOKUMENTASI FOTO")
             add(TemplateBodyBlock.HeroGallery(columns = 2, threePhotoOnly = true))
+            // These three criteria are not individual answer fields. Never infer their
+            // status from a free-text finding or copy an example answer into a real report.
+            section("CHECKLIST KONDISI")
+            if (sampleData) table(
+                listOf("Kriteria", "Status", "Keterangan"),
+                listOf("Kebersihan", "Baik", "Area tertata"),
+                listOf("Keamanan", "Perlu tindak lanjut", "Satu temuan minor"),
+                listOf("Kondisi Rak", "Baik", "Stabil"),
+            ) else table(
+                listOf("Kriteria", "Status"),
+                listOf("Kebersihan", "Belum diperiksa"),
+                listOf("Keamanan", "Belum diperiksa"),
+                listOf("Kondisi Rak", "Belum diperiksa"),
+            )
         }
         EditorialDesign.CLEANING -> {
             info("Catatan pekerjaan", "CATATAN")
