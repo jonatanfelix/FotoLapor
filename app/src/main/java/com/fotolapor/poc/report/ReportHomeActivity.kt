@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -1776,6 +1777,7 @@ internal fun ReportHome(
         }
         return
     }
+    val compactDashboard = useCompactFieldLayout()
     val isDashboard = selectedHomeTab == "HOME" && !projectDetailOpen &&
         detailReportId == null && cameraReportId == null && watermarkSettingsReportId == null
     val projectList = selectedHomeTab == "PROJECTS" && !projectDetailOpen &&
@@ -1808,15 +1810,17 @@ internal fun ReportHome(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.primary) {
-                            Box(Modifier.size(38.dp), contentAlignment = Alignment.Center) {
-                                FieldCameraIcon()
+                        if (!compactDashboard) {
+                            Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.primary) {
+                                Box(Modifier.size(38.dp), contentAlignment = Alignment.Center) {
+                                    FieldCameraIcon()
+                                }
                             }
                         }
                         Column(Modifier.weight(1f)) {
                             Text("FotoLapor", style = MaterialTheme.typography.headlineMedium)
                             Text(
-                                "Tersimpan offline di perangkat ini",
+                                if (compactDashboard) "Data offline" else "Tersimpan offline di perangkat ini",
                                 modifier = Modifier.testTag("dashboard-storage-status"),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodySmall,
@@ -1902,44 +1906,58 @@ internal fun ReportHome(
                     }
                 }
                 if (isDashboard || projectList) {
-                    stickyHeader {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
-                                .padding(vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    val projectSummary: @Composable () -> Unit = {
+                        Text(
+                            selectedProject?.let { "Proyek aktif: ${it.name}" } ?: "Belum ada proyek dipilih",
+                            modifier = Modifier.testTag("active-project"),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = if (compactDashboard) Int.MAX_VALUE else 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (isDashboard && activeTitle != null) {
+                            Text(
+                                "Laporan: $activeTitle",
+                                modifier = Modifier.testTag("dashboard-active-report"),
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = if (compactDashboard) Int.MAX_VALUE else 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    val createProjectLink: @Composable () -> Unit = {
+                        TextButton(
+                            onClick = {
+                                projectName = ""
+                                projectError = null
+                                projectDialogOpen = true
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp)
+                                .semantics { contentDescription = "Buat proyek baru" }
+                                .testTag("project-create"),
                         ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    selectedProject?.let { "Proyek aktif: ${it.name}" } ?: "Belum ada proyek dipilih",
-                                    modifier = Modifier.testTag("active-project"),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                if (isDashboard && activeTitle != null) {
-                                    Text(
-                                        "Laporan: $activeTitle",
-                                        modifier = Modifier.testTag("dashboard-active-report"),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
+                            Icon(Icons.Filled.Add, contentDescription = null)
+                            Text("Proyek")
+                        }
+                    }
+                    if (compactDashboard) {
+                        // Let long names scroll instead of pinning a tall block over the actions.
+                        item {
+                            Column(Modifier.fillMaxWidth()) {
+                                projectSummary()
+                                createProjectLink()
                             }
-                            TextButton(
-                                onClick = {
-                                    projectName = ""
-                                    projectError = null
-                                    projectDialogOpen = true
-                                },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                                    .semantics { contentDescription = "Buat proyek baru" }
-                                    .testTag("project-create"),
+                        }
+                    } else {
+                        stickyHeader {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                                    .padding(vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Icon(Icons.Filled.Add, contentDescription = null)
-                                Text("Proyek")
+                                Column(Modifier.weight(1f)) { projectSummary() }
+                                createProjectLink()
                             }
                         }
                     }
@@ -1970,18 +1988,27 @@ internal fun ReportHome(
                         }
                     }
                     item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Text("Laporan terbaru", modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.titleLarge)
+                        val allReports: @Composable (Modifier) -> Unit = { modifier ->
                             TextButton(
                                 onClick = { selectedHomeTab = "REPORTS" },
-                                modifier = Modifier.weight(1f, fill = false).heightIn(min = 48.dp)
-                                    .testTag("dashboard-all-reports"),
+                                modifier = modifier.heightIn(min = 48.dp).testTag("dashboard-all-reports"),
                             ) { Text("Lihat semua laporan") }
+                        }
+                        if (compactDashboard) {
+                            Column(Modifier.fillMaxWidth()) {
+                                Text("Laporan terbaru", style = MaterialTheme.typography.titleLarge)
+                                allReports(Modifier)
+                            }
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text("Laporan terbaru", modifier = Modifier.weight(1f),
+                                    style = MaterialTheme.typography.titleLarge)
+                                allReports(Modifier.weight(1f, fill = false))
+                            }
                         }
                     }
                 } else if (selectedHomeTab == "REPORTS") {
@@ -3217,11 +3244,27 @@ private fun metadataForm(
 }
 
 @Composable
+private fun useCompactFieldLayout(): Boolean {
+    val width = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+    val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    return width < 360 || scale > 1.15f || width < 360 * scale
+}
+
+private fun fieldNavLabel(compact: Boolean, text: String): (@Composable () -> Unit)? {
+    if (compact) return null
+    return { Text(text, style = MaterialTheme.typography.labelSmall) }
+}
+
+@Composable
 private fun FotoLaporBottomNavigation(
     selectedDestination: String,
     onSelect: (String) -> Unit,
     onCamera: () -> Unit,
 ) {
+    val compact = useCompactFieldLayout()
+    fun destinationModifier(name: String): Modifier = Modifier
+        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+        .semantics { if (compact) contentDescription = name }
     Column {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 1.dp)
         NavigationBar(
@@ -3233,8 +3276,8 @@ private fun FotoLaporBottomNavigation(
                 selected = selectedDestination == "HOME",
                 onClick = { onSelect("HOME") },
                 icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-                label = { Text("Beranda", style = MaterialTheme.typography.labelSmall) },
-                modifier = Modifier.testTag("bottom-nav-home"),
+                label = fieldNavLabel(compact, "Beranda"),
+                modifier = destinationModifier("Beranda").testTag("bottom-nav-home"),
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -3247,8 +3290,8 @@ private fun FotoLaporBottomNavigation(
                 selected = selectedDestination == "PROJECTS",
                 onClick = { onSelect("PROJECTS") },
                 icon = { Icon(Icons.Filled.List, contentDescription = null) },
-                label = { Text("Proyek", style = MaterialTheme.typography.labelSmall) },
-                modifier = Modifier.testTag("bottom-nav-projects"),
+                label = fieldNavLabel(compact, "Proyek"),
+                modifier = destinationModifier("Proyek").testTag("bottom-nav-projects"),
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -3270,15 +3313,12 @@ private fun FotoLaporBottomNavigation(
                         }
                     }
                 },
-                label = {
-                    Text(
-                        "Kamera",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                },
-                modifier = Modifier
-                    .semantics { contentDescription = "Ambil foto untuk laporan aktif" }
+                label = fieldNavLabel(compact, "Kamera"),
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .semantics {
+                        contentDescription = if (compact) "Kamera, ambil foto untuk laporan aktif"
+                            else "Ambil foto untuk laporan aktif"
+                    }
                     .testTag("bottom-nav-camera"),
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
@@ -3292,8 +3332,8 @@ private fun FotoLaporBottomNavigation(
                 selected = selectedDestination == "TEMPLATES",
                 onClick = { onSelect("TEMPLATES") },
                 icon = { FieldTemplateIcon() },
-                label = { Text("Template", style = MaterialTheme.typography.labelSmall) },
-                modifier = Modifier.testTag("bottom-nav-templates"),
+                label = fieldNavLabel(compact, "Template"),
+                modifier = destinationModifier("Template").testTag("bottom-nav-templates"),
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -3306,15 +3346,8 @@ private fun FotoLaporBottomNavigation(
                 selected = selectedDestination == "SETTINGS",
                 onClick = { onSelect("SETTINGS") },
                 icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                label = {
-                    Text(
-                        "Pengaturan",
-                        maxLines = 1,
-                        softWrap = false,
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                },
-                modifier = Modifier.testTag("bottom-nav-settings"),
+                label = fieldNavLabel(compact, "Pengaturan"),
+                modifier = destinationModifier("Pengaturan").testTag("bottom-nav-settings"),
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
