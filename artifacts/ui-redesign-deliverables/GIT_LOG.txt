@@ -1,8 +1,8 @@
+8b93a87 docs(ui): built-in PDF samples for all 8 current templates
+7ccf81b docs(ui): before/after screenshots and packaged deliverables
+1b7fe3c docs(ui): deliverables from df881269b8 with strict packaging
 df88126 fix(ui): corrective pass from independent review
 daeae3c feat(pdf): label-value lines for built-in summaries
 5344dab docs(ui): refresh deliverables checksum and head
 d3b8275 feat(ui): wire workspace, detail form, preview and tests (follow-up)
 f0bf347 feat(ui): photo-first report workspace, document-first preview
-5e36832 feat(qa-mcp): 27 audited QA tools behind the existing OAuth endpoint
-3c75991 fix(mcp): normalize Accept so ChatGPT negotiates streamable HTTP
-c3de390 fix(mcp): real-IP rate limiting + body cap; document residual risk
