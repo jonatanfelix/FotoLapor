@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -30,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fotolapor.poc.template.CustomTemplateBlock
@@ -134,15 +132,20 @@ internal fun TemplateStudioPresets(
         )
         when {
             current == null -> {
-                Text("Lihat tampilan dokumen sebelum memilih. Pakai desain bawaan langsung atau buat salinan kustom.")
-                BuiltInTemplates.all.chunked(2).forEach { row ->
+                Text(
+                    "Pakai desain bawaan langsung atau buat salinan untuk diedit.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                val columns = templateGalleryColumns()
+                BuiltInTemplates.all.chunked(columns).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { template ->
                             BuiltInDesignCard(template, "studio-builtin-${template.id}", Modifier.weight(1f)) {
                                 onBuiltInPreview(template)
                             }
                         }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                        if (row.size < columns) Spacer(Modifier.weight(1f))
                     }
                 }
                 StudioLabel("RANCANGAN SIAP DIEDIT")
@@ -220,15 +223,17 @@ internal fun TemplateStudioPresets(
 @Composable
 private fun StudioLabel(text: String) = Text(
     text, color = MaterialTheme.colorScheme.primary,
-    fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold,
+    fontWeight = FontWeight.Bold,
     style = MaterialTheme.typography.labelMedium,
 )
 
 @Composable
 private fun StudioPanel(content: @Composable () -> Unit) {
     Surface(
-        modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
     }

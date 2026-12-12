@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
@@ -50,9 +49,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Card
@@ -85,6 +82,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -1051,6 +1052,11 @@ internal fun TemplateSelectionFlowScreen(
     }
 }
 
+/** Shared by the catalog and Studio. Make space for complete names at large font scales. */
+@Composable
+internal fun templateGalleryColumns(): Int =
+    if (LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 330f) 1 else 2
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TemplatePickerScreen(
@@ -1086,52 +1092,58 @@ private fun TemplatePickerScreen(
     val visibleCustomTemplates = templates.filter { template ->
         query.isEmpty() || template.name.contains(query, ignoreCase = true)
     }
+    val columns = templateGalleryColumns()
     val selectedChipColors = FilterChipDefaults.filterChipColors(
-        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        selectedContainerColor = MaterialTheme.colorScheme.primary,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+        containerColor = MaterialTheme.colorScheme.surface,
+        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Box(Modifier.fillMaxSize()) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize()
+    Column(
+        Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
-            )
-            .testTag("template-library-list"),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 104.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
     ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().weight(1f).testTag("template-library-list"),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
         item(key = "library-heading") {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Template", style = MaterialTheme.typography.headlineMedium)
                     Text(
-                        "Gunakan template siap pakai untuk laporan lapangan",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodyMedium,
+                        "Template",
+                        modifier = Modifier.weight(1f).semantics { heading() },
+                        style = MaterialTheme.typography.headlineLarge,
                     )
-                }
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                ) {
-                    IconButton(
-                        onClick = {
-                            searchExpanded = !searchExpanded
-                            if (!searchExpanded) onSearchQueryChange("")
-                        },
-                        modifier = Modifier.size(48.dp).testTag("template-gallery-search-toggle"),
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = if (searchExpanded) MaterialTheme.colorScheme.primaryContainer
+                            else MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.primary,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     ) {
-                        Icon(Icons.Filled.Search, contentDescription = "Cari template")
+                        IconButton(
+                            onClick = {
+                                searchExpanded = !searchExpanded
+                                if (!searchExpanded) onSearchQueryChange("")
+                            },
+                            modifier = Modifier.size(48.dp).testTag("template-gallery-search-toggle"),
+                        ) {
+                            Icon(Icons.Filled.Search, contentDescription = "Cari template")
+                        }
                     }
                 }
+                Text(
+                    "Gunakan template siap pakai untuk laporan lapangan",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
         contextNote?.let { note ->
@@ -1139,14 +1151,14 @@ private fun TemplatePickerScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth().testTag("template-picker-context"),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
                     ),
                     shape = RoundedCornerShape(16.dp),
                 ) {
                     Text(
                         note,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -1167,8 +1179,8 @@ private fun TemplatePickerScreen(
         item(key = "library-categories") {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 templateCategoryOptions.forEach { category ->
                     FilterChip(
@@ -1178,9 +1190,9 @@ private fun TemplatePickerScreen(
                             onCategorySelected(category.id)
                         },
                         colors = selectedChipColors,
-                        shape = CircleShape,
-                        label = { Text(category.label, maxLines = 2) },
-                        modifier = Modifier.heightIn(min = 44.dp)
+                        shape = MaterialTheme.shapes.small,
+                        label = { Text(category.label) },
+                        modifier = Modifier.heightIn(min = 48.dp)
                             .testTag("template-category-${category.id}"),
                     )
                 }
@@ -1188,9 +1200,9 @@ private fun TemplatePickerScreen(
                     selected = activeLibraryTab == "MINE",
                     onClick = { activeLibraryTab = "MINE" },
                     colors = selectedChipColors,
-                    shape = CircleShape,
-                    label = { Text("Template Saya", maxLines = 2) },
-                    modifier = Modifier.heightIn(min = 44.dp)
+                    shape = MaterialTheme.shapes.small,
+                    label = { Text("Template Saya") },
+                    modifier = Modifier.heightIn(min = 48.dp)
                         .testTag("template-category-mine"),
                 )
             }
@@ -1200,7 +1212,7 @@ private fun TemplatePickerScreen(
             Text(
                 "Kustom disimpan: ${templates.size}/3",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelMedium,
             )
         }
 
@@ -1225,7 +1237,7 @@ private fun TemplatePickerScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = RoundedCornerShape(18.dp),
+                        shape = MaterialTheme.shapes.medium,
                     ) {
                         Text(
                             "Tidak ada template bawaan yang cocok.",
@@ -1235,7 +1247,7 @@ private fun TemplatePickerScreen(
                     }
                 }
             } else {
-                items(items = builtInTemplates.chunked(2), key = { row -> row.first().id }) { row ->
+                items(items = builtInTemplates.chunked(columns), key = { row -> row.first().id }) { row ->
                     Row(
                         modifier = Modifier.fillMaxWidth()
                             .testTag("built-in-gallery-row-${row.first().id}"),
@@ -1246,13 +1258,13 @@ private fun TemplatePickerScreen(
                             BuiltInDesignCard(template, "select-builtin-template-${template.id}",
                                 Modifier.weight(1f)) { onPreviewBuiltIn(template) }
                         }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                        if (row.size < columns) Spacer(Modifier.weight(1f))
                     }
                 }
             }
             if (visibleCustomTemplates.isNotEmpty()) {
                 items(
-                    items = visibleCustomTemplates.chunked(2),
+                    items = visibleCustomTemplates.chunked(columns),
                     key = { row -> "builtin-custom-row-${row.first().id}-${row.first().contentRevision}" },
                 ) { row ->
                     Row(
@@ -1276,7 +1288,7 @@ private fun TemplatePickerScreen(
                                 DocxTemplateCandidatePreviewBuilder.create(revision.document).layoutPlan
                             }
                         }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                        if (row.size < columns) Spacer(Modifier.weight(1f))
                     }
                 }
             }
@@ -1286,7 +1298,7 @@ private fun TemplatePickerScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = RoundedCornerShape(18.dp),
+                        shape = MaterialTheme.shapes.medium,
                     ) {
                         Text(
                             "Belum ada template kustom. Buat satu untuk digunakan kembali.",
@@ -1299,7 +1311,7 @@ private fun TemplatePickerScreen(
                 item(key = "custom-no-search-results") { Text("Tidak ada template kustom yang cocok.") }
             } else {
                 items(
-                    items = visibleCustomTemplates.chunked(2),
+                    items = visibleCustomTemplates.chunked(columns),
                     key = { row -> "custom-row-${row.first().id}-${row.first().contentRevision}" },
                 ) { row ->
                     Row(
@@ -1323,7 +1335,7 @@ private fun TemplatePickerScreen(
                                 DocxTemplateCandidatePreviewBuilder.create(revision.document).layoutPlan
                             }
                         }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                        if (row.size < columns) Spacer(Modifier.weight(1f))
                     }
                 }
             }
@@ -1343,28 +1355,19 @@ private fun TemplatePickerScreen(
             ) { Text("Impor template DOCX") }
         }
     }
-        // At large font scales the extended label covers the chip row, so it collapses to an icon.
-        val largeFontScale = LocalDensity.current.fontScale >= 1.5f
-        if (largeFontScale) {
-            FloatingActionButton(
-                onClick = onCreate,
-                modifier = Modifier.align(Alignment.BottomEnd)
-                    .padding(end = 20.dp, bottom = 96.dp)
-                    .testTag("create-custom-template"),
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = "Buat Template")
-            }
-        } else {
+        // An in-flow action stays labelled at 200% and cannot cover the last card.
+        Surface(
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Button(
                 onClick = onCreate,
-                modifier = Modifier.align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(start = 20.dp, end = 20.dp, bottom = 16.dp)
+                modifier = Modifier.fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
                     .heightIn(min = 52.dp)
                     .testTag("create-custom-template"),
-                shape = RoundedCornerShape(12.dp),
+                shape = MaterialTheme.shapes.medium,
             ) {
                 Icon(Icons.Filled.Add, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
@@ -1416,62 +1419,58 @@ private fun TemplateDocumentCard(
     onClick: () -> Unit,
     buildPlan: suspend () -> LayoutPlan,
 ) {
+    val largeType = templateGalleryColumns() == 1
     Card(
         modifier = modifier.fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .testTag(testTag),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        shape = RoundedCornerShape(20.dp),
+        shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.fillMaxWidth()) {
-            Box(
+        Box(
+            modifier = Modifier.fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .padding(start = 10.dp, top = 10.dp, end = 10.dp),
+        ) {
+            // The sample document is paper, even when the surrounding app uses dark mode.
+            TemplateDocumentPageThumbnail(
+                previewKey = previewKey,
+                testTag = thumbnailTag,
                 modifier = Modifier.fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                    .padding(12.dp),
+                    .background(androidx.compose.ui.graphics.Color.White)
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                cropTop = true,
+                cropAspect = if (largeType) 1.8f else 1.12f,
+                buildPlan = buildPlan,
+            )
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                TemplateDocumentPageThumbnail(
-                    previewKey = previewKey,
-                    testTag = thumbnailTag,
-                    modifier = Modifier.fillMaxWidth(),
-                    cropTop = true,
-                    cropAspect = 1.4f,
-                    buildPlan = buildPlan,
+                Icon(
+                    imageVector = badgeIcon,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.primary,
                 )
-            }
-            Column(
-                modifier = Modifier.fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 2)
                 Text(
-                    description,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 2,
+                    badgeLabel,
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelMedium,
                 )
-                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            imageVector = badgeIcon,
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Text(
-                            badgeLabel,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1,
-                        )
-                    }
-                }
             }
+            Text(name, style = MaterialTheme.typography.titleMedium)
+            Text(
+                description,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
     }
 }
@@ -1525,8 +1524,7 @@ private fun TemplateDocumentPageThumbnail(
     if (renderedPage == null) {
         Box(
             modifier = modifier.fillMaxWidth()
-                .then(if (cropTop) Modifier.aspectRatio(1.15f) else Modifier)
-                .aspectRatio(0.72f)
+                .aspectRatio(if (cropTop) cropAspect else 0.72f)
                 .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center,
         ) {
@@ -1547,6 +1545,7 @@ private fun TemplateDocumentPageThumbnail(
                 photoBitmaps = photoBitmaps,
                 previewImages = previewImages,
                 modifier = Modifier.fillMaxWidth()
+                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
                     .aspectRatio(renderedPage.widthPoints / renderedPage.heightPoints)
                     .align(Alignment.TopCenter)
                     .testTag(testTag),

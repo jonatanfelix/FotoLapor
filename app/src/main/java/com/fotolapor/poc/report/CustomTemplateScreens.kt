@@ -64,7 +64,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
@@ -500,32 +499,34 @@ internal fun CustomTemplateStartScreen(
             .testTag("template-studio-start"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Filled.ArrowBack, contentDescription = "Kembali ke template")
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Filled.ArrowBack, contentDescription = "Kembali ke template")
+                }
             }
-            Text("Buat template", style = MaterialTheme.typography.titleLarge)
+            Text("Buat template", style = MaterialTheme.typography.titleMedium)
         }
         Column(
             modifier = Modifier.padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
-                "TEMPLATE STUDIO",
-                color = studioAccent(),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.1.sp,
-            )
-            Text(
                 "Mulai dengan caramu.",
                 modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineLarge,
             )
             Text(
                 "Desain sekali. Pakai ulang untuk laporan lain.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
         if (resumeDraft != null) {
@@ -535,7 +536,7 @@ internal fun CustomTemplateStartScreen(
         StudioStartRoute(
             number = "01",
             title = "Desain siap pakai",
-            description = "Pakai contoh yang sudah punya susunan.",
+            description = "Pilih contoh, lalu sesuaikan isinya.",
             action = "Lihat desain",
             tag = "ready",
             onClick = onStartReady,
@@ -544,7 +545,7 @@ internal fun CustomTemplateStartScreen(
         StudioStartRoute(
             number = "02",
             title = "Mulai kosong",
-            description = "Susun isi sendiri. Tidak ada kolom bawaan.",
+            description = "Atur teks, foto, dan tabel dari awal.",
             action = "Buka halaman kosong",
             tag = "blank",
             onClick = onStartBlank,
@@ -552,17 +553,15 @@ internal fun CustomTemplateStartScreen(
         )
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = MaterialTheme.shapes.small,
             color = studioTint(),
-            contentColor = MaterialTheme.colorScheme.onSurface,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text("Template bukan laporan", style = MaterialTheme.typography.titleSmall)
-                Text(
-                    "Belum ada proyek atau data pekerjaan yang perlu diisi.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
+            Text(
+                "Data pekerjaan dan foto diisi saat membuat laporan.",
+                modifier = Modifier.padding(12.dp),
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
         Column(Modifier.fillMaxWidth()) {
             HorizontalDivider()
@@ -603,41 +602,27 @@ private fun StudioStartRoute(
     onClick: () -> Unit,
     primary: Boolean,
 ) {
-    val accent = studioAccent()
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("template-start-$tag-card"),
-        shape = RoundedCornerShape(18.dp),
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            }
-            Text(
-                description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TemplateSectionHeading(number, title, description)
             val actionModifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .testTag("start-template-$tag")
             if (primary) {
                 Button(
                     onClick = onClick,
                     modifier = actionModifier,
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = accent,
-                        contentColor = if (studioLight()) Color.White else MaterialTheme.colorScheme.onPrimary,
-                    ),
+                    shape = MaterialTheme.shapes.small,
                 ) { Text(action) }
             } else {
                 OutlinedButton(
                     onClick = onClick,
                     modifier = actionModifier,
-                    shape = RoundedCornerShape(10.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = accent),
+                    shape = MaterialTheme.shapes.small,
                 ) { Text(action) }
             }
         }
@@ -645,19 +630,13 @@ private fun StudioStartRoute(
 }
 
 @Composable
-private fun studioLight(): Boolean = MaterialTheme.colorScheme.background.luminance() > 0.5f
+private fun studioPaper(): Color = MaterialTheme.colorScheme.background
 
 @Composable
-private fun studioPaper(): Color =
-    if (studioLight()) Color(0xFFF5F7F3) else MaterialTheme.colorScheme.background
+private fun studioTint(): Color = MaterialTheme.colorScheme.primaryContainer
 
 @Composable
-private fun studioTint(): Color =
-    if (studioLight()) Color(0xFFE4F2E9) else MaterialTheme.colorScheme.primaryContainer
-
-@Composable
-private fun studioAccent(): Color =
-    if (studioLight()) Color(0xFF0C694E) else MaterialTheme.colorScheme.primary
+private fun studioAccent(): Color = MaterialTheme.colorScheme.primary
 
 @Composable
 internal fun QuickTemplateBuilderScreen(
@@ -2003,7 +1982,7 @@ internal fun CustomTemplateEditorScreen(
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = studioAccent(),
-                contentColor = if (studioLight()) Color.White else MaterialTheme.colorScheme.onPrimary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
             ),
         ) { Text(if (isSaving) "Menyimpan…" else "Simpan") }
 

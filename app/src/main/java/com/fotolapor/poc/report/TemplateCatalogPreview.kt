@@ -47,6 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -176,6 +178,7 @@ internal fun TemplateCatalogPreviewScreen(
 
     val content = state.content
     val pages = content?.layoutPlan?.pages.orEmpty()
+    val stackActions = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 345f
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -188,8 +191,9 @@ internal fun TemplateCatalogPreviewScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 IconButton(
                     onClick = onBack,
@@ -225,25 +229,6 @@ internal fun TemplateCatalogPreviewScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        if (pages.isNotEmpty()) {
-                            val summaryPage = pages.first()
-                            Canvas(
-                                modifier = Modifier.width(56.dp)
-                                    .aspectRatio(summaryPage.widthPoints / summaryPage.heightPoints)
-                                    .background(MaterialTheme.colorScheme.surface)
-                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                            ) {
-                                drawIntoCanvas { composeCanvas ->
-                                    TemplatePagePreviewRenderer.draw(
-                                        canvas = composeCanvas.nativeCanvas,
-                                        page = summaryPage,
-                                        scaleX = size.width / summaryPage.widthPoints,
-                                        scaleY = size.height / summaryPage.heightPoints,
-                                        previewImages = state.images,
-                                    )
-                                }
-                            }
-                        }
                         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Text(
                                 content?.name ?: selection?.displayName().orEmpty(),
@@ -264,11 +249,7 @@ internal fun TemplateCatalogPreviewScreen(
                             }
                         }
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
+                    val actions: @Composable (Modifier, Modifier) -> Unit = { useModifier, duplicateModifier ->
                         Button(
                             onClick = {
                                 when (selection) {
@@ -278,19 +259,32 @@ internal fun TemplateCatalogPreviewScreen(
                                 }
                             },
                             enabled = content != null && selection != null,
-                            modifier = Modifier.weight(1.45f).heightIn(min = 48.dp)
+                            modifier = useModifier.heightIn(min = 48.dp)
                                 .testTag("saved-template-preview-use"),
                             shape = RoundedCornerShape(14.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                        ) { Text("Gunakan Template", maxLines = 1) }
+                        ) { Text("Gunakan Template") }
                         OutlinedButton(
                             onClick = { onDuplicate() },
                             enabled = content != null && selection != null,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                            modifier = duplicateModifier.heightIn(min = 48.dp)
                                 .testTag("saved-template-preview-duplicate"),
                             shape = RoundedCornerShape(14.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                        ) { Text("Duplikasi", maxLines = 1) }
+                        ) { Text("Duplikasi") }
+                    }
+                    if (stackActions) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            actions(Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            actions(Modifier.weight(1.45f), Modifier.weight(1f))
+                        }
                     }
                     if (selection is TemplateCatalogSelection.BuiltIn) {
                         Text(
@@ -345,7 +339,7 @@ internal fun TemplateCatalogPreviewScreen(
 
             if (content != null) {
                 Text(
-                    "Preview di atas memakai data contoh. Laporan asli memakai data pekerjaan dan foto Anda.",
+                    "Pratinjau memakai data contoh. Laporan asli memakai data pekerjaan dan foto Anda.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
