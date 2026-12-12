@@ -1400,13 +1400,7 @@ internal fun BuiltInDesignCard(
         modifier = modifier,
         onClick = onClick,
     ) {
-        val sampleValues = DocxTemplateCandidatePreviewBuilder.builtInSampleValues(template)
-        val document = ReportPreviewCompiler.builtInTemplateDocument(
-            template = template,
-            scalarValues = sampleValues,
-            sampleData = false,
-        )
-        DocxTemplateCandidatePreviewBuilder.create(document, scalarValuesOverrides = sampleValues).layoutPlan
+        builtInCatalogSample(template).layoutPlan
     }
 }
 
