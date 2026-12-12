@@ -2091,8 +2091,10 @@ internal fun ReportHome(
                 val projectName = reportProject?.name
                 val isActive = activeId == report.id
                 val captureAvailable = reportProject?.isArchived == false && report.deleteState == "ACTIVE"
-                val fieldDefs = reportTemplateFields?.takeIf { it.reportId == report.id }?.fields.orEmpty()
-                val fieldValues = reportTemplateFields?.takeIf { it.reportId == report.id }?.values.orEmpty()
+                val loadedFields = reportTemplateFields?.takeIf { it.reportId == report.id }
+                val fieldDefs = loadedFields?.fields.orEmpty()
+                val fieldValues = loadedFields?.values.orEmpty()
+                val fieldsUnavailable = reportTemplateFieldsError != null || reportFieldValuesError != null
                 val missingRequired = fieldDefs.count { it.required && fieldValues[it.fieldId].isNullOrBlank() }
                 val missingBasic = listOf(report.title, report.jobDate, report.staffName)
                     .count { it.isBlank() }
@@ -2116,10 +2118,11 @@ internal fun ReportHome(
                             }
                         },
                         statusText = statusLabel,
-                        statusTone = if (missingCount == 0) {
-                            com.fotolapor.poc.report.ui.StatusTone.Ready
-                        } else {
-                            com.fotolapor.poc.report.ui.StatusTone.Draft
+                        statusTone = when {
+                            fieldsUnavailable -> com.fotolapor.poc.report.ui.StatusTone.Attention
+                            statusLabel == "Draf" || loadedFields == null || missingCount > 0 ->
+                                com.fotolapor.poc.report.ui.StatusTone.Draft
+                            else -> com.fotolapor.poc.report.ui.StatusTone.Ready
                         },
                         onBack = {
                             detailFormOpen = false
@@ -2179,52 +2182,37 @@ internal fun ReportHome(
                     }
                 }
                 item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Button(
-                            onClick = {
-                                // This button lives in this report's workspace, so the
-                                // destination is explicit: activate, then open the camera.
-                                if (isActive && activeId == report.id && sessionWarning == null) {
-                                    if (reportProject != null && reportProject.id != selectedProjectId) {
-                                        selectProject(reportProject, openDetails = false)
-                                    }
-                                    cameraReportId = report.id
-                                } else {
-                                    selectActive(
-                                        report.id,
-                                        "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
-                                    ) { cameraReportId = report.id }
+                    com.fotolapor.poc.report.ui.WorkspaceActions(
+                        captureEnabled = captureAvailable && !selectingReport && !projectArchiveBusy,
+                        onCapture = {
+                            // This button lives in this report's workspace, so the
+                            // destination is explicit: activate, then open the camera.
+                            if (isActive && activeId == report.id && sessionWarning == null) {
+                                if (reportProject != null && reportProject.id != selectedProjectId) {
+                                    selectProject(reportProject, openDetails = false)
                                 }
-                            },
-                            enabled = captureAvailable && !selectingReport && !projectArchiveBusy,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .testTag("open-camera"),
-                            shape = RoundedCornerShape(14.dp),
-                        ) {
-                            Text("Ambil foto", fontWeight = FontWeight.SemiBold)
-                        }
-                        OutlinedButton(
-                            onClick = { previewReportId = report.id },
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .testTag("open-report-preview"),
-                            shape = RoundedCornerShape(14.dp),
-                        ) { Text("Lihat laporan", fontWeight = FontWeight.SemiBold) }
-                    }
+                                cameraReportId = report.id
+                            } else {
+                                selectActive(
+                                    report.id,
+                                    "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
+                                ) { cameraReportId = report.id }
+                            }
+                        },
+                        onPreview = { previewReportId = report.id },
+                    )
                 }
 
                 item {
                     com.fotolapor.poc.report.ui.DetailEntryRow(
                         title = "Detail laporan",
-                        summary = if (missingCount > 0) {
-                            "$missingCount informasi belum diisi"
-                        } else {
-                            "Informasi lengkap · ${report.staffName}"
+                        summary = when {
+                            fieldsUnavailable -> "Periksa isian laporan"
+                            loadedFields == null -> "Memuat informasi…"
+                            missingCount > 0 -> "$missingCount informasi belum diisi"
+                            else -> "Informasi lengkap · ${report.staffName}"
                         },
-                        needsAttention = missingCount > 0,
+                        needsAttention = fieldsUnavailable || missingCount > 0,
                         onClick = { detailFormOpen = true },
                         modifier = Modifier.testTag("edit-report-details"),
                     )
@@ -2261,74 +2249,31 @@ internal fun ReportHome(
                                     )
                                 },
                                 enabled = importProgress?.inProgress != true,
-                                modifier = Modifier.testTag("import-photos"),
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("import-photos"),
                             ) { Text("Impor") }
                         }
                     }
-                    items(
+                    itemsIndexed(
                         items = detailPhotos.chunked(2),
-                        key = { row -> row.joinToString("-") { it.id } },
-                    ) { rowPhotos ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            rowPhotos.forEach { photo ->
-                                val index = detailPhotos.indexOf(photo)
-                                Box(
-                                    modifier = Modifier.weight(1f).aspectRatio(3f / 4f)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .clickable { photoViewerPhotoId = photo.id }
-                                        .testTag("photo-strip-${photo.id}"),
-                                ) {
-                                    PhotoStripThumb(
-                                        photo = photo,
-                                        index = index,
-                                        photoRepository = viewModel.photoRepository,
-                                        modifier = Modifier.fillMaxSize(),
-                                    )
-                                    Box(
-                                        modifier = Modifier.align(Alignment.TopStart)
-                                            .padding(6.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(0xCC000000))
-                                            .padding(horizontal = 7.dp, vertical = 2.dp),
-                                    ) {
-                                        Text(
-                                            "${index + 1}",
-                                            color = Color.White,
-                                            style = MaterialTheme.typography.labelSmall,
-                                        )
-                                    }
-                                    val categoryLabel = when (photo.categoryId) {
-                                        "BEFORE" -> "Sebelum"
-                                        "PROCESS" -> "Proses"
-                                        "AFTER" -> "Sesudah"
-                                        else -> null
-                                    }
-                                    if (categoryLabel != null) {
-                                        Box(
-                                            modifier = Modifier.align(Alignment.BottomStart)
-                                                .padding(6.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(0xCC0B4D3B))
-                                                .padding(horizontal = 8.dp, vertical = 2.dp),
-                                        ) {
-                                            Text(
-                                                categoryLabel,
-                                                color = Color.White,
-                                                style = MaterialTheme.typography.labelSmall,
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                            if (rowPhotos.size == 1) Spacer(Modifier.weight(1f))
+                        key = { _, row -> row.joinToString("-") { it.id } },
+                    ) { rowIndex, rowPhotos ->
+                        com.fotolapor.poc.report.ui.WorkspacePhotoRow(
+                            photos = rowPhotos,
+                            startIndex = rowIndex * 2,
+                            total = detailPhotos.size,
+                            onOpen = { photoViewerPhotoId = it.id },
+                        ) { photo, index ->
+                            PhotoStripThumb(
+                                photo = photo,
+                                index = index,
+                                photoRepository = viewModel.photoRepository,
+                                modifier = Modifier.fillMaxSize(),
+                            )
                         }
                     }
                     item {
                         Text(
-                            "Ketuk foto untuk mengatur kategori, catatan, urutan, dan tampilannya.",
+                            "Ketuk foto untuk mengatur kategori, catatan atau urutan.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3636,17 +3581,17 @@ private fun PhotoStripThumb(
             null
         }
     }
-    Box(modifier.background(Color(0xFFEEF1F4)), contentAlignment = Alignment.Center) {
+    Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerLow), contentAlignment = Alignment.Center) {
         val bitmap = preview
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
                 contentDescription = "Foto ${index + 1}",
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),
             )
         } else {
-            Text("FOTO ${index + 1}", style = MaterialTheme.typography.labelSmall, color = Color(0xFF667085))
+            Text("FOTO ${index + 1}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

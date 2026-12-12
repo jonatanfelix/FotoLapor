@@ -1,41 +1,46 @@
 package com.fotolapor.poc.report.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.rememberDatePickerState
-import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,10 +52,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fotolapor.poc.docx.ReportFieldType
 import com.fotolapor.poc.docx.TemplateFieldDefinition
@@ -104,8 +112,16 @@ fun ReportDetailScreen(
         if (submitted && !busy && error == null) onBack()
     }
 
+    val formScroll = rememberScrollState()
+    LaunchedEffect(error) {
+        if (error != null && submitted) formScroll.scrollTo(0)
+    }
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = MaterialTheme.colorScheme.surface,
+        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+    )
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().imePadding()) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -120,12 +136,18 @@ fun ReportDetailScreen(
                     "Detail laporan",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                TextButton(onClick = { requestBack() }, enabled = !busy) { Text("Tutup") }
+                TextButton(
+                    onClick = { requestBack() },
+                    enabled = !busy,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text("Tutup") }
             }
             Column(
-                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
+                modifier = Modifier.weight(1f).verticalScroll(formScroll)
                     .testTag("report-detail-scroll")
                     .padding(horizontal = UiSpace.lg),
                 verticalArrangement = Arrangement.spacedBy(UiSpace.md),
@@ -133,15 +155,18 @@ fun ReportDetailScreen(
                 error?.let {
                     Text(
                         it,
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.fillMaxWidth().testTag("report-details-error").semantics {
-                            liveRegion = LiveRegionMode.Polite
-                        },
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.errorContainer, UiShape.tile)
+                            .padding(UiSpace.md)
+                            .testTag("report-details-error").semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
                 SectionLabel("Informasi dasar")
                 OutlinedTextField(
+                    shape = UiShape.tile,
+                    colors = fieldColors,
                     value = title,
                     onValueChange = { title = it },
                     label = { Text("Judul laporan") },
@@ -156,6 +181,8 @@ fun ReportDetailScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     OutlinedTextField(
+                        shape = UiShape.tile,
+                        colors = fieldColors,
                         value = jobDate,
                         onValueChange = { jobDate = it },
                         label = { Text("Tanggal") },
@@ -165,13 +192,17 @@ fun ReportDetailScreen(
                         enabled = !busy,
                         modifier = Modifier.weight(1f).testTag("report-edit-date"),
                     )
-                    TextButton(
+                    IconButton(
                         onClick = { showDatePicker = true },
                         enabled = !busy && !fieldsLoading,
-                        modifier = Modifier.testTag("report-edit-date-pick"),
-                    ) { Text("Pilih") }
+                        modifier = Modifier.size(48.dp).testTag("report-edit-date-pick"),
+                    ) {
+                        Icon(Icons.Filled.DateRange, contentDescription = "Pilih tanggal")
+                    }
                 }
                 OutlinedTextField(
+                    shape = UiShape.tile,
+                    colors = fieldColors,
                     value = staffName,
                     onValueChange = { staffName = it },
                     label = { Text("Nama petugas") },
@@ -181,6 +212,8 @@ fun ReportDetailScreen(
                     modifier = Modifier.fillMaxWidth().testTag("report-edit-staff"),
                 )
                 OutlinedTextField(
+                    shape = UiShape.tile,
+                    colors = fieldColors,
                     value = location,
                     onValueChange = { location = it },
                     label = { Text("Lokasi (opsional)") },
@@ -201,6 +234,11 @@ fun ReportDetailScreen(
                 if (fields.isNotEmpty()) {
                     Spacer(Modifier.height(UiSpace.sm))
                     SectionLabel("Informasi pekerjaan")
+                    Text(
+                        report.templateName,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                     fields.forEach { field ->
                         val value = values[field.fieldId].orEmpty()
                         val label = if (field.required) "${field.label} *" else field.label
@@ -210,12 +248,14 @@ fun ReportDetailScreen(
                             ReportFieldType.NUMBER,
                             ReportFieldType.DATE,
                             -> OutlinedTextField(
+                                shape = UiShape.tile,
+                                colors = fieldColors,
                                 value = value,
                                 onValueChange = { values = values + (field.fieldId to it) },
                                 label = { Text(label) },
                                 placeholder = { Text(exampleFor(field)) },
                                 singleLine = field.type != ReportFieldType.LONG_TEXT,
-                                minLines = if (field.type == ReportFieldType.LONG_TEXT) 3 else 1,
+                                minLines = if (field.type == ReportFieldType.LONG_TEXT) 2 else 1,
                                 enabled = !busy,
                                 keyboardOptions = KeyboardOptions(
                                     keyboardType = when (field.type) {
@@ -233,9 +273,11 @@ fun ReportDetailScreen(
                                     Row(
                                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                             .testTag("report-field-${field.fieldId}-option-${option.id}")
-                                            .clickable(enabled = !busy) {
-                                                values = values + (field.fieldId to option.id)
-                                            },
+                                            .selectable(
+                                                selected = value == option.id,
+                                                enabled = !busy,
+                                                role = Role.RadioButton,
+                                            ) { values = values + (field.fieldId to option.id) },
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         RadioButton(
@@ -251,16 +293,18 @@ fun ReportDetailScreen(
                             ReportFieldType.BOOLEAN -> Row(
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                     .testTag("report-field-${field.fieldId}")
-                                    .clickable(enabled = !busy) {
-                                        values = values + (field.fieldId to (value != "true").toString())
-                                    },
+                                    .toggleable(
+                                        value = value == "true",
+                                        enabled = !busy,
+                                        role = Role.Switch,
+                                    ) { values = values + (field.fieldId to it.toString()) },
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(label, modifier = Modifier.weight(1f))
                                 Switch(
                                     checked = value == "true",
                                     enabled = !busy,
-                                    onCheckedChange = { values = values + (field.fieldId to it.toString()) },
+                                    onCheckedChange = null,
                                 )
                             }
 
@@ -273,7 +317,11 @@ fun ReportDetailScreen(
                                     Row(
                                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                             .testTag("report-field-option-${field.fieldId}-${option.id}")
-                                            .clickable(enabled = !busy) {
+                                            .toggleable(
+                                                value = option.id in selected,
+                                                enabled = !busy,
+                                                role = Role.Checkbox,
+                                            ) {
                                                 val next = if (option.id in selected) {
                                                     selected - option.id
                                                 } else {
@@ -308,6 +356,8 @@ fun ReportDetailScreen(
                 Spacer(Modifier.height(UiSpace.sm))
                 SectionLabel("Catatan")
                 OutlinedTextField(
+                    shape = UiShape.tile,
+                    colors = fieldColors,
                     value = notes,
                     onValueChange = { notes = it },
                     label = { Text("Catatan laporan") },
@@ -317,19 +367,19 @@ fun ReportDetailScreen(
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().testTag("report-edit-notes"),
                 )
-                Spacer(Modifier.height(UiSpace.xxl))
+                Spacer(Modifier.height(UiSpace.md))
             }
-            Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 3.dp) {
+            Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp) {
                 Button(
                     onClick = {
                         submitted = true
                         onSave(title, jobDate, staffName, location, notes, values)
                     },
                     enabled = !busy && !fieldsLoading,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = UiShape.tile,
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = UiSpace.lg, vertical = UiSpace.md)
-                        .heightIn(min = 48.dp)
+                        .heightIn(min = 52.dp)
                         .testTag("report-details-save"),
                 ) {
                     Text(
@@ -391,6 +441,8 @@ fun ReportDetailScreen(
 private fun exampleFor(field: TemplateFieldDefinition): String {
     val label = field.label.lowercase()
     return when {
+        field.fieldId == "ac-hasil" -> "Contoh: Udara kembali dingin, tidak ada kebocoran."
+        field.fieldId == "progress-capaian" -> "Contoh: 12 dari 20 panel sudah terpasang."
         "tujuan" in label -> "Contoh: Menawarkan produk baru kepada pelanggan."
         "keluhan" in label -> "Contoh: AC tidak dingin sejak pagi."
         "tindakan" in label -> "Contoh: Membersihkan filter dan memeriksa tekanan refrigeran."
