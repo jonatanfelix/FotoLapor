@@ -2405,7 +2405,10 @@ internal fun ReportHome(
                                 ReportRow.Day(
                                     date = day,
                                     reportCount = dayReports.size,
-                                    photoCount = dayReports.sumOf { projectPhotoCounts[it.id] ?: 0 },
+                                    // Home and cross-project lists may have no count data. Never
+                                    // present an unknown or partial total as a measured zero.
+                                    photoCount = dayReports.mapNotNull { projectPhotoCounts[it.id] }
+                                        .takeIf { it.size == dayReports.size }?.sum(),
                                 ),
                             )
                             dayReports.forEach { add(ReportRow.Item(it)) }
@@ -3645,12 +3648,12 @@ private fun dayLabel(isoDate: String): String {
 }
 
 private sealed interface ReportRow {
-    data class Day(val date: String, val reportCount: Int, val photoCount: Int) : ReportRow
+    data class Day(val date: String, val reportCount: Int, val photoCount: Int?) : ReportRow
     data class Item(val report: ReportDraft) : ReportRow
 }
 
 @Composable
-private fun ReportDayHeader(date: String, reportCount: Int, photoCount: Int) {
+private fun ReportDayHeader(date: String, reportCount: Int, photoCount: Int?) {
     Row(
         modifier = Modifier.fillMaxWidth().testTag("report-day-$date"),
         verticalAlignment = Alignment.CenterVertically,
@@ -3658,7 +3661,7 @@ private fun ReportDayHeader(date: String, reportCount: Int, photoCount: Int) {
     ) {
         Text(dayLabel(date), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
         Text(
-            "$reportCount laporan \u00b7 $photoCount foto",
+            if (photoCount == null) "$reportCount laporan" else "$reportCount laporan \u00b7 $photoCount foto",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
