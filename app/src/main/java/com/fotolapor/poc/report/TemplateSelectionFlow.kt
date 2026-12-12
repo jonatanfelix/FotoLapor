@@ -1384,6 +1384,7 @@ internal fun BuiltInDesignCard(
     template: BuiltInTemplate,
     tag: String,
     modifier: Modifier = Modifier,
+    actionLabel: String? = null,
     onClick: () -> Unit,
 ) {
     val (badgeLabel, badgeIcon) = categoryBadge(template.id)
@@ -1395,6 +1396,7 @@ internal fun BuiltInDesignCard(
         previewKey = "builtin-${template.id}-${template.contentRevision}",
         thumbnailTag = "template-document-thumbnail-${template.id}",
         testTag = tag,
+        actionLabel = actionLabel,
         modifier = modifier,
         onClick = onClick,
     ) {
@@ -1418,6 +1420,7 @@ private fun TemplateDocumentCard(
     thumbnailTag: String,
     testTag: String,
     modifier: Modifier = Modifier,
+    actionLabel: String? = null,
     onClick: () -> Unit,
     buildPlan: suspend () -> LayoutPlan,
 ) {
@@ -1431,7 +1434,7 @@ private fun TemplateDocumentCard(
     }
     Card(
         modifier = modifier.fillMaxWidth()
-            .clickable(role = Role.Button, onClickLabel = "Buka contoh $badgeLabel", onClick = onClick)
+            .clickable(role = Role.Button, onClickLabel = actionLabel ?: "Buka contoh $badgeLabel", onClick = onClick)
             .testTag(testTag),
         colors = CardDefaults.cardColors(containerColor = colors.surface),
         shape = MaterialTheme.shapes.medium,

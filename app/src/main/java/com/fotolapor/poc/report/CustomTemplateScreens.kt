@@ -1358,37 +1358,38 @@ internal fun BuiltInTemplateDuplicateScreen(
     onSelect: (BuiltInTemplate) -> Unit,
     onBack: () -> Unit,
 ) {
-    Column(
+    val columns = templateGalleryColumns()
+    val rows = templates.chunked(columns)
+    androidx.compose.foundation.lazy.LazyColumn(
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 20.dp),
+            .testTag("duplicate-template-gallery"),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Kembali")
+        item(key = "heading") {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("Kembali") }
+                Text("Duplikasi template bawaan", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    "Ketuk desain untuk mengedit salinannya. Template asli tetap sama.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         }
-        Text("Duplikasi template bawaan", style = MaterialTheme.typography.headlineSmall)
-        Text(
-            "Buat salinan yang bisa diedit. Desain bawaan dan laporan yang sudah memakainya tidak berubah.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        templates.forEach { template ->
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(template.name, style = MaterialTheme.typography.titleMedium)
-                    Text(template.purpose, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    OutlinedButton(
-                        onClick = { onSelect(template) },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("duplicate-template-${template.id}"),
-                    ) { Text("Duplikasi dan edit") }
+        items(count = rows.size, key = { rows[it].first().id }) { index ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                rows[index].forEach { template ->
+                    BuiltInDesignCard(
+                        template = template,
+                        tag = "duplicate-template-${template.id}",
+                        modifier = Modifier.weight(1f),
+                        actionLabel = "Edit salinan ${template.name}",
+                    ) { onSelect(template) }
                 }
+                if (rows[index].size < columns) Spacer(Modifier.weight(1f))
             }
         }
     }

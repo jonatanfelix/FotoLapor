@@ -514,7 +514,7 @@ class TemplateLibraryInstrumentedTest {
             composeRule.onAllNodesWithTag("saved-template-preview-page-0").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("saved-template-preview-page-0").assertIsDisplayed()
-        composeRule.onNodeWithTag("saved-template-preview-next").performScrollTo().assertIsEnabled().performClick()
+        composeRule.onNodeWithTag("saved-template-preview-next").assertIsEnabled().performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("saved-template-preview-page-1").assertIsDisplayed()
         composeRule.onNodeWithTag("saved-template-preview-enlarge").performClick()
