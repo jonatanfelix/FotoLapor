@@ -14,11 +14,11 @@ watermark position selector clips its fourth option at 360dp.
    grid, secondary actions in an overflow menu.
 2. Photo management: category, caption, order, fit/zoom/focal point and watermark move into
    the photo viewer as contextual controls.
-3. Report data entry: a single form screen with three sections, always-visible examples,
-   and one ordered save for basic details plus template fields.
+3. Report data entry: a single form screen with three sections, contextual example placeholders,
+   and one atomic save for basic details plus template fields.
 4. Report preview: document-first layout, compact page indicator and zoom stepper,
-   metadata behind the overflow menu, one inline warnings review that preserves per-warning
-   acceptance, technical strings removed from the default view.
+   metadata behind the overflow menu, one collapsible warning summary that preserves explicit
+   per-warning acceptance, technical strings removed from the default view.
 5. Camera watermark positions: 2 × 2 chip grid.
 6. Copy and vocabulary pass (Draf, Pratinjau, Buat ulang PDF, Susunan halaman, Tambah).
 7. PDF geometry: near-paper letterbox tone; portrait-dominant rows use 3:4 frames when the

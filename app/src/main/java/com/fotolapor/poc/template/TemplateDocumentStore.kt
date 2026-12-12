@@ -280,6 +280,8 @@ internal class TemplateDocumentStore(private val directory: File) {
                 com.fotolapor.poc.docx.TEMPLATE_NOTE_APPEARANCE_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
             if (template.omitEmptyBuiltInSections || template.bodyBlocks.any { it is TemplateBodyBlock.HeroGallery })
                 com.fotolapor.poc.docx.TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
+            if (template.photoCompositionV2)
+                com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
             template.schemaVersion,
         )
         return template.copy(schemaVersion = requiredSchemaVersion)
@@ -837,6 +839,9 @@ internal class TemplateDocumentStore(private val directory: File) {
         if (document.schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION) {
             output.writeBoolean(document.omitEmptyBuiltInSections)
         }
+        if (document.schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION) {
+            output.writeBoolean(document.photoCompositionV2)
+        }
     }
 
     private fun writeCanvasPage(output: DataOutputStream, page: CanvasPage) {
@@ -1063,6 +1068,8 @@ internal class TemplateDocumentStore(private val directory: File) {
         } else null
         val omitEmptyBuiltInSections =
             schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION && input.readBoolean()
+        val photoCompositionV2 =
+            schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION && input.readBoolean()
         return TemplateDocument(
             blocks = blocks,
             scalarTokens = scalarTokens,
@@ -1085,6 +1092,7 @@ internal class TemplateDocumentStore(private val directory: File) {
             formFields = formFields,
             photoCategories = photoCategories,
             omitEmptyBuiltInSections = omitEmptyBuiltInSections,
+            photoCompositionV2 = photoCompositionV2,
             documentPalette = palette,
             companyFooter = companyFooter,
             headingRoles = headingRoles,

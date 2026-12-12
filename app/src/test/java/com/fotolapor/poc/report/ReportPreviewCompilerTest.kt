@@ -47,6 +47,10 @@ class ReportPreviewCompilerTest {
                 val saved = store.save(template.name, compiled)
                 val reloaded = store.loadPinnedRevision(saved.id, saved.contentRevision, saved.schemaVersion, saved.contentSha256)
                 assertEquals(template.id, duplicate.source.bodyBlocks, reloaded.document.bodyBlocks)
+                assertEquals(template.id, duplicate.source.photoCompositionV2, reloaded.document.photoCompositionV2)
+                if (duplicate.source.photoCompositionV2) {
+                    assertEquals(com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION, saved.schemaVersion)
+                }
                 assertEquals(template.id, duplicate.source.headerBlocks, reloaded.document.headerBlocks)
                 assertEquals(template.id, duplicate.source.formFields, reloaded.document.formFields)
                 assertEquals(template.id, duplicate.source.photoFlowMappings, reloaded.document.photoFlowMappings)

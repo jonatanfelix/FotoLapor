@@ -75,6 +75,7 @@ internal class TemplateDraftFile(directory: File) {
                         .rendererConfig(source.getBoolean("watermarkGps")),
                     formFields = fields,
                     omitEmptyBuiltInSections = source.optBoolean("omitEmptySections"),
+                    photoCompositionV2 = source.optBoolean("photoCompositionV2"),
                 )
             },
             photosPerPage = root.optInt("photosPerPage").takeIf { it != 0 },
@@ -107,6 +108,7 @@ internal class TemplateDraftFile(directory: File) {
                         ReportPhotoWatermarkConfigV1.fromTemplate(source.photoWatermarkDefaults)))
                     .put("watermarkGps", source.photoWatermarkDefaults.includeGps)
                     .put("omitEmptySections", source.omitEmptyBuiltInSections)
+                    .put("photoCompositionV2", source.photoCompositionV2)
                     .put("scalarTokens", JSONArray(source.scalarTokens.toList()).takeIf { source.omitEmptyBuiltInSections })
                     .put("fieldOrder", JSONArray(source.formFields.map { it.fieldId }).takeIf { source.omitEmptyBuiltInSections })
             })

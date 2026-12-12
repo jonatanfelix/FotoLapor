@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
@@ -121,6 +122,7 @@ fun WorkspaceHeader(
     statusText: String,
     statusTone: StatusTone,
     onBack: () -> Unit,
+    onOpenProject: (() -> Unit)? = null,
     menu: @Composable (dismiss: () -> Unit) -> Unit,
 ) {
     var menuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
@@ -167,14 +169,23 @@ fun WorkspaceHeader(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(UiSpace.sm),
             ) {
-                Text(
-                    context,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
+                Box(
+                    modifier = Modifier.weight(1f, fill = false).then(
+                        if (onOpenProject == null) Modifier else Modifier
+                            .clickable(onClickLabel = "Buka proyek", onClick = onOpenProject)
+                            .heightIn(min = 48.dp)
+                            .testTag("report-project-breadcrumb"),
+                    ),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        context,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (onOpenProject != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 StatusPill(statusText, statusTone)
             }
         }
@@ -281,7 +292,7 @@ fun DetailEntryRow(
 
 /** Empty photo state: one sentence, one move. */
 @Composable
-fun EmptyPhotosState(onCapture: () -> Unit, onImport: (() -> Unit)?) {
+fun EmptyPhotosState(onImport: (() -> Unit)?) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(vertical = UiSpace.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -294,11 +305,6 @@ fun EmptyPhotosState(onCapture: () -> Unit, onImport: (() -> Unit)?) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(UiSpace.sm))
-        androidx.compose.material3.Button(
-            onClick = onCapture,
-            modifier = Modifier.heightIn(min = 48.dp),
-            shape = RoundedCornerShape(14.dp),
-        ) { Text("Ambil foto") }
         if (onImport != null) {
             androidx.compose.material3.TextButton(onClick = onImport) { Text("Impor dari galeri") }
         }

@@ -208,15 +208,24 @@ internal fun VerifyPhotoSealButton() {
  */
 @Composable
 internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository) {
-    var evidence by remember(photo.id) { mutableStateOf<PhotoEvidenceEntity?>(null) }
-    var loaded by remember(photo.id) { mutableStateOf(false) }
-    var retrying by remember(photo.id) { mutableStateOf(false) }
+    var evidence by remember(photo) { mutableStateOf<PhotoEvidenceEntity?>(null) }
+    var loaded by remember(photo) { mutableStateOf(false) }
+    var retrying by remember(photo) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(photo.id) {
-        evidence = withContext(Dispatchers.IO) {
-            runCatching { repository.evidenceForPhoto(photo.id) }.getOrNull()
-        }
-        loaded = true
+    LaunchedEffect(photo) {
+        var attempts = 0
+        do {
+            evidence = try {
+                repository.evidenceForPhoto(photo.id)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+            loaded = true
+            if (evidence?.state != "PENDING") break
+            kotlinx.coroutines.delay(300)
+        } while (++attempts < 20)
     }
     val current = evidence
     when {
@@ -227,9 +236,16 @@ internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository)
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag("photo-evidence-status"),
         )
+        current.state == "BROKEN" || current.state == "GPS_REVOKED" -> Text(
+            if (current.state == "BROKEN") "Segel tidak utuh. Periksa foto asli dan salinan tersegel."
+            else "Izin GPS dicabut. Salinan tanpa koordinat ini bukan bukti tersegel.",
+            color = Color(0xFFFFB4AB),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.testTag("photo-evidence-status"),
+        )
         current.state == "SEALED" -> Text(
             "Tersegel ${if (current.origin == "CAMERA") "saat diambil" else "saat diimpor"} · " +
-                "penanda ${current.signerFingerprint?.take(12) ?: "?"}… · utuh sejak disegel di perangkat ini.",
+                "penanda ${current.signerFingerprint?.take(12) ?: "?"}… · berkas cocok dengan segel.",
             color = Color(0xFFB8C0CC),
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag("photo-evidence-status"),

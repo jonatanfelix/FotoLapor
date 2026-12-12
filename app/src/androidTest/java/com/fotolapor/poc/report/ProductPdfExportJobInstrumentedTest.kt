@@ -105,6 +105,14 @@ class ProductPdfExportJobInstrumentedTest {
         assertEquals(jobId, nextPointer.jobId)
         assertNotEquals(firstAttemptId, nextPointer.attemptId)
         assertEquals(nextPointer, reloadedStore.loadPointer(reportId))
+
+        // A retry must keep the original before/after group as well as sort order.
+        val pairId = UUID.randomUUID().toString()
+        val paired = snapshot.copy(orderedPhotoSources = photos.map { it.copy(pairId = pairId) })
+        val pairedJob = UUID.randomUUID().toString()
+        val pairedDigest = firstStore.saveSnapshot(pairedJob, paired)
+        assertEquals(paired, reloadedStore.loadSnapshot(pairedJob, pairedDigest))
+
         directory.deleteRecursively()
     }
 

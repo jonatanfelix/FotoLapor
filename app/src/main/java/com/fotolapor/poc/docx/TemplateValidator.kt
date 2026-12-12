@@ -179,6 +179,8 @@ data class TemplateDocument(
     val headingRoles: Map<Int, PageHeadingRole> = emptyMap(),
     /** Native built-ins can opt into hiding a section heading when its next block has no data. */
     internal val omitEmptyBuiltInSections: Boolean = false,
+    /** Opt-in catalog photo composition. Never infer it from the current app version. */
+    internal val photoCompositionV2: Boolean = false,
     /** Optional placement for a single header logo; imported headers retain their original layout. */
     val logoSettings: TemplateLogoSettings? = null,
 ) {

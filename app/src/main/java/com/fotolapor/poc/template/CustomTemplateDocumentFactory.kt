@@ -468,6 +468,7 @@ internal object CustomTemplateDocumentFactory {
             companyFooter = companyFooter,
             headingRoles = headingRoles,
             omitEmptyBuiltInSections = preserveCatalogLayout,
+            photoCompositionV2 = originalDocument?.photoCompositionV2 == true,
         )
         return document.copy(photoFlowMappings = photoFlowMappings)
     }

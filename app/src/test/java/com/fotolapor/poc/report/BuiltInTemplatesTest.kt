@@ -12,7 +12,7 @@ class BuiltInTemplatesTest {
         assertEquals(listOf("Kunjungan Sales", "Teknisi AC", "Progres Proyek", "Inspeksi Lokasi", "Cleaning Service", "Maintenance", "Instalasi Perangkat", "Dokumentasi Umum"), templates.map { it.name })
         assertEquals(8, templates.map { it.id }.toSet().size)
         assertTrue(templates.all { it.schemaVersion == 1 })
-        assertEquals(listOf(2, 3, 2, 2, 3, 2, 3, 3), templates.map { it.contentRevision })
+        assertEquals(listOf(3, 3, 2, 3, 3, 3, 3, 4), templates.map { it.contentRevision })
         assertTrue(templates.all { it.sha256 == BuiltInTemplates.sha256(it.canonicalDefinition) && it.sha256.length == 64 })
         assertTrue(templates.all {
             it.metadataFields == listOf("JUDUL", "TANGGAL", "PETUGAS", "LOKASI", "CATATAN")
@@ -58,13 +58,14 @@ class BuiltInTemplatesTest {
             assertEquals(stored, BuiltInTemplates.resolve(id, revision, stored.sha256))
             assertEquals("generic", stored.layoutId)
         }
-        assertEquals("sales-v2", BuiltInTemplates.all.single { it.id == "builtin.sales" }.layoutId)
+        assertEquals("sales-v3", BuiltInTemplates.all.single { it.id == "builtin.sales" }.layoutId)
         assertEquals("ac-service-v2", BuiltInTemplates.all.single { it.id == "builtin.ac" }.layoutId)
         assertEquals("construction-progress-v2", BuiltInTemplates.all.single { it.id == "builtin.progress" }.layoutId)
-        assertEquals("warehouse-inspection-v2", BuiltInTemplates.all.single { it.id == "builtin.inspection" }.layoutId)
+        assertEquals("warehouse-inspection-v3", BuiltInTemplates.all.single { it.id == "builtin.inspection" }.layoutId)
         assertEquals("cleaning-v3", BuiltInTemplates.all.single { it.id == "builtin.cleaning" }.layoutId)
+        assertEquals("maintenance-v3", BuiltInTemplates.all.single { it.id == "builtin.maintenance" }.layoutId)
         assertEquals("installation-v3", BuiltInTemplates.all.single { it.id == "builtin.installation" }.layoutId)
-        assertEquals("general-v3", BuiltInTemplates.all.single { it.id == "builtin.general" }.layoutId)
+        assertEquals("general-v4", BuiltInTemplates.all.single { it.id == "builtin.general" }.layoutId)
         listOf(
             "builtin.cleaning" to "cleaning-v2",
             "builtin.installation" to "installation-v2",

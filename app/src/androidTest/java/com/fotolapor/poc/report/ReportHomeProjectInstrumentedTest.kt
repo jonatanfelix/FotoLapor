@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertTextEquals
@@ -87,14 +88,33 @@ class ReportHomeProjectInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag("dashboard-create-report"))
         composeRule.onNodeWithTag("dashboard-create-report").performClick()
         composeRule.previewAndUseTemplate("select-builtin-template-builtin.sales")
-        composeRule.onNodeWithText("Pilih proyek di beranda sebelum menyimpan laporan.").assertIsDisplayed()
+        composeRule.onNodeWithTag("create-project-empty").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Judul").performTextInput("Tanpa proyek")
         composeRule.onNodeWithTag("new-report-staff").performTextReplacement("Petugas")
         composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
+        composeRule.onNodeWithTag("report-action-error").performScrollTo()
+            .assertTextEquals("Pilih atau buat proyek sebelum menyimpan laporan.")
         val emptyDb = ReportDatabase.open(context, databaseName)
         try {
             assertEquals(0, runBlocking { emptyDb.reportDao().all().size })
         } finally { emptyDb.close() }
+
+        composeRule.onNodeWithTag("create-project-inline").performScrollTo().performClick()
+        composeRule.onNodeWithTag("project-name").performTextInput("Proyek di dalam form")
+        composeRule.onNodeWithTag("project-save").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodes(hasText("Proyek aktif: Proyek di dalam form")).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("new-report-title").performScrollTo()
+        composeRule.onNodeWithText("Tanpa proyek").assertIsDisplayed()
+        composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
+        val savedDb = ReportDatabase.open(context, databaseName)
+        try {
+            composeRule.waitUntil(10_000L) { runBlocking { savedDb.reportDao().all().size == 1 } }
+            val saved = runBlocking { savedDb.reportDao().all().single() }
+            assertEquals("Tanpa proyek", saved.title)
+            assertEquals("Proyek di dalam form", runBlocking { savedDb.reportDao().projectById(saved.projectId) }?.name)
+        } finally { savedDb.close() }
     }
 
     @Test fun changingTemplateAfterRejectedSaveReturnsToPicker() {
@@ -111,8 +131,7 @@ class ReportHomeProjectInstrumentedTest {
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
             .sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Ganti template"))
-        composeRule.onNodeWithText("Ganti template").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Ganti template").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         composeRule.onRoot().printToLog("FotoLaporProjectNavigation")
         val screenshot = composeRule.onRoot().captureToImage().asAndroidBitmap()
@@ -225,15 +244,20 @@ class ReportHomeProjectInstrumentedTest {
         } finally { detailScreenshot.recycle() }
         composeRule.onNodeWithTag("report-row-${fixture.second}").performClick()
         composeRule.onNodeWithTag("report-project-breadcrumb").assertIsDisplayed()
-        composeRule.onNodeWithText("Proyek: Detail Fixture").assertIsDisplayed()
+        composeRule.onNodeWithText("Detail Fixture", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Laporan Detail").assertIsDisplayed()
-        composeRule.onNodeWithText("2026-10-25 · DRAFT").assertIsDisplayed()
-        composeRule.onNodeWithText("Urutan foto: Otomatis").assertIsDisplayed()
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Template: Kunjungan Sales"))
-        composeRule.onNodeWithText("Template: Kunjungan Sales").assertIsDisplayed()
-        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Petugas: QA"))
-        composeRule.onNodeWithText("Petugas: QA").assertIsDisplayed()
+        composeRule.onNodeWithText("Draf").assertIsDisplayed()
+        // The photo-first workspace keeps metadata in Detail, not in a second read-only list.
+        val saved = ReportDatabase.open(context, databaseName)
+        try {
+            val row = requireNotNull(runBlocking { saved.reportDao().byId(fixture.second) })
+            assertEquals(fixture.first, row.projectId)
+            assertEquals("2026-10-25", row.jobDate)
+            assertEquals("DRAFT", row.status)
+            assertEquals("AUTO", row.photoOrderMode)
+            assertEquals("QA", row.staffName)
+            assertEquals(BuiltInTemplates.all.first().name, row.templateName)
+        } finally { saved.close() }
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("edit-report-details"))
         composeRule.onNodeWithTag("edit-report-details").assertExists()
@@ -254,12 +278,15 @@ class ReportHomeProjectInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("edit-report-details"))
         composeRule.onNodeWithTag("edit-report-details").assertExists()
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("photo-preview-detail-photo-${fixture.second}-0"))
-        composeRule.onNodeWithText("Foto 1").assertIsDisplayed()
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("photo-preview-detail-photo-${fixture.second}-1"))
-        composeRule.onNodeWithText("Foto 2").assertIsDisplayed()
+        repeat(2) { index ->
+            val tag = "photo-strip-detail-photo-${fixture.second}-$index"
+            composeRule.waitUntil(10_000L) {
+                runCatching {
+                    composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag(tag))
+                    composeRule.onNodeWithTag(tag).assertIsDisplayed()
+                }.isSuccess
+            }
+        }
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("import-photos"))
         composeRule.onNodeWithTag("import-photos").assertIsDisplayed()
@@ -267,9 +294,9 @@ class ReportHomeProjectInstrumentedTest {
             .performScrollToNode(hasTestTag("open-report-preview"))
         composeRule.onNodeWithTag("open-report-preview").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodes(hasTestTag("product-pdf-export")).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodes(hasTestTag("preview-primary-action")).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("preview-primary-action").assertIsDisplayed()
 
     }
     @Test fun lastProjectRestoresAsVisibleContextWithoutChangingActiveReport() {
@@ -327,12 +354,25 @@ class ReportHomeProjectInstrumentedTest {
         }.isSuccess
         assertFalse("A different project's report must not appear in the selected Project", otherProjectVisible)
         assertTrue(runBlocking { store.get() == fixture.third })
+        val home = composeRule.onNodeWithTag("report-home-list")
+        home.performScrollToNode(hasTestTag("project-detail-back"))
         composeRule.onNodeWithTag("project-detail-back").performClick()
-        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag("dashboard-capture"))
-        composeRule.onNodeWithTag("dashboard-capture").performClick()
-        composeRule.onNodeWithTag("camera-report-title").assertIsDisplayed()
-        composeRule.onNodeWithText("Report Beta").assertIsDisplayed()
+        home.performScrollToNode(hasTestTag("dashboard-capture"))
+        composeRule.onNodeWithTag("dashboard-capture").assertTextEquals("Ambil foto · pilih laporan dulu").performClick()
+        composeRule.onNodeWithTag("camera-report-title").assertDoesNotExist()
+        composeRule.onNodeWithText("Pilih laporan dari proyek Alpha Fixture.").assertIsDisplayed()
         assertEquals(fixture.third, runBlocking { store.get() })
+        composeRule.onNodeWithTag("camera-needs-report-choose").performClick()
+        home.performScrollToNode(hasTestTag("report-row-${fixture.second}"))
+        composeRule.onNodeWithTag("report-row-${fixture.third}").assertDoesNotExist()
+        composeRule.onNodeWithTag("report-row-${fixture.second}").performClick()
+        home.performScrollToNode(hasTestTag("open-camera"))
+        composeRule.onNodeWithTag("open-camera").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodes(hasTestTag("camera-report-title")).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("camera-report-title").assertTextEquals("Report Alpha")
+        assertEquals(fixture.second, runBlocking { store.get() })
         val cameraRouteScreenshot = composeRule.onRoot().captureToImage().asAndroidBitmap()
         try {
             File(requireNotNull(context.getExternalFilesDir(null)), "project-switch-active-camera.png")
@@ -340,6 +380,58 @@ class ReportHomeProjectInstrumentedTest {
                     check(cameraRouteScreenshot.compress(Bitmap.CompressFormat.PNG, 100, it))
                 }
         } finally { cameraRouteScreenshot.recycle() }
+    }
+
+    @Test fun newlyCreatedProjectWithNoReportsNeverOpensThePreviousProjectsCamera() {
+        val active = PreferenceActiveReportStore(context, activeKey)
+        val last = PreferenceLastProjectStore(context, lastProjectKey)
+        val db = ReportDatabase.open(context, databaseName)
+        try {
+            val repository = ReportRepository(db.reportDao(), active)
+            val old = runBlocking {
+                val project = repository.createProject("Proyek Lama")
+                last.set(project.id)
+                repository.createDraft(project.id, BuiltInTemplates.all.first(),
+                    "Laporan Lama", "2026-12-12", "QA", null)
+            }
+            composeRule.activityRule.scenario.recreate()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodes(hasText("Proyek aktif: Proyek Lama")).fetchSemanticsNodes().isNotEmpty()
+            }
+            val home = composeRule.onNodeWithTag("report-home-list")
+            home.performScrollToNode(hasTestTag("project-create"))
+            composeRule.onNodeWithTag("project-create").performClick()
+            composeRule.onNodeWithTag("project-name").performTextInput("Proyek Baru")
+            composeRule.onNodeWithTag("project-save").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodes(hasText("Proyek aktif: Proyek Baru")).fetchSemanticsNodes().isNotEmpty()
+            }
+            home.performScrollToNode(hasTestTag("dashboard-capture"))
+            composeRule.onNodeWithTag("dashboard-capture").assertTextEquals("Ambil foto · pilih laporan dulu")
+            composeRule.onNodeWithTag("bottom-nav-camera").performClick()
+            composeRule.onNodeWithTag("camera-report-title").assertDoesNotExist()
+            composeRule.onNodeWithTag("camera-needs-report-choose").assertDoesNotExist()
+            composeRule.onNodeWithText("Belum ada laporan aktif di proyek Proyek Baru.").assertIsDisplayed()
+            assertEquals(old.id, runBlocking { active.get() })
+            composeRule.onNodeWithTag("camera-needs-report-create").performClick()
+            composeRule.previewAndUseTemplate("select-builtin-template-builtin.sales")
+            composeRule.onNodeWithTag("report-project").assertTextEquals("Proyek aktif: Proyek Baru")
+            composeRule.onNodeWithTag("new-report-title").performTextInput("Laporan Baru")
+            composeRule.onNodeWithTag("new-report-staff").performTextReplacement("QA")
+            composeRule.onNodeWithText("Simpan laporan").performScrollTo().performClick()
+            composeRule.waitUntil(15_000L) {
+                composeRule.onAllNodes(hasTestTag("camera-report-title")).fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("camera-report-title").assertTextEquals("Laporan Baru")
+            runBlocking {
+                val current = repository.allReports().single { it.title == "Laporan Baru" }
+                assertEquals(current.id, active.get())
+                assertEquals(current.projectId, last.get())
+                assertTrue(current.projectId != old.projectId)
+                assertEquals(old.projectId, repository.report(old.id)?.projectId)
+                assertTrue(db.photoDao().allPhotosForReport(old.id).isEmpty())
+            }
+        } finally { db.close() }
     }
 
     @Test fun archiveAndRestoreProjectPreservesReportAndActiveSession() {
@@ -532,8 +624,7 @@ class ReportHomeProjectInstrumentedTest {
         composeRule.previewAndUseTemplate("select-builtin-template-builtin.ac")
         composeRule.onNodeWithText("Judul").performTextInput("Cancelled Draft")
         composeRule.onNodeWithTag("new-report-staff").performTextReplacement("Fixture QA")
-        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Ganti template"))
-        composeRule.onNodeWithText("Ganti template").performClick()
+        composeRule.onNodeWithText("Ganti template").performScrollTo().performClick()
         composeRule.onNodeWithTag("select-builtin-template-builtin.ac").assertExists()
         composeRule.activityRule.scenario.onActivity { activity ->
             activity.onBackPressedDispatcher.onBackPressed()
@@ -562,13 +653,36 @@ class ReportHomeProjectInstrumentedTest {
             runBlocking { PreferenceActiveReportStore(context, activeKey).get() } == created.id
         }
         assertEquals(created.id, runBlocking { PreferenceActiveReportStore(context, activeKey).get() })
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("report-row-${created.id}"))
-        composeRule.onNodeWithTag("report-row-${created.id}").assertIsDisplayed().performClick()
-        composeRule.onNodeWithTag("edit-report-details").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            runCatching {
+                composeRule.onNodeWithTag("report-home-list")
+                    .performScrollToNode(hasTestTag("report-row-${created.id}"))
+                composeRule.onNodeWithTag("report-row-${created.id}").assertIsDisplayed()
+            }.isSuccess
+        }
+        composeRule.onNodeWithTag("report-row-${created.id}").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag("edit-report-details"))
+        composeRule.onNodeWithTag("edit-report-details").performClick()
         composeRule.onNodeWithTag("report-edit-title").performTextReplacement("Alpha Edited Draft")
-        composeRule.onNodeWithTag("report-details-save").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            runCatching { composeRule.onNodeWithTag("report-details-save").assertIsEnabled() }.isSuccess
+        }
+        val details = mapOf(
+            "ac-keluhan" to "Pendingin kurang dingin",
+            "ac-tindakan" to "Bersihkan filter",
+            "ac-hasil" to "Suhu kembali normal",
+        )
+        details.forEach { (field, value) ->
+            composeRule.onNodeWithTag("report-field-$field").performScrollTo().performTextReplacement(value)
+        }
+        composeRule.onNodeWithTag("report-details-save").performClick()
         composeRule.waitUntil(10_000) { storedReport(created.id)?.title == "Alpha Edited Draft" }
+        val fieldsDb = ReportDatabase.open(context, databaseName)
+        try {
+            val saved = runBlocking { fieldsDb.reportDao().fieldValues(created.id) }.associateBy { it.fieldId }
+            details.forEach { (field, value) -> assertTrue(saved.getValue(field).valueJson.contains(value)) }
+            assertTrue(runBlocking { fieldsDb.reportDao().fieldValues(betaReport.id) }.isEmpty())
+        } finally { fieldsDb.close() }
         assertEquals(alphaId, storedReport(created.id)?.projectId)
         assertEquals(betaId, storedReport(betaReport.id)?.projectId)
         assertEquals("Beta Report 1", storedReport(betaReport.id)?.title)
@@ -577,10 +691,19 @@ class ReportHomeProjectInstrumentedTest {
             storedReports().filter { it.projectId == alphaId && it.id != created.id }
                 .associate { it.id to it.templateDefinitionSha256 },
         )
-        assertTrue(
-            composeRule.onAllNodes(hasTestTag("report-edit-title")).fetchSemanticsNodes().isEmpty(),
-        )
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodes(hasTestTag("report-edit-title")).fetchSemanticsNodes().isEmpty()
+        }
+        home.performScrollToNode(hasTestTag("report-save-notice"))
+        composeRule.onNodeWithTag("report-save-notice").assertTextEquals("Detail laporan tersimpan.")
         saveScreenshot("two-projects-ten-reports-after-draft-edit.png")
+        home.performScrollToNode(hasTestTag("open-camera"))
+        composeRule.onNodeWithTag("open-camera").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodes(hasTestTag("camera-report-title")).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("camera-report-title").assertTextEquals("Alpha Edited Draft")
+        composeRule.onNodeWithTag("report-save-notice").assertDoesNotExist()
     }
 
     @Test fun cameraLayoutBoundsDoNotOverlapAt100PercentFontScale() {
@@ -982,7 +1105,6 @@ class ReportHomeProjectInstrumentedTest {
                 composeRule.onNodeWithTag("preview-page").assertIsDisplayed()
             }.isSuccess
         }
-        composeRule.onNodeWithTag("preview-page").performScrollTo()
         composeRule.waitForIdle()
         val previewBitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
         try {
@@ -990,7 +1112,7 @@ class ReportHomeProjectInstrumentedTest {
                 assertTrue(previewBitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
             }
         } finally { previewBitmap.recycle() }
-        composeRule.onNodeWithTag("preview-back").performScrollTo().performClick()
+        composeRule.onNodeWithTag("preview-back").assertIsDisplayed().performClick()
     }
 
     private fun evidenceDir(): File =

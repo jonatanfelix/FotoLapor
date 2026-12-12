@@ -157,6 +157,14 @@ interface ReportDao {
 
     @Query("SELECT * FROM reports WHERE id = :id LIMIT 1")
     suspend fun byId(id: String): ReportEntity?
+
+    // Synchronous by design: invoked only by the IO worker's streaming guard.
+    @Query(
+        "SELECT EXISTS(SELECT 1 FROM reports WHERE id = :reportId AND revision = :revision " +
+            "AND deleteState = 'ACTIVE' AND NOT EXISTS(SELECT 1 FROM photos WHERE reportId = :reportId " +
+            "AND deleteState = 'DELETE_PENDING'))",
+    )
+    fun canCopyPdfRevision(reportId: String, revision: Int): Boolean
     @Query("SELECT * FROM report_field_values WHERE reportId = :reportId ORDER BY fieldId ASC")
     suspend fun fieldValues(reportId: String): List<ReportFieldValueEntity>
 

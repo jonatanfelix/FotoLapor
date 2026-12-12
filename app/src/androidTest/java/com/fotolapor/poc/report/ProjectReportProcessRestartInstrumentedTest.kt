@@ -142,6 +142,21 @@ class ProjectReportProcessRestartInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("dashboard-capture"))
         composeRule.onNodeWithTag("dashboard-capture").performClick()
+        // Cold restart preserves both preferences, but Alpha must not silently send photos to Beta.
+        composeRule.onNodeWithTag("camera-report-title").assertDoesNotExist()
+        composeRule.onNodeWithTag("camera-needs-report-choose").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("report-row-$reportAlphaId"))
+        composeRule.onNodeWithTag("report-row-$reportBetaId").assertDoesNotExist()
+        assertEquals(reportBetaId, runBlocking { PreferenceActiveReportStore(context, activeKey).get() })
+        composeRule.onNodeWithTag("bottom-nav-home").performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("project-open-$projectBetaId"))
+        composeRule.onNodeWithTag("project-open-$projectBetaId").performClick()
+        composeRule.onNodeWithTag("bottom-nav-camera").performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodes(hasTestTag("camera-report-title")).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("camera-report-title").assertIsDisplayed()
         composeRule.onNodeWithText("Restart Report Beta").assertIsDisplayed()
         saveScreenshot("camera-destination-after-cold-restart.png")

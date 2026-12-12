@@ -6716,6 +6716,70 @@ class ReportHomeInstrumentedTest {
     }
 
 
+    @Test fun previewZoomPreservesShapeAndPinnedWarningsRevealTheFirstPendingAction() {
+        createDraft("Laporan uji pembesaran")
+        composeRule.onNodeWithText("Lanjutkan laporan aktif").performClick()
+        composeRule.onNodeWithTag("report-home-list")
+            .performScrollToNode(hasTestTag("open-report-preview"))
+        composeRule.onNodeWithTag("open-report-preview").performClick()
+        val page = composeRule.onNodeWithTag("preview-page")
+        val pinned = composeRule.onNodeWithTag("preview-primary-action")
+        composeRule.waitUntil(20_000L) {
+            runCatching {
+                page.assertExists()
+                pinned.assertIsEnabled().assertTextEquals("Periksa peringatan")
+            }.isSuccess
+        }
+        // Unclipped layout size, not the visible intersection with the viewport.
+        val original = page.fetchSemanticsNode().size
+        assertTrue(original.width > 0 && original.height > 0)
+        fun zoomTo(tag: String, percent: Int) {
+            composeRule.onNodeWithTag(tag).performScrollTo().assertIsEnabled().performClick()
+            composeRule.waitUntil(10_000L) {
+                runCatching {
+                    composeRule.onNodeWithTag("preview-zoom-value").assertTextEquals("$percent%")
+                    page.assertExists()
+                }.isSuccess
+            }
+            val rendered = page.fetchSemanticsNode().size
+            val expectedScale = percent / 100f
+            assertEquals("Width at $percent%", original.width * expectedScale, rendered.width.toFloat(), 2f)
+            assertEquals("Height at $percent%", original.height * expectedScale, rendered.height.toFloat(), 2f)
+        }
+        zoomTo("preview-zoom-out", 75)
+        composeRule.onNodeWithTag("preview-zoom-out").assertIsNotEnabled()
+        for (percent in 100..200 step 25) zoomTo("preview-zoom-in", percent)
+        composeRule.onNodeWithTag("preview-zoom-in").assertIsNotEnabled()
+        val viewport = composeRule.onNodeWithTag("preview-page-pan").fetchSemanticsNode()
+        val range = viewport.config[SemanticsProperties.HorizontalScrollAxisRange]
+        assertEquals(original.width.toFloat(), range.maxValue(), 2f)
+
+        // Do not scroll the warning into view from the test. That is the CTA's job,
+        // both on initial expansion and after scrolling away from an open review.
+        val first = composeRule.onNodeWithTag("preview-warning-accept-no-photos")
+        repeat(2) {
+            composeRule.onNodeWithTag("preview-zoom-out").performScrollTo()
+            pinned.assertIsDisplayed().performClick()
+            composeRule.waitUntil(10_000L) {
+                runCatching { first.assertIsDisplayed().assertIsFocused() }.isSuccess
+            }
+        }
+        first.performClick()
+        val location = "preview-warning-accept-missing-location"
+        val nextPending = if (composeRule.onAllNodesWithTag(location).fetchSemanticsNodes().isNotEmpty()) {
+            location
+        } else {
+            "preview-warning-accept-missing-report-note"
+        }
+        composeRule.onNodeWithTag("preview-zoom-out").performScrollTo()
+        pinned.assertTextEquals("Periksa peringatan").performClick()
+        composeRule.waitUntil(10_000L) {
+            runCatching {
+                composeRule.onNodeWithTag(nextPending).assertIsDisplayed().assertIsFocused()
+            }.isSuccess
+        }
+    }
+
     @Test fun reportPreviewRendersRealPagesAndRefreshesToTheLatestReportRevision() {
         val fixtures = listOf(
             insertPhotoFixture("realistic/hvac-repair.jpg", null),

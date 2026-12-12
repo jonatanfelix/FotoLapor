@@ -82,7 +82,7 @@ object BuiltInTemplates {
     val all = listOf(
         template(
             "builtin.sales", "Kunjungan Sales", "Catat kunjungan pelanggan", salesSections,
-            contentRevision = 2, layoutId = "sales-v2",
+            contentRevision = 3, layoutId = "sales-v3",
         ),
         template(
             "builtin.ac", "Teknisi AC", "Dokumentasikan pemeriksaan dan servis AC", acSections,
@@ -94,7 +94,7 @@ object BuiltInTemplates {
         ),
         template(
             "builtin.inspection", "Inspeksi Lokasi", "Dokumentasikan kondisi lokasi", inspectionSections,
-            contentRevision = 2, layoutId = "warehouse-inspection-v2",
+            contentRevision = 3, layoutId = "warehouse-inspection-v3",
         ),
         template(
             "builtin.cleaning", "Cleaning Service", "Catat pekerjaan kebersihan",
@@ -103,7 +103,7 @@ object BuiltInTemplates {
         ),
         template(
             "builtin.maintenance", "Maintenance", "Dokumentasikan pemeliharaan",
-            maintenanceSections, contentRevision = 2, layoutId = "maintenance-v2",
+            maintenanceSections, contentRevision = 3, layoutId = "maintenance-v3",
         ),
         template(
             "builtin.installation", "Instalasi Perangkat", "Catat pemasangan perangkat",
@@ -111,7 +111,7 @@ object BuiltInTemplates {
         ),
         template(
             "builtin.general", "Dokumentasi Umum", "Dokumentasikan pekerjaan lapangan",
-            generalSections, contentRevision = 3, layoutId = "general-v3",
+            generalSections, contentRevision = 4, layoutId = "general-v4",
         ),
     )
 
@@ -141,7 +141,30 @@ object BuiltInTemplates {
         generalSections, contentRevision = 2, layoutId = "general-v2",
     )
 
+    // Keep the original constructors, layout IDs and hashes for reports pinned before
+    // the caption/metadata update. Only a new report selects the redesigned layout.
+    private val legacySalesV2 = template(
+        "builtin.sales", "Kunjungan Sales", "Catat kunjungan pelanggan", salesSections,
+        contentRevision = 2, layoutId = "sales-v2",
+    )
+    private val legacyInspectionV2 = template(
+        "builtin.inspection", "Inspeksi Lokasi", "Dokumentasikan kondisi lokasi", inspectionSections,
+        contentRevision = 2, layoutId = "warehouse-inspection-v2",
+    )
+    private val legacyMaintenanceV2 = template(
+        "builtin.maintenance", "Maintenance", "Dokumentasikan pemeliharaan",
+        maintenanceSections, contentRevision = 2, layoutId = "maintenance-v2",
+    )
+    private val legacyGeneralV3 = template(
+        "builtin.general", "Dokumentasi Umum", "Dokumentasikan pekerjaan lapangan",
+        generalSections, contentRevision = 3, layoutId = "general-v3",
+    )
+
     val allRevisions = all + listOf(
+        legacySalesV2,
+        legacyInspectionV2,
+        legacyMaintenanceV2,
+        legacyGeneralV3,
         legacyCleaning,
         legacyMaintenance,
         legacyInstallation,

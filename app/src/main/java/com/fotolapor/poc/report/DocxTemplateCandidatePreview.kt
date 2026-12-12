@@ -40,10 +40,10 @@ internal object DocxTemplateCandidatePreviewBuilder {
 
     fun builtInSampleValues(template: BuiltInTemplate): Map<String, String> {
         val title = when (template.layoutId) {
-            "sales-v2" -> "LAPORAN KUNJUNGAN SALES"
+            "sales-v2", "sales-v3" -> "LAPORAN KUNJUNGAN SALES"
             "ac-service-v2" -> "LAPORAN SERVIS AC"
             "construction-progress-v2" -> "LAPORAN PROGRES KONSTRUKSI"
-            "warehouse-inspection-v2" -> "LAPORAN INSPEKSI GUDANG"
+            "warehouse-inspection-v2", "warehouse-inspection-v3" -> "LAPORAN INSPEKSI GUDANG"
             else -> "LAPORAN ${template.name.uppercase()}"
         }
         return sampleValues + ("JUDUL" to title)

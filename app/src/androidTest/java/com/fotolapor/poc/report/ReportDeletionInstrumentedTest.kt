@@ -5,10 +5,11 @@ import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -90,14 +91,8 @@ class ReportDeletionInstrumentedTest {
 
     @Test fun reportDetailOffersExplicitDeleteActionBeforeAnyDataIsRemoved() {
         createReport("Story 1.11 hapus")
-        composeRule.onNodeWithText("Story 1.11 hapus").performClick()
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
-
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasTestTag("delete-report"))
-        composeRule.onNodeWithTag("delete-report").performScrollTo().assertIsDisplayed().performClick()
+        val reportId = requireNotNull(runBlocking { repository.activeReportId() })
+        openReportDeletionDialog(reportId)
         awaitVisible("Hapus laporan")
         awaitVisible("FotoLapor akan menghapus foto asli yang disimpan FotoLapor")
         awaitVisible("gambar turunan FotoLapor")
@@ -111,49 +106,44 @@ class ReportDeletionInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasText("Story 1.11 hapus"))
         composeRule.onNodeWithText("Story 1.11 hapus").assertIsDisplayed()
-        runBlocking { assertNotNull(repository.report(requireNotNull(repository.activeReportId()))) }
+        assertEquals(reportId, runBlocking { repository.activeReportId() })
+        assertEquals("ACTIVE", runBlocking { repository.report(reportId)?.deleteState })
     }
 
     @Test fun photoRowOffersExplicitDeleteActionWithoutTouchingItsSource() {
         createReport("Story 1.11 foto")
         val reportId = requireNotNull(runBlocking { repository.activeReportId() })
         val photoId = UUID.randomUUID().toString()
-        runBlocking {
-            database.photoDao().insert(
-                PhotoEntity(
-                    id = photoId,
-                    reportId = reportId,
-                    sourceRelativePath = "photos/$reportId/$photoId.jpg",
-                    sourceKind = "CAMERA",
-                    sourceSha256 = "a".repeat(64),
-                    mimeType = "image/jpeg",
-                    byteSize = 1L,
-                    pixelWidth = 1,
-                    pixelHeight = 1,
-                    captureTimeUtcEpochMs = null,
-                    importedAtEpochMs = System.currentTimeMillis(),
-                    orientationDegrees = 0,
-                    sortOrder = 0,
-                    processingStatus = "SOURCE_SAVED",
-                ),
+        val path = "photos/$reportId/$photoId.jpg"
+        val original = File(context.filesDir, path)
+        check(original.parentFile?.isDirectory == true || original.parentFile?.mkdirs() == true)
+        val bitmap = Bitmap.createBitmap(16, 12, Bitmap.Config.ARGB_8888)
+        try {
+            original.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it)) }
+            val source = original.readBytes()
+            val photo = photoEntity(reportId, photoId, path, 0).copy(
+                sourceKind = "CAMERA", byteSize = original.length(), pixelWidth = 16, pixelHeight = 12,
+                sourceSha256 = MessageDigest.getInstance("SHA-256").digest(source)
+                    .joinToString("") { "%02x".format(it) },
             )
+            runBlocking { database.photoDao().insert(photo) }
+            openWorkspace(reportId)
+            openPhotoDeletionDialog(reportId, photoId, 1)
+            awaitVisible("Hapus foto")
+            awaitVisible("FotoLapor akan menghapus foto asli yang disimpan FotoLapor")
+            awaitVisible("gambar turunan FotoLapor")
+            awaitVisible("snapshot ekspor FotoLapor")
+            awaitVisible("PDF privat FotoLapor untuk laporan ini")
+            awaitVisible("File sumber di luar aplikasi")
+            awaitVisible("PDF yang sudah disalin ke lokasi pilihan Anda")
+            composeRule.onNodeWithText("Batal").assertIsDisplayed().performClick()
+            workspaceItem("photo-strip-$photoId")
+            assertEquals("ACTIVE", runBlocking { database.photoDao().photoForReport(reportId, photoId)?.deleteState })
+            assertArrayEquals("Cancel must not touch the camera original", source, original.readBytes())
+        } finally {
+            bitmap.recycle()
+            original.delete()
         }
-
-        composeRule.onNodeWithText("Story 1.11 foto").performClick()
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Foto 1"))
-        awaitVisible("Foto 1")
-        composeRule.onNodeWithTag("delete-photo-$photoId").assertIsDisplayed()
-        composeRule.onNodeWithTag("delete-photo-$photoId").performScrollTo().performClick()
-        awaitVisible("Hapus foto")
-        awaitVisible("FotoLapor akan menghapus foto asli yang disimpan FotoLapor")
-        awaitVisible("gambar turunan FotoLapor")
-        awaitVisible("snapshot ekspor FotoLapor")
-        awaitVisible("PDF privat FotoLapor untuk laporan ini")
-        awaitVisible("File sumber di luar aplikasi")
-        awaitVisible("PDF yang sudah disalin ke lokasi pilihan Anda")
-        composeRule.onNodeWithText("Batal").assertIsDisplayed().performClick()
-        assertNotNull(runBlocking { database.photoDao().photoForReport(reportId, photoId) })
     }
 
     @Test fun pendingReportRejectsPinnedCaptureAtCommitAndPreservesStagedSource() {
@@ -409,25 +399,8 @@ class ReportDeletionInstrumentedTest {
             assertTrue("Imported report copy must exist before deletion", privateCopy.isFile)
             assertArrayEquals(externalSourceBytes, privateCopy.readBytes())
             composeRule.activityRule.scenario.recreate()
-            // Title sits below the fold in the lazy home list; scroll it into
-            // composition instead of waiting for a node that is not yet composed.
-            composeRule.waitUntil(10_000L) {
-                runCatching {
-                    composeRule.onNodeWithTag("report-home-list")
-                        .performScrollToNode(hasText(title))
-                    composeRule.onNodeWithText(title).assertIsDisplayed()
-                }.isSuccess
-            }
-
-            composeRule.onNodeWithText(title).performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-            composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Foto 1"))
-            awaitVisible("Foto 1")
-            composeRule.onNodeWithTag("delete-photo-${imported.id}")
-                .performScrollTo().performClick()
+            openWorkspace(reportId)
+            openPhotoDeletionDialog(reportId, imported.id, 1)
             awaitVisible("Hapus foto")
             composeRule.onNodeWithTag("confirm-delete-photo-${imported.id}")
                 .performClick()
@@ -533,22 +506,9 @@ class ReportDeletionInstrumentedTest {
         }
 
         try {
-            composeRule.onNodeWithText(title).performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Foto 2"))
-            awaitVisible("Foto 2")
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Foto 1"))
-            awaitVisible("Foto 1")
-            val deletePhoto = composeRule.onNodeWithTag("delete-photo-$photoId")
-            deletePhoto.performScrollTo()
-            deletePhoto.assertIsDisplayed()
-            deletePhoto.performClick()
-            composeRule.waitUntil(10_000L) {
-                composeRule.onAllNodesWithTag("confirm-delete-photo-$photoId")
-                    .fetchSemanticsNodes().isNotEmpty()
-            }
-            composeRule.onNodeWithTag("confirm-delete-photo-$photoId").assertIsDisplayed()
+            openWorkspace(reportId)
+            workspaceItem("photo-strip-$siblingId")
+            openPhotoDeletionDialog(reportId, photoId, 2)
             awaitVisible("PDF privat FotoLapor")
             composeRule.onNodeWithTag("confirm-delete-photo-$photoId").performClick()
 
@@ -564,6 +524,8 @@ class ReportDeletionInstrumentedTest {
             assertFalse(derivative.exists())
             assertTrue(siblingFile.isFile)
             assertTrue(siblingDerivative.isFile)
+            assertArrayEquals(byteArrayOf(4, 5, 6), siblingFile.readBytes())
+            assertArrayEquals(byteArrayOf(10, 11, 12), siblingDerivative.readBytes())
             assertFalse(snapshot.exists())
             assertFalse(pointer.exists())
             assertFalse(privatePdf.exists())
@@ -610,15 +572,12 @@ class ReportDeletionInstrumentedTest {
         check(blocker.parentFile?.isDirectory == true || blocker.parentFile?.mkdirs() == true)
         blocker.writeText("test-only cleanup obstruction")
         try {
-            composeRule.onNodeWithText("Story 1.11 recovery").performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("delete-report"))
-            composeRule.onNodeWithTag("delete-report").performScrollTo().performClick()
+            openReportDeletionDialog(reportId)
             composeRule.onNodeWithTag("confirm-delete-report").performClick()
 
             assertEquals(WorkInfo.State.FAILED, awaitDeletionState(reportId, WorkInfo.State.FAILED).state)
+            workspaceItem("retry-deletion-$reportId")
             awaitVisible("Penghapusan gagal. Periksa penyimpanan")
-            composeRule.onNodeWithTag("retry-deletion-$reportId").performScrollTo().assertIsDisplayed()
             assertEquals("DELETE_PENDING", runBlocking { repository.report(reportId)?.deleteState })
             assertNotNull(runBlocking { repository.report(unrelated.id) })
 
@@ -639,6 +598,40 @@ class ReportDeletionInstrumentedTest {
         } finally {
             blocker.delete()
         }
+    }
+
+    // Resolve the exact generated IDs: titles, grid indices and active report can change.
+    private fun workspaceItem(tag: String) {
+        composeRule.waitUntil(10_000L) {
+            runCatching {
+                composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag(tag))
+                composeRule.onNodeWithTag(tag).assertIsDisplayed()
+            }.isSuccess
+        }
+    }
+
+    private fun openWorkspace(reportId: String) {
+        workspaceItem("report-row-$reportId")
+        composeRule.onNodeWithTag("report-row-$reportId").performClick()
+        workspaceItem("edit-report-details")
+    }
+
+    private fun openReportDeletionDialog(reportId: String) {
+        openWorkspace(reportId)
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasContentDescription("Tindakan lain"))
+        composeRule.onNodeWithContentDescription("Tindakan lain").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Hapus laporan").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("confirm-delete-report").assertIsDisplayed()
+        assertEquals("ACTIVE", runBlocking { repository.report(reportId)?.deleteState })
+    }
+
+    private fun openPhotoDeletionDialog(reportId: String, photoId: String, count: Int) {
+        workspaceItem("photo-strip-$photoId")
+        composeRule.onNodeWithTag("photo-strip-$photoId").performClick()
+        awaitVisible("Foto 1 dari $count")
+        composeRule.onNodeWithTag("photo-viewer-delete").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("confirm-delete-photo-$photoId").assertIsDisplayed()
+        assertEquals("ACTIVE", runBlocking { database.photoDao().photoForReport(reportId, photoId)?.deleteState })
     }
 
     private fun createReport(title: String) {

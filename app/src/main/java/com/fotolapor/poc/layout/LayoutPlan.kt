@@ -482,8 +482,14 @@ object LayoutPlanner {
             val cellWidth = if (style == null) availableWidth else minOf(availableWidth, style.size.maxHeightPoints * ratio)
             if (cellWidth <= 0f) throw LayoutException("Photo grid spacing exceeds page body width")
             val frameHeight = if (style == null) photoHeight else cellWidth / ratio
-            val firstPageCaptionLines = if (style == null) Int.MAX_VALUE else
-                ((footerTop - contentStartY - frameHeight) / CAPTION_LINE_HEIGHT).toInt().coerceAtLeast(0)
+            val firstPageCaptionLines = when {
+                style == null && !template.photoCompositionV2 -> Int.MAX_VALUE
+                else -> {
+                    val captionGap = if (style == null) 8f else 0f
+                    ((footerTop - contentStartY - frameHeight - captionGap) / CAPTION_LINE_HEIGHT)
+                        .toInt().coerceAtLeast(0)
+                }
+            }
             var nextIndex = 0
             while (nextIndex < items.size) {
                 val pageLimit = template.photosPerPage
@@ -1193,8 +1199,16 @@ object LayoutPlanner {
             val hero = items.first()
             val candidates = items.drop(1)
             val totalWidth = contentRight - contentLeft
-            val heroBandHeight = if (candidates.isEmpty()) 240f else 200f
-            var stackCount = minOf(candidates.size, 4)
+            val attached = template.photoCompositionV2
+            val heroBandHeight = when {
+                attached && candidates.isEmpty() -> 300f
+                attached -> 260f
+                candidates.isEmpty() -> 240f
+                else -> 200f
+            }
+            // New revisions reserve room below EACH supporting image for its own
+            // caption. Older reports retain their original grouped caption band.
+            var stackCount = minOf(candidates.size, if (attached) 2 else 4)
             while (stackCount > 1 && (heroBandHeight - GAP * (stackCount - 1)) / stackCount < 60f) {
                 stackCount--
             }
@@ -1216,14 +1230,25 @@ object LayoutPlanner {
                 contentLeft
             }
             val rightWidth = maxOf(0f, totalWidth - heroWidth - GAP)
-            val cellHeight = if (rest.isEmpty()) heroHeight else (heroHeight - GAP * (rest.size - 1)) / rest.size
             val heroCaption = wrap(hero.caption, maxOf(1, minOf(MAX_TEXT_CHARS, (heroWidth / 6f).toInt())))
             val restCaptions = rest.map {
                 wrap(it.caption, maxOf(1, minOf(MAX_TEXT_CHARS, (rightWidth / 6f).toInt())))
             }
-            val bandLines = maxOf(heroCaption.size, restCaptions.sumOf { it.size })
+            val railCaptionHeight = if (!attached) 0f else restCaptions.sumOf { lines ->
+                if (lines.isEmpty()) 0.0 else 4.0 + lines.size * CAPTION_LINE_HEIGHT
+            }.toFloat()
+            val cellHeight = if (rest.isEmpty()) heroHeight else
+                (heroHeight - GAP * (rest.size - 1) - railCaptionHeight) / rest.size
+            val bandLines = if (attached) heroCaption.size else maxOf(heroCaption.size, restCaptions.sumOf { it.size })
             val bandHeight = if (bandLines > 0) 8f + bandLines * CAPTION_LINE_HEIGHT else 0f
             val blockHeight = heroHeight + bandHeight
+            if (attached && (cellHeight < 72f || blockHeight > footerTop - contentStartY ||
+                    template.photosPerPage?.let { pagePhotoCount + rest.size + 1 > it } == true)) {
+                // Do not shrink evidence to a sliver or truncate its caption: the
+                // regular flow can continue very long captions onto another page.
+                addPhotos(items, columns)
+                return
+            }
             if (blockHeight > footerTop - contentStartY) {
                 throw LayoutException("Hero photo exceeds page body bounds")
             }
@@ -1242,25 +1267,37 @@ object LayoutPlanner {
                     LayoutTextStyle.CAPTION,
                 )
             }
+            val railLeft = contentLeft + heroWidth + GAP
+            var railTop = cursor
+            fun railCaption(lines: List<String>, start: Float): Float {
+                var y = start
+                lines.forEach { line ->
+                    page += LayoutElement.Text(
+                        line,
+                        LayoutRect(railLeft, y, contentRight, y + CAPTION_LINE_HEIGHT),
+                        LayoutTextStyle.CAPTION,
+                    )
+                    y += CAPTION_LINE_HEIGHT
+                }
+                return y
+            }
             rest.forEachIndexed { index, photo ->
-                val top = cursor + index * (cellHeight + GAP)
+                val top = if (attached) railTop else cursor + index * (cellHeight + GAP)
                 page += LayoutElement.Photo(
                     photo,
                     FitMode.valueOf(photo.placement.fitMode.name),
-                    LayoutRect(contentLeft + heroWidth + GAP, top, contentRight, top + cellHeight),
+                    LayoutRect(railLeft, top, contentRight, top + cellHeight),
                     watermarkLinesFor(photo),
                 )
+                if (attached) {
+                    val lines = restCaptions[index]
+                    val captionGap = if (lines.isEmpty()) 0f else 4f
+                    railTop = railCaption(lines, top + cellHeight + captionGap) + GAP
+                }
             }
-            var captionTop = cursor + heroHeight + 8f
-            restCaptions.flatten().forEach { line ->
-                page += LayoutElement.Text(
-                    line,
-                    LayoutRect(contentLeft + heroWidth + GAP, captionTop, contentRight, captionTop + CAPTION_LINE_HEIGHT),
-                    LayoutTextStyle.CAPTION,
-                )
-                captionTop += CAPTION_LINE_HEIGHT
-            }
-            cursor += blockHeight
+            if (attached) pagePhotoCount += 1 + rest.size
+            else railCaption(restCaptions.flatten(), cursor + heroHeight + 8f)
+            cursor += blockHeight + if (attached) GAP else 0f
             if (overflow.isNotEmpty()) addPhotos(overflow, columns)
         }
         val bodyBlocks = template.bodyBlocks.ifEmpty {
@@ -1325,12 +1362,14 @@ object LayoutPlanner {
             }
         }
         fun blockHasNoPhotos(block: TemplateBodyBlock?): Boolean = when (block) {
-            is TemplateBodyBlock.HeroGallery -> !block.threePhotoOnly && pendingGalleryPhotoCount() == 0
+            is TemplateBodyBlock.HeroGallery ->
+                (!block.threePhotoOnly || template.photoCompositionV2) && pendingGalleryPhotoCount() == 0
             is TemplateBodyBlock.Paragraph -> {
                 val category = block.blocks.singleOrNull() as? TokenBlock.PhotoCategory
                 when {
                     category != null -> photos.none { it.sourceCategoryId == category.category || it.category == category.category }
-                    photos.isEmpty() -> block.blocks.any { it is TokenBlock.PhotoTimeline }
+                    photos.isEmpty() -> block.blocks.any { it is TokenBlock.PhotoTimeline ||
+                        (template.photoCompositionV2 && it is TokenBlock.PhotoGrid) }
                     else -> false
                 }
             }
@@ -1350,7 +1389,12 @@ object LayoutPlanner {
                 return@forEachIndexed
             }
             if (paragraphIsEmptyLabel(bodyBlock)) return@forEachIndexed
-            val nextPhotoColumns = bodyBlocks.getOrNull(index + 1)?.let(::photoColumns)
+            val nextBlock = bodyBlocks.getOrNull(index + 1)
+            if (template.photoCompositionV2 && heading != null && nextBlock is TemplateBodyBlock.Table &&
+                nextBlock.rows.size > 1 && nextBlock.rows.drop(1).all(::rowIsEmptyDynamic)) {
+                return@forEachIndexed
+            }
+            val nextPhotoColumns = nextBlock?.let(::photoColumns)
             if (
                 heading != null &&
                 heading.value.isNotBlank() &&

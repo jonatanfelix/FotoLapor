@@ -1,5 +1,6 @@
 package com.fotolapor.poc.report
 
+import com.fotolapor.poc.report.data.ReportDatabase
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
@@ -482,6 +483,57 @@ internal object ProductPdfDestinationCopier {
 
 }
 
+/**
+ * A persisted URI can outlive the report revision that authorized it. Check
+ * after verifying the retained file, before opening the provider and between
+ * writes (including after a slow provider open). A GPS withdrawal increments
+ * the report revision. No Room transaction spans provider IO.
+ */
+internal fun copyPinnedProductPdf(
+    context: Context,
+    record: ProductPdfDestinationRecord,
+    source: File,
+    databaseName: String?,
+    approvedAttemptId: String?,
+    openOutput: () -> OutputStream?,
+    checkActive: () -> Unit = {},
+) {
+    if (databaseName == null && approvedAttemptId == null) {
+        // Standalone provider fixtures have no report or export job.
+        ProductPdfDestinationCopier.copy(source, record.pdfByteCount, record.pdfSha256, openOutput, checkActive)
+        return
+    }
+    val jobs = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
+    val pointer = jobs.loadPointer(record.reportId)
+    if (pointer == null || pointer.reportId != record.reportId || pointer.jobId != record.jobId ||
+        pointer.databaseName != databaseName || pointer.attemptId != approvedAttemptId
+    ) throw StalePdfCopy()
+    val report = jobs.loadSnapshot(pointer.jobId, pointer.snapshotSha256).report
+    if (report.id != record.reportId || report.deleteState != "ACTIVE") throw StalePdfCopy()
+    val database = ReportDatabase.open(context, pointer.databaseName)
+    try {
+        val reports = database.reportDao()
+        fun ensureCurrent() {
+            checkActive()
+            if (!reports.canCopyPdfRevision(report.id, report.revision)) throw StalePdfCopy()
+        }
+        ensureCurrent()
+        ProductPdfDestinationCopier.copy(
+            source, record.pdfByteCount, record.pdfSha256,
+            openOutput = {
+                if (jobs.loadPointer(report.id) != pointer) throw StalePdfCopy()
+                ensureCurrent()
+                openOutput()
+            },
+            checkActive = ::ensureCurrent,
+        )
+    } finally {
+        database.close()
+    }
+}
+
+private class StalePdfCopy : IOException("Laporan berubah. Buat ulang PDF sebelum menyimpan.")
+
 internal class ProductPdfDestinationCoordinator(
     private val context: Context,
     private val store: ProductPdfDestinationStore = ProductPdfDestinationStore(
@@ -534,6 +586,12 @@ internal class ProductPdfDestinationCoordinator(
                     "DESTINATION_PERMISSION_REQUIRED",
                 )
             }
+            val approval = databaseName?.let { owner ->
+                ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
+                    .loadPointer(current.reportId)
+                    ?.takeIf { it.databaseName == owner && it.jobId == current.jobId }
+                    ?: throw StalePdfCopy()
+            }
             val returnedGrantFlags = resultFlags and URI_GRANT_FLAGS
             val returnedModes = resultFlags and URI_MODE_FLAGS
             var persistedWrite = 0
@@ -563,7 +621,7 @@ internal class ProductPdfDestinationCoordinator(
             }
             val copying = store.markCopying(current, uri, returnedGrantFlags, persistedWrite, mode)
             if (mode == ProductPdfDestinationCopyMode.IMMEDIATE) {
-                return@withContext copyImmediately(copying)
+                return@withContext copyImmediately(copying, approval)
             }
 
             try {
@@ -572,7 +630,8 @@ internal class ProductPdfDestinationCoordinator(
                         workDataOf(
                             ProductPdfDestinationCopyWorker.KEY_REPORT_ID to record.reportId,
                             ProductPdfDestinationCopyWorker.KEY_JOB_ID to record.jobId,
-                            ProductPdfDestinationCopyWorker.KEY_DATABASE_NAME to databaseName,
+                            ProductPdfDestinationCopyWorker.KEY_DATABASE_NAME to approval?.databaseName,
+                            ProductPdfDestinationCopyWorker.KEY_ATTEMPT_ID to approval?.attemptId,
                         ),
                     )
                     .addTag(copyTag(record.jobId))
@@ -585,7 +644,7 @@ internal class ProductPdfDestinationCoordinator(
                 ).result.get()
                 store.load(record.reportId, record.jobId) ?: copying
             } catch (_: Exception) {
-                copyImmediately(copying)
+                copyImmediately(copying, approval)
             }
         }
     }
@@ -607,26 +666,26 @@ internal class ProductPdfDestinationCoordinator(
 
     private suspend fun copyImmediately(
         record: ProductPdfDestinationRecord,
+        approval: ProductPdfExportJobPointer?,
     ): ProductPdfDestinationRecord {
         val uri = Uri.parse(requireNotNull(record.destinationUri))
         val coroutineContext = currentCoroutineContext()
+        var opened = false
         try {
-            ProductPdfDestinationCopier.copy(
-                source = store.verifyPrivatePdf(record),
-                expectedByteCount = record.pdfByteCount,
-                expectedSha256 = record.pdfSha256,
-                openOutput = { context.contentResolver.openOutputStream(uri, "w") },
+            copyPinnedProductPdf(
+                context, record, store.verifyPrivatePdf(record), approval?.databaseName, approval?.attemptId,
+                openOutput = { context.contentResolver.openOutputStream(uri, "w")?.also { opened = true } },
                 checkActive = { coroutineContext.ensureActive() },
             )
             return releaseTerminalGrantIfNeeded(store.markSucceeded(record))
         } catch (cancelled: CancellationException) {
             withContext(NonCancellable + Dispatchers.IO) {
-                deletePartialDestination(uri)
+                if (opened) deletePartialDestination(uri)
                 releaseTerminalGrantIfNeeded(store.markPermissionRequired(record, "COPY_INTERRUPTED"))
             }
             throw cancelled
         } catch (failure: Exception) {
-            deletePartialDestination(uri)
+            if (opened) deletePartialDestination(uri)
             return releaseTerminalGrantIfNeeded(
                 store.markPermissionRequired(record, errorCode(failure)),
             )
@@ -652,6 +711,7 @@ internal class ProductPdfDestinationCoordinator(
     }
 
     private fun errorCode(failure: Exception): String = when (failure) {
+        is StalePdfCopy -> "REPORT_NOT_EXPORTABLE"
         is SecurityException -> "DESTINATION_PERMISSION_REQUIRED"
         else -> "DESTINATION_WRITE_FAILED"
     }
@@ -681,22 +741,14 @@ internal class ProductPdfDestinationCopyWorker(
             record.copyMode != ProductPdfDestinationCopyMode.DEFERRED
         ) return Result.failure()
         val databaseName = inputData.getString(KEY_DATABASE_NAME)
-        if (databaseName != null) {
-            try {
-                ReportDeletionGate.requireExportable(applicationContext, databaseName, reportId)
-            } catch (_: Exception) {
-                return Result.failure(workDataOf(KEY_ERROR_CODE to "REPORT_NOT_EXPORTABLE"))
-            }
-        }
-
         val uri = Uri.parse(requireNotNull(record.destinationUri))
         val activeContext = currentCoroutineContext()
+        var opened = false
         return try {
-            ProductPdfDestinationCopier.copy(
-                source = store.verifyPrivatePdf(record),
-                expectedByteCount = record.pdfByteCount,
-                expectedSha256 = record.pdfSha256,
-                openOutput = { applicationContext.contentResolver.openOutputStream(uri, "w") },
+            copyPinnedProductPdf(
+                applicationContext, record, store.verifyPrivatePdf(record), databaseName,
+                inputData.getString(KEY_ATTEMPT_ID),
+                openOutput = { applicationContext.contentResolver.openOutputStream(uri, "w")?.also { opened = true } },
                 checkActive = { activeContext.ensureActive() },
             )
             val completed = store.markSucceeded(record)
@@ -704,12 +756,12 @@ internal class ProductPdfDestinationCopyWorker(
             Result.success()
         } catch (cancelled: CancellationException) {
             withContext(NonCancellable + Dispatchers.IO) {
-                runCatching { applicationContext.contentResolver.delete(uri, null, null) }
+                if (opened) runCatching { applicationContext.contentResolver.delete(uri, null, null) }
                 releaseTerminalGrant(store.markPermissionRequired(record, "COPY_INTERRUPTED"), store)
             }
             throw cancelled
         } catch (failure: Exception) {
-            runCatching { applicationContext.contentResolver.delete(uri, null, null) }
+            if (opened) runCatching { applicationContext.contentResolver.delete(uri, null, null) }
             releaseTerminalGrant(store.markPermissionRequired(record, errorCode(failure)), store)
             Result.failure(workDataOf(KEY_ERROR_CODE to errorCode(failure)))
         }
@@ -733,6 +785,7 @@ internal class ProductPdfDestinationCopyWorker(
     }
 
     private fun errorCode(failure: Exception): String = when (failure) {
+        is StalePdfCopy -> "REPORT_NOT_EXPORTABLE"
         is SecurityException -> "DESTINATION_PERMISSION_REQUIRED"
         else -> "DESTINATION_WRITE_FAILED"
     }
@@ -742,6 +795,7 @@ internal class ProductPdfDestinationCopyWorker(
         const val KEY_JOB_ID = "job_id"
         const val KEY_ERROR_CODE = "error_code"
         const val KEY_DATABASE_NAME = "database_name"
+        const val KEY_ATTEMPT_ID = "attempt_id"
     }
 }
 

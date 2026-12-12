@@ -209,50 +209,54 @@ class ImportedDocxReportFlowInstrumentedTest {
                 assertEquals(photo.sourceSha256, sha256(original))
                 assertTrue(original.isFile)
             }
-            awaitVisible(reportTitle)
-            composeRule.onNodeWithText(reportTitle).performClick()
-            awaitVisible("Template: $templateName")
-            saveScreenshot("imported-docx-report-detail-before-photo-wait.png")
-            val firstPhoto = importedPhotos.first()
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 1"))
-            composeRule.onNodeWithText("Foto 1").assertIsDisplayed()
-            composeRule.waitUntil(15_000L) {
-                try {
-                    composeRule.onNodeWithTag("photo-category-${firstPhoto.id}").assertIsEnabled()
-                    true
-                } catch (_: AssertionError) {
-                    false
+            fun workspaceItem(tag: String) {
+                composeRule.waitUntil(15_000L) {
+                    runCatching {
+                        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag(tag))
+                        composeRule.onNodeWithTag(tag).assertIsDisplayed()
+                    }.isSuccess
                 }
             }
-            composeRule.onNodeWithTag("photo-category-${firstPhoto.id}").performScrollTo().performClick()
-            composeRule.waitUntil(5_000L) {
-                composeRule.onAllNodesWithTag("category-option-PROCESS").fetchSemanticsNodes().isNotEmpty()
+            workspaceItem("report-row-${created.id}")
+            composeRule.onNodeWithTag("report-row-${created.id}").assertTextContains(reportTitle).performClick()
+            workspaceItem("edit-report-details")
+            saveScreenshot("imported-docx-report-detail-before-photo-wait.png")
+            val firstPhoto = importedPhotos.first()
+            val photoTag = "photo-strip-${firstPhoto.id}"
+            workspaceItem(photoTag)
+            composeRule.onNodeWithTag(photoTag).assertTextContains("Sebelum").performClick()
+            composeRule.waitUntil(15_000L) {
+                runCatching { composeRule.onNodeWithTag("photo-viewer-category-process").assertIsEnabled() }.isSuccess
             }
-            composeRule.onNodeWithTag("category-option-PROCESS").performClick()
-            composeRule.onNodeWithTag("photo-category-label-${firstPhoto.id}")
-                .assertTextEquals("Kategori: Proses")
+            composeRule.onNodeWithTag("photo-viewer-category-process").performScrollTo().performClick()
+            composeRule.waitUntil(15_000L) {
+                runBlocking { database.photoDao().photoForReport(created.id, firstPhoto.id)?.categoryId == "PROCESS" }
+            }
+            composeRule.onNodeWithTag("photo-viewer-close").assertIsDisplayed().performClick()
+            workspaceItem(photoTag)
+            composeRule.waitUntil(15_000L) {
+                runCatching { composeRule.onNodeWithTag(photoTag).assertTextContains("Proses") }.isSuccess
+            }
 
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("edit-report-details"))
+            workspaceItem("edit-report-details")
             composeRule.onNodeWithTag("edit-report-details").performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("report-edit-notes"))
-            composeRule.onNodeWithTag("report-edit-notes").performTextReplacement(note)
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("report-details-save"))
-            composeRule.onNodeWithTag("report-details-save").performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("report-save-notice"))
-            composeRule.onNodeWithTag("report-save-notice")
-                .assertTextEquals("Perubahan laporan disimpan.")
+            composeRule.waitUntil(15_000L) {
+                runCatching { composeRule.onNodeWithTag("report-details-save").assertIsEnabled() }.isSuccess
+            }
+            composeRule.onNodeWithTag("report-detail-scroll").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-edit-notes").performScrollTo().performTextReplacement(note)
+            composeRule.onNodeWithTag("report-details-save").assertIsDisplayed().assertIsEnabled().performClick()
+            workspaceItem("report-save-notice")
+            composeRule.onNodeWithTag("report-save-notice").assertTextEquals("Detail laporan tersimpan.")
             val editedReport = requireNotNull(runBlocking { repository.report(created.id) })
             assertEquals(note, editedReport.notes)
 
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("open-report-preview"))
-            composeRule.onNodeWithTag("open-report-preview")
-                .performScrollTo()
-                .performClick()
+            assertEquals(storedTemplate.id, editedReport.templateId)
+            assertEquals(storedTemplate.name, editedReport.templateName)
+            assertEquals(storedTemplate.contentRevision, editedReport.templateContentRevision)
+            assertEquals(storedTemplate.contentSha256, editedReport.templateDefinitionSha256)
+            workspaceItem("open-report-preview")
+            composeRule.onNodeWithTag("open-report-preview").performClick()
             try {
                 composeRule.waitUntil(10_000L) {
                     composeRule.onAllNodesWithTag("report-preview-screen")
@@ -277,21 +281,24 @@ class ImportedDocxReportFlowInstrumentedTest {
                 )
             }
             composeRule.onNodeWithTag("preview-page").assertIsDisplayed()
-            composeRule.onNodeWithText("Template: ${storedTemplate.name}").assertIsDisplayed()
-            if (composeRule.onAllNodesWithText("Lihat").fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()) {
-                runCatching { composeRule.onNodeWithText("Lihat").performScrollTo().performClick() }
-                composeRule.waitForIdle()
-            }
-            listOf("missing-location", "missing-report-note", "unmapped-photos").forEach { warningId ->
-                val warningTag = "preview-warning-accept-$warningId"
-                if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
-                    composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
+            composeRule.onNodeWithTag("preview-more").assertIsDisplayed().performClick()
+            composeRule.onNodeWithText("Template: ${storedTemplate.name}", substring = true)
+                .assertIsDisplayed().performClick()
+            if (composeRule.onAllNodesWithTag("preview-warning-toggle").fetchSemanticsNodes().isNotEmpty()) {
+                composeRule.onNodeWithTag("preview-warning-toggle").performScrollTo().performClick()
+                listOf("missing-location", "missing-report-note", "unmapped-photos").forEach { warningId ->
+                    val warningTag = "preview-warning-accept-$warningId"
+                    if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
+                        composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
+                    }
                 }
             }
+            val createPdf = composeRule.onNodeWithTag("preview-primary-action")
+            composeRule.waitUntil(15_000L) {
+                runCatching { createPdf.assertTextEquals("Buat PDF").assertIsEnabled() }.isSuccess
+            }
             saveScreenshot("imported-docx-report-preview.png")
-
-            composeRule.onNodeWithTag("product-pdf-export")
-                .performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+            createPdf.assertIsDisplayed().performClick()
             val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
             val workManager = WorkManager.getInstance(context)
             composeRule.waitUntil(30_000L) {
@@ -303,6 +310,16 @@ class ImportedDocxReportFlowInstrumentedTest {
                 .fetchSemanticsNodes().firstOrNull()?.config?.toString() ?: "no UI error was rendered"
             assertTrue("PDF export did not persist a job: $exportError", pointer != null)
             val exportPointer = requireNotNull(pointer)
+            val savedRequest = jobStore.loadSnapshot(exportPointer.jobId, exportPointer.snapshotSha256)
+            assertEquals(created.id, savedRequest.report.id)
+            assertEquals(editedReport.revision, savedRequest.report.revision)
+            assertEquals(storedTemplate.id, savedRequest.report.templateId)
+            assertEquals(storedTemplate.schemaVersion, savedRequest.report.templateSchemaVersion)
+            assertEquals(storedTemplate.contentRevision, savedRequest.report.templateContentRevision)
+            assertEquals(storedTemplate.contentSha256, savedRequest.report.templateDefinitionSha256)
+            assertEquals(note, savedRequest.report.notes)
+            assertEquals(20, savedRequest.orderedPhotoSources.size)
+            assertEquals("PROCESS", savedRequest.orderedPhotoSources.single { it.id == firstPhoto.id }.categoryId)
             val workTag = ProductPdfExportCoordinator.attemptTag(exportPointer.attemptId)
             composeRule.waitUntil(60_000L) {
                 workManager.getWorkInfosByTag(workTag).get().singleOrNull()?.state?.isFinished == true
@@ -312,7 +329,7 @@ class ImportedDocxReportFlowInstrumentedTest {
             composeRule.waitUntil(30_000L) {
                 composeRule.onAllNodesWithTag("product-pdf-ready").fetchSemanticsNodes().isNotEmpty()
             }
-            composeRule.onNodeWithTag("product-pdf-ready").assertIsDisplayed()
+            composeRule.onNodeWithTag("product-pdf-ready").performScrollTo().assertIsDisplayed()
 
             val pdf = File(requireNotNull(work.outputData.getString(ProductPdfExportWorker.KEY_OUTPUT_PATH)))
             assertTrue(pdf.isFile && pdf.length() > 0L)

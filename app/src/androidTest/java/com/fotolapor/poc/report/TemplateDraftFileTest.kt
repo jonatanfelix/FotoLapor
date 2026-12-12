@@ -41,6 +41,7 @@ class TemplateDraftFileTest {
             assertEquals(original.formFields, compiled.formFields)
             assertEquals(original.scalarTokens, compiled.scalarTokens)
             assertEquals(original.omitEmptyBuiltInSections, compiled.omitEmptyBuiltInSections)
+            assertEquals(original.photoCompositionV2, compiled.photoCompositionV2)
         } finally {
             directory.deleteRecursively()
         }

@@ -26,15 +26,15 @@ All report information SHALL be edited from one entry point that summarises comp
 opens one form. Required-field rules SHALL be unchanged.
 
 #### Scenario: R36-S01 Completeness summary
-- **WHEN** required template fields or the location are still empty
-- **THEN** the entry row states how many items are missing
+- **WHEN** the report or its pinned template has required fields that are still empty
+- **THEN** the entry row counts only missing required items; an optional location does not count
 - **AND** the row opens a form containing basic details, template fields and notes
 
 #### Scenario: R36-S02 One save writes both parts
 - **WHEN** the user saves the form
-- **THEN** basic details are written first and template fields are written against the resulting
-  revision
-- **AND** a failure leaves the form open with the error visible
+- **THEN** validated basic details and template values are committed in one transaction against
+  the same expected report revision; a successful change advances it once
+- **AND** a failure commits neither part and leaves the form open with the error visible
 
 ### Requirement: R37 Document-first report preview
 
@@ -50,7 +50,9 @@ of the default view, and SHALL keep every acknowledgement requirement.
 
 #### Scenario: R37-S02 Warnings
 - **WHEN** the composition reports warnings
-- **THEN** one review panel above the document lists them with a single `Terima semua peringatan` action
+- **THEN** a collapsed summary shows the pending count; opening it shows the warnings and
+  an explicit `Terima semua peringatan` action for pending warnings
+- **AND** opening or hiding the summary never implies acceptance
 - **AND** each warning keeps its identifier and acceptance is bound to the report revision
 - **AND** export stays disabled until every warning is accepted
 

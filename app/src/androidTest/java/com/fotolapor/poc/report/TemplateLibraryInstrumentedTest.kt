@@ -6,7 +6,9 @@ import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import android.content.Context
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.captureToImage
@@ -211,7 +213,8 @@ class TemplateLibraryInstrumentedTest {
         composeRule.onNodeWithTag("create-custom-template").performClick()
         composeRule.onNodeWithTag("start-template-ready").performScrollTo().performClick()
         composeRule.onNodeWithTag("studio-preset-progress").performScrollTo().performClick()
-        composeRule.onNodeWithTag("studio-preset-preview-fullscreen").performScrollTo().performClick()
+        // The preview action only exists after the sample pages finish rendering.
+        studioAction("studio-preset-preview-fullscreen", scroll = true).performClick()
         composeRule.onNodeWithTag("studio-preset-large-preview-page-0").assertIsDisplayed()
         saveScreenshot("builder-progress-page-1.png", wholeDisplay = true)
         composeRule.onNodeWithText("Halaman ›").performClick()
@@ -219,7 +222,7 @@ class TemplateLibraryInstrumentedTest {
         saveScreenshot("builder-progress-page-2.png", wholeDisplay = true)
         composeRule.onNodeWithTag("studio-preset-preview-close-fullscreen").performClick()
         composeRule.onNodeWithTag("studio-preset-use").performScrollTo().performClick()
-        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+        studioAction("template-editor-open-controls").performClick()
         composeRule.onNodeWithTag("template-outline-studio-progress-logo").performScrollTo().performClick()
         assertTrue(composeRule.onAllNodesWithTag("template-block-content-studio-progress-title").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithContentDescription("Hapus blok Logo").performScrollTo().performClick()
@@ -355,11 +358,16 @@ class TemplateLibraryInstrumentedTest {
         composeRule.onNodeWithTag(largePage).performTouchInput {
             click(Offset(width * .20f, width * .073f))
         }
-        awaitVisible("Properti elemen")
-        val field = composeRule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("editable title") {
+        // A successful page hit closes fullscreen and opens the selected block, not the
+        // generic block library. Don't depend on the previous "Properti elemen" heading.
+        studioAction("template-editor-show-order", scroll = true)
+        composeRule.onNodeWithTag(largePage).assertDoesNotExist()
+        val titleField = androidx.compose.ui.test.SemanticsMatcher("editable title") {
             it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("template-block-content-") == true
-        })[0]
-        field.performScrollTo().performTextReplacement("Inspeksi Area Selatan")
+        }
+        composeRule.onNode(titleField, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+            .performTextReplacement("Inspeksi Area Selatan")
+        studioAction("template-editor-close-controls", scroll = true).performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag(pageTag).fetchSemanticsNodes().any { node ->
                 node.config.getOrNull(SemanticsProperties.ContentDescription)
@@ -430,8 +438,9 @@ class TemplateLibraryInstrumentedTest {
         composeRule.onNodeWithTag("studio-repeat-pairs").performScrollTo().performClick()
         composeRule.onNodeWithTag("studio-require-both").performScrollTo().performClick()
         composeRule.onNodeWithTag("studio-apply-preset").performScrollTo().performClick()
-        awaitVisible("Periksa & simpan")
-        composeRule.onNodeWithTag("template-editor-palette-action").performClick()
+        // The redesigned footer says "Simpan"; review still precedes persistence.
+        studioAction("template-editor-review")
+        studioAction("template-editor-palette-action").performClick()
         composeRule.onNodeWithTag("template-document-palette-ocean").performClick()
         assertTrue(runBlocking { repository.allReports().isEmpty() })
         assertEquals(1, seededTemplateStore.list().size)
@@ -648,7 +657,7 @@ class TemplateLibraryInstrumentedTest {
         composeRule.onNodeWithTag("template-library-list").performScrollToNode(hasTestTag("manage-custom-templates"))
         composeRule.onNodeWithTag("manage-custom-templates").performClick()
         composeRule.onNodeWithTag("edit-custom-template-${template.id}").performScrollTo().performClick()
-        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+        studioAction("template-editor-open-controls").performClick()
         val first = composeRule.onNodeWithTag("template-outline-drag-edit-body-0", useUnmergedTree = true)
         val second = composeRule.onNodeWithTag("template-outline-drag-edit-body-1", useUnmergedTree = true)
         second.performScrollTo().assertIsDisplayed()
@@ -659,7 +668,7 @@ class TemplateLibraryInstrumentedTest {
         composeRule.onNodeWithText("1. Paragraf kedua").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("template-editor-close-controls").performScrollTo().performClick()
         composeRule.onNodeWithTag("template-editor-undo").performClick()
-        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
+        studioAction("template-editor-open-controls").performClick()
         composeRule.onNodeWithText("1. Paragraf pertama").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("template-outline-edit-body-0").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("Pindahkan Teks ke bawah").performScrollTo().performClick()
@@ -695,6 +704,17 @@ class TemplateLibraryInstrumentedTest {
         composeRule.onNodeWithTag("template-editor-manage-pages").performScrollTo().performClick()
         composeRule.onNodeWithTag("template-editor-open-manual-page-0").performScrollTo().performClick()
         composeRule.onNodeWithTag("canvas-surface").assertIsDisplayed()
+    }
+
+    /** Wait for the actual tagged control, including nested Material actions. The click
+     * stays outside the wait so an asynchronous editor transition cannot double-apply it. */
+    private fun studioAction(tag: String, scroll: Boolean = false): SemanticsNodeInteraction {
+        val action = composeRule.onNodeWithTag(tag, useUnmergedTree = true)
+        composeRule.waitUntil(15_000L) {
+            composeRule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().size == 1
+        }
+        if (scroll) action.performScrollTo()
+        return action.assertIsDisplayed().assertIsEnabled()
     }
 
     private fun awaitVisible(text: String, substring: Boolean = false) {

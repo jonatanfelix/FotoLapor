@@ -105,6 +105,7 @@ import com.fotolapor.poc.report.data.ReportDao
 import com.fotolapor.poc.report.data.ReportDraft
 import com.fotolapor.poc.report.data.ProjectEntity
 import com.fotolapor.poc.report.data.ReportRepository
+import com.fotolapor.poc.report.data.loadPinnedReportFields
 import com.fotolapor.poc.report.data.AppSettingsStore
 import com.fotolapor.poc.report.data.PhotoRepository
 import com.fotolapor.poc.template.TemplateDocumentStore
@@ -342,7 +343,10 @@ internal fun ReportHome(
     var reportFieldValuesError by rememberSaveable(detailReportId) { mutableStateOf<String?>(null) }
     var cameraReportId by rememberSaveable { mutableStateOf<String?>(null) }
     var actionError by rememberSaveable { mutableStateOf<String?>(null) }
-    var saveNotice by remember { mutableStateOf<String?>(null) }
+    // A previous report's success must never follow the user into another report or camera.
+    var saveNotice by remember(detailReportId, cameraReportId) { mutableStateOf<String?>(null) }
+    var sessionWarning by remember { mutableStateOf<String?>(null) }
+    var selectingReport by remember { mutableStateOf(false) }
     var loadError by remember { mutableStateOf<String?>(null) }
     var dashboardActionMessage by remember { mutableStateOf<String?>(null) }
     var appSettingsOpen by rememberSaveable { mutableStateOf(false) }
@@ -370,6 +374,13 @@ internal fun ReportHome(
     var loading by remember { mutableStateOf(true) }
     var refresh by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
+    val destinations = remember(reports, projects, selectedProjectId, activeId) {
+        CaptureDestinations(reports, projects, selectedProjectId, activeId)
+    }
+    val dashboardReport = destinations.active.takeUnless {
+        loading || loadError != null || activeSessionError != null || sessionWarning != null ||
+            projectArchiveBusy || selectingReport
+    }
 
     LaunchedEffect(selectedTemplateId) {
         if (selectedTemplateId != null) {
@@ -486,22 +497,10 @@ internal fun ReportHome(
         if (report == null) return@LaunchedEffect
         try {
             val loaded = withContext(Dispatchers.IO) {
-                val fields = if (BuiltInTemplates.all.any { it.id == report.templateId }) {
-                    BuiltInTemplates.all.first { it.id == report.templateId }.let { template ->
-                        ReportPreviewCompiler.builtInTemplateDocument(
-                            template = template,
-                            scalarValues = emptyMap(),
-                        ).formFields
-                    }
-                } else {
-                    TemplateDocumentStore(templateStoreDirectory).loadPinnedRevision(
-                        report.templateId,
-                        report.templateContentRevision,
-                        report.templateSchemaVersion,
-                        report.templateDefinitionSha256,
-                    ).document.formFields
-                }
-                val values = repository.reportFieldValues(report.id, fields)
+                val (fields, values) = repository.loadPinnedReportFields(
+                    report,
+                    TemplateDocumentStore(templateStoreDirectory),
+                )
                 LoadedReportTemplateFields(report.id, fields, values)
             }
             if (detail?.id == report.id && detail?.revision == report.revision) {
@@ -569,8 +568,14 @@ internal fun ReportHome(
         try {
             projects = withContext(Dispatchers.IO) { repository.allProjects() }
             archivedProjects = withContext(Dispatchers.IO) { repository.archivedProjects() }
-            val lastProjectId = withContext(Dispatchers.IO) { lastProjectStore.get() }
-            selectedProjectId = projects.firstOrNull { it.id == lastProjectId }?.id
+            // Restore only when there is no UI selection. A slow DataStore read must not undo a
+            // newer project choice on a report/photo refresh or configuration change.
+            if (selectedProjectId == null) {
+                val lastProjectId = lastProjectStore.get()
+                if (selectedProjectId == null) {
+                    selectedProjectId = projects.firstOrNull { it.id == lastProjectId }?.id
+                }
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -615,7 +620,10 @@ internal fun ReportHome(
         }
     }
 
-    fun reload() { refresh++ }
+    fun reload() {
+        loading = true
+        refresh++
+    }
     fun closeCamera() {
         cameraReportId = null
         photoReload++
@@ -650,14 +658,15 @@ internal fun ReportHome(
         projectDetailOpen = openDetails
         scope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    lastProjectStore.set(project.id.takeUnless { project.isArchived })
-                }
-                projectLoadError = null
+                // DataStore queues edits itself; don't reorder rapid selections on IO dispatch.
+                lastProjectStore.set(project.id.takeUnless { project.isArchived })
+                if (selectedProjectId == project.id) projectLoadError = null
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                projectLoadError = "Proyek dipilih, tetapi tidak dapat disimpan untuk dibuka kembali."
+                if (selectedProjectId == project.id) {
+                    projectLoadError = "Proyek dipilih, tetapi tidak dapat disimpan untuk dibuka kembali."
+                }
             }
         }
     }
@@ -992,12 +1001,13 @@ internal fun ReportHome(
                 templatePickerFromCamera = false
                 actionError = null
                 saveNotice = null
+                sessionWarning = null
                 reload()
                 if (cameraDestination != null) cameraReportId = cameraDestination
             }
             is ReportSaveResult.ValidationFailed -> actionError = result.message
             ReportSaveResult.SavedButSessionUnknown -> {
-                val cameraDestination = pendingReportId?.takeIf { templatePickerFromCamera }
+                // A saved draft is not proof that the active destination was persisted.
                 selectedHomeTab = "REPORTS"
                 selectedTemplateId = null
                 selectedCustomTemplate = null
@@ -1005,9 +1015,8 @@ internal fun ReportHome(
                 pendingReportId = null
                 templatePickerFromCamera = false
                 actionError = null
-                saveNotice = "Laporan tersimpan, tetapi sesi aktif belum dapat dipastikan. Daftar laporan tetap tersedia."
+                sessionWarning = "Laporan tersimpan, tetapi sesi aktif belum dapat dipastikan. Pilih laporan sebelum mengambil foto."
                 reload()
-                if (cameraDestination != null) cameraReportId = cameraDestination
             }
             ReportSaveResult.OutcomeUnknown -> {
                 actionError = "Status penyimpanan belum dapat dipastikan. Muat ulang daftar sebelum mencoba lagi."
@@ -1018,6 +1027,16 @@ internal fun ReportHome(
     }
 
     fun selectActive(reportId: String, failureMessage: String, onSuccess: (() -> Unit)? = null) {
+        if (selectingReport || projectArchiveBusy) return
+        val target = reports.firstOrNull { it.id == reportId && it.deleteState == "ACTIVE" }
+        val owner = projects.firstOrNull { it.id == target?.projectId && !it.isArchived }
+        if (owner == null) {
+            selectionError = reportId to "Proyek tidak tersedia. Pilih proyek aktif terlebih dahulu."
+            return
+        }
+        val projectAtTap = selectedProjectId
+        val detailAtTap = detailReportId
+        selectingReport = true
         selectionError = null
         scope.launch {
             try {
@@ -1026,16 +1045,28 @@ internal fun ReportHome(
                 activeSessionError = null
                 saveNotice = null
                 selectionError = null
-                onSuccess?.invoke()
+                sessionWarning = null
+                // An explicit selection from "Semua laporan" may cross projects. A late
+                // callback, on the other hand, cannot pull the user back into a different job.
+                if (selectedProjectId == projectAtTap && detailReportId == detailAtTap &&
+                    !projectArchiveBusy && !detailFormOpen && previewReportId == null &&
+                    watermarkSettingsReportId == null && photoViewerPhotoId == null &&
+                    cameraReportId == null && projects.any { it.id == owner.id && !it.isArchived }
+                ) {
+                    if (owner.id != selectedProjectId) selectProject(owner, openDetails = false)
+                    onSuccess?.invoke()
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
                 selectionError = reportId to failureMessage
+            } finally {
+                selectingReport = false
             }
         }
     }
     fun openDashboardCamera() {
-        if (loading) return
+        if (loading || projectArchiveBusy || selectingReport || cameraReportId != null) return
         if (loadError != null) {
             dashboardActionMessage = "Daftar laporan belum dapat dibaca. Muat ulang sebelum mengambil foto."
             return
@@ -1044,9 +1075,7 @@ internal fun ReportHome(
             dashboardActionMessage = "Sesi aktif belum dapat dibaca. Muat ulang sebelum mengambil foto."
             return
         }
-        val activeReport = reports.firstOrNull {
-            it.id == activeId && it.deleteState == "ACTIVE"
-        }
+        val activeReport = destinations.forTap(selectedProjectId, activeId).takeIf { dashboardReport != null }
         if (activeReport != null) {
             dashboardActionMessage = null
             cameraReportId = activeReport.id
@@ -1169,7 +1198,7 @@ internal fun ReportHome(
                 }
                 watermarkSettingsReportId != null -> watermarkSettingsReportId = null
                 cameraReportId != null -> closeCamera()
-            selectedTemplateId != null -> {
+                selectedTemplateId != null -> {
                     selectedTemplateId = null
                     selectedCustomTemplate = null
                     pendingReportId = null
@@ -1178,6 +1207,7 @@ internal fun ReportHome(
                 }
                 templatePicker -> {
                     templatePicker = false
+                    templatePickerFromCamera = false
                     actionError = null
                     if (selectedHomeTab == "TEMPLATES") selectedHomeTab = "HOME"
                 }
@@ -1271,11 +1301,7 @@ internal fun ReportHome(
             onCaptionSave = { caption ->
                 savePhotoMetadata(viewerPhoto.reportId, viewerPhoto.id, viewerPhoto.categoryId, caption)
             },
-            pairCandidates = detailPhotos.filter { candidate ->
-                candidate.pairId == null && candidate.id != viewerPhoto.id &&
-                    ((viewerPhoto.categoryId == "BEFORE" && candidate.categoryId == "AFTER") ||
-                        (viewerPhoto.categoryId == "AFTER" && candidate.categoryId == "BEFORE"))
-            },
+            pairCandidates = matchingPhotoChoices(detailPhotos, viewerPhoto),
             onPairPhoto = { counterpartId ->
                 val beforeId = if (viewerPhoto.categoryId == "BEFORE") viewerPhoto.id else counterpartId
                 val afterId = if (viewerPhoto.categoryId == "AFTER") viewerPhoto.id else counterpartId
@@ -1336,11 +1362,7 @@ internal fun ReportHome(
         return
     }
     if (appSettingsOpen) {
-        val activeReport = if (loadError == null && activeSessionError == null) {
-            reports.firstOrNull { it.id == activeId && it.deleteState == "ACTIVE" }
-        } else {
-            null
-        }
+        val activeReport = dashboardReport
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) {
                 AppSettingsScreen(
@@ -1409,6 +1431,7 @@ internal fun ReportHome(
                     onSelect = { destination ->
                         if (destination != "TEMPLATES") {
                             templatePicker = false
+                            templatePickerFromCamera = false
                             actionError = null
                             dashboardActionMessage = null
                             if (destination == "SETTINGS") {
@@ -1422,6 +1445,7 @@ internal fun ReportHome(
                     },
                     onCamera = {
                         templatePicker = false
+                        templatePickerFromCamera = false
                         appSettingsOpen = false
                         selectedHomeTab = "HOME"
                         openDashboardCamera()
@@ -1479,7 +1503,7 @@ internal fun ReportHome(
         )
     }
     if (cameraNeedsReport) {
-        val activeCandidate = reports.firstOrNull { it.id == activeId && it.deleteState == "ACTIVE" }
+        val canChoose = destinations.candidates.isNotEmpty()
         AlertDialog(
             onDismissRequest = { cameraNeedsReport = false },
             title = { Text("Foto harus masuk ke satu laporan") },
@@ -1489,19 +1513,20 @@ internal fun ReportHome(
                         "Kamera tidak menyimpan foto lepas. Pilih laporan yang akan menerima foto ini, " +
                             "atau buat laporan baru dulu.",
                     )
-                    if (activeCandidate != null) {
-                        Text(
-                            "Laporan aktif: ${activeCandidate.title}",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    } else if (reports.isNotEmpty()) {
-                        Text(
-                            "Belum ada laporan aktif. Laporan yang sudah ada bisa dipilih di tab Proyek atau Beranda.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
+                    Text(
+                        when {
+                            destinations.projectName != null && canChoose ->
+                                "Pilih laporan dari proyek ${destinations.projectName}."
+                            destinations.projectName != null ->
+                                "Belum ada laporan aktif di proyek ${destinations.projectName}."
+                            selectedProjectId != null ->
+                                "Proyek ini tidak aktif. Pilih proyek lain atau pulihkan proyek terlebih dahulu."
+                            canChoose -> "Belum ada laporan aktif. Pilih laporan yang sudah ada."
+                            else -> "Buat laporan untuk mulai mengambil foto."
+                        },
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                 }
             },
             confirmButton = {
@@ -1514,14 +1539,16 @@ internal fun ReportHome(
                         dashboardActionMessage = null
                     },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("camera-needs-report-create"),
-                ) { Text(if (reports.isEmpty()) "Buat laporan baru" else "Laporan baru") }
+                ) { Text(if (canChoose) "Laporan baru" else "Buat laporan baru") }
             },
             dismissButton = {
-                if (reports.isNotEmpty()) {
+                if (canChoose) {
                     TextButton(
                         onClick = {
                             cameraNeedsReport = false
-                            selectedHomeTab = "REPORTS"
+                            // "Semua laporan" is intentionally global. A scoped camera choice is not.
+                            projectDetailOpen = selectedProjectId != null
+                            selectedHomeTab = if (projectDetailOpen) "HOME" else "REPORTS"
                         },
                         modifier = Modifier.heightIn(min = 48.dp).testTag("camera-needs-report-choose"),
                     ) { Text("Pilih laporan") }
@@ -1564,18 +1591,10 @@ internal fun ReportHome(
                                     val project = repository.createProject(projectName)
                                     projects = repository.allProjects()
                                     archivedProjects = repository.archivedProjects()
-                                    selectedProjectId = project.id
-                                    projectDetailOpen = false
+                                    selectProject(project, openDetails = false)
                                     projectName = ""
                                     projectDialogOpen = false
-                                    projectLoadError = null
-                                    try {
-                                        withContext(Dispatchers.IO) { lastProjectStore.set(project.id) }
-                                    } catch (cancelled: CancellationException) {
-                                        throw cancelled
-                                    } catch (_: Exception) {
-                                        projectLoadError = "Proyek tersimpan, tetapi tidak dapat dibuka kembali otomatis."
-                                    }
+                                    actionError = null
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
                                 } catch (failure: IllegalArgumentException) {
@@ -1652,7 +1671,7 @@ internal fun ReportHome(
                     Box(Modifier.fillMaxWidth()) {
                         OutlinedButton(
                             onClick = { projectMenuOpen = true },
-                            enabled = !saving,
+                            enabled = !saving && projects.any { !it.isArchived },
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                 .testTag("create-project-picker"),
                         ) {
@@ -1666,7 +1685,7 @@ internal fun ReportHome(
                                 DropdownMenuItem(
                                     text = { Text(project.name) },
                                     onClick = {
-                                        selectedProjectId = project.id
+                                        selectProject(project, openDetails = projectDetailOpen)
                                         projectMenuOpen = false
                                         actionError = null
                                     },
@@ -1675,13 +1694,23 @@ internal fun ReportHome(
                             }
                         }
                     }
-                    if (projects.none { !it.isArchived }) {
+                    if (!loading && projects.none { !it.isArchived }) {
                         Text(
-                            "Belum ada proyek aktif. Buat proyek dari tab Proyek — isian di sini tetap ada.",
+                            "Belum ada proyek aktif. Buat proyek tanpa meninggalkan draf ini.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag("create-project-empty"),
                         )
+                        OutlinedButton(
+                            onClick = {
+                                projectName = ""
+                                projectError = null
+                                projectDialogOpen = true
+                            },
+                            enabled = !saving && !projectSaving,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .testTag("create-project-inline"),
+                        ) { Text("Buat proyek") }
                     }
                 }
             }
@@ -1698,10 +1727,10 @@ internal fun ReportHome(
                 error = actionError,
                 saving = saving,
                 onSave = {
-                    val projectId = selectedProjectId
+                    val projectId = projects.firstOrNull { it.id == selectedProjectId && !it.isArchived }?.id
                     val reportId = pendingReportId ?: UUID.randomUUID().toString()
                     if (projectId == null) {
-                        actionError = "Pilih proyek di beranda sebelum menyimpan laporan."
+                        actionError = "Pilih atau buat proyek sebelum menyimpan laporan."
                     } else if (customTemplate != null) {
                         viewModel.saveCustomDraft(
                             projectId = projectId,
@@ -1738,7 +1767,6 @@ internal fun ReportHome(
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) { Text("Ganti template") }
-            saveNotice?.let { message -> Text(message) }
             Spacer(Modifier.height(160.dp))
         }
         return
@@ -1991,9 +2019,11 @@ internal fun ReportHome(
                 }
                 if (selectedHomeTab == "HOME") {
                 item {
-                    val activeReportTitle = reports.firstOrNull {
-                        it.id == activeId && it.deleteState == "ACTIVE"
-                    }?.title
+                    val activeReportTitle = dashboardReport?.let { report ->
+                        if (selectedProjectId == null) {
+                            "${destinations.activeProjectName} · ${report.title}"
+                        } else report.title
+                    }
                     if (activeReportTitle != null) {
                         // R26: with a valid active report, continuing with the camera is
                         // the one dominant action on Home.
@@ -2069,11 +2099,12 @@ internal fun ReportHome(
                 item { Text("Laporan", style = MaterialTheme.typography.titleLarge) }
             }
         }
-        saveNotice?.let { message ->
+        (sessionWarning ?: saveNotice)?.takeIf { cameraReportId == null }?.let { message ->
             item {
                 Text(
                     message,
-                    color = MaterialTheme.colorScheme.error,
+                    color = if (sessionWarning != null) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.primary,
                     modifier = Modifier.testTag("report-save-notice").semantics {
                         liveRegion = LiveRegionMode.Polite
                     },
@@ -2116,16 +2147,26 @@ internal fun ReportHome(
             }
         }
 
-        val visibleReports = if (selectedHomeTab == "REPORTS") {
+        val visibleReports = if (selectedHomeTab == "REPORTS" && !projectDetailOpen) {
             reports
         } else {
             selectedProjectId?.let { projectId -> reports.filter { it.projectId == projectId } } ?: reports
         }
         when {
             cameraReportId != null -> {
-                val cameraReport = reports.firstOrNull { it.id == cameraReportId }
-                if (cameraReport == null) {
-                    item { Text("Laporan kamera tidak tersedia.") }
+                // Keep the original ID pinned; a refresh must never substitute another report.
+                val cameraReport = destinations.active?.takeIf {
+                    it.id == cameraReportId && it.id == activeId &&
+                        (selectedProjectId == null || it.projectId == selectedProjectId) &&
+                        loadError == null && activeSessionError == null && sessionWarning == null
+                }
+                if (cameraReport == null && loading) {
+                    item { Text("Menyiapkan laporan kamera.") }
+                } else if (cameraReport == null) {
+                    item {
+                        Text("Laporan kamera tidak tersedia. Pilih laporan aktif terlebih dahulu.")
+                        OutlinedButton(onClick = ::closeCamera) { Text("Kembali ke laporan") }
+                    }
                 } else {
                     item {
                         Box(Modifier.fillParentMaxSize()) {
@@ -2157,6 +2198,7 @@ internal fun ReportHome(
                 }
                 val projectName = reportProject?.name
                 val isActive = activeId == report.id
+                val captureAvailable = reportProject?.isArchived == false && report.deleteState == "ACTIVE"
                 val fieldDefs = reportTemplateFields?.takeIf { it.reportId == report.id }?.fields.orEmpty()
                 val fieldValues = reportTemplateFields?.takeIf { it.reportId == report.id }?.values.orEmpty()
                 val missingRequired = fieldDefs.count { it.required && fieldValues[it.fieldId].isNullOrBlank() }
@@ -2173,6 +2215,14 @@ internal fun ReportHome(
                     com.fotolapor.poc.report.ui.WorkspaceHeader(
                         title = report.title,
                         context = listOfNotNull(projectName, dayLabel(report.jobDate)).joinToString(" · "),
+                        onOpenProject = reportProject?.let { project ->
+                            {
+                                detailReportId = null
+                                selectedHomeTab = "PROJECTS"
+                                actionError = null
+                                openProject(project)
+                            }
+                        },
                         statusText = statusLabel,
                         statusTone = if (missingCount == 0) {
                             com.fotolapor.poc.report.ui.StatusTone.Ready
@@ -2200,7 +2250,7 @@ internal fun ReportHome(
                                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                             )
                         }
-                        if (!isActive) {
+                        if (!isActive && captureAvailable) {
                             com.fotolapor.poc.report.ui.MenuAction("Jadikan laporan aktif") {
                                 dismiss()
                                 selectActive(
@@ -2221,6 +2271,21 @@ internal fun ReportHome(
                     }
                 }
 
+                val captureError = if (!captureAvailable) {
+                    "Kamera memerlukan proyek dan laporan aktif."
+                } else {
+                    selectionError?.takeIf { it.first == report.id }?.second
+                }
+                captureError?.let { message ->
+                    item {
+                        Text(
+                            message,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("active-selection-error-${report.id}")
+                                .semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    }
+                }
                 item {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -2231,7 +2296,10 @@ internal fun ReportHome(
                             onClick = {
                                 // This button lives in this report's workspace, so the
                                 // destination is explicit: activate, then open the camera.
-                                if (isActive) {
+                                if (isActive && activeId == report.id && sessionWarning == null) {
+                                    if (reportProject != null && reportProject.id != selectedProjectId) {
+                                        selectProject(reportProject, openDetails = false)
+                                    }
                                     cameraReportId = report.id
                                 } else {
                                     selectActive(
@@ -2240,6 +2308,7 @@ internal fun ReportHome(
                                     ) { cameraReportId = report.id }
                                 }
                             },
+                            enabled = captureAvailable && !selectingReport && !projectArchiveBusy,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                 .testTag("open-camera"),
                             shape = RoundedCornerShape(14.dp),
@@ -2272,16 +2341,6 @@ internal fun ReportHome(
                 if (detailPhotos.isEmpty()) {
                     item {
                         com.fotolapor.poc.report.ui.EmptyPhotosState(
-                            onCapture = {
-                                if (isActive) {
-                                    cameraReportId = report.id
-                                } else {
-                                    selectActive(
-                                        report.id,
-                                        "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
-                                    ) { cameraReportId = report.id }
-                                }
-                            },
                             onImport = {
                                 photoPickerReportId = report.id
                                 photoPickerLauncher.launch(
@@ -2527,6 +2586,9 @@ internal fun ReportHome(
                                     ) {
                                         Text(
                                             listOfNotNull(
+                                                if (selectedHomeTab == "REPORTS" || selectedProjectId == null) {
+                                                    (projects + archivedProjects).firstOrNull { it.id == report.projectId }?.name
+                                                } else null,
                                                 dayLabel(report.jobDate),
                                                 projectPhotoCounts[report.id]?.let { "$it foto" },
                                             ).joinToString(" · "),
@@ -3339,7 +3401,7 @@ private fun PhotoViewerScreen(
     categoryOptions: List<TemplatePhotoCategory>,
     onCategoryChange: (String?) -> Unit,
     onCaptionSave: (String?) -> Unit,
-    pairCandidates: List<PhotoEntity>,
+    pairCandidates: List<IndexedValue<PhotoEntity>>,
     onPairPhoto: (String) -> Unit,
     onUnpairPhoto: () -> Unit,
     onMoveUp: () -> Unit,
@@ -3473,7 +3535,7 @@ private fun PhotoViewerScreen(
                             expanded = pairMenuExpanded,
                             onDismissRequest = { pairMenuExpanded = false },
                         ) {
-                            pairCandidates.forEachIndexed { candidateIndex, candidate ->
+                            pairCandidates.forEach { (candidateIndex, candidate) ->
                                 DropdownMenuItem(
                                     text = {
                                         Text(
@@ -3577,7 +3639,8 @@ private fun PhotoStripThumb(
     photoRepository: PhotoRepository,
     modifier: Modifier = Modifier,
 ) {
-    val preview by produceState<ImageBitmap?>(initialValue = null, photo.id) {
+    val preview by produceState<ImageBitmap?>(initialValue = null, photo) {
+        value = null // Do not display the previous GPS-bearing image while reloading.
         value = try {
             photoRepository.thumbnail(photo)?.asImageBitmap()
         } catch (cancelled: CancellationException) {
@@ -3607,7 +3670,8 @@ private fun PhotoFullPreview(
     photoRepository: PhotoRepository,
     modifier: Modifier = Modifier,
 ) {
-    val preview by produceState<ImageBitmap?>(initialValue = null, photo.id) {
+    val preview by produceState<ImageBitmap?>(initialValue = null, photo) {
+        value = null // Do not display the previous GPS-bearing image while reloading.
         value = try {
             photoRepository.thumbnail(photo)?.asImageBitmap()
         } catch (cancelled: CancellationException) {

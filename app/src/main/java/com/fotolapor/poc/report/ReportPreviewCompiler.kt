@@ -115,8 +115,12 @@ internal object ReportPreviewCompiler {
         includeUnmappedPhotos: Boolean = false,
         sampleData: Boolean = true,
     ): TemplateDocument {
-        // The running header carries the report title only. Metadata lives in the body table so the
-        // same values are not printed twice, and long free-text notes can never overflow the header.
+        // The running header carries only the title. Metadata stays in the body.
+        // Opt in by immutable layout ID, not by whether a revision is currently listed.
+        val photoCompositionV2 = when (template.layoutId) {
+            "sales-v3", "warehouse-inspection-v3", "maintenance-v3", "general-v4" -> true
+            else -> false
+        }
         val headerBlocks = buildList { add(TokenBlock.Scalar("JUDUL")) }
         fun cell(vararg blocks: TokenBlock) =
             com.fotolapor.poc.docx.TemplateCell(listOf(blocks.toList()))
@@ -128,7 +132,7 @@ internal object ReportPreviewCompiler {
         fun meta(label: String,vararg value: TokenBlock) =
             TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("$label: ")).plus(value.toList()))
         val bodyBlocks = when (template.layoutId) {
-            "sales-v2" -> listOf(
+            "sales-v2", "sales-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN KUNJUNGAN"))),
                 meta("Tujuan kunjungan", TokenBlock.ReportField("sales-tujuan")),
                 meta("Hasil kunjungan", TokenBlock.ReportField("sales-hasil")),
@@ -136,6 +140,10 @@ internal object ReportPreviewCompiler {
                 meta("Tenggat tindak lanjut", TokenBlock.ReportField("sales-tenggat")),
                 meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                *if (template.layoutId == "sales-v3") arrayOf(
+                    meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                    meta("Catatan", TokenBlock.Scalar("CATATAN")),
+                ) else emptyArray(),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("BUKTI KUNJUNGAN"))),
                 TemplateBodyBlock.HeroGallery(columns = 2),
             )
@@ -160,13 +168,19 @@ internal object ReportPreviewCompiler {
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN TEKNISI"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
             )
-            "warehouse-inspection-v2" -> listOf(
+            "warehouse-inspection-v2", "warehouse-inspection-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("INFORMASI INSPEKSI"))),
-                table(
-                    listOf(cell(TokenBlock.Text("Informasi")), cell(TokenBlock.Text("Data"))),
-                    listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
-                    listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
-                    listOf(cell(TokenBlock.Text("Inspektor")), cell(TokenBlock.Scalar("PETUGAS"))),
+                *if (template.layoutId == "warehouse-inspection-v3") arrayOf(
+                    meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                    meta("Lokasi", TokenBlock.Scalar("LOKASI")),
+                    meta("Inspektor", TokenBlock.Scalar("PETUGAS")),
+                ) else arrayOf(
+                    table(
+                        listOf(cell(TokenBlock.Text("Informasi")), cell(TokenBlock.Text("Data"))),
+                        listOf(cell(TokenBlock.Text("Tanggal")), cell(TokenBlock.Scalar("TANGGAL"))),
+                        listOf(cell(TokenBlock.Text("Lokasi")), cell(TokenBlock.Scalar("LOKASI"))),
+                        listOf(cell(TokenBlock.Text("Inspektor")), cell(TokenBlock.Scalar("PETUGAS"))),
+                    ),
                 ),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CHECKLIST KONDISI"))),
                 if (sampleData) {
@@ -207,10 +221,15 @@ internal object ReportPreviewCompiler {
                 ),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DAFTAR TEMUAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.ReportField("inspection-findings"))),
+                *if (template.layoutId == "warehouse-inspection-v3") arrayOf(
+                    meta("Catatan & kesimpulan", TokenBlock.Scalar("CATATAN")),
+                ) else emptyArray(),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI FOTO"))),
                 TemplateBodyBlock.HeroGallery(columns = 2, threePhotoOnly = true),
-                TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN & KESIMPULAN"))),
-                TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
+                *if (template.layoutId == "warehouse-inspection-v2") arrayOf(
+                    TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN & KESIMPULAN"))),
+                    TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
+                ) else emptyArray(),
             )
             "construction-progress-v2" -> listOf(
                 *if (sampleData) arrayOf(
@@ -271,6 +290,19 @@ internal object ReportPreviewCompiler {
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN PEKERJAAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
             )
+            "maintenance-v3" -> listOf(
+                TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("PEMELIHARAAN ASET"))),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
+                meta("Aset", TokenBlock.ReportField("maintenance-asset")),
+                meta("Kondisi", TokenBlock.ReportField("maintenance-condition")),
+                meta("Tindakan", TokenBlock.ReportField("maintenance-action")),
+                meta("Status", TokenBlock.ReportField("maintenance-status")),
+                meta("Catatan teknisi", TokenBlock.Scalar("CATATAN")),
+                TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI KONDISI"))),
+                TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoGrid(2))),
+            )
             "maintenance-v2" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DATA ASET"))),
                 table(
@@ -313,6 +345,16 @@ internal object ReportPreviewCompiler {
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN SERAH TERIMA"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
             )
+            "general-v4" -> listOf(
+                TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI UMUM"))),
+                meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
+                meta("Petugas", TokenBlock.Scalar("PETUGAS")),
+                meta("Lokasi", TokenBlock.Scalar("LOKASI")),
+                // Keep even a one-line summary with the report instead of a final page of its own.
+                meta("Ringkasan", TokenBlock.Scalar("CATATAN")),
+                TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("BUKTI PEKERJAAN"))),
+                TemplateBodyBlock.HeroGallery(columns = 2),
+            )
             "general-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI UMUM"))),
                 meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
@@ -352,7 +394,7 @@ internal object ReportPreviewCompiler {
             )
         }
         val formFields = when (template.layoutId) {
-            "warehouse-inspection-v2" -> listOf(
+            "warehouse-inspection-v2", "warehouse-inspection-v3" -> listOf(
                 TemplateFieldDefinition(
                     "inspection-findings",
                     ReportFieldType.REPEATABLE_ROW,
@@ -372,7 +414,7 @@ internal object ReportPreviewCompiler {
                 TemplateFieldDefinition("progress-kendala", ReportFieldType.LONG_TEXT, "Hambatan"),
                 TemplateFieldDefinition("progress-rencana", ReportFieldType.LONG_TEXT, "Rencana berikutnya"),
             )
-            "sales-v2" -> listOf(
+            "sales-v2", "sales-v3" -> listOf(
                 TemplateFieldDefinition("sales-tujuan", ReportFieldType.LONG_TEXT, "Tujuan kunjungan"),
                 TemplateFieldDefinition("sales-hasil", ReportFieldType.LONG_TEXT, "Hasil kunjungan"),
                 TemplateFieldDefinition("sales-tindak-lanjut", ReportFieldType.LONG_TEXT, "Tindak lanjut"),
@@ -382,6 +424,12 @@ internal object ReportPreviewCompiler {
                 TemplateFieldDefinition("ac-keluhan", ReportFieldType.LONG_TEXT, "Keluhan & diagnosis", required = true),
                 TemplateFieldDefinition("ac-tindakan", ReportFieldType.LONG_TEXT, "Tindakan teknisi", required = true),
                 TemplateFieldDefinition("ac-hasil", ReportFieldType.LONG_TEXT, "Uji fungsi & hasil", required = true),
+            )
+            "maintenance-v3" -> listOf(
+                TemplateFieldDefinition("maintenance-asset", ReportFieldType.SHORT_TEXT, "Aset"),
+                TemplateFieldDefinition("maintenance-condition", ReportFieldType.LONG_TEXT, "Kondisi"),
+                TemplateFieldDefinition("maintenance-action", ReportFieldType.LONG_TEXT, "Tindakan"),
+                TemplateFieldDefinition("maintenance-status", ReportFieldType.SHORT_TEXT, "Status"),
             )
             "general-v2" -> inspectionSummaryFields()
             else -> emptyList()
@@ -394,6 +442,7 @@ internal object ReportPreviewCompiler {
                 if (includeUnmappedPhotos) add(PhotoFlowMapping("ALL"))
             }
             "cleaning-v2", "cleaning-v3" -> listOf(PhotoFlowMapping("BEFORE"), PhotoFlowMapping("AFTER"))
+            "sales-v3", "warehouse-inspection-v3", "maintenance-v3", "general-v4",
             "sales-v2", "warehouse-inspection-v2", "construction-progress-v2",
             "maintenance-v2", "installation-v2", "installation-v3", "general-v2", "general-v3" ->
                 listOf(PhotoFlowMapping("ALL"))
@@ -414,6 +463,7 @@ internal object ReportPreviewCompiler {
             formFields = formFields,
             schemaVersion = com.fotolapor.poc.layout.DocumentDesignTokens.DESIGN_TOKENS_SCHEMA_VERSION,
             omitEmptyBuiltInSections = true,
+            photoCompositionV2 = photoCompositionV2,
         )
     }
 
@@ -710,6 +760,24 @@ internal object ReportPreviewCompiler {
                     photoIds = immutableList(uncovered),
                 )
             }
+        }
+        val broken = photoSnapshot.map { it.id }.filter { evidenceStates[it] == "BROKEN" }
+        if (broken.isNotEmpty()) {
+            warnings += ReportPreviewWarning(
+                id = "evidence-broken",
+                code = ReportPreviewWarningCode.EVIDENCE_PENDING,
+                message = "Salinan tersegel hilang atau berubah. Periksa foto sebelum ekspor.",
+                photoIds = immutableList(broken),
+            )
+        }
+        val redacted = photoSnapshot.map { it.id }.filter { evidenceStates[it] == "GPS_REVOKED" }
+        if (redacted.isNotEmpty()) {
+            warnings += ReportPreviewWarning(
+                id = "evidence-redacted",
+                code = ReportPreviewWarningCode.EVIDENCE_PENDING,
+                message = "Izin GPS dicabut. Salinan tanpa koordinat bukan bukti tersegel.",
+                photoIds = immutableList(redacted),
+            )
         }
         val pendingEvidenceIds = photoSnapshot.map { it.id }.filter {
             evidenceStates[it] == "PENDING" || evidenceStates[it] == "FAILED"

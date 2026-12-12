@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -29,6 +28,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,22 +58,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.fotolapor.poc.TemplatePagePreviewRenderer
@@ -82,6 +87,7 @@ import com.fotolapor.poc.report.data.PhotoEntity
 import com.fotolapor.poc.report.data.PhotoPlacementJson
 import com.fotolapor.poc.report.data.PhotoRepository
 import com.fotolapor.poc.report.data.ReportRepository
+import com.fotolapor.poc.report.data.loadPinnedReportFields
 import com.fotolapor.poc.report.data.ReportDraft
 import com.fotolapor.poc.pdf.PdfExportResult
 import com.fotolapor.poc.template.TemplateDocumentStore
@@ -89,6 +95,7 @@ import com.fotolapor.poc.template.TemplateStoreException
 import java.io.IOException
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -213,20 +220,28 @@ internal fun ReportPreviewScreen(
     val exportScope = rememberCoroutineScope()
     val evidenceContext = LocalContext.current.applicationContext
     var evidencePackageMessage by remember(reportId) { mutableStateOf<String?>(null) }
+    var evidenceAttemptId by rememberSaveable(reportId) { mutableStateOf<String?>(null) }
     val evidencePackageLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip"),
     ) { uri ->
-        if (uri != null) {
+        val requestedAttempt = evidenceAttemptId
+        evidenceAttemptId = null
+        if (uri != null && requestedAttempt != null) {
             exportScope.launch {
+                evidencePackageMessage = "Menyiapkan paket bukti."
                 evidencePackageMessage = try {
                     withContext(Dispatchers.IO) {
                         val tempZip = File.createTempFile("evidence-", ".zip", evidenceContext.cacheDir)
                         try {
-                            photoRepository.exportEvidencePackage(evidenceContext, reportId, tempZip)
+                            val proof = photoRepository.exportEvidencePackage(
+                                evidenceContext, reportId, tempZip, requestedAttempt,
+                            )
+                            currentCoroutineContext().ensureActive()
                             checkNotNull(evidenceContext.contentResolver.openOutputStream(uri, "wt")).use { output ->
-                                tempZip.inputStream().use { it.copyTo(output) }
+                                val written = tempZip.inputStream().use { it.copyTo(output) }
+                                check(written == tempZip.length())
                             }
-                            "Paket bukti tersimpan. Bagikan ZIP utuh beserta kode sidik jari lewat jalur terpisah."
+                            "Paket bukti tersimpan. Sidik jari penanda tangan: " + proof.signerFingerprint
                         } finally {
                             tempZip.delete()
                         }
@@ -236,6 +251,31 @@ internal fun ReportPreviewScreen(
                 } catch (failure: Exception) {
                     "Paket bukti gagal dibuat: ${failure.message ?: "coba lagi"}"
                 }
+            }
+        }
+    }
+    fun requestEvidencePackage() {
+        val pointer = latestPointer ?: return
+        if (verifiedPdf == null || workInfo?.state != WorkInfo.State.SUCCEEDED || evidenceAttemptId != null) return
+        evidenceAttemptId = pointer.attemptId
+        evidencePackageMessage = null
+        exportScope.launch {
+            try {
+                val problem = photoRepository.evidencePackageBlocker(reportId)
+                if (problem != null) {
+                    evidencePackageMessage = problem
+                    evidenceAttemptId = null
+                } else {
+                    // Do not ask SAF to create an empty file for a known blocked proof.
+                    photoRepository.currentProductPdf(evidenceContext, reportId, pointer.attemptId)
+                    evidencePackageLauncher.launch("FotoLapor-${reportId.take(8)}-bukti.zip")
+                }
+            } catch (cancelled: CancellationException) {
+                evidenceAttemptId = null
+                throw cancelled
+            } catch (_: Exception) {
+                evidenceAttemptId = null
+                evidencePackageMessage = "PDF atau lokasi tidak tersedia. Periksa laporan lalu coba lagi."
             }
         }
     }
@@ -286,6 +326,11 @@ internal fun ReportPreviewScreen(
                 when (result.resultCode) {
                     Activity.RESULT_CANCELED -> Unit
                     Activity.RESULT_OK -> {
+                        // The user may have returned to a changed report or job.
+                        val pointer = withContext(Dispatchers.IO) { jobStore.loadPointer(reportId) }
+                        check(pointer != null && pointer.jobId == awaiting.jobId)
+                        val active = photoRepository.currentProductPdf(appContext, reportId, pointer.attemptId)
+                        check(active.sha256 == awaiting.pdfSha256)
                         val saved = destinationCoordinator.acceptDestination(
                             record = awaiting,
                             uri = result.uri,
@@ -385,38 +430,18 @@ internal fun ReportPreviewScreen(
         }
     }
 
-    LaunchedEffect(workInfo?.id, workInfo?.state, latestPointer?.jobId) {
+    LaunchedEffect(workInfo?.id, workInfo?.state, latestPointer?.attemptId, refreshToken) {
         val info = workInfo
         val pointer = latestPointer
         verifiedPdf = null
         outputVerificationError = null
         if (info?.state != WorkInfo.State.SUCCEEDED || pointer == null) return@LaunchedEffect
-        val outputPath = info.outputData.getString(ProductPdfExportWorker.KEY_OUTPUT_PATH)
-        val pageCount = info.outputData.getInt(ProductPdfExportWorker.KEY_PAGE_COUNT, 0)
-        val byteCount = info.outputData.getLong(ProductPdfExportWorker.KEY_BYTE_COUNT, 0L)
-        val outputSnapshotHash = info.outputData.getString(ProductPdfExportWorker.KEY_SNAPSHOT_SHA256)
-        val result = withContext(Dispatchers.IO) {
-            if (outputPath == null || outputSnapshotHash != pointer.snapshotSha256 ||
-                pageCount <= 0 || byteCount <= 0L
-            ) {
-                null
-            } else {
-                val expectedParent = File(
-                    appContext.cacheDir,
-                    "fotolapor-exports/$reportId",
-                ).canonicalFile
-                val output = File(outputPath).canonicalFile
-                if (output.parentFile != expectedParent || !output.isFile || output.length() != byteCount) {
-                    null
-                } else {
-                    PdfExportResult(output, pageCount, byteCount)
-                }
-            }
-        }
-        if (result == null) {
-            outputVerificationError = "PDF sementara tidak tersedia atau tidak cocok. Ulangi dari snapshot tersimpan."
-        } else {
-            verifiedPdf = result
+        try {
+            verifiedPdf = photoRepository.currentProductPdf(appContext, reportId, pointer.attemptId).pdf
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            outputVerificationError = "PDF tidak tersedia atau laporan berubah. Buat ulang dari pratinjau saat ini."
         }
     }
 
@@ -485,13 +510,15 @@ internal fun ReportPreviewScreen(
         destinationActionError = null
         exportScope.launch {
             try {
+                val active = photoRepository.currentProductPdf(appContext, reportId, pointer.attemptId)
                 val staged = destinationCoordinator.stageVerifiedPdf(
                     reportId = reportId,
                     jobId = pointer.jobId,
-                    source = pdf.file,
+                    source = active.pdf.file,
                     pageCount = pdf.pageCount,
                     byteCount = pdf.byteCount,
                 )
+                check(staged.pdfSha256 == active.sha256)
                 val awaiting = destinationCoordinator.beginDestinationSelection(staged)
                 destinationRecord = awaiting
                 onLaunchProductPdfDestination(
@@ -526,6 +553,10 @@ internal fun ReportPreviewScreen(
         destinationActionError = null
         exportScope.launch {
             try {
+                val pointer = checkNotNull(latestPointer)
+                check(pointer.jobId == completed.jobId && completed.reportId == reportId)
+                val active = photoRepository.currentProductPdf(appContext, reportId, pointer.attemptId)
+                check(active.sha256 == completed.pdfSha256)
                 val privatePdf = withContext(Dispatchers.IO) {
                     destinationCoordinator.verifiedPrivatePdf(completed)
                 }
@@ -579,26 +610,11 @@ internal fun ReportPreviewScreen(
                 if (startingReport.revision != latestReport.revision) {
                     return@withContext PreviewLoadState.Blocking("Data laporan berubah saat preview dimuat. Muat ulang preview untuk mengambil revisi terbaru.")
                 }
-                val customTemplate = if (BuiltInTemplates.all.any { it.id == latestReport.templateId }) {
-                    null
-                } else {
-                    try {
-                        templateStore.loadPinnedRevision(
-                            latestReport.templateId,
-                            latestReport.templateContentRevision,
-                            latestReport.templateSchemaVersion,
-                            latestReport.templateDefinitionSha256,
-                        )
-                    } catch (failure: TemplateStoreException) {
-                        return@withContext PreviewLoadState.Blocking(
-                            failure.message ?: "Versi template kustom laporan tidak tersedia.",
-                        )
-                    }
-                }
-                val reportFieldValues = try {
-                    if (customTemplate == null) emptyMap() else reportRepository.reportFieldValues(
-                        latestReport.id,
-                        customTemplate.document.formFields,
+                val pinnedFields = try {
+                    reportRepository.loadPinnedReportFields(latestReport, templateStore)
+                } catch (failure: TemplateStoreException) {
+                    return@withContext PreviewLoadState.Blocking(
+                        failure.message ?: "Versi template laporan tidak tersedia.",
                     )
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -613,8 +629,8 @@ internal fun ReportPreviewScreen(
                         orderedPhotos = orderedPhotos,
                         photoWatermarkConfig = watermarkSettings.config,
                         photoPlacements = placements,
-                        customTemplate = customTemplate,
-                        reportFieldValues = reportFieldValues,
+                        customTemplate = pinnedFields.customTemplate,
+                        reportFieldValues = pinnedFields.values,
                         evidenceStates = evidenceStates,
                         frozenWatermarkLines = frozenLines,
                         preStampedPhotoIds = preStamped,
@@ -646,9 +662,9 @@ internal fun ReportPreviewScreen(
         ?.filterIsInstance<LayoutElement.Image>()
         ?.map { it.partName }
         .orEmpty()
-    val imageWidthDp = (LocalConfiguration.current.screenWidthDp - 32)
-        .coerceAtLeast(240) * zoom
-    val previewMaxEdgePixels = with(LocalDensity.current) { imageWidthDp.dp.roundToPx() }
+    // Decode for the measured viewport, not the device width (split screen, insets).
+    var viewportWidthPx by remember(reportId) { mutableIntStateOf(0) }
+    val previewMaxEdgePixels = (viewportWidthPx * zoom).roundToInt()
 
     LaunchedEffect(plan, refreshToken, pageImageRetry) {
         templatePreviewImages = emptyMap()
@@ -694,7 +710,7 @@ internal fun ReportPreviewScreen(
         val loadedReport = ready
         loadedPage = null
         pageLoadError = null
-        if (current == null || loadedReport == null) return@LaunchedEffect
+        if (current == null || loadedReport == null || previewMaxEdgePixels <= 0) return@LaunchedEffect
 
         val photosById = loadedReport.orderedPhotos.associateBy { it.id }
         val decoded = linkedMapOf<String, Bitmap>()
@@ -811,17 +827,23 @@ internal fun ReportPreviewScreen(
                             modifier = Modifier.testTag("preview-open-fullscreen"),
                         )
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text("Simpan paket bukti (ZIP)") },
+                            text = {
+                                Text(if (verifiedPdf != null) "Simpan paket bukti (ZIP)" else "Buat PDF dulu untuk paket bukti")
+                            },
+                            enabled = verifiedPdf != null && evidenceAttemptId == null,
                             onClick = {
                                 headerMenuOpen = false
-                                evidencePackageLauncher.launch("FotoLapor-${reportId.take(8)}-bukti.zip")
+                                requestEvidencePackage()
                             },
                         )
                     }
                 }
             }
 
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                Modifier.weight(1f).fillMaxWidth()
+                    .onSizeChanged { viewportWidthPx = it.width },
+            ) {
                 Column(
                     modifier = Modifier.fillMaxSize()
                         .verticalScroll(rememberScrollState()),
@@ -859,8 +881,27 @@ internal fun ReportPreviewScreen(
                     val canExportPdf = pageReady && pageLoadMessage == null && exportWarningsAccepted &&
                         pointerLoaded && !exportActive
 
+                    var reviewRequested by remember(compiled) { mutableStateOf(false) }
                     if (compiled.warnings.isNotEmpty()) {
                         val pendingWarnings = compiled.warnings.filter { it.id !in acceptedWarnings }
+                        val firstPendingId = pendingWarnings.firstOrNull()?.id
+                        val warningCard = remember { BringIntoViewRequester() }
+                        val warningAction = remember { BringIntoViewRequester() }
+                        val warningFocus = remember { FocusRequester() }
+                        // Run after expansion, including repeated taps while already expanded.
+                        // On a short screen the whole warning may not fit; its action must.
+                        if (reviewRequested && warningsOpen && firstPendingId != null) {
+                            LaunchedEffect(firstPendingId) {
+                                try {
+                                    withFrameNanos { } // Newly expanded content must be placed first.
+                                    warningCard.bringIntoView()
+                                    warningFocus.requestFocus()
+                                    warningAction.bringIntoView()
+                                } finally {
+                                    reviewRequested = false
+                                }
+                            }
+                        }
                         Column(
                             modifier = Modifier.fillMaxWidth()
                                 .background(
@@ -901,8 +942,13 @@ internal fun ReportPreviewScreen(
                                 }
                                 compiled.warnings.forEach { warning ->
                                     val accepted = warning.id in acceptedWarnings
+                                    val reviewTarget = warning.id == firstPendingId
                                     Column(
                                         modifier = Modifier.fillMaxWidth()
+                                            .then(
+                                                if (reviewTarget) Modifier.bringIntoViewRequester(warningCard)
+                                                else Modifier,
+                                            )
                                             .testTag("preview-warning-${warning.id}"),
                                         verticalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
@@ -923,6 +969,14 @@ internal fun ReportPreviewScreen(
                                             TextButton(
                                                 onClick = { acceptedWarnings.add(warning.id) },
                                                 modifier = Modifier
+                                                    .then(
+                                                        if (reviewTarget) Modifier
+                                                            .bringIntoViewRequester(warningAction)
+                                                            .focusRequester(warningFocus)
+                                                            .focusProperties { canFocus = true }
+                                                        else Modifier,
+                                                    )
+                                                    .semantics { stateDescription = warning.message }
                                                     .testTag("preview-warning-accept-${warning.id}"),
                                             ) { Text("Terima peringatan") }
                                         }
@@ -961,7 +1015,10 @@ internal fun ReportPreviewScreen(
                                 refreshToken++
                                 pageIndex = 0
                             }
-                            PreviewPrimaryActionKind.OPEN_WARNINGS -> warningsOpen = true
+                            PreviewPrimaryActionKind.OPEN_WARNINGS -> {
+                                warningsOpen = true
+                                reviewRequested = true
+                            }
                             PreviewPrimaryActionKind.SAVE_PDF -> requestPdfDestination()
                             PreviewPrimaryActionKind.SHARE_PDF -> shareSavedPdf()
                             PreviewPrimaryActionKind.NONE -> Unit
@@ -998,32 +1055,47 @@ internal fun ReportPreviewScreen(
                             )
                         }
                         activePage != null -> {
-                            Box(
+                            BoxWithConstraints(
                                 Modifier.fillMaxWidth()
                                     .background(androidx.compose.ui.graphics.Color(0xFF1C1C1C))
                                     .padding(4.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Canvas(
-                                    modifier = Modifier.fillMaxWidth()
-                                        .height((imageWidthDp * activePage.heightPoints / activePage.widthPoints).dp)
-                                        .testTag("preview-page")
-                                        .semantics {
-                                            contentDescription = pageDescription
-                                            role = Role.Image
-                                        },
+                                // A scroll viewport constrains the visible width, not the page.
+                                // The canvas keeps its document ratio at every zoom level.
+                                val pageWidth = maxWidth * zoom
+                                val pan = rememberScrollState()
+                                val canPan = zoom > 1f
+                                LaunchedEffect(boundedPageIndex, canPan) { pan.scrollTo(0) }
+                                Box(
+                                    Modifier.testTag("preview-page-pan")
+                                        .then(if (canPan) Modifier.horizontalScroll(pan) else Modifier),
                                 ) {
-                                    drawIntoCanvas { canvas ->
-                                        TemplatePagePreviewRenderer.draw(
-                                            canvas = canvas.nativeCanvas,
-                                            page = activePage,
-                                            scaleX = size.width / activePage.widthPoints,
-                                            scaleY = size.height / activePage.heightPoints,
-                                            previewImages = templatePreviewImages,
-                                            photoBitmaps = loadedPage?.bitmaps.orEmpty(),
-                                            pageIndex = boundedPageIndex,
-                                            pageCount = totalPages.coerceAtLeast(1),
+                                    Canvas(
+                                        modifier = Modifier.width(pageWidth)
+                                            .aspectRatio(activePage.widthPoints / activePage.heightPoints)
+                                            .testTag("preview-page")
+                                            .semantics {
+                                                contentDescription = pageDescription
+                                                role = Role.Image
+                                            },
+                                    ) {
+                                        val scale = minOf(
+                                            size.width / activePage.widthPoints,
+                                            size.height / activePage.heightPoints,
                                         )
+                                        drawIntoCanvas { canvas ->
+                                            TemplatePagePreviewRenderer.draw(
+                                                canvas = canvas.nativeCanvas,
+                                                page = activePage,
+                                                scaleX = scale,
+                                                scaleY = scale,
+                                                previewImages = templatePreviewImages,
+                                                photoBitmaps = loadedPage?.bitmaps.orEmpty(),
+                                                pageIndex = boundedPageIndex,
+                                                pageCount = totalPages.coerceAtLeast(1),
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -1060,13 +1132,15 @@ internal fun ReportPreviewScreen(
                         TextButton(
                             onClick = { zoom = (zoom - 0.25f).coerceAtLeast(0.75f) },
                             enabled = zoom > 0.75f,
-                            modifier = Modifier.testTag("preview-zoom-out"),
+                            modifier = Modifier.testTag("preview-zoom-out")
+                                .semantics { contentDescription = "Perkecil halaman" },
                         ) { Text("−") }
                         Text("${(zoom * 100).toInt()}%", modifier = Modifier.testTag("preview-zoom-value"))
                         TextButton(
                             onClick = { zoom = (zoom + 0.25f).coerceAtMost(2f) },
                             enabled = zoom < 2f,
-                            modifier = Modifier.testTag("preview-zoom-in"),
+                            modifier = Modifier.testTag("preview-zoom-in")
+                                .semantics { contentDescription = "Perbesar halaman" },
                         ) { Text("+") }
                     }
 
@@ -1085,9 +1159,7 @@ internal fun ReportPreviewScreen(
                         onCancel = { latestPointer?.let(::cancelProductPdfExport) },
                         onReloadStatus = { pointerRefresh++ },
                         onReloadPreview = { refreshToken++; pageIndex = 0 },
-                        onEvidencePackage = {
-                            evidencePackageLauncher.launch("FotoLapor-${reportId.take(8)}-bukti.zip")
-                        },
+                        onEvidencePackage = ::requestEvidencePackage,
                     )
                     evidencePackageMessage?.let { message ->
                         Text(
@@ -1195,12 +1267,16 @@ internal fun ReportPreviewScreen(
                                             role = Role.Image
                                         },
                                 ) {
+                                    val scale = minOf(
+                                        size.width / fullPage.widthPoints,
+                                        size.height / fullPage.heightPoints,
+                                    )
                                     drawIntoCanvas { canvas ->
                                         TemplatePagePreviewRenderer.draw(
                                             canvas = canvas.nativeCanvas,
                                             page = fullPage,
-                                            scaleX = size.width / fullPage.widthPoints,
-                                            scaleY = size.height / fullPage.heightPoints,
+                                            scaleX = scale,
+                                            scaleY = scale,
                                             previewImages = templatePreviewImages,
                                             photoBitmaps = pageBitmaps,
                                             pageIndex = fullPageIndex,
@@ -1347,12 +1423,12 @@ private fun ProductPdfExportControls(
             }
             workInfo.state == WorkInfo.State.SUCCEEDED && verifiedPdf != null -> {
                 Text(
-                    "PDF siap · ${verifiedPdf.pageCount} halaman.",
+                    "PDF dibuat · ${verifiedPdf.pageCount} halaman.",
                     modifier = Modifier.testTag("product-pdf-ready")
                         .semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 Text(
-                    "PDF tersimpan aman di perangkat ini.",
+                    "Salinan privat ada di FotoLapor.",
                     modifier = Modifier.testTag("product-pdf-location"),
                 )
                 OutlinedButton(
@@ -1378,10 +1454,11 @@ private fun ProductPdfExportControls(
                 )
                 if (outputVerificationError != null) {
                     OutlinedButton(
-                        onClick = onRetry,
+                        onClick = onStart,
+                        enabled = canStart,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("product-pdf-retry"),
-                    ) { Text("Ulangi dari snapshot tersimpan") }
+                            .testTag("product-pdf-export-again"),
+                    ) { Text("Buat PDF dari preview saat ini") }
                 }
             }
             workInfo.state == WorkInfo.State.CANCELLED -> {
@@ -1469,18 +1546,18 @@ private fun ProductPdfDestinationControls(
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
             ProductPdfDestinationStatus.DESTINATION_PERMISSION_REQUIRED -> Text(
-                "Akses tujuan gagal. Pilih lokasi baru; PDF privat tetap tersedia untuk retry.",
+                "Akses tujuan gagal. Pilih lokasi baru. PDF tetap ada di FotoLapor.",
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.testTag("product-pdf-destination-permission-required")
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
             ProductPdfDestinationStatus.SUCCEEDED -> Text(
-                "PDF lengkap berhasil disimpan.",
+                "Salinan PDF tersimpan di lokasi pilihan.",
                 modifier = Modifier.testTag("product-pdf-destination-succeeded")
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
             null -> Text(
-                "PDF siap disimpan.",
+                "Pilih lokasi untuk menyimpan salinan PDF.",
                 modifier = Modifier.testTag("product-pdf-destination-ready"),
             )
         }

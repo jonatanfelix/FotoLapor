@@ -5,6 +5,10 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import com.fotolapor.poc.report.data.PhotoPlacementJson
+import com.fotolapor.poc.report.data.productPdfSha256
 import com.fotolapor.poc.report.data.PhotoEvidenceEntity
 import com.fotolapor.poc.report.data.PhotoRepository
 import com.fotolapor.poc.report.data.PreferenceActiveReportStore
@@ -15,15 +19,15 @@ import com.fotolapor.poc.watermark.PhotoSealKey
 import com.fotolapor.poc.watermark.ReportManifestSeal
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -93,45 +97,202 @@ class EvidencePackageInstrumentedTest {
         return report.id to committed.photo.id
     }
 
+    /** Use the same persisted snapshot, worker and output receipt as the UI. */
+    private suspend fun completedExport(reportId: String): ProductPdfExportJobPointer {
+        val report = requireNotNull(repository.report(reportId))
+        val photos = photoRepository.photosForReport(reportId)
+        val preview = ReportPreviewCompiler.compile(
+            report = report,
+            orderedPhotos = photos,
+            photoWatermarkConfig = photoRepository.loadPhotoWatermarkSettings(reportId).config,
+            photoPlacements = photos.associate { it.id to PhotoPlacementJson.decode(it.layoutPlacementJson) },
+            evidenceStates = photoRepository.evidenceStatesForReport(reportId),
+            frozenWatermarkLines = photoRepository.frozenWatermarkLinesForReport(reportId),
+            preStampedPhotoIds = photoRepository.preStampedPhotoIdsForReport(reportId),
+        )
+        val pointer = ProductPdfExportCoordinator(context, databaseName = databaseName).startNew(
+            report, preview, photos, preview.warnings.map { it.id },
+            maxImageEdgePixels = PdfImageQuality.HIGH.maxImageEdgePixels,
+        )
+        val manager = WorkManager.getInstance(context)
+        val tag = ProductPdfExportCoordinator.attemptTag(pointer.attemptId)
+        withTimeout(60_000L) {
+            var work = manager.getWorkInfosByTag(tag).get().singleOrNull()
+            while (work == null || !work.state.isFinished) {
+                delay(100)
+                work = manager.getWorkInfosByTag(tag).get().singleOrNull()
+            }
+            assertEquals(work.outputData.toString(), WorkInfo.State.SUCCEEDED, work.state)
+        }
+        return pointer
+    }
+
     @Test fun evidencePackageVerifiesAndTamperedPdfIsDetected() = runBlocking {
         val (reportId, _) = seededSealedPhoto()
-        val destination = File(context.cacheDir, "evidence-package.zip")
-        val result = photoRepository.exportEvidencePackage(context, reportId, destination)
+        val pointer = completedExport(reportId)
+        val completed = photoRepository.currentProductPdf(context, reportId, pointer.attemptId)
+        val original = completed.pdf.file.readBytes()
+        // Prefer the exact retained copy even after Android evicts the worker cache.
+        val store = ProductPdfDestinationStore(File(context.filesDir, "product-pdf-destinations"))
+        val retained = store.stageVerifiedPdf(
+            reportId, pointer.jobId, completed.pdf.file, completed.pdf.pageCount, completed.pdf.byteCount,
+        )
+        val retainedFile = store.verifyPrivatePdf(retained)
+        assertEquals(completed.sha256, retainedFile.productPdfSha256())
+        assertTrue(completed.pdf.file.delete())
+        // Cache invalidation is not a report edit and does not revoke the seal.
+        database.photoDao().invalidateDerivatives(reportId)
+        val destination = File(context.cacheDir, "evidence-package-" + token + ".zip")
+        val result = photoRepository.exportEvidencePackage(context, reportId, destination, pointer.attemptId)
+        assertEquals(retained.pdfSha256, result.pdfSha256)
+        assertArrayEquals(original, retainedFile.readBytes())
         assertTrue(destination.isFile && destination.length() > 0)
         ZipFile(destination).use { zip ->
             val names = zip.entries().toList().map { it.name }.toSet()
             assertEquals(setOf("report.pdf", "manifest.json"), names)
+            assertArrayEquals(original, zip.getInputStream(zip.getEntry("report.pdf")).use { it.readBytes() })
+            val manifest = org.json.JSONObject(
+                zip.getInputStream(zip.getEntry("manifest.json")).bufferedReader().use { it.readText() },
+            )
+            assertEquals(completed.sha256, manifest.getString("pdfSha256"))
+            assertEquals(pointer.snapshotSha256, manifest.getString("snapshotSha256"))
+            assertEquals(original.size.toLong(), manifest.getLong("pdfBytes"))
+            assertEquals(completed.snapshot.report.revision, manifest.getInt("reportRevision"))
+            assertEquals(1, manifest.getJSONArray("evidence").length())
         }
 
-        val fingerprint = PhotoSealKey.localFingerprint()
-        assertNotNull(fingerprint)
+        val fingerprint = requireNotNull(PhotoSealKey.localFingerprint())
         val trusted = photoRepository.verifyEvidencePackage(
-            destination.inputStream(), setOf(fingerprint!!),
+            destination.inputStream(), setOf(fingerprint),
         )
         assertEquals(ReportManifestSeal.Status.INTACT_TRUSTED, trusted.status)
-        assertEquals(result.pdfSha256.let { trusted.status }, ReportManifestSeal.Status.INTACT_TRUSTED)
         val unknown = photoRepository.verifyEvidencePackage(destination.inputStream(), emptySet())
         assertEquals(ReportManifestSeal.Status.INTACT_UNKNOWN_SIGNER, unknown.status)
 
-        // Tamper one byte of the enclosed PDF: digest must no longer match.
-        val tampered = File(context.cacheDir, "evidence-package-tampered.zip")
-        ZipFile(destination).use { source ->
-            ZipOutputStream(FileOutputStream(tampered)).use { output ->
-                source.entries().toList().forEach { entry ->
-                    val bytes = source.getInputStream(entry).readBytes()
-                    val written = if (entry.name == "report.pdf") {
-                        bytes.copyOf().also { it[it.size / 2] = (it[it.size / 2] + 1).toByte() }
-                    } else {
-                        bytes
+        suspend fun afterMutation(
+            entryName: String,
+            mutate: (ByteArray) -> ByteArray,
+        ): ReportManifestSeal.Status {
+            val tampered = java.io.ByteArrayOutputStream()
+            ZipFile(destination).use { source ->
+                ZipOutputStream(tampered).use { output ->
+                    source.entries().toList().forEach { entry ->
+                        val bytes = source.getInputStream(entry).use { it.readBytes() }
+                        output.putNextEntry(ZipEntry(entry.name))
+                        output.write(if (entry.name == entryName) mutate(bytes) else bytes)
+                        output.closeEntry()
                     }
-                    output.putNextEntry(ZipEntry(entry.name))
-                    output.write(written)
-                    output.closeEntry()
                 }
             }
+            return photoRepository.verifyEvidencePackage(
+                tampered.toByteArray().inputStream(), setOf(fingerprint),
+            ).status
         }
-        val tamperedResult = photoRepository.verifyEvidencePackage(tampered.inputStream(), setOf(fingerprint))
-        assertEquals(ReportManifestSeal.Status.PDF_MISMATCH, tamperedResult.status)
+        // Original packages had no schema marker and attested only the six
+        // legacy columns. Verify the old signature without inventing new claims.
+        assertEquals(ReportManifestSeal.Status.INTACT_TRUSTED, afterMutation("manifest.json") { bytes ->
+            val old = org.json.JSONObject(String(bytes, Charsets.UTF_8))
+            old.remove("snapshotSha256")
+            old.remove("evidenceSchema")
+            val row = old.getJSONArray("evidence").getJSONObject(0)
+            row.remove("evidenceId")
+            row.remove("placementSha256")
+            val signedColumns = listOf(
+                "photoId", "origin", "state", "sourceSha256", "derivativeSha256", "signerFingerprint",
+            ).joinToString("|") { row.getString(it) }
+            old.put("evidenceEntries", signedColumns)
+            val fields = ReportManifestSeal.Fields(
+                old.getString("reportId"), old.getInt("reportRevision"),
+                old.getString("templateId"), old.getInt("templateRevision"), old.getString("templateDefinitionSha256"),
+                old.getString("pdfSha256"), old.getLong("pdfBytes"), signedColumns, fingerprint,
+            )
+            val signature = ReportManifestSeal.sign(PhotoSealKey.signingKey().private, fields)
+            old.put("signatureBase64", android.util.Base64.encodeToString(signature, android.util.Base64.NO_WRAP))
+            old.toString().toByteArray()
+        })
+        assertEquals(ReportManifestSeal.Status.PDF_MISMATCH, afterMutation("report.pdf") { bytes ->
+            bytes.apply { this[size / 2] = (this[size / 2] + 1).toByte() }
+        })
+        // Neither the visible rows nor their render binding can be replaced
+        // while leaving the original signed evidenceEntries untouched.
+        for (key in listOf("photoId", "evidenceId", "placementSha256", "signatureBase64")) {
+            assertEquals(key, ReportManifestSeal.Status.INVALID_SIGNATURE, afterMutation("manifest.json") { bytes ->
+                val json = org.json.JSONObject(String(bytes, Charsets.UTF_8))
+                json.getJSONArray("evidence").getJSONObject(0).put(key, "replaced")
+                json.toString().toByteArray()
+            })
+        }
+        assertEquals(ReportManifestSeal.Status.INVALID_SIGNATURE, afterMutation("manifest.json") { bytes ->
+            org.json.JSONObject(String(bytes, Charsets.UTF_8)).put("snapshotSha256", "0".repeat(64))
+                .toString().toByteArray()
+        })
+        assertEquals(ReportManifestSeal.Status.MALFORMED, afterMutation("manifest.json") { bytes ->
+            org.json.JSONObject(String(bytes, Charsets.UTF_8)).put("evidenceSchema", 999)
+                .toString().toByteArray()
+        })
+    }
+
+    @Test fun wrongAttemptModifiedCacheAndRetiredRevisionCannotBeSigned() = runBlocking {
+        val (reportId, _) = seededSealedPhoto()
+        val pointer = completedExport(reportId)
+        val completed = photoRepository.currentProductPdf(context, reportId, pointer.attemptId)
+        val previous = File(context.cacheDir, "protected-" + token + ".zip").apply { writeText("keep") }
+
+        suspend fun mustRefuse(attempt: String) {
+            try {
+                photoRepository.exportEvidencePackage(context, reportId, previous, attempt)
+                fail("unverified export must never be signed")
+            } catch (_: IOException) {
+                assertEquals("keep", previous.readText())
+            }
+        }
+        mustRefuse(UUID.randomUUID().toString())
+        val original = completed.pdf.file.readBytes()
+        try {
+            completed.pdf.file.writeBytes(original.copyOf().apply { this[lastIndex] = (last() + 1).toByte() })
+            mustRefuse(pointer.attemptId)
+        } finally {
+            completed.pdf.file.writeBytes(original)
+        }
+        val report = completed.snapshot.report
+        val record = ProductPdfDestinationRecord(
+            reportId, pointer.jobId, completed.sha256, completed.pdf.byteCount, completed.pdf.pageCount,
+            ProductPdfDestinationStatus.COPYING, ProductPdfDestinationCopyMode.DEFERRED,
+        )
+        var opens = 0
+        val copied = java.io.ByteArrayOutputStream()
+        fun deliver(onOpen: () -> Unit) {
+            copyPinnedProductPdf(
+                context, record, completed.pdf.file, databaseName, pointer.attemptId,
+                openOutput = { opens++; onOpen(); copied },
+            )
+        }
+        deliver { }
+        assertArrayEquals(original, copied.toByteArray())
+        copied.reset()
+        try {
+            deliver {
+                // Consent or another edit can land while a provider opens.
+                runBlocking {
+                    repository.updateDetails(
+                        reportId, report.revision, "Updated title", report.jobDate,
+                        report.staffName, report.locationText, report.notes,
+                    )
+                }
+            }
+            fail("No PDF bytes may be written after the approved revision changes")
+        } catch (_: IOException) {
+            assertEquals(0, copied.size())
+        }
+        try {
+            deliver { }
+            fail("A delayed stale job must not open the provider")
+        } catch (_: IOException) {
+            assertEquals(2, opens)
+            assertEquals(0, copied.size())
+        }
+        mustRefuse(pointer.attemptId)
+        assertArrayEquals(original, completed.pdf.file.readBytes())
     }
 
     @Test fun evidencePackageRefusesPendingSealInsteadOfOmittingPhoto() = runBlocking {
@@ -175,7 +336,7 @@ class EvidencePackageInstrumentedTest {
         )
         try {
             photoRepository.exportEvidencePackage(
-                context, reportId, File(context.cacheDir, "should-not-exist.zip"),
+                context, reportId, File(context.cacheDir, "should-not-exist.zip"), UUID.randomUUID().toString(),
             )
             fail("pending evidence must refuse the evidence package")
         } catch (expected: IOException) {

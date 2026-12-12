@@ -4,10 +4,16 @@ import androidx.test.core.app.ApplicationProvider
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.fotolapor.poc.layout.LayoutElement
+import com.fotolapor.poc.report.data.PhotoEntity
+import com.fotolapor.poc.report.data.PhotoPlacementV1
 import com.fotolapor.poc.report.data.PreferenceActiveReportStore
 import com.fotolapor.poc.report.data.ReportDatabase
 import com.fotolapor.poc.report.data.ReportRepository
+import com.fotolapor.poc.report.data.loadPinnedReportFields
 import com.fotolapor.poc.report.data.ReportTemplateSnapshot
+import com.fotolapor.poc.template.TemplateStoreException
+import com.fotolapor.poc.watermark.ReportPhotoWatermarkConfigJson
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -17,6 +23,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
@@ -41,6 +48,104 @@ class ReportRepositoryInstrumentedTest {
         database.close()
         runBlocking { activeStore.set(null) }
         context.deleteDatabase(databaseName)
+    }
+
+    @Test fun savedAcFieldsReachPreviewAndRestoredPdfJob() = runBlocking {
+        val draft = repository.createDraft(
+            projectId, BuiltInTemplates.all.single { it.id == "builtin.ac" },
+            "Servis unit", "2026-12-12", "Ayu", null,
+        )
+        val fields = repository.loadPinnedReportFields(draft, null).fields
+        val values = mapOf(
+            "ac-keluhan" to "DOTQAKel12",
+            "ac-tindakan" to "DOTQATin12",
+            "ac-hasil" to "DOTQAHas12",
+        )
+        assertEquals(values.keys, fields.filter { it.required }.map { it.fieldId }.toSet())
+        assertTrue(runCatching {
+            repository.saveReportFieldValues(draft.id, draft.revision, fields, values - "ac-hasil")
+        }.exceptionOrNull() is IllegalArgumentException)
+        repository.saveReportEverything(
+            draft.id, draft.revision, draft.title, draft.jobDate, draft.staffName,
+            draft.locationText, draft.notes, fields, values,
+        )
+        database.close()
+        database = ReportDatabase.open(context, databaseName)
+        repository = ReportRepository(database.reportDao(), activeStore)
+        val report = requireNotNull(repository.report(draft.id))
+        val loaded = repository.loadPinnedReportFields(report, null)
+        assertNull(loaded.customTemplate)
+        assertEquals(values, loaded.values)
+        assertTrue(runCatching { repository.loadPinnedReportFields(draft, null) }.isFailure)
+        val photos = listOf("BEFORE", "AFTER").mapIndexed { index, category ->
+            PhotoEntity(
+                id = "photo-$index", reportId = report.id, sourceRelativePath = "fixture/$index.jpg",
+                sourceKind = "PICKER_IMPORT", sourceSha256 = index.toString().repeat(64),
+                mimeType = "image/jpeg", byteSize = 512L, pixelWidth = 960, pixelHeight = 720,
+                captureTimeUtcEpochMs = 1000L + index, importedAtEpochMs = 2000L + index,
+                orientationDegrees = 0, sortOrder = index, processingStatus = "DERIVATIVE_READY",
+                categoryId = category, caption = "Foto $index", pairId = "fixture-pair",
+            )
+        }
+        val preview = ReportPreviewCompiler.compile(
+            report, photos, ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson),
+            photos.associate { it.id to PhotoPlacementV1.DEFAULT }, loaded.customTemplate, loaded.values,
+        )
+        fun assertAcText(compilation: ReportPreviewCompilation) {
+            assertNull(compilation.blockingError)
+            assertEquals(values, compilation.snapshot.reportFieldValues)
+            val text = requireNotNull(compilation.plan).pages.flatMap { page ->
+                page.elements.filterIsInstance<LayoutElement.Text>().map { it.text }
+            }
+            values.values.forEach { token -> assertEquals(token, 1, text.count { token in it }) }
+        }
+        assertAcText(preview)
+        val request = ProductPdfExportRequestSnapshot.capture(report, preview, photos, preview.warnings.map { it.id })
+        val directory = File(context.cacheDir, "fields-$testToken")
+        try {
+            val jobId = UUID.randomUUID().toString()
+            val hash = ProductPdfExportJobStore(directory).saveSnapshot(jobId, request)
+            val restored = ProductPdfExportJobStore(directory).loadSnapshot(jobId, hash)
+            assertAcText(restored.compile())
+            assertTrue(runCatching {
+                restored.copy(report = report.copy(templateSchemaVersion = 999)).validateReference()
+            }.isFailure)
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test fun pinnedFieldsKeepLegacyAndOptionalDefinitionsButRejectMismatches() = runBlocking {
+        suspend fun draftFor(id: String, revision: Int) = BuiltInTemplates.allRevisions.single {
+            it.id == id && it.contentRevision == revision
+        }.let { template ->
+            repository.createDraft(
+                projectId,
+                ReportTemplateSnapshot(
+                    template.id, template.name, template.schemaVersion, template.contentRevision, template.sha256,
+                ),
+                "Arsip", "2026-12-12", "Ayu", null,
+            )
+        }
+        val legacy = draftFor("builtin.ac", 2)
+        assertTrue(repository.loadPinnedReportFields(legacy, null).fields.isEmpty())
+        for (invalid in listOf(
+            legacy.copy(templateSchemaVersion = 999),
+            legacy.copy(templateContentRevision = 3),
+            legacy.copy(templateDefinitionSha256 = "0".repeat(64)),
+        )) {
+            assertTrue(runCatching {
+                repository.loadPinnedReportFields(invalid, null)
+            }.exceptionOrNull() is TemplateStoreException)
+        }
+        val sales = draftFor("builtin.sales", 2)
+        val fields = repository.loadPinnedReportFields(sales, null).fields
+        val updated = repository.saveReportFieldValues(
+            sales.id, sales.revision, fields, mapOf("sales-tujuan" to "Inspeksi"),
+        )
+        val loaded = repository.loadPinnedReportFields(updated, null)
+        assertEquals("Inspeksi", loaded.values["sales-tujuan"])
+        assertEquals("", loaded.values["sales-tenggat"])
     }
 
     @Test fun createsOnePinnedDraftAndExplicitSwitchPreservesBoth() = runBlocking {
@@ -136,14 +241,14 @@ class ReportRepositoryInstrumentedTest {
         assertEquals(listOf("Kunjungan Sales", "Teknisi AC", "Progres Proyek", "Inspeksi Lokasi", "Cleaning Service", "Maintenance", "Instalasi Perangkat", "Dokumentasi Umum"), BuiltInTemplates.all.map { it.name })
         assertEquals(8, BuiltInTemplates.all.map { it.id }.toSet().size)
         val expectedRevisions = mapOf(
-            "builtin.sales" to 2,
+            "builtin.sales" to 3,
             "builtin.ac" to 3,
             "builtin.progress" to 2,
-            "builtin.inspection" to 2,
+            "builtin.inspection" to 3,
             "builtin.cleaning" to 3,
-            "builtin.maintenance" to 2,
+            "builtin.maintenance" to 3,
             "builtin.installation" to 3,
-            "builtin.general" to 3,
+            "builtin.general" to 4,
         )
         assertEquals(expectedRevisions, BuiltInTemplates.all.associate { it.id to it.contentRevision })
         assertTrue(BuiltInTemplates.all.all {
