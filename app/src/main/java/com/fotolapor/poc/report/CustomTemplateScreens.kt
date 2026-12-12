@@ -1580,6 +1580,15 @@ internal fun CustomTemplateEditorScreen(
                 modifier = Modifier.size(48.dp).testTag("template-editor-back"),
             ) { Icon(Icons.Filled.ArrowBack, contentDescription = "Kembali") }
             Column(Modifier.weight(1f).testTag("template-editor-step-identity")) {
+                // An existing design saves as a revision; a duplicate creates a new template.
+                Text(
+                    if (isEditing) "Edit Template" else "Buat Template",
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
                 androidx.compose.foundation.text.BasicTextField(
                     value = name,
                     onValueChange = { value ->

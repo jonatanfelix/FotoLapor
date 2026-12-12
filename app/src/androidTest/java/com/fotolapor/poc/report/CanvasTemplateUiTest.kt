@@ -60,12 +60,6 @@ class CanvasTemplateUiTest {
         }
     }
 
-    private fun waitForText(text: String, timeoutMs: Long = 20_000L) {
-        composeRule.waitUntil(timeoutMs) {
-            composeRule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        }
-    }
-
     @Test
     fun canvasTemplateIsBuiltMovedAndSavedThroughTheUi() {
         // 1. onboarding (fresh install) or dashboard
@@ -85,16 +79,16 @@ class CanvasTemplateUiTest {
         // 2. create template -> blank editor
         waitForTag("create-custom-template")
         composeRule.onNodeWithTag("create-custom-template").performClick()
-        waitForText("Mulai dengan caramu.")
+        waitForTag("start-template-blank")
         composeRule.onNodeWithTag("start-template-blank").performScrollTo().performClick()
         composeRule.waitUntil(10_000L) {
-            composeRule.onAllNodesWithText("Buat Template").fetchSemanticsNodes().isNotEmpty() ||
+            composeRule.onAllNodesWithTag("template-editor-open-controls").fetchSemanticsNodes().isNotEmpty() ||
                 composeRule.onAllNodesWithText("Ganti draf").fetchSemanticsNodes().isNotEmpty()
         }
         if (composeRule.onAllNodesWithText("Ganti draf").fetchSemanticsNodes().isNotEmpty()) {
             composeRule.onNodeWithText("Ganti draf").performClick()
         }
-        waitForText("Buat Template")
+        waitForTag("template-editor-open-controls")
         screenshot("01-editor-empty.png")
 
         // 3. add the free-form canvas block from the tile sheet

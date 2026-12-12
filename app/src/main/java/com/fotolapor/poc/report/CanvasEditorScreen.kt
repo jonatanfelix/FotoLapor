@@ -284,7 +284,7 @@ internal fun CanvasEditorDialog(
                             issues = found
                             if (found.isEmpty()) onApply(elements) else showIssues = true
                         },
-                        enabled = elements.isNotEmpty() || initial.isNotEmpty(),
+                        enabled = elements.isNotEmpty(),
                         modifier = Modifier.testTag("canvas-apply"),
                         contentPadding = PaddingValues(horizontal = 12.dp),
                     ) { Text("Selesai") }
@@ -323,7 +323,7 @@ internal fun CanvasEditorDialog(
                         CanvasElementKind.TEXT -> "Teks"
                         CanvasElementKind.BOX -> "Bentuk"
                         CanvasElementKind.PHOTO -> "Foto"
-                        null -> if (elements.isEmpty()) "Mulai dari Tambah" else "Ketuk elemen"
+                        null -> if (elements.isEmpty()) "Tambah elemen untuk menyimpan" else "Ketuk elemen"
                     }
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 8.dp),
