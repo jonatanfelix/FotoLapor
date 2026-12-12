@@ -26,11 +26,20 @@ class TemplateFamilySamplesInstrumentedTest {
             .apply { mkdirs() }
         assertTrue("expected 8 current built-ins", BuiltInTemplates.all.size == 8)
         for (template in BuiltInTemplates.all) {
+            val sampleValues = DocxTemplateCandidatePreviewBuilder.builtInSampleValues(template)
             val document = ReportPreviewCompiler.builtInTemplateDocument(
                 template = template,
-                scalarValues = DocxTemplateCandidatePreviewBuilder.builtInSampleValues(template),
+                scalarValues = sampleValues,
             )
-            val plan = DocxTemplateCandidatePreviewBuilder.create(document).layoutPlan
+            val plan = DocxTemplateCandidatePreviewBuilder.create(
+                document,
+                scalarValuesOverrides = sampleValues,
+            ).layoutPlan
+            assertTrue(
+                "${template.layoutId} sample must use the selected template's title",
+                plan.pages.first().elements.filterIsInstance<com.fotolapor.poc.layout.LayoutElement.Text>()
+                    .any { it.text.equals(sampleValues.getValue("JUDUL"), ignoreCase = true) },
+            )
             assertTrue(
                 "${template.layoutId} must contain photos",
                 plan.pages.any { page -> page.elements.any { it is com.fotolapor.poc.layout.LayoutElement.Photo } },
