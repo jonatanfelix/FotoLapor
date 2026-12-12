@@ -234,6 +234,7 @@ object LayoutPlanner {
         // Dense reports keep two gallery rows per page instead of leaving half a page empty.
         val photoHeight = if (editorial != null) {
             when {
+                editorial == EditorialDesign.INSPECTION && photos.size >= 8 -> 159f
                 photos.size >= 8 -> 171f
                 photos.size >= 4 -> 196f
                 else -> 237f
@@ -372,7 +373,8 @@ object LayoutPlanner {
                 template.headingRoles.isEmpty()
         }
         val continuationHeader = if (cover != null) {
-            val title = editorialLines(scalarValues["JUDUL"].orEmpty(), ((contentWidth - 112f) / 12f).toInt())
+            val titleWidth = contentWidth - if (cover.centered) 78f else 112f
+            val title = editorialLines(scalarValues["JUDUL"].orEmpty(), titleWidth, designTokens.titleSize)
             fun header(continued: Boolean) = cover.masthead(
                 title, contentLeft, bodyTop, contentRight, designTokens, template.documentPalette, continued,
             ).also { elements ->
@@ -395,13 +397,18 @@ object LayoutPlanner {
         var page = mutableListOf<LayoutElement>()
         var cursor = contentStartY
         var pagePhotoCount = 0
-        fun newPage() {
-            if (page.isNotEmpty()) pages += page
-            page = mutableListOf()
-            if (cover != null && pages.isNotEmpty()) {
+        fun newPage(keepHeadingWith: Float? = null) {
+            val next = mutableListOf<LayoutElement>()
+            if (cover != null && (page.isNotEmpty() || pages.isNotEmpty())) {
                 contentStartY = continuationHeader.maxOf { it.bounds.bottom } + GAP
             }
-            cursor = contentStartY
+            cursor = if (editorial != null && keepHeadingWith != null) {
+                page.carryEditorialHeading(
+                    cursor, contentStartY, footerTop - contentStartY - keepHeadingWith, elementOwners, next,
+                )
+            } else contentStartY
+            if (page.isNotEmpty()) pages += page
+            page = next
             pagePhotoCount = 0
         }
         fun addLine(line: String, height: Float = 22f, gap: Float = GAP) {
@@ -409,15 +416,16 @@ object LayoutPlanner {
             if (cursor + height > footerTop) newPage()
             val isHeading = line.any(Char::isLetter) && line == line.uppercase(Locale.ROOT)
             val accent = editorial != null && isHeading
+            val centered = accent && editorial?.centered == true
             if (accent) {
                 page += LayoutElement.Box(LayoutRect(contentLeft, cursor + 2f, contentLeft + 5f, cursor + height - 2f),
                     designTokens.sectionColor, cornerRadius = 2.5f)
             }
             page += LayoutElement.Text(
                 line,
-                LayoutRect(if (accent) contentLeft + 13f else contentLeft, cursor, contentRight, cursor + height),
+                LayoutRect(if (accent && !centered) contentLeft + 13f else contentLeft, cursor, contentRight, cursor + height),
                 if (isHeading) LayoutTextStyle.SECTION else LayoutTextStyle.BODY,
-                align = if (accent && editorial?.centered == true) LayoutAlign.CENTER else LayoutAlign.LEFT,
+                align = if (centered) LayoutAlign.CENTER else LayoutAlign.LEFT,
             )
             cursor += height + gap
         }
@@ -516,6 +524,43 @@ object LayoutPlanner {
             cursor += GAP
         }
 
+        fun photoCaptionLines(value: String, width: Float): List<String> = when {
+            editorial == null -> wrap(value, maxOf(1, minOf(MAX_TEXT_CHARS, (width / 6f).toInt())))
+            value.isEmpty() -> emptyList()
+            else -> editorialLines(value, width, designTokens.size(LayoutTextStyle.CAPTION))
+        }
+        // Continue in the same columns. Do not redraw a sealed photo or silently truncate a caption.
+        fun continueCaptions(
+            captions: List<List<String>>, firstOffset: Int, rowLeft: Float,
+            width: Float, gap: Float, label: (Int) -> String,
+        ) {
+            var offset = firstOffset
+            val count = captions.maxOfOrNull { it.size } ?: 0
+            val labelHeight = if (editorial == null) 0f else 21f
+            while (offset < count) {
+                newPage()
+                val available = ((footerTop - contentStartY - labelHeight) / CAPTION_LINE_HEIGHT).toInt()
+                if (available <= 0) throw LayoutException("Photo caption exceeds page body bounds")
+                val end = minOf(count, offset + available)
+                for (column in captions.indices) {
+                    val lines = captions[column]
+                    if (offset >= lines.size) continue
+                    val left = rowLeft + column * (width + gap)
+                    val right = minOf(left + width, contentRight)
+                    if (editorial != null) {
+                        page += LayoutElement.Text("${label(column)} (lanjutan)",
+                            LayoutRect(left, cursor, right, cursor + 16f), LayoutTextStyle.TABLE_HEADER)
+                    }
+                    for (index in offset until minOf(end, lines.size)) {
+                        val top = cursor + labelHeight + (index - offset) * CAPTION_LINE_HEIGHT
+                        page += LayoutElement.Text(lines[index], LayoutRect(left, top, right, top + CAPTION_LINE_HEIGHT),
+                            LayoutTextStyle.CAPTION)
+                    }
+                }
+                cursor += labelHeight + (end - offset) * CAPTION_LINE_HEIGHT + gap
+                offset = end
+            }
+        }
         fun addPhotos(items: List<LayoutPhoto>, columns: Int, style: com.fotolapor.poc.docx.PhotoGridStyle? = null) {
             if (columns !in 1..4) throw LayoutException("Grid column count is outside the supported range")
             val gap = style?.gapPoints?.toFloat() ?: GAP
@@ -575,11 +620,10 @@ object LayoutPlanner {
 
                 var (rowCellWidth, rowFrameHeight, _) = frameFor(row)
                 fun metrics(photos: List<LayoutPhoto>): Pair<List<List<String>>, Float> {
-                    val maxCaptionChars = maxOf(1, minOf(MAX_TEXT_CHARS, (rowCellWidth / 6f).toInt()))
                     val captions = photos.mapIndexed { index, photo ->
                         val caption = if (style?.showCaption == false) "" else photo.caption
                         val text = if (style?.showNumber == true) "${nextIndex + index + 1}. $caption".trimEnd() else caption
-                        wrap(text, maxCaptionChars)
+                        photoCaptionLines(text, rowCellWidth)
                     }
                     val captionLines = minOf(firstPageCaptionLines, captions.maxOfOrNull { it.size } ?: 0)
                     val rowHeight = rowFrameHeight + captionLines * CAPTION_LINE_HEIGHT +
@@ -591,7 +635,7 @@ object LayoutPlanner {
                     throw LayoutException("Photo row exceeds page body bounds")
                 }
                 if (cursor + rowHeight > footerTop) {
-                    newPage()
+                    newPage(rowHeight)
                     count = rowCapacity()
                     row = items.subList(nextIndex, nextIndex + count)
                     frameFor(row).let { (w, h, _) -> rowCellWidth = w; rowFrameHeight = h }
@@ -630,25 +674,8 @@ object LayoutPlanner {
                 pagePhotoCount += row.size
                 nextIndex += row.size
                 cursor += rowHeight + gap
-                var lineOffset = firstPageCaptionLines
-                val lineCount = captions.maxOfOrNull { it.size } ?: 0
-                while (lineOffset < lineCount) {
-                    newPage()
-                    val available = ((footerTop - contentStartY) / CAPTION_LINE_HEIGHT).toInt()
-                    if (available <= 0) throw LayoutException("Photo caption exceeds page body bounds")
-                    val end = minOf(lineCount, lineOffset + available)
-                    for (column in captions.indices) {
-                        val left = rowStartX + column * (rowCellWidth + gap)
-                        val right = minOf(left + rowCellWidth, contentRight)
-                        val lines = captions[column]
-                        for (index in lineOffset until minOf(end, lines.size)) {
-                            val top = cursor + (index - lineOffset) * CAPTION_LINE_HEIGHT
-                            page += LayoutElement.Text(lines[index], LayoutRect(left, top, right, top + CAPTION_LINE_HEIGHT),
-                                LayoutTextStyle.CAPTION)
-                        }
-                    }
-                    cursor += (end - lineOffset) * CAPTION_LINE_HEIGHT + gap
-                    lineOffset = end
+                continueCaptions(captions, firstPageCaptionLines, rowStartX, rowCellWidth, gap) { column ->
+                    "Foto ${nextIndex - row.size + column + 1}"
                 }
             }
         }
@@ -657,8 +684,8 @@ object LayoutPlanner {
             val grouped = items.groupBy { it.watermarkMetadata.date?.takeIf(String::isNotBlank) ?: "TANPA TANGGAL" }
                 .toSortedMap()
             grouped.forEach { (dateLabel, dayPhotos) ->
-                if (cursor + photoHeight + 40f > footerTop && page.isNotEmpty()) newPage()
-                addText("TANGGAL $dateLabel")
+                if (cursor + photoHeight + 40f > footerTop && page.isNotEmpty()) newPage(photoHeight + 40f)
+                addText(if (editorial == null) "TANGGAL $dateLabel" else "TANGGAL ${dateLabel.uppercase(Locale.ROOT)}")
                 cursor += 4f
                 addPhotos(dayPhotos, columns)
             }
@@ -752,22 +779,19 @@ object LayoutPlanner {
             val showPairNumbers = !token.usesStudioRules && pairIdRows.size > 1
             val pairCount = pairIdRows.size
             val cellWidth = (contentRight - contentLeft - GAP) / 2f
-            val labelHeight = 13f
+            val labelHeight = if (editorial == null) 13f else 21f
             if (pairCount == 0) {
                 val cellHeight = 40f
                 val rowHeight = labelHeight + 4f + cellHeight + GAP
                 if (rowHeight > footerTop - contentStartY) {
                     throw LayoutException("Photo pair exceeds page body bounds")
                 }
-                if (cursor + rowHeight > footerTop && page.isNotEmpty()) newPage()
+                if (cursor + rowHeight > footerTop && page.isNotEmpty()) newPage(rowHeight)
                 listOf("SEBELUM", "SESUDAH").forEachIndexed { index, label ->
                     val left = contentLeft + index * (cellWidth + GAP)
                     val right = left + cellWidth
-                    page += LayoutElement.Text(
-                        label,
-                        LayoutRect(left, cursor, right, cursor + labelHeight),
-                        LayoutTextStyle.CAPTION,
-                    )
+                    page.addComparisonLabel(label, LayoutRect(left, cursor, right, cursor + labelHeight),
+                        designTokens, before = index == 0)
                     page += LayoutElement.Text(
                         missingLabel,
                         LayoutRect(left, cursor + labelHeight + 4f, right, cursor + labelHeight + 4f + cellHeight),
@@ -782,17 +806,23 @@ object LayoutPlanner {
                 var bestLines = 0
                 val captions = cells.map { photo ->
                     if (photo == null) emptyList()
-                    else wrap(photo.caption, maxOf(1, minOf(MAX_TEXT_CHARS, (cellWidth / 6f).toInt()))).also {
+                    else photoCaptionLines(photo.caption, cellWidth).also {
                         bestLines = maxOf(bestLines, it.size)
                     }
                 }
-                val captionBand = if (bestLines > 0) 6f + bestLines * CAPTION_LINE_HEIGHT else 0f
-                val pairLabelHeight = if (showPairNumbers) 14f else 0f
-                val rowHeight = pairLabelHeight + labelHeight + 4f + photoHeight + captionBand + GAP
+                val pairLabelHeight = if (!showPairNumbers) 0f else if (editorial == null) 14f else 20f
+                val fixed = pairLabelHeight + labelHeight + 4f + photoHeight + GAP
+                val linesOnPhotoPage = if (editorial == null) bestLines else {
+                    // Keep both images on one page and carry only their captions to the next.
+                    val capacity = ((footerTop - contentStartY - fixed - 6f - 30f) / CAPTION_LINE_HEIGHT).toInt()
+                    minOf(bestLines, capacity.coerceAtLeast(0))
+                }
+                val captionBand = if (linesOnPhotoPage > 0) 6f + linesOnPhotoPage * CAPTION_LINE_HEIGHT else 0f
+                val rowHeight = fixed + captionBand
                 if (rowHeight > footerTop - contentStartY) {
                     throw LayoutException("Photo pair exceeds page body bounds")
                 }
-                if (cursor + rowHeight > footerTop && page.isNotEmpty()) newPage()
+                if (cursor + rowHeight > footerTop && page.isNotEmpty()) newPage(rowHeight)
                 if (showPairNumbers) {
                     page += LayoutElement.Text(
                         "PASANGAN ${pairIndex + 1}",
@@ -808,11 +838,8 @@ object LayoutPlanner {
                     val left = contentLeft + index * (cellWidth + GAP)
                     val right = left + cellWidth
                     val label = if (index == 0) "SEBELUM" else "SESUDAH"
-                    page += LayoutElement.Text(
-                        label,
-                        LayoutRect(left, rowTop, right, rowTop + labelHeight),
-                        LayoutTextStyle.CAPTION,
-                    )
+                    page.addComparisonLabel(label, LayoutRect(left, rowTop, right, rowTop + labelHeight),
+                        designTokens, before = index == 0)
                     if (photo != null) {
                         page += LayoutElement.Photo(
                             photo,
@@ -827,7 +854,7 @@ object LayoutPlanner {
                             LayoutTextStyle.BODY,
                         )
                     }
-                    captions[index].forEachIndexed { lineIndex, line ->
+                    captions[index].take(linesOnPhotoPage).forEachIndexed { lineIndex, line ->
                         val top = rowTop + labelHeight + 4f + photoHeight + lineIndex * CAPTION_LINE_HEIGHT
                         page += LayoutElement.Text(
                             line,
@@ -837,6 +864,10 @@ object LayoutPlanner {
                     }
                 }
                 cursor += rowHeight
+                continueCaptions(captions, linesOnPhotoPage, contentLeft, cellWidth, GAP) { index ->
+                    val side = if (index == 0) "Sebelum" else "Sesudah"
+                    "Pasangan ${pairIndex + 1} / $side"
+                }
             }
         }
         fun imageSize(block: TokenBlock.InlineImage, maxWidth: Float, maxHeight: Float): Pair<Float, Float> {
@@ -1040,8 +1071,13 @@ object LayoutPlanner {
                         if (cursor + captionHeight + rowHeight > footerTop && page.isNotEmpty()) newPage()
                         addText(caption)
                     }
-                    if (cursor + rowHeight > footerTop) {
-                        newPage()
+                    // Keep the checklist title and first data row together. A four-row
+                    // inspection checklist is short enough to travel as a whole.
+                    val reserve = if (editorial != null && rowIndex == 0 && isHeader) {
+                        rowHeight * minOf(4, table.rows.size)
+                    } else rowHeight
+                    if (cursor + reserve > footerTop && (cursor + rowHeight > footerTop || page.isNotEmpty())) {
+                        newPage(reserve)
                         val previous = headerPage
                         if (previous != null && cursor + headerHeight + rowHeight <= footerTop) {
                             val shift = cursor - headerTop
@@ -1278,10 +1314,8 @@ object LayoutPlanner {
                 contentLeft
             }
             val rightWidth = maxOf(0f, totalWidth - heroWidth - GAP)
-            val heroCaption = wrap(hero.caption, maxOf(1, minOf(MAX_TEXT_CHARS, (heroWidth / 6f).toInt())))
-            val restCaptions = rest.map {
-                wrap(it.caption, maxOf(1, minOf(MAX_TEXT_CHARS, (rightWidth / 6f).toInt())))
-            }
+            val heroCaption = photoCaptionLines(hero.caption, heroWidth)
+            val restCaptions = rest.map { photoCaptionLines(it.caption, rightWidth) }
             val railCaptionHeight = if (!attached) 0f else restCaptions.sumOf { lines ->
                 if (lines.isEmpty()) 0.0 else 4.0 + lines.size * CAPTION_LINE_HEIGHT
             }.toFloat()
@@ -1300,7 +1334,7 @@ object LayoutPlanner {
             if (blockHeight > footerTop - contentStartY) {
                 throw LayoutException("Hero photo exceeds page body bounds")
             }
-            if (cursor + blockHeight > footerTop && page.isNotEmpty()) newPage()
+            if (cursor + blockHeight > footerTop && page.isNotEmpty()) newPage(blockHeight)
             page += LayoutElement.Photo(
                 hero,
                 FitMode.valueOf(hero.placement.fitMode.name),
@@ -1567,7 +1601,9 @@ object LayoutPlanner {
             if (blockOwner != null && elementOwners != null) {
                 fun record(elements: List<LayoutElement>) {
                     val start = if (elements === pageAtStart) elementCountAtStart else 0
-                    for (i in start until elements.size) elementOwners[elements[i]] = blockOwner
+                    for (i in start until elements.size) {
+                        if (elements[i] !in elementOwners) elementOwners[elements[i]] = blockOwner
+                    }
                 }
                 for (i in pageCountAtStart until pages.size) record(pages[i])
                 record(page)

@@ -43,18 +43,35 @@ internal fun editorialFact(
     }
 }
 
-/** Break on whole words where possible, preserving explicit line breaks and UTF-16 pairs. */
-internal fun editorialLines(text: String, limit: Int): List<String> = buildList {
-    for (paragraph in text.split('\n')) {
+/**
+ * Platform-independent width estimate, in ems. IDs, wide capitals and non-Latin
+ * text need fewer characters per line than ordinary prose. The common Android
+ * preview/PDF painter still checks the actual run width as a final safeguard.
+ */
+internal fun editorialLines(text: String, width: Float, size: Float): List<String> = buildList {
+    val budget = (width / size).coerceAtLeast(1f)
+    for (paragraph in text.lineSequence()) {
         if (paragraph.isEmpty()) add("")
         var start = 0
         while (start < paragraph.length) {
-            var end = minOf(start + limit.coerceAtLeast(2), paragraph.length)
-            if (end < paragraph.length) {
-                val split = paragraph.lastIndexOf(' ', end)
-                if (split > start) end = split
-                if (paragraph[end - 1].isHighSurrogate()) end--
+            var used = 0f
+            var end = start
+            var space = -1
+            while (end < paragraph.length) {
+                val point = paragraph.codePointAt(end)
+                val em = when {
+                    point > 0x2ff -> 1.04f
+                    point.toChar() in "MWmw@%&#" -> 0.97f
+                    point.toChar() in " ilI!.,:'|/" -> 0.34f
+                    Character.isUpperCase(point) -> 0.70f
+                    else -> 0.58f
+                }
+                if (used + em > budget && end > start) break
+                used += em
+                if (point == 32) space = end
+                end += Character.charCount(point)
             }
+            if (end < paragraph.length && paragraph[end] != ' ' && space > start) end = space
             add(paragraph.substring(start, end))
             start = end
             while (start < paragraph.length && paragraph[start] == ' ') start++
@@ -71,8 +88,7 @@ internal class EditorialRow(
 ) {
     private val gap = 10f
     private val width = (right - left - gap * (facts.size - 1)) / facts.size
-    private val lineLimit = ((width - 24f) / 6.9f).toInt().coerceAtLeast(2)
-    private val items = facts.map { it to editorialLines(it.value, lineLimit) }
+    private val items = facts.map { it to editorialLines(it.value, width - 24f, tokens.bodySize) }
     val lines = items.maxOf { it.second.size }
     val fixedHeight = 31f
     val lineHeight = 15.5f

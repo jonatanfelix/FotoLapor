@@ -80,10 +80,8 @@ internal fun editorialBlocks(design: EditorialDesign, sampleData: Boolean) = bui
                 listOf("Keamanan", "Perlu tindak lanjut", "Satu temuan minor"),
                 listOf("Kondisi Rak", "Baik", "Stabil"),
             ) else table(
-                listOf("Kriteria", "Status"),
-                listOf("Kebersihan", "Belum diperiksa"),
-                listOf("Keamanan", "Belum diperiksa"),
-                listOf("Kondisi Rak", "Belum diperiksa"),
+                listOf("Kebersihan", "Keamanan", "Kondisi Rak"),
+                List(3) { "Belum diperiksa" },
             )
         }
         EditorialDesign.CLEANING -> {
