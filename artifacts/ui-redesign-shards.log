@@ -1,0 +1,20 @@
+FotoLapor visual-refinement verification runs (2026-12-12)
+Device: emulator-5554 (FotoLapor_API36, Android 16), emulator-5556 (FotoLapor_API24, Android 7.0)
+Tree: refinement working tree committed immediately after these runs (see GIT_HEAD.txt in deliverables for the packaged source commit).
+
+Command (shard 1 of 2, methods 1-36 of ReportHomeInstrumentedTest):
+./gradlew.bat :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=<36 class#method pairs> -Pandroid.testInstrumentationRunnerArguments.docxPickerFilename=representative-word-authored-ac-maintenance.docx --offline
+Result: BUILD SUCCESSFUL - Finished 37 tests (36 run + 1 pre-existing @Ignore), 0 failed.
+
+Command (shard 2 of 2, methods 37-72):
+./gradlew.bat :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=<36 class#method pairs> -Pandroid.testInstrumentationRunnerArguments.docxPickerFilename=representative-word-authored-ac-maintenance.docx --offline
+Result: BUILD SUCCESSFUL - Finished 37 tests (36 run + 1 pre-existing @Ignore), 0 failed.
+
+Command (FontScale + SaveLifecycle + DynamicFields, API36):
+./gradlew.bat :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=ReportHomeFontScaleInstrumentedTest,ReportHomeSaveLifecycleInstrumentedTest,ReportDynamicFieldsInstrumentedTest --offline
+Result: 17 tests, 0 failures (see ui-redesign-fontscale-api36.xml.log).
+
+Command (FontScale, API24): see ui-redesign-fontscale-api24.log - OK (14 tests).
+Note: first API24 capture failed with INJECT_EVENTS SecurityException while the emulator keyguard was locked; after WAKEUP + wm dismiss-keyguard the rerun passed 14/14 and is the log shipped in deliverables.
+
+Command (unit): see ui-redesign-unit.log - 267 tests, 0 failures.

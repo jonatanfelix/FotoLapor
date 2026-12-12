@@ -12,6 +12,7 @@ import androidx.work.WorkManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -869,7 +870,6 @@ internal fun ReportPreviewScreen(
                                 )
                                 .padding(14.dp)
                                 .testTag("preview-warning-summary"),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -886,45 +886,76 @@ internal fun ReportPreviewScreen(
                                     modifier = Modifier.weight(1f),
                                 )
                                 TextButton(
-                                    onClick = { warningsOpen = !warningsOpen },
+                                    onClick = { warningsOpen = true },
                                     modifier = Modifier.heightIn(min = 48.dp)
                                         .testTag("preview-warning-toggle"),
-                                ) { Text(if (warningsOpen) "Tutup" else "Lihat") }
+                                ) { Text("Lihat") }
                             }
-                            if (warningsOpen) {
-                                if (pendingWarnings.isNotEmpty()) {
-                                    androidx.compose.material3.TextButton(
-                                        onClick = { acceptedWarnings.addAll(compiled.warnings.map { it.id }) },
-                                        modifier = Modifier.heightIn(min = 48.dp)
-                                            .testTag("preview-warning-accept-all"),
-                                    ) { Text("Terima semua peringatan") }
-                                }
-                                compiled.warnings.forEach { warning ->
-                                    val accepted = warning.id in acceptedWarnings
-                                    Column(
-                                        modifier = Modifier.fillMaxWidth()
-                                            .testTag("preview-warning-${warning.id}"),
-                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        }
+                        if (warningsOpen) {
+                            com.fotolapor.poc.report.ui.AppSheet(
+                                onDismiss = { warningsOpen = false },
+                            ) {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth()
+                                        .heightIn(max = 480.dp)
+                                        .verticalScroll(rememberScrollState()),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Text(
-                                            warning.message,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            if (pendingWarnings.isEmpty()) {
+                                                "Semua peringatan sudah ditinjau"
+                                            } else {
+                                                "${pendingWarnings.size} hal perlu diperiksa"
+                                            },
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                            modifier = Modifier.weight(1f),
                                         )
-                                        if (accepted) {
+                                        TextButton(
+                                            onClick = { warningsOpen = false },
+                                            modifier = Modifier.heightIn(min = 48.dp)
+                                                .testTag("preview-warning-close"),
+                                        ) { Text("Tutup") }
+                                    }
+                                    if (pendingWarnings.isNotEmpty()) {
+                                        androidx.compose.material3.TextButton(
+                                            onClick = { acceptedWarnings.addAll(compiled.warnings.map { it.id }) },
+                                            modifier = Modifier.heightIn(min = 48.dp)
+                                                .testTag("preview-warning-accept-all"),
+                                        ) { Text("Terima semua peringatan") }
+                                    }
+                                    compiled.warnings.forEach { warning ->
+                                        val accepted = warning.id in acceptedWarnings
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth()
+                                                .testTag("preview-warning-${warning.id}"),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                                        ) {
                                             Text(
-                                                "Sudah diterima untuk revisi ini.",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                modifier = Modifier.testTag(
-                                                    "preview-warning-status-${warning.id}",
-                                                ),
+                                                warning.message,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
-                                        } else {
-                                            TextButton(
-                                                onClick = { acceptedWarnings.add(warning.id) },
-                                                modifier = Modifier
-                                                    .testTag("preview-warning-accept-${warning.id}"),
-                                            ) { Text("Terima peringatan") }
+                                            if (accepted) {
+                                                Text(
+                                                    "Sudah diterima untuk revisi ini.",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    modifier = Modifier.testTag(
+                                                        "preview-warning-status-${warning.id}",
+                                                    ),
+                                                )
+                                            } else {
+                                                TextButton(
+                                                    onClick = { acceptedWarnings.add(warning.id) },
+                                                    modifier = Modifier
+                                                        .testTag("preview-warning-accept-${warning.id}"),
+                                                ) { Text("Terima peringatan") }
+                                            }
                                         }
                                     }
                                 }
@@ -984,15 +1015,23 @@ internal fun ReportPreviewScreen(
                         }
                         !pageReady -> Column(
                             modifier = Modifier.fillMaxWidth()
-                                .background(Color(0xFF1C1C1C), RoundedCornerShape(12.dp))
+                                .background(
+                                    MaterialTheme.colorScheme.surfaceContainerLow,
+                                    RoundedCornerShape(12.dp),
+                                )
+                                .border(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.outlineVariant,
+                                    RoundedCornerShape(12.dp),
+                                )
                                 .padding(vertical = 48.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            CircularProgressIndicator(color = Color.White)
+                            CircularProgressIndicator()
                             Text(
                                 "Memuat foto dan gambar template halaman…",
-                                color = Color(0xFFB8C0CC),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.testTag("preview-page-loading"),
                             )
@@ -1000,8 +1039,11 @@ internal fun ReportPreviewScreen(
                         activePage != null -> {
                             Box(
                                 Modifier.fillMaxWidth()
-                                    .background(androidx.compose.ui.graphics.Color(0xFF1C1C1C))
-                                    .padding(4.dp),
+                                    .border(
+                                        1.dp,
+                                        MaterialTheme.colorScheme.outlineVariant,
+                                        RoundedCornerShape(2.dp),
+                                    ),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Canvas(
@@ -1111,8 +1153,8 @@ internal fun ReportPreviewScreen(
         if (primaryTarget != null && state is PreviewLoadState.Ready) {
             Surface(
                 color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 3.dp,
-                shadowElevation = 8.dp,
+                tonalElevation = 1.dp,
+                shadowElevation = 3.dp,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Button(

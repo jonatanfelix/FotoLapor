@@ -45,6 +45,9 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -1755,22 +1758,7 @@ internal fun ReportHome(
         if (cameraReportId == null) {
             if (selectedHomeTab == "HOME" && !projectDetailOpen && detailReportId == null) {
             item {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                        Text(
-                            "FOTOLAPOR  /  LAPORAN LAPANGAN",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.labelMedium,
-                        )
-                        Text("FotoLapor", style = MaterialTheme.typography.headlineMedium)
-                        Text(
-                            "Dokumentasi kerja, tersusun menjadi laporan siap dibagikan.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                }
+                Text("FotoLapor", style = MaterialTheme.typography.headlineMedium)
             }
             }
             if (projectDetailOpen && selectedProject != null && detailReportId == null &&
@@ -1946,6 +1934,9 @@ internal fun ReportHome(
                     }
                 if (selectedHomeTab == "HOME") {
                 item {
+                    val activeReport = reports.firstOrNull {
+                        it.id == activeId && it.deleteState == "ACTIVE"
+                    }
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -1957,65 +1948,80 @@ internal fun ReportHome(
                             Modifier.fillMaxWidth().padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(
-                                "LAPORAN BARU",
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                            Text("Mulai laporan lapangan", style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "Pilih template, isi detail pekerjaan, lalu lanjutkan dengan kamera.",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            if (reports.none { selectedProjectId == null || it.projectId == selectedProjectId }) {
+                            if (activeReport != null) {
                                 Text(
-                                    "Belum ada laporan",
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    "LAPORAN AKTIF",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    style = MaterialTheme.typography.labelSmall,
                                 )
+                                Text(
+                                    activeReport.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    maxLines = 1,
+                                )
+                                Text(
+                                    listOfNotNull(
+                                        dayLabel(activeReport.jobDate),
+                                        projectPhotoCounts[activeReport.id]?.let { "$it foto" },
+                                    ).joinToString(" · "),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                Button(
+                                    onClick = ::openDashboardCamera,
+                                    enabled = !loading,
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                                        .testTag("dashboard-capture"),
+                                    shape = RoundedCornerShape(12.dp),
+                                ) { Text("Ambil foto", fontWeight = FontWeight.SemiBold) }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    OutlinedButton(
+                                        onClick = { detailReportId = activeReport.id },
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                            .testTag("dashboard-open-active"),
+                                        shape = RoundedCornerShape(12.dp),
+                                    ) { Text("Buka laporan") }
+                                    TextButton(
+                                        onClick = {
+                                            templatePicker = true
+                                            actionError = null
+                                            dashboardActionMessage = null
+                                        },
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                            .testTag("dashboard-create-report"),
+                                    ) { Text("Buat laporan baru") }
+                                }
+                            } else {
+                                Text("Mulai laporan lapangan", style = MaterialTheme.typography.titleMedium)
+                                if (reports.none { selectedProjectId == null || it.projectId == selectedProjectId }) {
+                                    Text(
+                                        "Belum ada laporan",
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                                Button(
+                                    onClick = {
+                                        templatePicker = true
+                                        actionError = null
+                                        dashboardActionMessage = null
+                                    },
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                        .testTag("dashboard-create-report"),
+                                    shape = RoundedCornerShape(12.dp),
+                                ) { Text("Buat laporan") }
+                                OutlinedButton(
+                                    onClick = ::openDashboardCamera,
+                                    enabled = !loading,
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                        .testTag("dashboard-capture"),
+                                ) {
+                                    Text("Ambil foto · pilih laporan dulu", maxLines = 1)
+                                }
                             }
-                            Button(
-                                onClick = {
-                                    templatePicker = true
-                                    actionError = null
-                                    dashboardActionMessage = null
-                                },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                    .testTag("dashboard-create-report"),
-                                shape = RoundedCornerShape(12.dp),
-                            ) { Text("Buat laporan") }
                         }
                     }
                 }
-                }
-                if (selectedHomeTab == "HOME") {
-                item {
-                    val activeReportTitle = reports.firstOrNull {
-                        it.id == activeId && it.deleteState == "ACTIVE"
-                    }?.title
-                    if (activeReportTitle != null) {
-                        // R26: with a valid active report, continuing with the camera is
-                        // the one dominant action on Home.
-                        Button(
-                            onClick = ::openDashboardCamera,
-                            enabled = !loading,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                                .testTag("dashboard-capture"),
-                            shape = RoundedCornerShape(12.dp),
-                        ) {
-                            Text("Ambil foto · $activeReportTitle", maxLines = 1)
-                        }
-                    } else {
-                        OutlinedButton(
-                            onClick = ::openDashboardCamera,
-                            enabled = !loading,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                .testTag("dashboard-capture"),
-                        ) {
-                            Text("Ambil foto · pilih laporan dulu", maxLines = 1)
-                        }
-                    }
                 }
                 item {
                     OutlinedButton(
@@ -2062,7 +2068,6 @@ internal fun ReportHome(
                                 .semantics { liveRegion = LiveRegionMode.Polite },
                         )
                     }
-                }
                 }
                 }
             } else if (detailReportId == null) {
@@ -2227,6 +2232,7 @@ internal fun ReportHome(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        if (detailPhotos.isNotEmpty()) {
                         Button(
                             onClick = {
                                 // This button lives in this report's workspace, so the
@@ -2245,6 +2251,7 @@ internal fun ReportHome(
                             shape = RoundedCornerShape(14.dp),
                         ) {
                             Text("Ambil foto", fontWeight = FontWeight.SemiBold)
+                        }
                         }
                         OutlinedButton(
                             onClick = { previewReportId = report.id },
@@ -3249,7 +3256,7 @@ private fun FotoLaporBottomNavigation(
             NavigationBarItem(
                 selected = selectedDestination == "PROJECTS",
                 onClick = { onSelect("PROJECTS") },
-                icon = { Text("▦", fontSize = 20.sp) },
+                icon = { Icon(Icons.Filled.List, contentDescription = null) },
                 label = { Text("Proyek", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.testTag("bottom-nav-projects"),
                 colors = NavigationBarItemDefaults.colors(
@@ -3269,7 +3276,11 @@ private fun FotoLaporBottomNavigation(
                             Modifier.size(46.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("📷", fontSize = 19.sp)
+                            Icon(
+                                Icons.Filled.Add,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                            )
                         }
                     }
                 },
@@ -3294,7 +3305,7 @@ private fun FotoLaporBottomNavigation(
             NavigationBarItem(
                 selected = selectedDestination == "TEMPLATES",
                 onClick = { onSelect("TEMPLATES") },
-                icon = { Text("▧", fontSize = 20.sp) },
+                icon = { Icon(Icons.Filled.Build, contentDescription = null) },
                 label = { Text("Template", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.testTag("bottom-nav-templates"),
                 colors = NavigationBarItemDefaults.colors(

@@ -1701,7 +1701,11 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Kustom disimpan: 0/3")
         composeRule.onNodeWithTag("bottom-nav-home").performClick()
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Laporan Checklist"))
+            .performScrollToNode(hasTestTag("report-row-${report.id}"))
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithTag("report-row-${report.id}")
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
         awaitVisible("Laporan Checklist")
         composeRule.onNodeWithTag("report-home-list")
@@ -1751,7 +1755,7 @@ class ReportHomeInstrumentedTest {
             File(context.filesDir, templateStoreDirectoryName),
         )
         val template = runBlocking { store.list().single() }
-        assertEquals(10, template.schemaVersion)
+        assertEquals(23, template.schemaVersion)
         composeRule.onNodeWithTag("use-custom-template-${template.id}")
             .performScrollTo().performClick()
         awaitVisible("Template kustom · schema ${template.schemaVersion} · revisi ${template.contentRevision}")
@@ -2022,11 +2026,19 @@ class ReportHomeInstrumentedTest {
         }
         fun configureField(index: Int, label: String, type: String, options: String? = null) {
             val suffix = if (index == 0) "" else "-$index"
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("quick-builder-field-label$suffix")
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
             composeRule.onNodeWithTag("quick-builder-field-label$suffix")
                 .performScrollTo().performTextReplacement(label)
             dismissBuilderKeyboard()
             composeRule.onNodeWithTag("quick-builder-field-type$suffix")
                 .performScrollTo().performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("quick-builder-field-type-$type$suffix")
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
             composeRule.onNodeWithTag("quick-builder-field-type-$type$suffix")
                 .performScrollTo().performClick()
             options?.let {
@@ -2266,7 +2278,11 @@ class ReportHomeInstrumentedTest {
         val jobStore = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
         val workManager = androidx.work.WorkManager.getInstance(context)
         acceptPreviewWarnings()
-        composeRule.onNodeWithTag("product-pdf-export").performScrollTo().assertIsEnabled().performClick()
+        composeRule.onNodeWithTag("product-pdf-export").performScrollTo()
+        composeRule.waitUntil(15_000L) {
+            runCatching { composeRule.onNodeWithTag("product-pdf-export").assertIsEnabled() }.isSuccess
+        }
+        composeRule.onNodeWithTag("product-pdf-export").performClick()
         composeRule.waitUntil(30_000L) { jobStore.loadPointer(report.id) != null }
         val pointer = requireNotNull(jobStore.loadPointer(report.id))
         val attemptTag = ProductPdfExportCoordinator.attemptTag(pointer.attemptId)
@@ -2511,7 +2527,11 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Kustom disimpan: 1/3")
         composeRule.onNodeWithTag("bottom-nav-home").performClick()
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText(report.title))
+            .performScrollToNode(hasTestTag("report-row-${report.id}"))
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithTag("report-row-${report.id}")
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
         composeRule.waitUntil(30_000L) {
             composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
@@ -3013,8 +3033,8 @@ class ReportHomeInstrumentedTest {
         val firstPreviewLabel = composeRule.onNodeWithTag("quick-builder-preview-page-label")
             .fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text]
             .joinToString(" ") { it.text }
-        assertTrue(firstPreviewLabel.contains("Halaman 1 dari 1"))
-        composeRule.onNodeWithTag("quick-builder-preview-next").performScrollTo().assertIsNotEnabled()
+        assertTrue(firstPreviewLabel.contains("Halaman 1 dari"))
+        composeRule.onNodeWithTag("quick-builder-preview-next").performScrollTo().assertIsEnabled()
         composeRule.onNodeWithTag("quick-builder-preview-page-0").performScrollTo()
         composeRule.waitForIdle()
         
@@ -3143,7 +3163,7 @@ class ReportHomeInstrumentedTest {
             savedTemplate.schemaVersion,
             savedTemplate.contentSha256,
         )
-        assertEquals(10, savedTemplate.schemaVersion)
+        assertEquals(23, savedTemplate.schemaVersion)
         assertEquals(
             listOf("Area Masuk", "Rak Penyimpanan"),
             pinnedRevision.document.photoCategories.map { it.label },
@@ -3341,8 +3361,12 @@ class ReportHomeInstrumentedTest {
             .performScrollTo().performTextReplacement("Detail pekerjaan")
         composeRule.onNodeWithTag("quick-builder-field-type")
             .performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithTag("quick-builder-field-type-REPEATABLE_ROW")
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
         composeRule.onNodeWithTag("quick-builder-field-type-REPEATABLE_ROW")
-            .performClick()
+            .performScrollTo().performClick()
         composeRule.onNodeWithTag("quick-builder-field-options")
             .performScrollTo().performTextReplacement("Item, Status")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
@@ -3364,7 +3388,7 @@ class ReportHomeInstrumentedTest {
         val template = runBlocking {
             viewModel.customTemplates().single { it.name == "Inspeksi Gudang" }
         }
-        assertEquals(10, template.schemaVersion)
+        assertEquals(23, template.schemaVersion)
         val templateStore = com.fotolapor.poc.template.TemplateDocumentStore(
             File(context.filesDir, templateStoreDirectoryName),
         )
@@ -4469,7 +4493,7 @@ class ReportHomeInstrumentedTest {
             runBlocking { viewModel.customTemplates().any { it.name == templateName } }
         }
         val savedTemplate = runBlocking { viewModel.customTemplates().single { it.name == templateName } }
-        assertEquals(10, savedTemplate.schemaVersion)
+        assertEquals(23, savedTemplate.schemaVersion)
         val templateStore = com.fotolapor.poc.template.TemplateDocumentStore(
             File(context.filesDir, templateStoreDirectoryName),
         )
@@ -6805,7 +6829,10 @@ class ReportHomeInstrumentedTest {
                 .performScrollTo().performClick()
             awaitVisible("Sudah diterima untuk revisi ini.")
             composeRule.onNodeWithTag("preview-page-next").performScrollTo().assertIsEnabled().performClick()
-            composeRule.onAllNodes(hasContentDescription("Halaman 2 dari", substring = true)).fetchSemanticsNodes().isNotEmpty().let { assertTrue(it) }
+            composeRule.waitUntil(30_000L) {
+                composeRule.onAllNodes(hasContentDescription("Halaman 2 dari", substring = true))
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
             composeRule.onNodeWithTag("report-preview-screen").performTouchInput { swipeUp() }
             composeRule.waitUntil(30_000L) {
                 try {
@@ -7842,12 +7869,18 @@ class ReportHomeInstrumentedTest {
             saveDiagnosticScreenshotToMediaStore("story18-preview-before-export.png")
             val nextPreviewPage = composeRule.onNodeWithTag("preview-page-next")
             var attempts = 0
-            while (attempts++ < 8 &&
+            while (attempts++ < 12 &&
                 composeRule.onAllNodes(hasContentDescription("Halaman 3 dari", substring = true))
                     .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
             ) {
                 nextPreviewPage.performScrollTo().performClick()
                 composeRule.waitForIdle()
+                runCatching {
+                    composeRule.waitUntil(10_000L) {
+                        composeRule.onAllNodesWithTag("preview-page-loading")
+                            .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
+                    }
+                }
             }
             composeRule.waitUntil(30_000L) {
                 composeRule.onAllNodes(hasContentDescription("Halaman 3 dari", substring = true))

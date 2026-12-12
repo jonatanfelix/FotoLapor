@@ -3,6 +3,7 @@ package com.fotolapor.poc.report
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
+import androidx.test.platform.app.InstrumentationRegistry
 import android.os.ParcelFileDescriptor
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -36,16 +37,39 @@ class TemplateFamilySamplesInstrumentedTest {
                 plan.pages.any { page -> page.elements.any { it is com.fotolapor.poc.layout.LayoutElement.Photo } },
             )
             val pdf = File(dir, "${template.layoutId}.pdf")
+            val realisticAssets = listOf(
+                "realistic/hvac-repair.jpg",
+                "realistic/hvac-technician-960.jpg",
+                "realistic/electric-meter-960.jpg",
+                "realistic/electric-meter-installation-960.jpg",
+            )
             PdfExportEngine.export(context, plan, pdf) { photo ->
-                val seed = photo.id.hashCode()
-                val colors = intArrayOf(
-                    Color.rgb(120 + (seed and 0x3F), 160, 140),
-                    Color.rgb(180, 150 + (seed and 0x1F), 110),
-                    Color.rgb(140, 165, 175),
-                )
-                Bitmap.createBitmap(800, 600, Bitmap.Config.ARGB_8888).apply {
-                    for (i in 0 until width * height) {
-                        setPixel(i % width, i / width, colors[(i / (width * 60)) % colors.size])
+                val asset = realisticAssets[(photo.id.hashCode() and 0x7FFFFFFF) % realisticAssets.size]
+                val decoded = runCatching {
+                    InstrumentationRegistry.getInstrumentation().context.assets.open(asset)
+                        .use { android.graphics.BitmapFactory.decodeStream(it) }
+                }.getOrNull()
+                val sample = if (decoded != null && decoded.width > 256) {
+                    val scaledHeight = (decoded.height * 256 / decoded.width).coerceAtLeast(1)
+                    val scaled = Bitmap.createScaledBitmap(decoded, 256, scaledHeight, true)
+                    if (scaled !== decoded) decoded.recycle()
+                    scaled
+                } else {
+                    decoded
+                }
+                if (sample != null) {
+                    sample
+                } else {
+                    val seed = photo.id.hashCode()
+                    val colors = intArrayOf(
+                        Color.rgb(120 + (seed and 0x3F), 160, 140),
+                        Color.rgb(180, 150 + (seed and 0x1F), 110),
+                        Color.rgb(140, 165, 175),
+                    )
+                    Bitmap.createBitmap(800, 600, Bitmap.Config.ARGB_8888).apply {
+                        for (i in 0 until width * height) {
+                            setPixel(i % width, i / width, colors[(i / (width * 60)) % colors.size])
+                        }
                     }
                 }
             }

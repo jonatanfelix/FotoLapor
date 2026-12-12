@@ -414,6 +414,8 @@ internal object ReportPreviewCompiler {
             formFields = formFields,
             schemaVersion = com.fotolapor.poc.layout.DocumentDesignTokens.DESIGN_TOKENS_SCHEMA_VERSION,
             omitEmptyBuiltInSections = true,
+            // Current layouts only: legacy generic revisions keep historical frames.
+            photoCompositionV2 = template.layoutId != "generic",
         )
     }
 

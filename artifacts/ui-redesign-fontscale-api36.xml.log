@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" tests="14" failures="0" errors="0" skipped="0" time="90.984" timestamp="2026-12-12T09:27:32" hostname="localhost">
+  <properties>
+    <property name="device" value="FotoLapor_API36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="invalidDateErrorIsVisibleBesideSaveAndAnnouncedAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="8.799" />
+  <testcase name="customTemplateEditorControlsRemainAccessibleAt130PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="7.196" />
+  <testcase name="templateAndSaveActionsExpandAt130PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="2.246" />
+  <testcase name="reportPreviewAndWarningsRemainAccessibleAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="8.989" />
+  <testcase name="templateEditorSheetKeepsPreviewVisibleAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="4.303" />
+  <testcase name="quickBuilderControlsRemainReachableAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="3.031" />
+  <testcase name="settingsControlsRemainAccessibleAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="2.538" />
+  <testcase name="cameraControlsRemainAccessibleAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="10.095" />
+  <testcase name="invalidDateErrorIsVisibleBesideSaveAndAnnouncedAt130PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="5.208" />
+  <testcase name="customTemplateEditorControlsRemainAccessibleAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="6.195" />
+  <testcase name="templateAndSaveActionsExpandAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="2.777" />
+  <testcase name="templateEditorSheetKeepsPreviewVisibleAt130PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="5.181" />
+  <testcase name="quickBuilderControlsRemainReachableAt130PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="3.793" />
+  <testcase name="reportEditorControlsRemainAccessibleAt200PercentFontScale" classname="com.fotolapor.poc.report.ReportHomeFontScaleInstrumentedTest" time="14.704" />
+</testsuite>

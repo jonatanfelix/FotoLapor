@@ -516,11 +516,17 @@ object LayoutPlanner {
                         val width = minOf(availableWidth, style.size.maxHeightPoints * ratio)
                         return Triple(width, width / ratio, ratio)
                     }
-                    // Built-in (unstyled) grids must use the computed ratio for the
-                    // actual frame. The frame is the box the photo fit into under
-                    // the historical height budget (photoHeight, which design
-                    // tokens tighten in V2), so visible photo sizes are unchanged
-                    // while bounds now carry the honest aspect ratio.
+                    if (template.photoCompositionV2) {
+                        // Visual-refinement composition (current layouts only):
+                        // frames grow toward the full cell width so photos stay
+                        // readable, capped at 1.5x the historical height budget.
+                        val desiredHeight = availableWidth / ratio
+                        val height = minOf(desiredHeight, photoHeight * 1.5f)
+                        val width = minOf(availableWidth, height * ratio)
+                        return Triple(width, width / ratio, ratio)
+                    }
+                    // Historical unstyled grids: frame is the box the photo fit
+                    // into under the height budget; bounds carry the honest ratio.
                     val width = minOf(availableWidth, photoHeight * ratio)
                     return Triple(width, width / ratio, ratio)
                 }
@@ -1193,7 +1199,12 @@ object LayoutPlanner {
             val hero = items.first()
             val candidates = items.drop(1)
             val totalWidth = contentRight - contentLeft
-            val heroBandHeight = if (candidates.isEmpty()) 240f else 200f
+            val heroBandHeight = when {
+                template.photoCompositionV2 && candidates.isEmpty() -> 300f
+                template.photoCompositionV2 -> 260f
+                candidates.isEmpty() -> 240f
+                else -> 200f
+            }
             var stackCount = minOf(candidates.size, 4)
             while (stackCount > 1 && (heroBandHeight - GAP * (stackCount - 1)) / stackCount < 60f) {
                 stackCount--
@@ -1292,9 +1303,21 @@ object LayoutPlanner {
         }
         fun photoRowHeight(columns: Int): Float {
             val cellWidth = (contentRight - contentLeft - GAP * (columns - 1)) / columns
+            val frameHeight = if (template.photoCompositionV2) {
+                val portraitShare = photos.count { it.heightPixels > it.widthPixels }.toFloat() /
+                    photos.size.coerceAtLeast(1)
+                val ratio = when {
+                    portraitShare >= 0.6f -> 3f / 4f
+                    portraitShare <= 0.2f -> 4f / 3f
+                    else -> 1f
+                }
+                minOf(cellWidth / ratio, photoHeight * 1.5f)
+            } else {
+                photoHeight
+            }
             val maxCaptionChars = maxOf(1, minOf(MAX_TEXT_CHARS, (cellWidth / 6f).toInt()))
             val captionLines = photos.maxOfOrNull { wrap(it.caption, maxCaptionChars).size } ?: 0
-            return photoHeight + captionLines * CAPTION_LINE_HEIGHT +
+            return frameHeight + captionLines * CAPTION_LINE_HEIGHT +
                 if (captionLines > 0) 8f else 12f
         }
         fun paragraphIsEmptyLabel(block: TemplateBodyBlock): Boolean {

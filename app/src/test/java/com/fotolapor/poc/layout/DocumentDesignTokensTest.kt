@@ -71,7 +71,7 @@ class DocumentDesignTokensTest {
         assertEquals(1, LayoutPlanner.create(legacy, photos, mapOf("JUDUL" to "Legacy")).pages.first().tokens.version)
     }
 
-    @Test fun modernTokensTightenPhotoRowsAndAddFurnitureOnlyToPageOne() {
+    @Test fun modernCompositionEnlargesFramesAndAddsFurnitureOnlyToPageOne() {
         val blocks = listOf(
             CustomTemplateBlock("header", CustomTemplateBlockKind.HEADER, content = "{{JUDUL}}"),
             CustomTemplateBlock("photos", CustomTemplateBlockKind.PHOTO_LIST),
@@ -85,12 +85,23 @@ class DocumentDesignTokensTest {
             mapOf("JUDUL" to "X"),
         )
 
-        fun firstPhotoHeight(plan: LayoutPlan): Float {
-            val photo = plan.pages.first().elements.filterIsInstance<LayoutElement.Photo>().first()
-            return photo.bounds.bottom - photo.bounds.top
-        }
+        fun firstPhoto(plan: LayoutPlan): LayoutElement.Photo =
+            plan.pages.first().elements.filterIsInstance<LayoutElement.Photo>().first()
+        fun firstPhotoHeight(plan: LayoutPlan): Float =
+            firstPhoto(plan).bounds.bottom - firstPhoto(plan).bounds.top
 
-        assertTrue("V2 packs photos tighter", firstPhotoHeight(modern) < firstPhotoHeight(legacy))
+        // Visual-refinement composition (schema 23): modern documents grow
+        // frames toward full cell width; legacy documents keep historical size.
+        assertTrue(
+            "V2 composition enlarges frames",
+            firstPhotoHeight(modern) > firstPhotoHeight(legacy),
+        )
+        val modernRect = firstPhoto(modern).bounds
+        assertEquals(
+            4f / 3f,
+            (modernRect.right - modernRect.left) / (modernRect.bottom - modernRect.top),
+            0.02f,
+        )
         assertTrue("Legacy pages carry no furniture",
             legacy.pages.none { page -> page.elements.any { it is LayoutElement.Decoration } })
         assertEquals(
@@ -99,15 +110,14 @@ class DocumentDesignTokensTest {
         )
         assertTrue("Furniture belongs to page 1 only",
             modern.pages.drop(1).none { page -> page.elements.any { it is LayoutElement.Decoration } })
-        // The page header stays where it was; tighter photo rows simply let more photos through.
+        // The page header stays where it was.
         fun firstTextBounds(plan: LayoutPlan) = plan.pages.first().elements
             .filterIsInstance<LayoutElement.Text>()
             .first().bounds
         assertEquals(firstTextBounds(legacy), firstTextBounds(modern))
         assertTrue(
-            "V2 places at least as many photos on page 1",
-            modern.pages.first().elements.count { it is LayoutElement.Photo } >=
-                legacy.pages.first().elements.count { it is LayoutElement.Photo },
+            "V2 still places photos on page 1",
+            modern.pages.first().elements.any { it is LayoutElement.Photo },
         )
     }
 

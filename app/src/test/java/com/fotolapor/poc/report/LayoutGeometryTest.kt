@@ -9,6 +9,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.fotolapor.poc.docx.PhotoFlowMapping
 
 class LayoutGeometryTest {
     private fun photo(id: String, w: Int, h: Int, caption: String = "") =
@@ -91,6 +92,42 @@ class LayoutGeometryTest {
         val hero = photoRects(plan).single { it.first.photo.id == "hero" }
         val rect = hero.first.bounds
         assertEquals(0.75f, (rect.right - rect.left) / (rect.bottom - rect.top), 0.02f)
+    }
+
+    @Test
+    fun modernCompositionEnlargesPortraitFrames() {
+        val photos = (1..4).map { photo("v2p$it", 900, 1200, "Foto $it") }
+        val rects = photoRects(installationV2Plan(photos))
+        assertEquals(4, rects.size)
+        rects.forEach { (element, aspect) ->
+            assertEquals(0.75f, aspect, 0.02f)
+            // Cap is photoHeight(168) * 1.5 = 252, well above the historical 168.
+            assertEquals(252f, element.bounds.bottom - element.bounds.top, 2f)
+        }
+    }
+
+    @Test
+    fun legacyGenericLayoutKeepsHistoricalFrameHeight() {
+        val legacySales = BuiltInTemplates.allRevisions.single {
+            it.id == "builtin.sales" && it.contentRevision == 1
+        }
+        val document = ReportPreviewCompiler.builtInTemplateDocument(
+            template = legacySales,
+            scalarValues = DocxTemplateCandidatePreviewBuilder.sampleValues,
+        ).copy(photoFlowMappings = listOf(PhotoFlowMapping("ALL")))
+        val photos = (1..3).map { photo("leg$it", 900, 1200, "Foto $it") }
+        val plan = LayoutPlanner.create(
+            template = document,
+            photos = photos,
+            scalarValues = DocxTemplateCandidatePreviewBuilder.sampleValues,
+        )
+        val rects = photoRects(plan)
+        assertEquals(3, rects.size)
+        rects.forEach { (element, aspect) ->
+            assertEquals(0.75f, aspect, 0.02f)
+            // Historical budget: design-tokens V2 height 168, unchanged for generic.
+            assertEquals(168f, element.bounds.bottom - element.bounds.top, 2f)
+        }
     }
 
     @Test

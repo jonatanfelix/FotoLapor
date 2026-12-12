@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
@@ -271,7 +272,7 @@ fun DetailEntryRow(
             )
         }
         Text(
-            "Isi",
+            if (needsAttention) "Isi" else "Edit",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.SemiBold,
@@ -296,7 +297,7 @@ fun EmptyPhotosState(onCapture: () -> Unit, onImport: (() -> Unit)?) {
         Spacer(Modifier.height(UiSpace.sm))
         androidx.compose.material3.Button(
             onClick = onCapture,
-            modifier = Modifier.heightIn(min = 48.dp),
+            modifier = Modifier.heightIn(min = 48.dp).testTag("open-camera"),
             shape = RoundedCornerShape(14.dp),
         ) { Text("Ambil foto") }
         if (onImport != null) {
