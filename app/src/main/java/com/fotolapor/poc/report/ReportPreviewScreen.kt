@@ -12,11 +12,14 @@ import androidx.work.WorkManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,6 +65,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -71,12 +76,16 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -182,6 +191,7 @@ internal fun resolvePreviewPrimaryAction(
     else -> PreviewPrimaryState("Buat PDF", true, PreviewPrimaryActionKind.CREATE_PDF)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ReportPreviewScreen(
     reportId: String,
@@ -762,12 +772,15 @@ internal fun ReportPreviewScreen(
     ) { mutableStateOf(false) }
     var headerMenuOpen by remember(reportId) { mutableStateOf(false) }
 
-    Surface(Modifier.fillMaxSize()) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(
             modifier = Modifier.fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(horizontal = 16.dp, vertical = 8.dp).testTag("report-preview-screen"),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp).testTag("report-preview-screen"),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -787,9 +800,10 @@ internal fun ReportPreviewScreen(
                     (state as? PreviewLoadState.Ready)?.report?.title?.takeIf { it.isNotBlank() }
                         ?: "Pratinjau laporan",
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).semantics { heading() },
                 )
                 Box {
                     androidx.compose.material3.IconButton(
@@ -905,10 +919,10 @@ internal fun ReportPreviewScreen(
                         Column(
                             modifier = Modifier.fillMaxWidth()
                                 .background(
-                                    MaterialTheme.colorScheme.surfaceContainerLow,
-                                    RoundedCornerShape(14.dp),
+                                    MaterialTheme.colorScheme.surface,
+                                    RoundedCornerShape(12.dp),
                                 )
-                                .padding(14.dp)
+                                .padding(horizontal = 12.dp, vertical = if (warningsOpen) 12.dp else 4.dp)
                                 .testTag("preview-warning-summary"),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
@@ -923,7 +937,8 @@ internal fun ReportPreviewScreen(
                                         "${pendingWarnings.size} hal perlu diperiksa"
                                     },
                                     style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.weight(1f),
                                 )
                                 TextButton(
@@ -1041,24 +1056,24 @@ internal fun ReportPreviewScreen(
                         }
                         !pageReady -> Column(
                             modifier = Modifier.fillMaxWidth()
-                                .background(Color(0xFF1C1C1C), RoundedCornerShape(12.dp))
-                                .padding(vertical = 48.dp),
+                                .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(2.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(2.dp))
+                                .padding(horizontal = 16.dp, vertical = 48.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            CircularProgressIndicator(color = Color.White)
+                            CircularProgressIndicator()
                             Text(
                                 "Memuat foto dan gambar template halaman…",
-                                color = Color(0xFFB8C0CC),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.testTag("preview-page-loading"),
                             )
                         }
                         activePage != null -> {
                             BoxWithConstraints(
-                                Modifier.fillMaxWidth()
-                                    .background(androidx.compose.ui.graphics.Color(0xFF1C1C1C))
-                                    .padding(4.dp),
+                                modifier = Modifier.fillMaxWidth(),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 // A scroll viewport constrains the visible width, not the page.
@@ -1069,6 +1084,7 @@ internal fun ReportPreviewScreen(
                                 LaunchedEffect(boundedPageIndex, canPan) { pan.scrollTo(0) }
                                 Box(
                                     Modifier.testTag("preview-page-pan")
+                                        .previewPaper()
                                         .then(if (canPan) Modifier.horizontalScroll(pan) else Modifier),
                                 ) {
                                     Canvas(
@@ -1102,46 +1118,56 @@ internal fun ReportPreviewScreen(
                         }
                         else -> Text("Halaman preview tidak tersedia.", color = MaterialTheme.colorScheme.error)
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                    // Wrap complete control groups, not individual buttons, at large font scales.
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp)),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
                     ) {
-                        TextButton(
-                            onClick = { pageIndex = (boundedPageIndex - 1).coerceAtLeast(0) },
-                            enabled = boundedPageIndex > 0,
-                            modifier = Modifier.testTag("preview-page-previous"),
-                        ) { Text("‹ Sebelumnya") }
-                        Text(
-                            "${boundedPageIndex + 1} / $totalPages",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("preview-page-indicator"),
-                        )
-                        TextButton(
-                            onClick = { pageIndex = (boundedPageIndex + 1).coerceAtMost(totalPages - 1) },
-                            enabled = boundedPageIndex < totalPages - 1,
-                            modifier = Modifier.testTag("preview-page-next"),
-                        ) { Text("Berikutnya ›") }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        TextButton(
-                            onClick = { zoom = (zoom - 0.25f).coerceAtLeast(0.75f) },
-                            enabled = zoom > 0.75f,
-                            modifier = Modifier.testTag("preview-zoom-out")
-                                .semantics { contentDescription = "Perkecil halaman" },
-                        ) { Text("−") }
-                        Text("${(zoom * 100).toInt()}%", modifier = Modifier.testTag("preview-zoom-value"))
-                        TextButton(
-                            onClick = { zoom = (zoom + 0.25f).coerceAtMost(2f) },
-                            enabled = zoom < 2f,
-                            modifier = Modifier.testTag("preview-zoom-in")
-                                .semantics { contentDescription = "Perbesar halaman" },
-                        ) { Text("+") }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { pageIndex = (boundedPageIndex - 1).coerceAtLeast(0) },
+                                enabled = boundedPageIndex > 0,
+                                modifier = Modifier.size(48.dp).testTag("preview-page-previous"),
+                            ) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Halaman sebelumnya", Modifier.size(20.dp))
+                            }
+                            Text(
+                                "${boundedPageIndex + 1} / $totalPages",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.testTag("preview-page-indicator")
+                                    .semantics { liveRegion = LiveRegionMode.Polite },
+                            )
+                            IconButton(
+                                onClick = { pageIndex = (boundedPageIndex + 1).coerceAtMost(totalPages - 1) },
+                                enabled = boundedPageIndex < totalPages - 1,
+                                modifier = Modifier.size(48.dp).testTag("preview-page-next"),
+                            ) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowForward, "Halaman berikutnya", Modifier.size(20.dp))
+                            }
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { zoom = (zoom - 0.25f).coerceAtLeast(0.75f) },
+                                enabled = zoom > 0.75f,
+                                modifier = Modifier.size(48.dp).testTag("preview-zoom-out")
+                                    .semantics { contentDescription = "Perkecil halaman" },
+                            ) { Text("−", style = MaterialTheme.typography.titleMedium) }
+                            Text(
+                                "${(zoom * 100).toInt()}%",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.testTag("preview-zoom-value")
+                                    .semantics { liveRegion = LiveRegionMode.Polite },
+                            )
+                            IconButton(
+                                onClick = { zoom = (zoom + 0.25f).coerceAtMost(2f) },
+                                enabled = zoom < 2f,
+                                modifier = Modifier.size(48.dp).testTag("preview-zoom-in")
+                                    .semantics { contentDescription = "Perbesar halaman" },
+                            ) { Text("+", style = MaterialTheme.typography.titleMedium) }
+                        }
                     }
 
                     ProductPdfExportControls(
@@ -1180,24 +1206,19 @@ internal fun ReportPreviewScreen(
             }
         }
                 }
-        if (primaryTarget != null && state is PreviewLoadState.Ready) {
-            Surface(
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 3.dp,
-                shadowElevation = 8.dp,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            if (primaryTarget != null && state is PreviewLoadState.Ready) {
                 Button(
                     onClick = { primaryTarget?.invoke() },
                     enabled = primaryEnabled,
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp)
-                        .heightIn(min = 52.dp)
-                        .testTag("preview-primary-action"),
-                ) { Text(primaryLabel) }
+                        .heightIn(min = 54.dp)
+                        .testTag("preview-primary-action")
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                ) {
+                    Text(primaryLabel, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                }
             }
-        }
         }
     }
     if (fullScreenPreview) {
@@ -1220,9 +1241,8 @@ internal fun ReportPreviewScreen(
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
             Surface(
-                modifier = Modifier.fillMaxSize().padding(12.dp),
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 1f),
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize()
@@ -1236,8 +1256,18 @@ internal fun ReportPreviewScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text("Preview penuh", style = MaterialTheme.typography.titleLarge)
-                            Text("DATA LAPORAN · ${ready?.report?.title.orEmpty()}", style = MaterialTheme.typography.labelSmall)
+                            Text(
+                                "Preview penuh",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                "DATA LAPORAN · ${ready?.report?.title.orEmpty()}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                         TextButton(
                             onClick = { fullScreenPreview = false },
@@ -1261,6 +1291,7 @@ internal fun ReportPreviewScreen(
                                 Canvas(
                                     modifier = Modifier.width(pageWidth)
                                         .aspectRatio(aspectRatio)
+                                        .previewPaper()
                                         .testTag("preview-fullscreen-page")
                                         .semantics {
                                             contentDescription = "Halaman ${fullPageIndex + 1} dari ${pages.size}"
@@ -1308,6 +1339,15 @@ internal fun ReportPreviewScreen(
             }
         }
     }
+}
+
+// Keep the white PDF stock separate from the desk, including at 75% zoom.
+@Composable
+private fun Modifier.previewPaper(): Modifier {
+    val edge = RoundedCornerShape(2.dp)
+    return shadow(3.dp, edge, clip = false)
+        .background(Color.White, edge)
+        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, edge)
 }
 
 @Composable
@@ -1364,7 +1404,7 @@ private fun ProductPdfExportControls(
                         .testTag("product-pdf-refresh-status"),
                 ) { Text("Muat ulang status") }
             }
-            pointer == null -> Button(
+            pointer == null -> TextButton(
                 onClick = onStart,
                 enabled = canStart && !actionErrorIsStale,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -1562,7 +1602,7 @@ private fun ProductPdfDestinationControls(
             )
         }
         if (record?.status != ProductPdfDestinationStatus.COPYING) {
-            OutlinedButton(
+            TextButton(
                 onClick = onSave,
                 enabled = !actionInProgress,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -1579,7 +1619,7 @@ private fun ProductPdfDestinationControls(
             }
         }
         if (record?.status == ProductPdfDestinationStatus.SUCCEEDED) {
-            Button(
+            TextButton(
                 onClick = onShare,
                 enabled = !actionInProgress,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
