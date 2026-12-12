@@ -199,7 +199,7 @@ class ReportHomeFontScaleInstrumentedTest {
         )
         composeRule.onNodeWithTag("bottom-nav-projects").performClick()
         if (runBlocking { reportRepository.allProjects() }.isEmpty()) {
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("+ Proyek"))
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag("project-create"))
             composeRule.onNodeWithTag("project-create").performClick()
             composeRule.onNodeWithTag("project-name").performTextReplacement("Proyek uji")
             composeRule.onNodeWithTag("project-save").performClick()
