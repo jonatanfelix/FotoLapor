@@ -497,6 +497,39 @@ class TemplateLibraryInstrumentedTest {
         awaitVisible("QA Preview Kustom")
         assertTrue(runBlocking { repository.allReports().isEmpty() })
     }
+    @Test fun galleryShowsWholePaperAndPagesThroughSampleWithoutCreatingReport() {
+        composeRule.onNodeWithTag("bottom-nav-templates").assertIsDisplayed().performClick()
+        val tile = "select-builtin-template-builtin.ac"
+        val thumbnail = "template-document-thumbnail-builtin.ac"
+        composeRule.onNodeWithTag("template-library-list").performScrollToNode(hasTestTag(tile))
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag(thumbnail, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        val bounds = composeRule.onNodeWithTag(thumbnail, useUnmergedTree = true)
+            .performScrollTo().assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue("The gallery should show the whole A4 page, not a clipped header",
+            bounds.height > 0f && kotlin.math.abs(bounds.width / bounds.height - 210f / 297f) < 0.02f)
+        composeRule.onNodeWithTag(tile).performClick()
+        composeRule.waitUntil(30_000L) {
+            composeRule.onAllNodesWithTag("saved-template-preview-page-0").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("saved-template-preview-page-0").assertIsDisplayed()
+        composeRule.onNodeWithTag("saved-template-preview-next").performScrollTo().assertIsEnabled().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("saved-template-preview-page-1").assertIsDisplayed()
+        composeRule.onNodeWithTag("saved-template-preview-enlarge").performClick()
+        composeRule.onNodeWithTag("saved-template-preview-zoom-page")
+            .assertIsDisplayed().assertContentDescriptionEquals("Halaman 2, footer Generated with FotoLapor")
+        composeRule.onNodeWithTag("saved-template-preview-close-zoom").performClick()
+        composeRule.onNodeWithTag("saved-template-preview-page-1").assertIsDisplayed()
+        composeRule.onNodeWithTag("saved-template-preview-prev").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("saved-template-preview-page-0").assertIsDisplayed()
+        composeRule.onNodeWithTag("saved-template-preview-use").assertIsEnabled()
+        composeRule.onNodeWithTag("saved-template-preview-duplicate").assertIsEnabled()
+        assertTrue(runBlocking { repository.allReports().isEmpty() })
+    }
+
     @Test fun builtInTemplateGalleryShowsTwoDocumentCardsOnFirstRow() {
         awaitVisible("Belum ada laporan")
         composeRule.onNodeWithTag("report-home-list")

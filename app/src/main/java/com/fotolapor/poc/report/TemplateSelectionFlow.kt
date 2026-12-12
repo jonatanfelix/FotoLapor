@@ -79,13 +79,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -1419,58 +1421,40 @@ private fun TemplateDocumentCard(
     onClick: () -> Unit,
     buildPlan: suspend () -> LayoutPlan,
 ) {
-    val largeType = templateGalleryColumns() == 1
+    // Alternate the mat, not the design: the actual paper is rendered by the PDF layout engine.
+    val colors = MaterialTheme.colorScheme
+    val mat = when (badgeIcon) {
+        Icons.Filled.Build -> colors.primaryContainer
+        Icons.Filled.ShoppingCart -> colors.secondaryContainer
+        Icons.Filled.DateRange -> colors.tertiaryContainer
+        else -> colors.surfaceContainerHigh
+    }
     Card(
         modifier = modifier.fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button, onClickLabel = "Buka contoh $badgeLabel", onClick = onClick)
             .testTag(testTag),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = colors.surface),
         shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Box(
-            modifier = Modifier.fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .padding(start = 10.dp, top = 10.dp, end = 10.dp),
-        ) {
-            // The sample document is paper, even when the surrounding app uses dark mode.
-            TemplateDocumentPageThumbnail(
-                previewKey = previewKey,
-                testTag = thumbnailTag,
-                modifier = Modifier.fillMaxWidth()
-                    .background(androidx.compose.ui.graphics.Color.White)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                cropTop = true,
-                cropAspect = if (largeType) 1.8f else 1.12f,
-                buildPlan = buildPlan,
-            )
-        }
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalAlignment = Alignment.CenterVertically,
+        BoxWithConstraints(Modifier.fillMaxWidth().background(mat)) {
+            val frame = minOf(maxWidth / 0.93f, 210.dp)
+            Box(
+                modifier = Modifier.fillMaxWidth().height(frame).padding(7.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    imageVector = badgeIcon,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    badgeLabel,
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.labelMedium,
+                TemplateDocumentPageThumbnail(
+                    previewKey = previewKey,
+                    testTag = thumbnailTag,
+                    buildPlan = buildPlan,
                 )
             }
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             Text(name, style = MaterialTheme.typography.titleMedium)
-            Text(
-                description,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall,
-            )
+            Text(description, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -1479,112 +1463,78 @@ private fun TemplateDocumentCard(
 private fun TemplateDocumentPageThumbnail(
     previewKey: String,
     testTag: String,
-    modifier: Modifier = Modifier,
-    cropTop: Boolean = false,
-    cropAspect: Float = 1.15f,
     buildPlan: suspend () -> LayoutPlan,
 ) {
     val appContext = LocalContext.current.applicationContext
     var page by remember(previewKey) { mutableStateOf<LayoutPage?>(null) }
+    var pageCount by remember(previewKey) { mutableStateOf(0) }
     var photoBitmaps by remember(previewKey) { mutableStateOf<Map<String, Bitmap>>(emptyMap()) }
     var previewImages by remember(previewKey) { mutableStateOf<Map<String, Bitmap>>(emptyMap()) }
     var failed by remember(previewKey) { mutableStateOf(false) }
 
     DisposableEffect(previewKey) {
-        onDispose {
-            previewImages.values.distinct().forEach { bitmap ->
-                if (!bitmap.isRecycled) bitmap.recycle()
-            }
-        }
+        onDispose { releaseThumbnailImages(previewImages) }
     }
-
     LaunchedEffect(previewKey) {
+        // Scrolling/filtering can dispose a tile while its bitmap decode is still in flight.
+        val pendingImages = AtomicReference<Map<String, Bitmap>?>(null)
         try {
             val plan = withContext(Dispatchers.Default) { buildPlan() }
             val firstPage = plan.pages.firstOrNull()
             if (firstPage == null) {
                 failed = true
             } else {
-                previewImages = withContext(Dispatchers.Default) {
-                    TemplateImageRenderer.decodePreviewImages(plan)
+                val images = withContext(Dispatchers.Default) {
+                    TemplateImageRenderer.decodePreviewImages(plan).also(pendingImages::set)
                 }
-                photoBitmaps = withContext(Dispatchers.IO) {
+                val photos = withContext(Dispatchers.IO) {
                     TemplatePreviewPhotoCache.decodeForPage(appContext, firstPage)
                 }
+                currentCoroutineContext().ensureActive()
+                previewImages = images
+                pendingImages.set(null)
+                photoBitmaps = photos
+                pageCount = plan.pages.size
                 page = firstPage
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             failed = true
+        } finally {
+            pendingImages.getAndSet(null)?.let(::releaseThumbnailImages)
         }
     }
 
     val renderedPage = page
-    if (renderedPage == null) {
-        Box(
-            modifier = modifier.fillMaxWidth()
-                .aspectRatio(if (cropTop) cropAspect else 0.72f)
-                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp)),
-            contentAlignment = Alignment.Center,
+    when {
+        renderedPage != null -> Canvas(
+            // The incoming constraints bound both axes. Fit the complete portrait or landscape
+            // page, including the actual footer; do not stretch a landscape page to portrait.
+            modifier = Modifier.aspectRatio(renderedPage.widthPoints / renderedPage.heightPoints)
+                .shadow(2.dp).background(Color.White).testTag(testTag),
         ) {
-            if (failed) {
-                Text("Preview tidak tersedia", style = MaterialTheme.typography.labelSmall)
-            } else {
-                CircularProgressIndicator()
+            drawIntoCanvas { composeCanvas ->
+                TemplatePagePreviewRenderer.draw(
+                    canvas = composeCanvas.nativeCanvas,
+                    page = renderedPage,
+                    scaleX = size.width / renderedPage.widthPoints,
+                    scaleY = size.height / renderedPage.heightPoints,
+                    previewImages = previewImages,
+                    photoBitmaps = photoBitmaps,
+                    pageCount = pageCount,
+                )
             }
         }
-    } else if (cropTop) {
-        Box(
-            modifier = modifier.fillMaxWidth()
-                .aspectRatio(cropAspect)
-                .clipToBounds(),
-        ) {
-            DocumentPageCanvas(
-                page = renderedPage,
-                photoBitmaps = photoBitmaps,
-                previewImages = previewImages,
-                modifier = Modifier.fillMaxWidth()
-                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
-                    .aspectRatio(renderedPage.widthPoints / renderedPage.heightPoints)
-                    .align(Alignment.TopCenter)
-                    .testTag(testTag),
-            )
-        }
-    } else {
-        DocumentPageCanvas(
-            page = renderedPage,
-            photoBitmaps = photoBitmaps,
-            previewImages = previewImages,
-            modifier = modifier.fillMaxWidth()
-                .aspectRatio(renderedPage.widthPoints / renderedPage.heightPoints)
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, MaterialTheme.colorScheme.outline)
-                .testTag(testTag),
-        )
+        failed -> Text("Preview tidak tersedia", style = MaterialTheme.typography.labelSmall)
+        else -> CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
     }
 }
 
-@Composable
-private fun DocumentPageCanvas(
-    page: LayoutPage,
-    photoBitmaps: Map<String, Bitmap>,
-    previewImages: Map<String, Bitmap>,
-    modifier: Modifier,
-) {
-    Canvas(modifier = modifier.background(MaterialTheme.colorScheme.surface)) {
-        drawIntoCanvas { composeCanvas ->
-            TemplatePagePreviewRenderer.draw(
-                canvas = composeCanvas.nativeCanvas,
-                page = page,
-                scaleX = size.width / page.widthPoints,
-                scaleY = size.height / page.heightPoints,
-                previewImages = previewImages,
-                photoBitmaps = photoBitmaps,
-            )
-        }
-    }
+private fun releaseThumbnailImages(images: Map<String, Bitmap>) {
+    images.values.distinct().forEach { bitmap -> if (!bitmap.isRecycled) bitmap.recycle() }
 }
+
 
 @Composable
 internal fun DocxTemplateImportScreen(

@@ -1,11 +1,27 @@
 package com.fotolapor.poc.report
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.launch
 import android.graphics.Bitmap
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,12 +38,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -178,195 +190,224 @@ internal fun TemplateCatalogPreviewScreen(
 
     val content = state.content
     val pages = content?.layoutPlan?.pages.orEmpty()
-    val stackActions = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 345f
+    val ready = selection != null && pages.isNotEmpty()
+    val fontScale = LocalDensity.current.fontScale
+    val stackActions = LocalConfiguration.current.screenWidthDp / fontScale < 345f
 
-    Column(
+    BoxWithConstraints(
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 20.dp, top = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        // Let large type and short landscape windows scroll rather than squeezing the document
+        // into a sliver. In a regular phone viewport the entire sheet fits above pinned actions.
+        val compactHeight = maxHeight / fontScale < 410.dp
+        val shortStageHeight = minOf(maxWidth * 1.25f, 420.dp)
+        Column(
+            modifier = if (compactHeight) Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                else Modifier.fillMaxSize(),
         ) {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(
                     onClick = onBack,
                     modifier = Modifier.size(48.dp).testTag("saved-template-preview-back"),
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.ArrowBack,
-                        contentDescription = "Kembali",
-                        modifier = Modifier.size(22.dp),
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                }
+                Column(Modifier.weight(1f)) {
+                    Text("Preview Template", style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        text = content?.name ?: selection?.displayName().orEmpty(),
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (selection is TemplateCatalogSelection.Custom && content != null) {
+                        Text(
+                            "Schema ${content.schemaVersion} · revisi ${content.contentRevision}",
+                            modifier = Modifier.testTag("saved-template-preview-revision"),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
+                }
+            }
+            val stage = if (compactHeight) Modifier.height(shortStageHeight) else Modifier.weight(1f)
+            Box(
+                modifier = stage.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                contentAlignment = Alignment.Center,
+            ) {
+                when {
+                    selection == null -> Text(
+                        "Preview tidak tersedia setelah pemulihan sesi. Kembali ke daftar template untuk memilih ulang.",
+                        modifier = Modifier.padding(20.dp),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    state.loading -> Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                        Text("Menyusun preview offline.")
+                    }
+                    state.error != null -> Column(
+                        Modifier.padding(20.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(state.error, color = MaterialTheme.colorScheme.error)
+                        OutlinedButton(
+                            onClick = { retryNonce++ },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("saved-template-preview-retry"),
+                        ) { Text("Coba lagi") }
+                    }
+                    content != null && pages.isEmpty() -> Text(
+                        "Template tidak menghasilkan halaman preview yang dapat ditampilkan.",
+                        modifier = Modifier.padding(20.dp),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    pages.isNotEmpty() -> CatalogPageDeck(pages, state)
+                }
+            }
+            if (content != null) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    Text(
+                        "Data contoh · ${content.samplePhotoCount} foto portrait/landscape",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                    Text(
+                        "Foto contoh ditempatkan: ${content.displayedPhotoCount}",
+                        modifier = Modifier.testTag("saved-template-preview-sample-count"),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall,
                     )
                 }
             }
-            Text("Preview Template", style = MaterialTheme.typography.titleLarge)
+
+            val actions: @Composable (Modifier, Modifier) -> Unit = { useModifier, duplicateModifier ->
+                Button(
+                    onClick = {
+                        when (selection) {
+                            is TemplateCatalogSelection.BuiltIn -> onUseBuiltIn(selection.template)
+                            is TemplateCatalogSelection.Custom -> onUseCustom(selection.template)
+                            null -> Unit
+                        }
+                    },
+                    enabled = ready,
+                    modifier = useModifier.heightIn(min = 48.dp).testTag("saved-template-preview-use"),
+                    shape = MaterialTheme.shapes.medium,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                ) { Text("Gunakan Template") }
+                OutlinedButton(
+                    onClick = onDuplicate,
+                    enabled = ready,
+                    modifier = duplicateModifier.heightIn(min = 48.dp).testTag("saved-template-preview-duplicate"),
+                    shape = MaterialTheme.shapes.medium,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                ) { Text("Edit salinan") }
+            }
+            Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+                val inset = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                if (stackActions) {
+                    Column(inset, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        actions(Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(inset, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        actions(Modifier.weight(1.45f), Modifier.weight(1f))
+                    }
+                }
+            }
         }
+    }
+}
 
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+/** Every tile, swipe and enlargement uses the actual page plan: no illustrated mock documents. */
+@Composable
+private fun CatalogPageDeck(pages: List<LayoutPage>, state: TemplateCatalogPreviewState) {
+    val pager = rememberPagerState(pageCount = { pages.size })
+    val scope = rememberCoroutineScope()
+    var enlarged by remember { mutableStateOf<Int?>(null) }
+    val current = pager.currentPage.coerceIn(pages.indices)
+    Column(Modifier.fillMaxSize()) {
+        HorizontalPager(
+            state = pager,
+            modifier = Modifier.fillMaxWidth().weight(1f).testTag("saved-template-preview-pager"),
+        ) { index ->
+            Box(
+                modifier = Modifier.fillMaxSize().padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 2.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                CatalogPreviewPage(
+                    page = pages[index],
+                    state = state,
+                    pageIndex = index,
+                    pageCount = pages.size,
+                    modifier = Modifier.shadow(3.dp)
+                        .clickable(role = Role.Button, onClickLabel = "Perbesar halaman") { enlarged = index }
+                        .testTag("saved-template-preview-page-$index"),
+                )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(
+                onClick = { scope.launch { pager.animateScrollToPage((current - 1).coerceAtLeast(0)) } },
+                enabled = current > 0,
+                modifier = Modifier.testTag("saved-template-preview-prev"),
+            ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Halaman sebelumnya") }
+            Text("${current + 1} / ${pages.size}", style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(horizontal = 8.dp).semantics {
+                    contentDescription = "Halaman ${current + 1} dari ${pages.size}"
+                })
+            IconButton(
+                onClick = { scope.launch { pager.animateScrollToPage((current + 1).coerceAtMost(pages.lastIndex)) } },
+                enabled = current < pages.lastIndex,
+                modifier = Modifier.testTag("saved-template-preview-next"),
+            ) { Icon(Icons.AutoMirrored.Filled.ArrowForward, "Halaman berikutnya") }
+            IconButton(
+                onClick = { enlarged = current },
+                modifier = Modifier.testTag("saved-template-preview-enlarge"),
+            ) { Icon(Icons.Filled.Search, "Perbesar halaman") }
+        }
+    }
+    enlarged?.takeIf { it in pages.indices }?.let { index ->
+        Dialog(
+            onDismissRequest = { enlarged = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Column(
+                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+                    .windowInsetsPadding(WindowInsets.safeDrawing),
+            ) {
+                TextButton(
+                    onClick = { enlarged = null },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("saved-template-preview-close-zoom"),
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(
-                                content?.name ?: selection?.displayName().orEmpty(),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Text(
-                                selection?.subtitle().orEmpty(),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            if (selection is TemplateCatalogSelection.Custom && content != null) {
-                                Text(
-                                    "Schema ${content.schemaVersion} · revisi ${content.contentRevision}",
-                                    modifier = Modifier.testTag("saved-template-preview-revision"),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.labelSmall,
-                                )
-                            }
-                        }
-                    }
-                    val actions: @Composable (Modifier, Modifier) -> Unit = { useModifier, duplicateModifier ->
-                        Button(
-                            onClick = {
-                                when (selection) {
-                                    is TemplateCatalogSelection.BuiltIn -> onUseBuiltIn(selection.template)
-                                    is TemplateCatalogSelection.Custom -> onUseCustom(selection.template)
-                                    null -> Unit
-                                }
-                            },
-                            enabled = content != null && selection != null,
-                            modifier = useModifier.heightIn(min = 48.dp)
-                                .testTag("saved-template-preview-use"),
-                            shape = RoundedCornerShape(14.dp),
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                        ) { Text("Gunakan Template") }
-                        OutlinedButton(
-                            onClick = { onDuplicate() },
-                            enabled = content != null && selection != null,
-                            modifier = duplicateModifier.heightIn(min = 48.dp)
-                                .testTag("saved-template-preview-duplicate"),
-                            shape = RoundedCornerShape(14.dp),
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                        ) { Text("Duplikasi") }
-                    }
-                    if (stackActions) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            actions(Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
-                        }
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            actions(Modifier.weight(1.45f), Modifier.weight(1f))
-                        }
-                    }
-                    if (selection is TemplateCatalogSelection.BuiltIn) {
-                        Text(
-                            "Duplikasi membuka salinan desain untuk diedit tanpa mengubah template bawaan.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                    if (content != null) {
-                        Text(
-                            "Data contoh · ${content.samplePhotoCount} foto portrait/landscape",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.labelSmall,
-                        )
-                        Text(
-                            "Foto contoh ditempatkan: ${content.displayedPhotoCount}",
-                            modifier = Modifier.testTag("saved-template-preview-sample-count"),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.labelSmall,
-                        )
-                    }
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Text("Tutup perbesaran")
                 }
-            }
-
-            when {
-                selection == null -> Text(
-                    "Preview tidak tersedia setelah pemulihan sesi. Kembali ke daftar template untuk memilih ulang.",
-                    color = MaterialTheme.colorScheme.error,
-                )
-                state.loading -> {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        CircularProgressIndicator(modifier = Modifier.size(20.dp))
-                        Text("Menyusun preview offline…")
-                    }
-                }
-                state.error != null -> {
-                    Text(state.error, color = MaterialTheme.colorScheme.error)
-                    OutlinedButton(
-                        onClick = { retryNonce++ },
-                        modifier = Modifier.heightIn(min = 48.dp)
-                            .testTag("saved-template-preview-retry"),
-                    ) { Text("Coba lagi") }
-                }
-                content != null && pages.isEmpty() -> Text(
-                    "Template tidak menghasilkan halaman preview yang dapat ditampilkan.",
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-
-            if (content != null) {
-                Text(
-                    "Pratinjau memakai data contoh. Laporan asli memakai data pekerjaan dan foto Anda.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-            pages.forEachIndexed { index, page ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                    val zoomWidth = maxWidth * 2f
+                    Box(
+                        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                            .horizontalScroll(rememberScrollState()),
                     ) {
                         CatalogPreviewPage(
-                            page = page,
-                            images = state.images,
-                            photoBitmaps = state.photoBitmaps.getOrNull(index).orEmpty(),
+                            page = pages[index],
+                            state = state,
                             pageIndex = index,
                             pageCount = pages.size,
-                            zoomFraction = 1f,
-                        )
-                        Text(
-                            "Halaman ${index + 1} dari ${pages.size}",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.width(zoomWidth).testTag("saved-template-preview-zoom-page"),
                         )
                     }
                 }
@@ -378,45 +419,35 @@ internal fun TemplateCatalogPreviewScreen(
 @Composable
 private fun CatalogPreviewPage(
     page: LayoutPage,
-    images: Map<String, Bitmap>,
-    photoBitmaps: Map<String, Bitmap> = emptyMap(),
+    state: TemplateCatalogPreviewState,
     pageIndex: Int,
     pageCount: Int,
-    zoomFraction: Float,
+    modifier: Modifier,
 ) {
-    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Canvas(
-            modifier = Modifier.fillMaxWidth(zoomFraction)
-                .aspectRatio(page.widthPoints / page.heightPoints)
-                .border(1.dp, MaterialTheme.colorScheme.outline)
-                .semantics { contentDescription = "Halaman ${pageIndex + 1}, footer Generated with FotoLapor" }
-                .testTag("saved-template-preview-page-$pageIndex"),
-        ) {
-            drawIntoCanvas { composeCanvas ->
-                TemplatePagePreviewRenderer.draw(
-                    canvas = composeCanvas.nativeCanvas,
-                    page = page,
-                    scaleX = size.width / page.widthPoints,
-                    scaleY = size.height / page.heightPoints,
-                    previewImages = images,
-                    photoBitmaps = photoBitmaps,
-                    pageIndex = pageIndex,
-                    pageCount = pageCount,
-                )
-            }
+    Canvas(
+        modifier = modifier.aspectRatio(page.widthPoints / page.heightPoints)
+            .background(Color.White)
+            .semantics { contentDescription = "Halaman ${pageIndex + 1}, footer Generated with FotoLapor" },
+    ) {
+        drawIntoCanvas { composeCanvas ->
+            TemplatePagePreviewRenderer.draw(
+                canvas = composeCanvas.nativeCanvas,
+                page = page,
+                scaleX = size.width / page.widthPoints,
+                scaleY = size.height / page.heightPoints,
+                previewImages = state.images,
+                photoBitmaps = state.photoBitmaps.getOrNull(pageIndex).orEmpty(),
+                pageIndex = pageIndex,
+                pageCount = pageCount,
+            )
         }
     }
 }
 
+
 private fun TemplateCatalogSelection.displayName(): String = when (this) {
     is TemplateCatalogSelection.BuiltIn -> template.name
     is TemplateCatalogSelection.Custom -> template.name
-}
-
-private fun TemplateCatalogSelection.subtitle(): String = when (this) {
-    is TemplateCatalogSelection.BuiltIn -> template.purpose
-    is TemplateCatalogSelection.Custom ->
-        "Template saya · revisi ${template.contentRevision}"
 }
 
 private fun templateCatalogPreviewFailure(failure: Exception): String = when (failure) {
