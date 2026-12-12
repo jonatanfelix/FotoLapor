@@ -1543,6 +1543,30 @@ internal fun CustomTemplateEditorScreen(
             .background(studioPaper())
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
+        val fullWidthSave = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f ||
+            LocalConfiguration.current.screenWidthDp < 350
+        val reviewButton: @Composable (Modifier) -> Unit = { bounds ->
+            Button(
+                onClick = {
+                    keyboardController?.hide()
+                    reviewError = try {
+                        validateTemplateName(name.trim())
+                        compileDraft()
+                        null
+                    } catch (failure: TemplateStoreException) {
+                        failure.message ?: "Periksa nama template sebelum menyimpan."
+                    } catch (failure: IllegalArgumentException) {
+                        failure.message ?: "Periksa isi template sebelum menyimpan."
+                    }
+                    showSaveReview = true
+                },
+                enabled = !isSaving,
+                modifier = bounds.heightIn(min = 56.dp).testTag("template-editor-review"),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                Text(if (isSaving) "Menyimpan…" else "Simpan", style = MaterialTheme.typography.labelLarge)
+            }
+        }
         // Keep the actual page central. Naming is inline; panel choices never cover the
         // canvas until the user asks for a specific tool.
         Row(
@@ -1589,27 +1613,9 @@ internal fun CustomTemplateEditorScreen(
                 enabled = !isSaving,
                 modifier = Modifier.testTag("template-editor-name-action"),
             ) { Icon(Icons.Filled.Edit, contentDescription = "Ubah nama template") }
-            Button(
-                onClick = {
-                    keyboardController?.hide()
-                    reviewError = try {
-                        validateTemplateName(name.trim())
-                        compileDraft()
-                        null
-                    } catch (failure: TemplateStoreException) {
-                        failure.message ?: "Periksa nama template sebelum menyimpan."
-                    } catch (failure: IllegalArgumentException) {
-                        failure.message ?: "Periksa isi template sebelum menyimpan."
-                    }
-                    showSaveReview = true
-                },
-                enabled = !isSaving,
-                modifier = Modifier.heightIn(min = 48.dp).testTag("template-editor-review"),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-            ) {
-                Text(if (isSaving) "Menyimpan…" else "Simpan", style = MaterialTheme.typography.labelLarge)
-            }
+            if (!fullWidthSave) reviewButton(Modifier)
         }
+        if (fullWidthSave) reviewButton(Modifier.fillMaxWidth().padding(horizontal = 12.dp))
         errorMessage?.let { message ->
             Text(
                 message,
@@ -3416,7 +3422,10 @@ private fun CustomBlockTileGrid(
         modifier = Modifier.fillMaxWidth().testTag("template-block-tiles"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        options.chunked(5).forEach { rowOptions ->
+        val width = LocalConfiguration.current.screenWidthDp - 40
+        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val columns = (width / (102f * fontScale)).toInt().coerceIn(1, 5)
+        options.chunked(columns).forEach { rowOptions ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -3449,12 +3458,11 @@ private fun CustomBlockTileGrid(
                                 option.label,
                                 style = MaterialTheme.typography.labelSmall,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                maxLines = 2,
                             )
                         }
                     }
                 }
-                repeat(5 - rowOptions.size) {
+                repeat(columns - rowOptions.size) {
                     Spacer(Modifier.weight(1f))
                 }
             }
