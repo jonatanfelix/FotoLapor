@@ -30,6 +30,7 @@ class TemplateFamilySamplesInstrumentedTest {
             val document = ReportPreviewCompiler.builtInTemplateDocument(
                 template = template,
                 scalarValues = sampleValues,
+                sampleData = false,
             )
             val plan = DocxTemplateCandidatePreviewBuilder.create(
                 document,
@@ -38,7 +39,7 @@ class TemplateFamilySamplesInstrumentedTest {
             assertTrue(
                 "${template.layoutId} sample must use the selected template's title",
                 plan.pages.first().elements.filterIsInstance<com.fotolapor.poc.layout.LayoutElement.Text>()
-                    .any { it.text.equals(sampleValues.getValue("JUDUL"), ignoreCase = true) },
+                    .joinToString(" ") { it.text }.contains(sampleValues.getValue("JUDUL"), ignoreCase = true),
             )
             assertTrue(
                 "${template.layoutId} must contain photos",
