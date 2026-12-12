@@ -47,7 +47,12 @@ class CatalogCompositionTest {
         for ((name, revision, hash) in prior) {
             val old = requireNotNull(BuiltInTemplates.resolve("builtin.$name", revision, hash))
             val new = current(name)
-            assertEquals(revision + 1, new.contentRevision)
+            val rimba = BuiltInTemplates.allRevisions.single {
+                it.id == old.id && it.contentRevision == revision + 1
+            }
+            assertEquals(rimba, BuiltInTemplates.resolve(old.id, revision + 1, rimba.sha256))
+            assertTrue(ReportPreviewCompiler.builtInTemplateDocument(rimba, details).photoCompositionV2)
+            assertEquals(revision + 2, new.contentRevision)
             assertFalse(ReportPreviewCompiler.builtInTemplateDocument(old, details).photoCompositionV2)
             assertTrue(ReportPreviewCompiler.builtInTemplateDocument(new, details).photoCompositionV2)
             if (name != "maintenance") {
@@ -66,9 +71,9 @@ class CatalogCompositionTest {
         val empty = render(maintenance)
         assertFalse(empty.pages.flatMap { it.elements }.any { it is LayoutElement.TableCell })
         val labels = text(empty)
-        assertTrue("Petugas: Rini" in labels)
-        assertTrue("Tanggal: 2026-12-12" in labels)
-        assertTrue("Lokasi: Ruang 1" in labels)
+        assertTrue("Petugas:" in labels && "Rini" in labels)
+        assertTrue("Tanggal:" in labels && "2026-12-12" in labels)
+        assertTrue("Lokasi:" in labels && "Ruang 1" in labels)
         assertFalse(labels.any { it.startsWith("Aset:") || it == "DOKUMENTASI KONDISI" })
         val fields = mapOf(
             "maintenance-asset" to "Pompa 2",
@@ -77,10 +82,10 @@ class CatalogCompositionTest {
             "maintenance-status" to "Selesai",
         )
         val complete = text(render(maintenance, listOf(photo(1)), fields))
-        assertTrue("Aset: Pompa 2" in complete)
-        assertTrue("Kondisi: Filter kotor" in complete)
-        assertTrue("Tindakan: Filter diganti" in complete)
-        assertTrue("Status: Selesai" in complete)
+        assertTrue("Aset:" in complete && "Pompa 2" in complete)
+        assertTrue("Kondisi:" in complete && "Filter kotor" in complete)
+        assertTrue("Tindakan:" in complete && "Filter diganti" in complete)
+        assertTrue("Status:" in complete && "Selesai" in complete)
         assertTrue("DOKUMENTASI KONDISI" in complete)
     }
 
@@ -109,7 +114,7 @@ class CatalogCompositionTest {
         val plan = render(current("general"), photos)
         assertTrue(plan.pages.size > 1)
         assertTrue(plan.pages.first().elements.any {
-            it is LayoutElement.Text && it.text == "Ringkasan: Catatan terakhir"
+            it is LayoutElement.Text && it.text == "Catatan terakhir"
         })
         assertTrue(plan.pages.last().elements.any { it is LayoutElement.Photo })
         assertEquals(photos, plan.pages.flatMap { it.elements.filterIsInstance<LayoutElement.Photo>() }.map { it.photo })
@@ -126,6 +131,6 @@ class CatalogCompositionTest {
         assertEquals(photos, elements.filterIsInstance<LayoutElement.Photo>().map { it.photo })
         assertEquals(caption, elements.filterIsInstance<LayoutElement.Text>()
             .filter { it.style == LayoutTextStyle.CAPTION }.joinToString("") { it.text })
-        assertTrue("Catatan: Catatan terakhir" in text(plan))
+        assertTrue("Catatan:" in text(plan) && "Catatan terakhir" in text(plan))
     }
 }

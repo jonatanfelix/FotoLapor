@@ -11,7 +11,8 @@ internal const val TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION = 18
 internal const val TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION = 23
 
 /** Highest document schema this app can lay out and export. */
-internal const val MAX_SUPPORTED_TEMPLATE_SCHEMA_VERSION = 23
+internal const val MAX_SUPPORTED_TEMPLATE_SCHEMA_VERSION = 24
+internal const val TEMPLATE_EDITORIAL_SCHEMA_VERSION = 24
 /** Design-tokens v2 marker: documents at or above this version render with the modern type/colour ramp. */
 internal const val TEMPLATE_DESIGN_TOKENS_SCHEMA_VERSION = 10
 internal const val MAX_TEMPLATE_PHOTO_CATEGORIES = 8

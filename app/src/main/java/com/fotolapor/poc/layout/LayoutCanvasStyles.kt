@@ -74,6 +74,14 @@ internal object LayoutCanvasStyles {
         } else {
             val paint = textPaint(element.style, tokens)
             val text = element.text
+            if (tokens.version == 3) {
+                // Reflow uses conservative line budgets in page points. A wide glyph run
+                // still must not intrude into another card or the cover illustration.
+                element.ink?.let { paint.color = it }
+                val available = element.bounds.right - element.bounds.left
+                val measured = paint.measureText(text)
+                if (measured > available && available > 0f) paint.textScaleX = available / measured
+            }
             val x = alignedTextX(element, paint, text, 0, text.length)
             canvas.drawText(text, x, element.bounds.bottom - 4f, paint)
             drawTextDecoration(canvas, element.style, element.bounds, tokens)
@@ -147,7 +155,7 @@ internal object LayoutCanvasStyles {
         bounds: LayoutRect,
         tokens: DocumentDesignTokens = DocumentDesignTokens.V1,
     ) {
-        if (style != LayoutTextStyle.SECTION) return
+        if (style != LayoutTextStyle.SECTION || tokens.sectionRuleStroke <= 0f) return
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = tokens.sectionRule
             this.style = Paint.Style.STROKE
@@ -206,7 +214,11 @@ internal object LayoutCanvasStyles {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         if (box.fillColor != 0) {
             paint.color = box.fillColor
-            canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint)
+            if (box.cornerRadius > 0f) {
+                canvas.drawRoundRect(bounds.left, bounds.top, bounds.right, bounds.bottom, box.cornerRadius, box.cornerRadius, paint)
+            } else {
+                canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint)
+            }
         }
         box.strokeColor?.let { color ->
             paint.color = color

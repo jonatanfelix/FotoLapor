@@ -49,7 +49,9 @@ class ReportPreviewCompilerTest {
                 assertEquals(template.id, duplicate.source.bodyBlocks, reloaded.document.bodyBlocks)
                 assertEquals(template.id, duplicate.source.photoCompositionV2, reloaded.document.photoCompositionV2)
                 if (duplicate.source.photoCompositionV2) {
-                    assertEquals(com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION, saved.schemaVersion)
+                    assertEquals(com.fotolapor.poc.docx.TEMPLATE_EDITORIAL_SCHEMA_VERSION, saved.schemaVersion)
+                    assertNotNull(reloaded.document.editorialDesign)
+                    assertEquals(duplicate.source.editorialDesign, reloaded.document.editorialDesign)
                 }
                 assertEquals(template.id, duplicate.source.headerBlocks, reloaded.document.headerBlocks)
                 assertEquals(template.id, duplicate.source.formFields, reloaded.document.formFields)

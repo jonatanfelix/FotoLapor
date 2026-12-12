@@ -241,14 +241,14 @@ class ReportRepositoryInstrumentedTest {
         assertEquals(listOf("Kunjungan Sales", "Teknisi AC", "Progres Proyek", "Inspeksi Lokasi", "Cleaning Service", "Maintenance", "Instalasi Perangkat", "Dokumentasi Umum"), BuiltInTemplates.all.map { it.name })
         assertEquals(8, BuiltInTemplates.all.map { it.id }.toSet().size)
         val expectedRevisions = mapOf(
-            "builtin.sales" to 3,
-            "builtin.ac" to 3,
-            "builtin.progress" to 2,
-            "builtin.inspection" to 3,
-            "builtin.cleaning" to 3,
-            "builtin.maintenance" to 3,
-            "builtin.installation" to 3,
-            "builtin.general" to 4,
+            "builtin.sales" to 4,
+            "builtin.ac" to 4,
+            "builtin.progress" to 3,
+            "builtin.inspection" to 4,
+            "builtin.cleaning" to 4,
+            "builtin.maintenance" to 4,
+            "builtin.installation" to 4,
+            "builtin.general" to 5,
         )
         assertEquals(expectedRevisions, BuiltInTemplates.all.associate { it.id to it.contentRevision })
         assertTrue(BuiltInTemplates.all.all {

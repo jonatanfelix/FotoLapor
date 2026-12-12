@@ -79,7 +79,8 @@ object BuiltInTemplates {
         "builtin.inspection", "Inspeksi Lokasi", "Dokumentasikan kondisi lokasi", inspectionSections,
     )
 
-    val all = listOf(
+    // The IDs and definitions in this list remain immutable: existing reports resolve by SHA.
+    private val preEditorial = listOf(
         template(
             "builtin.sales", "Kunjungan Sales", "Catat kunjungan pelanggan", salesSections,
             contentRevision = 3, layoutId = "sales-v3",
@@ -160,7 +161,17 @@ object BuiltInTemplates {
         generalSections, contentRevision = 3, layoutId = "general-v3",
     )
 
-    val allRevisions = all + listOf(
+    val all = preEditorial.map { previous ->
+        val design = com.fotolapor.poc.layout.EditorialDesign.entries.single {
+            it.baseLayout == previous.layoutId
+        }
+        template(
+            previous.id, previous.name, previous.purpose, previous.sectionHeadings,
+            previous.photoCategoryIds, previous.contentRevision + 1, design.layoutId,
+        )
+    }
+
+    val allRevisions = all + preEditorial + listOf(
         legacySalesV2,
         legacyInspectionV2,
         legacyMaintenanceV2,

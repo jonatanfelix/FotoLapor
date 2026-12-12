@@ -117,7 +117,9 @@ internal object ReportPreviewCompiler {
     ): TemplateDocument {
         // The running header carries only the title. Metadata stays in the body.
         // Opt in by immutable layout ID, not by whether a revision is currently listed.
-        val photoCompositionV2 = when (template.layoutId) {
+        val editorialDesign = com.fotolapor.poc.layout.EditorialDesign.of(template.layoutId)
+        val layoutId = editorialDesign?.baseLayout ?: template.layoutId
+        val photoCompositionV2 = editorialDesign != null || when (layoutId) {
             "sales-v3", "warehouse-inspection-v3", "maintenance-v3", "general-v4" -> true
             else -> false
         }
@@ -131,7 +133,9 @@ internal object ReportPreviewCompiler {
         // genuinely tabular data (checklists, progress packages) keeps its table.
         fun meta(label: String,vararg value: TokenBlock) =
             TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("$label: ")).plus(value.toList()))
-        val bodyBlocks = when (template.layoutId) {
+        val bodyBlocks = (if (editorialDesign != null) {
+            editorialBlocks(editorialDesign, sampleData)
+        } else when (layoutId) {
             "sales-v2", "sales-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("RINGKASAN KUNJUNGAN"))),
                 meta("Tujuan kunjungan", TokenBlock.ReportField("sales-tujuan")),
@@ -140,7 +144,7 @@ internal object ReportPreviewCompiler {
                 meta("Tenggat tindak lanjut", TokenBlock.ReportField("sales-tenggat")),
                 meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                 meta("Petugas", TokenBlock.Scalar("PETUGAS")),
-                *if (template.layoutId == "sales-v3") arrayOf(
+                *if (layoutId == "sales-v3") arrayOf(
                     meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
                     meta("Catatan", TokenBlock.Scalar("CATATAN")),
                 ) else emptyArray(),
@@ -170,7 +174,7 @@ internal object ReportPreviewCompiler {
             )
             "warehouse-inspection-v2", "warehouse-inspection-v3" -> listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("INFORMASI INSPEKSI"))),
-                *if (template.layoutId == "warehouse-inspection-v3") arrayOf(
+                *if (layoutId == "warehouse-inspection-v3") arrayOf(
                     meta("Tanggal", TokenBlock.Scalar("TANGGAL")),
                     meta("Lokasi", TokenBlock.Scalar("LOKASI")),
                     meta("Inspektor", TokenBlock.Scalar("PETUGAS")),
@@ -221,12 +225,12 @@ internal object ReportPreviewCompiler {
                 ),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DAFTAR TEMUAN"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.ReportField("inspection-findings"))),
-                *if (template.layoutId == "warehouse-inspection-v3") arrayOf(
+                *if (layoutId == "warehouse-inspection-v3") arrayOf(
                     meta("Catatan & kesimpulan", TokenBlock.Scalar("CATATAN")),
                 ) else emptyArray(),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("DOKUMENTASI FOTO"))),
                 TemplateBodyBlock.HeroGallery(columns = 2, threePhotoOnly = true),
-                *if (template.layoutId == "warehouse-inspection-v2") arrayOf(
+                *if (layoutId == "warehouse-inspection-v2") arrayOf(
                     TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("CATATAN & KESIMPULAN"))),
                     TemplateBodyBlock.Paragraph(listOf(TokenBlock.Scalar("CATATAN"))),
                 ) else emptyArray(),
@@ -387,13 +391,13 @@ internal object ReportPreviewCompiler {
                 }
                 add(TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoList)))
             }
-        }.let { blocks ->
+        }).let { blocks ->
             if (!includeUnmappedPhotos) blocks else blocks + listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("Foto belum terpetakan"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoCategory("UNMAPPED"))),
             )
         }
-        val formFields = when (template.layoutId) {
+        val formFields = when (layoutId) {
             "warehouse-inspection-v2", "warehouse-inspection-v3" -> listOf(
                 TemplateFieldDefinition(
                     "inspection-findings",
@@ -434,14 +438,18 @@ internal object ReportPreviewCompiler {
             "general-v2" -> inspectionSummaryFields()
             else -> emptyList()
         }
-        val photoFlowMappings = when (template.layoutId) {
+        val photoFlowMappings = when (layoutId) {
             "ac-service-v2" -> buildList {
                 add(PhotoFlowMapping("BEFORE"))
                 add(PhotoFlowMapping("AFTER"))
                 add(PhotoFlowMapping("PROCESS"))
                 if (includeUnmappedPhotos) add(PhotoFlowMapping("ALL"))
             }
-            "cleaning-v2", "cleaning-v3" -> listOf(PhotoFlowMapping("BEFORE"), PhotoFlowMapping("AFTER"))
+            "cleaning-v2", "cleaning-v3" -> buildList {
+                add(PhotoFlowMapping("BEFORE"))
+                add(PhotoFlowMapping("AFTER"))
+                if (editorialDesign != null && includeUnmappedPhotos) add(PhotoFlowMapping("ALL"))
+            }
             "sales-v3", "warehouse-inspection-v3", "maintenance-v3", "general-v4",
             "sales-v2", "warehouse-inspection-v2", "construction-progress-v2",
             "maintenance-v2", "installation-v2", "installation-v3", "general-v2", "general-v3" ->
@@ -464,6 +472,7 @@ internal object ReportPreviewCompiler {
             schemaVersion = com.fotolapor.poc.layout.DocumentDesignTokens.DESIGN_TOKENS_SCHEMA_VERSION,
             omitEmptyBuiltInSections = true,
             photoCompositionV2 = photoCompositionV2,
+            editorialDesign = editorialDesign,
         )
     }
 

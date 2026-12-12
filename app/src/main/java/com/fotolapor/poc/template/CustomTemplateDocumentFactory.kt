@@ -415,6 +415,8 @@ internal object CustomTemplateDocumentFactory {
             pageMargins = originalDocument?.pageMargins ?: com.fotolapor.poc.docx.TemplatePageMargins(),
             schemaVersion = maxOf(
                 originalDocument?.schemaVersion ?: 1,
+                if (originalDocument?.editorialDesign != null)
+                    com.fotolapor.poc.docx.TEMPLATE_EDITORIAL_SCHEMA_VERSION else 1,
                 if (preserveCatalogLayout || blocks.any { it.heroGallery })
                     com.fotolapor.poc.docx.TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION else 1,
                 if (logo == null) 1 else 2,
@@ -469,6 +471,7 @@ internal object CustomTemplateDocumentFactory {
             headingRoles = headingRoles,
             omitEmptyBuiltInSections = preserveCatalogLayout,
             photoCompositionV2 = originalDocument?.photoCompositionV2 == true,
+            editorialDesign = originalDocument?.editorialDesign,
         )
         return document.copy(photoFlowMappings = photoFlowMappings)
     }

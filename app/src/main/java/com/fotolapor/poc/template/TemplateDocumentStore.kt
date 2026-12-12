@@ -280,6 +280,8 @@ internal class TemplateDocumentStore(private val directory: File) {
                 com.fotolapor.poc.docx.TEMPLATE_NOTE_APPEARANCE_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
             if (template.omitEmptyBuiltInSections || template.bodyBlocks.any { it is TemplateBodyBlock.HeroGallery })
                 com.fotolapor.poc.docx.TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
+            if (template.editorialDesign != null)
+                com.fotolapor.poc.docx.TEMPLATE_EDITORIAL_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
             if (template.photoCompositionV2)
                 com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION else MIN_SCHEMA_VERSION,
             template.schemaVersion,
@@ -842,6 +844,9 @@ internal class TemplateDocumentStore(private val directory: File) {
         if (document.schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION) {
             output.writeBoolean(document.photoCompositionV2)
         }
+        if (document.schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_EDITORIAL_SCHEMA_VERSION) {
+            output.writeByte(document.editorialDesign?.storageId ?: 0)
+        }
     }
 
     private fun writeCanvasPage(output: DataOutputStream, page: CanvasPage) {
@@ -1070,6 +1075,11 @@ internal class TemplateDocumentStore(private val directory: File) {
             schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_CATALOG_LAYOUT_SCHEMA_VERSION && input.readBoolean()
         val photoCompositionV2 =
             schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION && input.readBoolean()
+        val editorialDesign = if (schemaVersion >= com.fotolapor.poc.docx.TEMPLATE_EDITORIAL_SCHEMA_VERSION) {
+            val id = input.readUnsignedByte()
+            if (id == 0) null else com.fotolapor.poc.layout.EditorialDesign.entries
+                .singleOrNull { it.storageId == id } ?: throw corrupt()
+        } else null
         return TemplateDocument(
             blocks = blocks,
             scalarTokens = scalarTokens,
@@ -1093,6 +1103,7 @@ internal class TemplateDocumentStore(private val directory: File) {
             photoCategories = photoCategories,
             omitEmptyBuiltInSections = omitEmptyBuiltInSections,
             photoCompositionV2 = photoCompositionV2,
+            editorialDesign = editorialDesign,
             documentPalette = palette,
             companyFooter = companyFooter,
             headingRoles = headingRoles,

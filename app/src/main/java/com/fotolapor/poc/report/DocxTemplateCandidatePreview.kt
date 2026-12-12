@@ -39,7 +39,8 @@ internal object DocxTemplateCandidatePreviewBuilder {
     )
 
     fun builtInSampleValues(template: BuiltInTemplate): Map<String, String> {
-        val title = when (template.layoutId) {
+        val design = com.fotolapor.poc.layout.EditorialDesign.of(template.layoutId)
+        val title = when (design?.baseLayout ?: template.layoutId) {
             "sales-v2", "sales-v3" -> "LAPORAN KUNJUNGAN SALES"
             "ac-service-v2" -> "LAPORAN SERVIS AC"
             "construction-progress-v2" -> "LAPORAN PROGRES KONSTRUKSI"

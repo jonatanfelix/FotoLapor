@@ -76,6 +76,8 @@ internal class TemplateDraftFile(directory: File) {
                     formFields = fields,
                     omitEmptyBuiltInSections = source.optBoolean("omitEmptySections"),
                     photoCompositionV2 = source.optBoolean("photoCompositionV2"),
+                    editorialDesign = source.optionalString("editorialDesign")
+                        ?.let(com.fotolapor.poc.layout.EditorialDesign::valueOf),
                 )
             },
             photosPerPage = root.optInt("photosPerPage").takeIf { it != 0 },
@@ -109,6 +111,7 @@ internal class TemplateDraftFile(directory: File) {
                     .put("watermarkGps", source.photoWatermarkDefaults.includeGps)
                     .put("omitEmptySections", source.omitEmptyBuiltInSections)
                     .put("photoCompositionV2", source.photoCompositionV2)
+                    .put("editorialDesign", source.editorialDesign?.name)
                     .put("scalarTokens", JSONArray(source.scalarTokens.toList()).takeIf { source.omitEmptyBuiltInSections })
                     .put("fieldOrder", JSONArray(source.formFields.map { it.fieldId }).takeIf { source.omitEmptyBuiltInSections })
             })

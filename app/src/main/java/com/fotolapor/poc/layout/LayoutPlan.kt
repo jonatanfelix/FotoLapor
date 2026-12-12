@@ -77,6 +77,7 @@ sealed interface LayoutElement {
         val style: LayoutTextStyle = LayoutTextStyle.BODY,
         val align: LayoutAlign = LayoutAlign.LEFT,
         val canvasTypography: CanvasTypography? = null,
+        val ink: Int? = null,
     ) : LayoutElement
     data class Photo(
         val photo: LayoutPhoto,
@@ -106,6 +107,7 @@ sealed interface LayoutElement {
         override val bounds: LayoutRect,
         val fillColor: Int,
         val strokeColor: Int? = null,
+        val cornerRadius: Float = 0f,
     ) : LayoutElement
 
     /** Non-content page furniture (bands, rules) drawn behind text. */
@@ -225,10 +227,18 @@ object LayoutPlanner {
             frozenWatermarkLines.containsKey(photo.id) -> frozenWatermarkLines.getValue(photo.id)
             else -> reportWatermarkSnapshot.linesFor(photo.watermarkMetadata)
         }
-        val designTokens = DocumentDesignTokens.forSchema(template.schemaVersion, template.documentPalette)
+        val editorial = template.editorialDesign
+        val baseTokens = DocumentDesignTokens.forSchema(template.schemaVersion, template.documentPalette)
+        val designTokens = editorial?.tokens(baseTokens, template.documentPalette) ?: baseTokens
         val basePhotoHeight = if (designTokens.version >= 2) PHOTO_HEIGHT_V2 else PHOTO_HEIGHT
         // Dense reports keep two gallery rows per page instead of leaving half a page empty.
-        val photoHeight = if (photos.size >= 8) basePhotoHeight * 0.78f else basePhotoHeight
+        val photoHeight = if (editorial != null) {
+            when {
+                photos.size >= 8 -> 171f
+                photos.size >= 4 -> 196f
+                else -> 237f
+            }
+        } else if (photos.size >= 8) basePhotoHeight * 0.78f else basePhotoHeight
         val footerText = template.companyFooter?.text?.lineSequence()
             ?.filter { it.isNotBlank() }
             ?.flatMap { wrap(it, maxOf(1, ((contentRight - contentLeft) / 10f).toInt())).asSequence() }
@@ -355,7 +365,30 @@ object LayoutPlanner {
             }
             if (text.isNotEmpty()) headerTextTop += 4f
         }
-        val contentStartY = if (headerElements.isEmpty()) bodyTop else maxOf(imageTop - 6f, headerTextTop) + GAP
+        // The large cover and compact running title are generated from the user's actual title.
+        // A custom logo or an edited multi-token masthead keeps its own explicit header geometry.
+        val cover = editorial?.takeIf {
+            !hasHeaderImages && contentWidth >= 300f && template.headerBlocks == listOf(TokenBlock.Scalar("JUDUL")) &&
+                template.headingRoles.isEmpty()
+        }
+        val continuationHeader = if (cover != null) {
+            val title = editorialLines(scalarValues["JUDUL"].orEmpty(), ((contentWidth - 112f) / 12f).toInt())
+            fun header(continued: Boolean) = cover.masthead(
+                title, contentLeft, bodyTop, contentRight, designTokens, template.documentPalette, continued,
+            ).also { elements ->
+                editOwners?.headerTokens?.firstOrNull()?.let { id ->
+                    elements.forEach { elementOwners?.put(it, id) }
+                }
+            }
+            headerElements.clear()
+            headerElements += header(false)
+            header(true)
+        } else headerElements
+        var contentStartY = when {
+            headerElements.isEmpty() -> bodyTop
+            cover != null -> headerElements.maxOf { it.bounds.bottom } + GAP
+            else -> maxOf(imageTop - 6f, headerTextTop) + GAP
+        }
         if (contentStartY >= footerTop) throw LayoutException("Header exceeds page body bounds")
         val pages = mutableListOf<MutableList<LayoutElement>>()
         var manualPageOwners: MutableMap<Int, String?>? = null
@@ -365,6 +398,9 @@ object LayoutPlanner {
         fun newPage() {
             if (page.isNotEmpty()) pages += page
             page = mutableListOf()
+            if (cover != null && pages.isNotEmpty()) {
+                contentStartY = continuationHeader.maxOf { it.bounds.bottom } + GAP
+            }
             cursor = contentStartY
             pagePhotoCount = 0
         }
@@ -372,10 +408,16 @@ object LayoutPlanner {
             if (line.isEmpty()) return
             if (cursor + height > footerTop) newPage()
             val isHeading = line.any(Char::isLetter) && line == line.uppercase(Locale.ROOT)
+            val accent = editorial != null && isHeading
+            if (accent) {
+                page += LayoutElement.Box(LayoutRect(contentLeft, cursor + 2f, contentLeft + 5f, cursor + height - 2f),
+                    designTokens.sectionColor, cornerRadius = 2.5f)
+            }
             page += LayoutElement.Text(
                 line,
-                LayoutRect(contentLeft, cursor, contentRight, cursor + height),
+                LayoutRect(if (accent) contentLeft + 13f else contentLeft, cursor, contentRight, cursor + height),
                 if (isHeading) LayoutTextStyle.SECTION else LayoutTextStyle.BODY,
+                align = if (accent && editorial?.centered == true) LayoutAlign.CENTER else LayoutAlign.LEFT,
             )
             cursor += height + gap
         }
@@ -1029,7 +1071,13 @@ object LayoutPlanner {
                         val left = contentLeft + (edges?.get(column) ?: (column * defaultWidth))
                         val cellBounds = LayoutRect(left, cursor, left + cellWidth, cursor + rowHeight)
                         if (showBorders || (isHeader && headerFillColor != null)) {
-                            page += LayoutElement.TableCell(cellBounds, isHeader, headerFillColor, showBorders)
+                            if (editorial != null && showBorders && headerFillColor == null) {
+                                // Real tabular data still aligns by column without a spreadsheet-like lattice.
+                                if (!isHeader && rowIndex % 2 == 0) page += LayoutElement.Box(cellBounds, 0xFFF6F7F5.toInt())
+                                page += LayoutElement.TableCell(cellBounds, isHeader, showBorder = false)
+                            } else {
+                                page += LayoutElement.TableCell(cellBounds, isHeader, headerFillColor, showBorders)
+                            }
                         }
                         val flowItems = flowItemsByColumn[column]
                         var flowTop = cursor + 4f
@@ -1375,7 +1423,48 @@ object LayoutPlanner {
             }
             else -> false
         }
+        val facts = if (editorial != null && contentWidth >= 300f) bodyBlocks.mapIndexed { index, block ->
+            editorialFact(block, index, scalarValues, reportFieldValues, reportFieldDefinitions)
+        } else emptyList()
+        var consumedThrough = -1
         bodyBlocks.forEachIndexed { index, bodyBlock ->
+            if (index <= consumedThrough) return@forEachIndexed
+            val fact = facts.getOrNull(index)
+            if (fact != null) {
+                val items = mutableListOf<EditorialFact>()
+                var next = index
+                while (items.size < fact.columns) {
+                    val candidate = facts.getOrNull(next) ?: break
+                    if (candidate.columns != fact.columns) break
+                    if (candidate.value.isNotBlank()) items += candidate
+                    next++
+                }
+                consumedThrough = next - 1
+                if (items.isEmpty()) return@forEachIndexed
+                val row = EditorialRow(items, contentLeft, contentRight, designTokens)
+                if (cursor + row.height(row.lines) > footerTop && page.isNotEmpty() &&
+                    (row.height(row.lines) <= footerTop - contentStartY || cursor + row.height(3) > footerTop)) {
+                    newPage()
+                }
+                var offset = 0
+                while (offset < row.lines) {
+                    val room = ((footerTop - cursor - row.fixedHeight) / row.lineHeight).toInt()
+                    if (room <= 0) {
+                        if (page.isEmpty()) throw LayoutException("Editorial fact exceeds page body bounds")
+                        newPage()
+                        continue
+                    }
+                    val count = minOf(room, row.lines - offset)
+                    row.draw(cursor, offset, count) { owner, element ->
+                        page += element
+                        editOwners?.bodyBlocks?.getOrNull(owner)?.let { elementOwners?.put(element, it) }
+                    }
+                    cursor += row.height(count) + 9f
+                    offset += count
+                    if (offset < row.lines) newPage()
+                }
+                return@forEachIndexed
+            }
             val heading = (bodyBlock as? TemplateBodyBlock.Paragraph)
                 ?.blocks?.singleOrNull() as? TokenBlock.Text
             if (
@@ -1507,7 +1596,7 @@ object LayoutPlanner {
                 LayoutTextStyle.METADATA)
         }
         editOwners?.footerBlock?.let { id -> footerElements.forEach { elementOwners?.put(it, id) } }
-        val headerFurniture = if (designTokens.version >= 2 && headerElements.isNotEmpty()) {
+        val headerFurniture = if (editorial == null && designTokens.version >= 2 && headerElements.isNotEmpty()) {
             val headerBottom = headerElements.maxOf { it.bounds.bottom }
             val bandTop = bodyTop
             val bandBottom = minOf(headerBottom + 10f, footerTop)
@@ -1531,7 +1620,8 @@ object LayoutPlanner {
         return LayoutPlan(
             pages = pages.mapIndexed { index, elements ->
                 val furniture = if (index == 0) headerFurniture else emptyList()
-                val pageElements = furniture + headerElements + elements
+                val header = if (index == 0) headerElements else continuationHeader
+                val pageElements = furniture + header + elements
                 if (pageElements.any { element ->
                         element !is LayoutElement.Decoration && (
                             element.bounds.left < contentLeft || element.bounds.right > contentRight ||

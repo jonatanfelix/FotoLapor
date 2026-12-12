@@ -183,6 +183,8 @@ data class TemplateDocument(
     internal val photoCompositionV2: Boolean = false,
     /** Optional placement for a single header logo; imported headers retain their original layout. */
     val logoSettings: TemplateLogoSettings? = null,
+    /** Only new catalog revisions and their saved copies opt into editorial composition. */
+    internal val editorialDesign: com.fotolapor.poc.layout.EditorialDesign? = null,
 ) {
     /** Derived, never stored twice: canvas pages live inside [bodyBlocks]. */
     val canvasPages: List<CanvasPage>

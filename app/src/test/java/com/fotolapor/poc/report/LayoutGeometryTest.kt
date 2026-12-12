@@ -100,11 +100,12 @@ class LayoutGeometryTest {
         }
         val currentSales = BuiltInTemplates.all.single { it.id == "builtin.sales" }
         assertNotNull(BuiltInTemplates.resolve("builtin.sales", 1, legacySales.sha256))
-        assertNotNull(BuiltInTemplates.resolve("builtin.sales", 3, currentSales.sha256))
+        assertNotNull(BuiltInTemplates.resolve("builtin.sales", 4, currentSales.sha256))
         assertNull(BuiltInTemplates.resolve("builtin.sales", 2, currentSales.sha256))
         assertNull(BuiltInTemplates.resolve("builtin.sales", 1, currentSales.sha256))
         assertNull(BuiltInTemplates.resolve("builtin.sales", 1, "0".repeat(64)))
         assertEquals("generic", legacySales.layoutId)
-        assertEquals("sales-v3", currentSales.layoutId)
+        assertNull(BuiltInTemplates.resolve("builtin.sales", 3, currentSales.sha256))
+        assertEquals("sales-v3-folio-1", currentSales.layoutId)
     }
 }
