@@ -31,6 +31,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.rememberDatePickerState
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,7 +61,8 @@ import com.fotolapor.poc.report.data.ReportDraft
  *
  * Sections follow how people think about the job (basic facts, the work itself,
  * notes), the required marker only appears where the template demands it, and
- * every free-text field carries a concrete example as helper text.
+ * every free-text field carries a concrete example as helper text. The
+ * example is placeholder-only guidance and is never stored as data.
  */
 @Composable
 fun ReportDetailScreen(
@@ -73,7 +79,6 @@ fun ReportDetailScreen(
         title: String, jobDate: String, staffName: String, locationText: String, notes: String,
         fieldValues: Map<String, String>,
     ) -> Unit,
-    onOpenDatePicker: (() -> Unit)?,
 ) {
     var title by rememberSaveable(report.id, report.revision) { mutableStateOf(report.title) }
     var jobDate by rememberSaveable(report.id, report.revision) { mutableStateOf(report.jobDate) }
@@ -84,6 +89,16 @@ fun ReportDetailScreen(
     val busy = savingBasic || savingFields
     val error = basicError ?: fieldsError
     var submitted by remember { mutableStateOf(false) }
+    var showDatePicker by remember(report.id, report.revision) { mutableStateOf(false) }
+    var showDiscardConfirm by remember(report.id, report.revision) { mutableStateOf(false) }
+    val dirty = title != report.title || jobDate != report.jobDate ||
+        staffName != report.staffName || location != report.locationText.orEmpty() ||
+        notes != report.notes || values != savedValues
+    fun requestBack() {
+        if (busy) return
+        if (dirty) showDiscardConfirm = true else onBack()
+    }
+    BackHandler(enabled = !busy) { requestBack() }
     // Close only after a real save round-trip finished without an error.
     LaunchedEffect(busy, error, submitted) {
         if (submitted && !busy && error == null) onBack()
@@ -96,7 +111,7 @@ fun ReportDetailScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(
-                    onClick = onBack,
+                    onClick = { requestBack() },
                     modifier = Modifier.size(48.dp).testTag("report-detail-back"),
                 ) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali ke laporan")
@@ -107,7 +122,7 @@ fun ReportDetailScreen(
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onBack, enabled = !busy) { Text("Tutup") }
+                TextButton(onClick = { requestBack() }, enabled = !busy) { Text("Tutup") }
             }
             Column(
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
@@ -131,7 +146,6 @@ fun ReportDetailScreen(
                     onValueChange = { title = it },
                     label = { Text("Judul laporan") },
                     placeholder = { Text("Contoh: Servis AC kantor cabang") },
-                    supportingText = { Text("Contoh: Servis AC kantor cabang") },
                     singleLine = true,
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().testTag("report-edit-title"),
@@ -151,9 +165,11 @@ fun ReportDetailScreen(
                         enabled = !busy,
                         modifier = Modifier.weight(1f).testTag("report-edit-date"),
                     )
-                    if (onOpenDatePicker != null) {
-                        TextButton(onClick = onOpenDatePicker, enabled = !busy) { Text("Pilih") }
-                    }
+                    TextButton(
+                        onClick = { showDatePicker = true },
+                        enabled = !busy && !fieldsLoading,
+                        modifier = Modifier.testTag("report-edit-date-pick"),
+                    ) { Text("Pilih") }
                 }
                 OutlinedTextField(
                     value = staffName,
@@ -169,22 +185,22 @@ fun ReportDetailScreen(
                     onValueChange = { location = it },
                     label = { Text("Lokasi (opsional)") },
                     placeholder = { Text("Contoh: Gudang A, Palembang") },
-                    supportingText = { Text("Contoh: Gudang A, Palembang") },
                     singleLine = true,
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().testTag("report-edit-location"),
                 )
 
+                if (fieldsLoading) {
+                    SectionLabel("Informasi pekerjaan")
+                    Text(
+                        "Memuat kolom template…",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 if (fields.isNotEmpty()) {
                     Spacer(Modifier.height(UiSpace.sm))
                     SectionLabel("Informasi pekerjaan")
-                    if (fieldsLoading) {
-                        Text(
-                            "Memuat kolom template…",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
                     fields.forEach { field ->
                         val value = values[field.fieldId].orEmpty()
                         val label = if (field.required) "${field.label} *" else field.label
@@ -198,7 +214,6 @@ fun ReportDetailScreen(
                                 onValueChange = { values = values + (field.fieldId to it) },
                                 label = { Text(label) },
                                 placeholder = { Text(exampleFor(field)) },
-                                supportingText = { Text(exampleFor(field)) },
                                 singleLine = field.type != ReportFieldType.LONG_TEXT,
                                 minLines = if (field.type == ReportFieldType.LONG_TEXT) 3 else 1,
                                 enabled = !busy,
@@ -234,7 +249,11 @@ fun ReportDetailScreen(
                             }
 
                             ReportFieldType.BOOLEAN -> Row(
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .testTag("report-field-${field.fieldId}")
+                                    .clickable(enabled = !busy) {
+                                        values = values + (field.fieldId to (value != "true").toString())
+                                    },
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(label, modifier = Modifier.weight(1f))
@@ -293,7 +312,6 @@ fun ReportDetailScreen(
                     onValueChange = { notes = it },
                     label = { Text("Catatan laporan") },
                     placeholder = { Text("Contoh: Ada 1 temuan minor untuk ditindaklanjuti.") },
-                    supportingText = { Text("Contoh: Ada 1 temuan minor untuk ditindaklanjuti.") },
                     minLines = 3,
                     maxLines = 8,
                     enabled = !busy,
@@ -307,15 +325,64 @@ fun ReportDetailScreen(
                         submitted = true
                         onSave(title, jobDate, staffName, location, notes, values)
                     },
-                    enabled = !busy,
+                    enabled = !busy && !fieldsLoading,
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = UiSpace.lg, vertical = UiSpace.md)
                         .heightIn(min = 48.dp)
                         .testTag("report-details-save"),
                 ) {
-                    Text(if (busy) "Menyimpan…" else "Simpan detail", fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (fieldsLoading) "Memuat…" else if (busy) "Menyimpan…" else "Simpan detail",
+                        fontWeight = FontWeight.SemiBold,
+                    )
                 }
+            }
+            if (showDatePicker) {
+                val dateState = rememberDatePickerState()
+                DatePickerDialog(
+                    onDismissRequest = { showDatePicker = false },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                dateState.selectedDateMillis?.let { millis ->
+                                    jobDate = java.text.SimpleDateFormat(
+                                        "yyyy-MM-dd", java.util.Locale.ROOT,
+                                    ).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+                                        .format(java.util.Date(millis))
+                                }
+                                showDatePicker = false
+                            },
+                            modifier = Modifier.testTag("report-edit-date-confirm"),
+                        ) { Text("Pilih tanggal") }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showDatePicker = false }) { Text("Batal") }
+                    },
+                ) {
+                    DatePicker(state = dateState, showModeToggle = false)
+                }
+            }
+            if (showDiscardConfirm) {
+                AlertDialog(
+                    onDismissRequest = { showDiscardConfirm = false },
+                    title = { Text("Buang perubahan?") },
+                    text = { Text("Perubahan yang belum disimpan akan hilang.") },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                showDiscardConfirm = false
+                                onBack()
+                            },
+                            modifier = Modifier.testTag("report-edit-discard-confirm"),
+                        ) { Text("Buang perubahan") }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showDiscardConfirm = false }) {
+                            Text("Lanjutkan mengedit")
+                        }
+                    },
+                )
             }
         }
     }
@@ -325,6 +392,8 @@ private fun exampleFor(field: TemplateFieldDefinition): String {
     val label = field.label.lowercase()
     return when {
         "tujuan" in label -> "Contoh: Menawarkan produk baru kepada pelanggan."
+        "keluhan" in label -> "Contoh: AC tidak dingin sejak pagi."
+        "tindakan" in label -> "Contoh: Membersihkan filter dan memeriksa tekanan refrigeran."
         "hasil" in label -> "Contoh: Pelanggan meminta penawaran harga 100 unit."
         "tindak" in label || "lanjut" in label -> "Contoh: Kirim penawaran sebelum Jumat."
         "lokasi" in label -> "Contoh: Lantai 2, ruang server."

@@ -185,6 +185,60 @@ interface ReportDao {
         upsertFieldValues(values)
     }
 
+    /**
+     * Atomic combined save: details and template field values in one Room
+     * transaction with a single optimistic revision bump. Any failure
+     * rolls back both writes; there is no partial save.
+     */
+    @Transaction
+    suspend fun saveDetailsAndFieldValues(
+        reportId: String,
+        expectedRevision: Int,
+        title: String,
+        jobDate: String,
+        staffName: String,
+        locationText: String?,
+        notes: String,
+        updatedAtEpochMs: Long,
+        values: List<ReportFieldValueEntity>?,
+    ) {
+        val current = requireNotNull(byId(reportId)) { "Laporan tidak ditemukan." }
+        check(current.deleteState == "ACTIVE") { "Laporan tidak dapat diperbarui." }
+        check(current.revision == expectedRevision) {
+            "Data laporan berubah. Buka kembali laporan untuk memuat revisi terbaru."
+        }
+        val detailsChanged = current.title != title ||
+            current.jobDate != jobDate ||
+            current.staffName != staffName ||
+            current.locationText != locationText ||
+            current.notes != notes
+        var revisionAdvanced = false
+        if (detailsChanged) {
+            check(
+                updateDetails(
+                    id = reportId,
+                    expectedRevision = expectedRevision,
+                    title = title,
+                    jobDate = jobDate,
+                    staffName = staffName,
+                    locationText = locationText,
+                    notes = notes,
+                    updatedAtEpochMs = updatedAtEpochMs,
+                ) == 1,
+            ) { "Data laporan berubah. Buka kembali laporan untuk memuat revisi terbaru." }
+            revisionAdvanced = true
+        }
+        if (values != null) {
+            if (!revisionAdvanced) {
+                check(
+                    updateFieldValuesRevision(reportId, expectedRevision, updatedAtEpochMs) == 1,
+                ) { "Data laporan berubah. Buka kembali laporan untuk memuat revisi terbaru." }
+            }
+            deleteFieldValues(reportId)
+            upsertFieldValues(values)
+        }
+    }
+
     @Query(
         "UPDATE reports SET revision = revision + 1, updatedAtEpochMs = :updatedAtEpochMs " +
             "WHERE id = :reportId AND revision = :expectedRevision AND deleteState = 'ACTIVE'",
@@ -533,6 +587,70 @@ class ReportRepository(private val dao: ReportDao, private val activeStore: Pref
             )
         }
         dao.replaceReportFieldValues(reportId, expectedRevision, now, rows)
+        return requireNotNull(dao.byId(reportId)) { "Laporan tidak ditemukan." }.toDraft()
+    }
+
+    /**
+     * Saves basic details and template field values atomically.
+     * All validation and field encoding happen before any write, and the
+     * write itself is a single Room transaction, so a failure cannot
+     * leave a partial save or a stale optimistic revision behind.
+     */
+    suspend fun saveReportEverything(
+        reportId: String,
+        expectedRevision: Int,
+        title: String,
+        jobDate: String,
+        staffName: String,
+        locationText: String?,
+        notes: String,
+        fields: List<TemplateFieldDefinition>,
+        values: Map<String, String>,
+    ): ReportDraft {
+        val normalizedTitle = title.trim()
+        val normalizedDate = jobDate.trim()
+        val normalizedStaff = staffName.trim()
+        val normalizedLocation = locationText?.trim()?.takeIf(String::isNotEmpty)
+        val normalizedNotes = notes.trim()
+        require(normalizedTitle.isNotEmpty()) { "Judul wajib diisi." }
+        require(normalizedStaff.isNotEmpty()) { "Nama petugas wajib diisi." }
+        require(isValidJobDate(normalizedDate)) {
+            "Tanggal tidak valid. Gunakan format YYYY-MM-DD, lalu simpan kembali."
+        }
+        validateFieldDefinitions(fields)
+        val definitions = fields.associateBy(TemplateFieldDefinition::fieldId)
+        require(values.keys.all(definitions::containsKey)) { "Ada nilai field yang tidak ditemukan pada template." }
+        val current = requireNotNull(dao.byId(reportId)) { "Laporan tidak ditemukan." }
+        check(current.deleteState == "ACTIVE") { "Laporan tidak dapat diperbarui." }
+        check(current.revision == expectedRevision) {
+            "Data laporan berubah. Batal lalu buka kembali untuk memuat data terbaru."
+        }
+        val now = maxOf(System.currentTimeMillis(), current.updatedAtEpochMs + 1)
+        val rows = if (fields.isEmpty()) {
+            null
+        } else {
+            fields.map { field ->
+                val (type, json) = ReportFieldValueCodec.encode(field, values[field.fieldId].orEmpty())
+                ReportFieldValueEntity(
+                    reportId = reportId,
+                    fieldId = field.fieldId,
+                    valueType = type,
+                    valueJson = json,
+                    updatedAtEpochMs = now,
+                )
+            }
+        }
+        dao.saveDetailsAndFieldValues(
+            reportId = reportId,
+            expectedRevision = expectedRevision,
+            title = normalizedTitle,
+            jobDate = jobDate,
+            staffName = normalizedStaff,
+            locationText = normalizedLocation,
+            notes = normalizedNotes,
+            updatedAtEpochMs = now,
+            values = rows,
+        )
         return requireNotNull(dao.byId(reportId)) { "Laporan tidak ditemukan." }.toDraft()
     }
 

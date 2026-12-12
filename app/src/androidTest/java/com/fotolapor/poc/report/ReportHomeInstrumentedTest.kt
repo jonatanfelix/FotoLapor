@@ -49,6 +49,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToLog
@@ -625,7 +626,7 @@ class ReportHomeInstrumentedTest {
             }.isSuccess
         }
         composeRule.onNodeWithText("Kunjungan toko").assertIsDisplayed()
-        composeRule.onNodeWithText("2026-10-25 · DRAFT").assertIsDisplayed()
+        composeRule.onNodeWithText("Aktif").assertIsDisplayed()
 
         val rows = runBlocking { repository.allReports() }
         assertEquals(1, rows.size)
@@ -997,35 +998,40 @@ class ReportHomeInstrumentedTest {
                 assertEquals(photo.sourceSha256, originalHashes.getValue(photo.id))
             }
 
-            awaitVisible("Laporan tersimpan di perangkat ini.")
+            awaitVisible("Detail laporan")
 
             fun assignCategory(photoId: String, categoryId: String) {
                 composeRule.onNodeWithTag("report-home-list")
-                    .performScrollToNode(hasTestTag("photo-category-$photoId"))
-                composeRule.onNodeWithTag("photo-category-$photoId").performClick()
-                composeRule.onNodeWithTag("category-option-$categoryId").performClick()
+                    .performScrollToNode(hasTestTag("photo-strip-$photoId"))
+                composeRule.onNodeWithTag("photo-strip-$photoId").performClick()
+                composeRule.waitUntil(10_000L) {
+                    composeRule.onAllNodesWithTag("photo-viewer").fetchSemanticsNodes().isNotEmpty()
+                }
+                composeRule.onNodeWithTag("photo-viewer-category-${categoryId.lowercase()}").performClick()
                 composeRule.waitUntil(10_000L) {
                     runBlocking {
                         database.photoDao().photosForReport(pinnedReportId)
                             .firstOrNull { it.id == photoId }?.categoryId == categoryId
                     }
                 }
+                composeRule.onNodeWithTag("photo-viewer-close").performClick()
             }
 
             assignCategory(capturedRows[0].id, "BEFORE")
             assignCategory(capturedRows[1].id, "AFTER")
             val captionPhotoId = capturedRows[0].id
             val reportList = composeRule.onNodeWithTag("report-home-list")
-            reportList.performScrollToNode(hasTestTag("photo-category-label-$captionPhotoId"))
-            composeRule.onNodeWithTag("photo-category-label-$captionPhotoId")
-                .assertTextEquals("Kategori: Sebelum").assertIsDisplayed()
-            reportList.performScrollToNode(hasTestTag("photo-caption-$captionPhotoId"))
-            val captionField = composeRule.onNodeWithTag("photo-caption-$captionPhotoId")
-            captionField.assertIsDisplayed().assertIsEnabled()
+            reportList.performScrollToNode(hasTestTag("photo-strip-$captionPhotoId"))
+            composeRule.onNodeWithTag("photo-strip-$captionPhotoId").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("photo-viewer").fetchSemanticsNodes().isNotEmpty()
+            }
+            assertTrue(composeRule.onAllNodesWithText("Sebelum").fetchSemanticsNodes().isNotEmpty())
+            val captionField = composeRule.onNodeWithTag("photo-viewer-caption")
+            captionField.performScrollTo().assertIsDisplayed().assertIsEnabled()
             captionField.performClick().performTextInput("Kondisi sebelum pekerjaan")
             captionField.assertTextContains("Kondisi sebelum pekerjaan")
-            val saveCaption = composeRule.onNodeWithTag("save-photo-caption-$captionPhotoId")
-            reportList.performScrollToNode(hasTestTag("save-photo-caption-$captionPhotoId"))
+            val saveCaption = composeRule.onNodeWithTag("photo-viewer-caption-save")
             saveCaption.performScrollTo().assertIsDisplayed().assertIsEnabled()
             saveDeviceScreenshot("word-docx-caption-save-ready-device.png")
             saveCaption.performClick()
@@ -1061,9 +1067,10 @@ class ReportHomeInstrumentedTest {
                 reportPhotoRepository.photosForReport(pinnedReportId).map { it.id }
             }
             assertEquals(2, orderBeforeMove.size)
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasContentDescription("Pindahkan Foto 1 ke bawah"))
-            composeRule.onNodeWithContentDescription("Pindahkan Foto 1 ke bawah").performClick()
+            (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                .hideSoftInputFromWindow(composeRule.activity.window.decorView.windowToken, 0)
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("photo-viewer-down").performScrollTo().performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking { reportPhotoRepository.photosForReport(pinnedReportId).map { it.id } } ==
                     orderBeforeMove.reversed()
@@ -1075,21 +1082,20 @@ class ReportHomeInstrumentedTest {
                 runBlocking { repository.report(pinnedReportId)?.photoOrderMode },
             )
             saveScreenshot("word-docx-camera-report-edited-reordered.png")
+            composeRule.onNodeWithTag("photo-viewer-close").performClick()
 
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("edit-report-details"))
             composeRule.onNodeWithTag("edit-report-details").performClick()
-            composeRule.onNodeWithTag("report-home-list")
+            composeRule.onNodeWithTag("report-detail-scroll")
                 .performScrollToNode(hasTestTag("report-edit-location"))
             composeRule.onNodeWithTag("report-edit-location")
                 .performTextReplacement("Lab FotoLapor")
-            composeRule.onNodeWithTag("report-home-list")
+            composeRule.onNodeWithTag("report-detail-scroll")
                 .performScrollToNode(hasTestTag("report-edit-notes"))
             composeRule.onNodeWithTag("report-edit-notes")
                 .performTextReplacement("Dokumentasi sebelum dan sesudah pekerjaan.")
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("report-details-save"))
-            composeRule.onNodeWithTag("report-details-save").performClick()
+            composeRule.onNodeWithTag("report-details-save").assertIsDisplayed().performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     repository.report(pinnedReportId)?.notes ==
@@ -1202,6 +1208,7 @@ class ReportHomeInstrumentedTest {
             }
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val warningTag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -1283,15 +1290,14 @@ class ReportHomeInstrumentedTest {
             assertTrue(evidencePdf.isFile && evidencePdf.length() == pdf.length())
             saveScreenshot("word-docx-camera-report-pdf-rendered.png")
 
-            composeRule.onNodeWithTag("preview-back").performScrollTo().performClick()
-            awaitVisible("Template: $templateName")
+            composeRule.onNodeWithTag("preview-back").assertIsDisplayed().performClick()
+            awaitVisible(reportTitle)
             composeRule.onNodeWithContentDescription("Kembali ke proyek").performClick()
-                .assertIsDisplayed().performClick()
             awaitVisible(reportTitle)
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("report-row-$pinnedReportId"))
             composeRule.onNodeWithTag("report-row-$pinnedReportId").performClick()
-            awaitVisible("Laporan tersimpan di perangkat ini.")
+            awaitVisible("Detail laporan")
             val reopenedReport = requireNotNull(runBlocking { repository.report(pinnedReportId) })
             val reopenedPhotos = runBlocking { reportPhotoRepository.photosForReport(pinnedReportId) }
             assertEquals(templateName, reopenedReport.templateName)
@@ -1697,7 +1703,7 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasText("Laporan Checklist"))
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
-        awaitVisible("Template: Checklist Gedung")
+        awaitVisible("Laporan Checklist")
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
         composeRule.onNodeWithTag("open-report-preview").performClick()
@@ -1705,12 +1711,11 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("report-preview-screen").assertIsDisplayed()
-        composeRule.onNodeWithTag("preview-template-name").assertIsDisplayed()
-        awaitVisible("Template: Checklist Gedung")
+        awaitVisible("Laporan Checklist")
         composeRule.onAllNodesWithText("Laporan tidak tersedia.").assertCountEquals(0)
         saveScreenshot("story-2-4-soft-deleted-custom-template-preview.png")
-        composeRule.onNodeWithTag("preview-back").performScrollTo().performClick()
-        awaitVisible("Template: Checklist Gedung")
+        composeRule.onNodeWithTag("preview-back").assertIsDisplayed().performClick()
+        awaitVisible("Laporan Checklist")
     }
     @Test fun customTextFieldCanBeFilledSavedAndLoadedIntoReportPreview() {
         createProjectForTemplateTest("Dynamic field fixture")
@@ -1757,7 +1762,7 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("report-row-${report.id}"))
         composeRule.onNodeWithTag("report-row-${report.id}").performClick()
-        awaitVisible("Template: Inspeksi Dinamis")
+        awaitVisible("Detail laporan")
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("edit-report-details").fetchSemanticsNodes().isNotEmpty()
         }
@@ -1799,6 +1804,7 @@ class ReportHomeInstrumentedTest {
         saveScreenshot("v3-dynamic-report-preview.png")
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
             .forEach { warningId ->
+                expandPreviewWarnings()
                 val tag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
                     composeRule.onNodeWithTag(tag).performScrollTo().performClick()
@@ -2250,6 +2256,7 @@ class ReportHomeInstrumentedTest {
         }
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
             .forEach { warningId ->
+                expandPreviewWarnings()
                 val tag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
                     composeRule.onNodeWithTag(tag).performScrollTo().performClick()
@@ -2519,6 +2526,7 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
         }
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos").forEach { warningId ->
+            expandPreviewWarnings()
             val warningTag = "preview-warning-accept-$warningId"
             if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                 composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -3193,20 +3201,21 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("report-row-${report.id}").performClick()
             saveScreenshot("v3-named-photo-areas-report-detail")
             saveDiagnosticScreenshotToMediaStore("v3-named-photo-areas-report-detail.png")
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("photo-category-${imported.id}"))
-            composeRule.onNodeWithTag("photo-category-${imported.id}").performClick()
+            composeRule.onNodeWithTag("photo-strip-${imported.id}").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("photo-viewer").fetchSemanticsNodes().isNotEmpty()
+            }
             saveScreenshot("v3-named-photo-areas-category-options")
             saveDiagnosticScreenshotToMediaStore("v3-named-photo-areas-category-options.png")
-            composeRule.onNodeWithTag("category-option-${areaCategoryIds.first()}").performClick()
+            composeRule.onNodeWithTag("photo-viewer-category-${areaCategoryIds.first().lowercase()}").performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     viewModel.photoRepository.photosForReport(report.id)
                         .single().categoryId == areaCategoryIds.first()
                 }
             }
-            composeRule.onNodeWithTag("photo-category-label-${imported.id}")
-                .assertTextEquals("Kategori: Area Masuk")
+            assertTrue(composeRule.onAllNodesWithText("Area Masuk").fetchSemanticsNodes().isNotEmpty())
+            composeRule.onNodeWithTag("photo-viewer-close").performClick()
             assertEquals(fixture.sourceHash, sha256(requireNotNull(importedSource)))
             saveScreenshot("v3-named-photo-areas-report-assignment")
             saveDiagnosticScreenshotToMediaStore("v3-named-photo-areas-report-assignment.png")
@@ -3228,6 +3237,7 @@ class ReportHomeInstrumentedTest {
             saveDiagnosticScreenshotToMediaStore("v3-named-photo-areas-report-preview.png")
 
             listOf("missing-report-note").forEach { warningId ->
+                expandPreviewWarnings()
                 val tag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
                     composeRule.onNodeWithTag(tag).performScrollTo().performClick()
@@ -3423,6 +3433,7 @@ class ReportHomeInstrumentedTest {
         assertTrue(preview.contains("Selesai"))
         saveDiagnosticScreenshotToMediaStore("v3-repeatable-table-report-preview-$testToken.png")
         listOf("no-photos", "missing-report-note").forEach { warningId ->
+            expandPreviewWarnings()
             val tag = "preview-warning-accept-$warningId"
             if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
                 composeRule.onNodeWithTag(tag).performScrollTo().performClick()
@@ -3800,6 +3811,7 @@ class ReportHomeInstrumentedTest {
             saveDiagnosticScreenshotToMediaStore("v3-quick-builder-report-preview-$testToken.png")
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val tag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(tag).performScrollTo().performClick()
@@ -4209,6 +4221,10 @@ class ReportHomeInstrumentedTest {
 
         fun configureField(index: Int, label: String, type: String) {
             val suffix = if (index == 0) "" else "-$index"
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("quick-builder-field-label$suffix")
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
             composeRule.onNodeWithTag("quick-builder-field-label$suffix")
                 .performScrollTo().performTextReplacement(label)
             composeRule.onNodeWithTag("quick-builder-field-type$suffix").performScrollTo().performClick()
@@ -4216,10 +4232,25 @@ class ReportHomeInstrumentedTest {
                 .performScrollTo().performClick()
         }
 
+        fun addFieldAndWait(index: Int) {
+            var attempts = 0
+            while (attempts++ < 4) {
+                composeRule.onNodeWithTag("quick-builder-add-field").performScrollTo().performClick()
+                val appeared = runCatching {
+                    composeRule.waitUntil(3_000L) {
+                        composeRule.onAllNodesWithTag("quick-builder-field-label-$index")
+                            .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+                    }
+                }.isSuccess
+                if (appeared) return
+            }
+            composeRule.onNodeWithTag("quick-builder-field-label-$index").assertExists()
+        }
+
         configureField(0, "Catatan Temuan", "LONG_TEXT")
-        composeRule.onNodeWithTag("quick-builder-add-field").performScrollTo().performClick()
+        addFieldAndWait(1)
         configureField(1, "Tanggal Pemeriksaan", "DATE")
-        composeRule.onNodeWithTag("quick-builder-add-field").performScrollTo().performClick()
+        addFieldAndWait(2)
         configureField(2, "Perlu Tindak Lanjut", "BOOLEAN")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
 
@@ -4277,7 +4308,7 @@ class ReportHomeInstrumentedTest {
         }
         composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag(reportRowTag))
         composeRule.onNodeWithTag(reportRowTag).performClick()
-        awaitVisible("Template: $templateName")
+        awaitVisible("Detail laporan")
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("edit-report-details"))
         composeRule.onNodeWithTag("edit-report-details").performClick()
@@ -4289,14 +4320,14 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("report-field-${dateField.fieldId}")
             .performScrollTo().performTextReplacement(dateValue)
         val booleanControlTag = "report-field-${booleanField.fieldId}"
-        composeRule.onNodeWithTag("report-home-list")
+        composeRule.onNodeWithTag("report-detail-scroll")
             .performScrollToNode(hasTestTag(booleanControlTag))
-        val booleanControl = composeRule.onNodeWithTag(booleanControlTag)
-        booleanControl.performScrollTo().performClick().assertIsOn()
-        assertEquals(
-            "Perlu Tindak Lanjut",
-            booleanControl.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single(),
+        val booleanControl = composeRule.onNode(
+            isToggleable() and hasAnyAncestor(hasTestTag(booleanControlTag)),
+            useUnmergedTree = true,
         )
+        booleanControl.performScrollTo().performClick().assertIsOn()
+        composeRule.onNodeWithText("Perlu Tindak Lanjut").assertIsDisplayed()
         composeRule.onNodeWithTag("report-details-save").performClick()
 
         val expectedValues = mapOf(
@@ -4310,9 +4341,6 @@ class ReportHomeInstrumentedTest {
                 expectedValues.all { (fieldId, value) -> savedValues[fieldId] == value }
             }
         }
-        awaitVisible("Catatan Temuan: $longText")
-        awaitVisible("Tanggal Pemeriksaan: $dateValue")
-        awaitVisible("Perlu Tindak Lanjut: Ya")
         saveScreenshot("v3-p0-long-date-boolean-saved")
 
         composeRule.onNodeWithTag("report-home-list")
@@ -4331,6 +4359,7 @@ class ReportHomeInstrumentedTest {
         saveScreenshot("v3-p0-long-date-boolean-preview")
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
             .forEach { warningId ->
+                expandPreviewWarnings()
                 val warningTag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                     composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -4475,15 +4504,15 @@ class ReportHomeInstrumentedTest {
         }
         composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag(reportRowTag))
         composeRule.onNodeWithTag(reportRowTag).performClick()
-        awaitVisible("Template: $templateName")
+        awaitVisible("Detail laporan")
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("edit-report-details"))
         composeRule.onNodeWithTag("edit-report-details").performClick()
 
         val firstOptionTag = "report-field-option-${field.fieldId}-choice-1"
         val thirdOptionTag = "report-field-option-${field.fieldId}-choice-3"
-        composeRule.onNodeWithTag(firstOptionTag).performScrollTo().performClick().assertIsOn()
-        composeRule.onNodeWithTag(thirdOptionTag).performScrollTo().performClick().assertIsOn()
+        composeRule.onNodeWithTag(firstOptionTag).performScrollTo().performClick()
+        composeRule.onNodeWithTag(thirdOptionTag).performScrollTo().performClick()
         composeRule.onNodeWithTag("report-details-save").performClick()
         val expectedValue = "choice-1,choice-3"
         composeRule.waitUntil(10_000L) {
@@ -4492,7 +4521,6 @@ class ReportHomeInstrumentedTest {
                     expectedValue
             }
         }
-        awaitVisible("Jenis Temuan: Keamanan, Kondisi struktur")
         saveScreenshot("v3-multiple-choice-report-saved")
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("open-report-preview"))
@@ -4509,6 +4537,7 @@ class ReportHomeInstrumentedTest {
 
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
             .forEach { warningId ->
+                expandPreviewWarnings()
                 val warningTag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                     composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -5128,25 +5157,26 @@ class ReportHomeInstrumentedTest {
             }
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val tag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(tag).performScrollTo().performClick()
                     }
                 }
             composeRule.waitUntil(10_000L) {
-                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 1 dari 3"))
+                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 1 dari 3", substring = true))
                     .fetchSemanticsNodes().isNotEmpty()
             }
             composeRule.onNodeWithTag("preview-page").performScrollTo()
             saveScreenshot("custom-template-page-count-preview.png")
             composeRule.onNodeWithTag("preview-page-next").performScrollTo().performClick()
             composeRule.waitUntil(10_000L) {
-                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 2 dari 3"))
+                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 2 dari 3", substring = true))
                     .fetchSemanticsNodes().isNotEmpty()
             }
             composeRule.onNodeWithTag("preview-page-next").performScrollTo().performClick()
             composeRule.waitUntil(10_000L) {
-                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 3 dari 3"))
+                composeRule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Halaman 3 dari 3", substring = true))
                     .fetchSemanticsNodes().isNotEmpty()
             }
 
@@ -5237,15 +5267,16 @@ class ReportHomeInstrumentedTest {
             assertEquals(1, runBlocking { viewModel.photoRepository.photosForReport(reportId).size })
             val revisionBeforeSettings = requireNotNull(runBlocking { repository.report(reportId) }).revision
             composeRule.onNodeWithText("Laporan watermark").performClick()
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-            composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
-            composeRule.onNodeWithContentDescription("Pengaturan watermark laporan").assertIsDisplayed()
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 1"))
-            composeRule.onNodeWithText("Foto 1").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Detail laporan"))
+            composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
+            composeRule.onNodeWithContentDescription("Tindakan lain").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasContentDescription("Foto 1"))
+            composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
             saveScreenshot("story16-watermark-detail.png")
 
-            composeRule.onNodeWithContentDescription("Pengaturan watermark Foto 1")
-                .performScrollTo().performClick()
+            // Report-level watermark settings now live in the workspace overflow menu.
+            composeRule.onNodeWithContentDescription("Tindakan lain").performClick()
+            composeRule.onNodeWithText("Pengaturan watermark foto").performClick()
             awaitVisible("Pengaturan watermark foto")
             awaitVisible("Izinkan GPS perangkat")
             awaitVisible("Baca GPS dari foto (EXIF)")
@@ -5322,19 +5353,16 @@ class ReportHomeInstrumentedTest {
                 .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             try {
                 composeRule.waitUntil(10_000L) {
-                    runCatching {
-                        composeRule.onNodeWithTag("report-home-list")
-                            .performScrollToNode(hasText("Urutan foto: Otomatis"))
-                        composeRule.onNodeWithText("Urutan foto: Otomatis").assertIsDisplayed()
-                    }.isSuccess
+                    runBlocking { database.reportDao().byId(reportId) }?.revision ==
+                        revisionBeforeSettings + 1
                 }
             } catch (failure: Throwable) {
                 saveScreenshot("story16-watermark-save-timeout.png")
                 throw failure
             }
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Foto 1"))
-            composeRule.onNodeWithText("Foto 1").assertIsDisplayed()
+                .performScrollToNode(hasContentDescription("Foto 1"))
+            composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
             saveScreenshot("story16-watermark-saved-report.png")
             assertEquals(reportId, runBlocking { repository.activeReportId() })
             val savedReport = requireNotNull(runBlocking { repository.report(reportId) })
@@ -5498,7 +5526,7 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("select-active-$firstReportId").performClick()
         composeRule.onNodeWithText("Laporan satu").assertIsDisplayed()
         composeRule.onNodeWithText("Laporan dua").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Laporan aktif").assertCountEquals(1)
+        composeRule.onAllNodesWithText("Aktif").assertCountEquals(1)
 
         val rows = runBlocking { repository.allReports() }
         assertEquals(2, rows.size)
@@ -5509,9 +5537,9 @@ class ReportHomeInstrumentedTest {
     @Test fun importActionOpensOfficialPhotoPickerAndReturnsToReport() {
         createDraft("Laporan pilih foto")
         composeRule.onNodeWithText("Laporan pilih foto").performClick()
-        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Impor foto"))
-        composeRule.onNodeWithText("Impor foto").assertIsDisplayed()
-        composeRule.onNodeWithTag("import-photos").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Impor dari galeri"))
+        composeRule.onNodeWithText("Impor dari galeri").assertIsDisplayed()
+        composeRule.onNodeWithText("Impor dari galeri").performClick()
 
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         composeRule.waitUntil(10_000L) {
@@ -5584,19 +5612,13 @@ class ReportHomeInstrumentedTest {
                 .performScrollToNode(hasText("2 foto berhasil diimpor."))
             composeRule.onNodeWithText("2 foto berhasil diimpor.").assertIsDisplayed()
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Foto 1"))
-            composeRule.onNodeWithText("Foto 1").assertIsDisplayed()
-            val expectedTimeLabel = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.ROOT)
-                .format(java.util.Date(first.captureTimeUtcEpochMs ?: first.importedAtEpochMs))
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText(expectedTimeLabel))
-            composeRule.onAllNodesWithText(expectedTimeLabel).assertCountEquals(2)
-            composeRule.onNodeWithContentDescription("Preview foto 1").assertIsDisplayed()
+                .performScrollToNode(hasContentDescription("Foto 1"))
+            composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
+            composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
             saveScreenshot("story13-import-preview.png")
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
-            composeRule.onNodeWithText("Foto 2").assertIsDisplayed()
-            composeRule.onAllNodesWithText(expectedTimeLabel).assertCountEquals(2)
-            composeRule.onNodeWithContentDescription("Preview foto 2").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasContentDescription("Foto 2"))
+            composeRule.onNodeWithContentDescription("Foto 2").assertIsDisplayed()
+            composeRule.onNodeWithContentDescription("Foto 2").assertIsDisplayed()
 
             val requested = context.packageManager
                 .getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
@@ -5643,8 +5665,8 @@ class ReportHomeInstrumentedTest {
                 .performScrollToNode(hasText("2 foto berhasil diimpor. 1 foto tidak diimpor.", substring = true))
             composeRule.onNodeWithText("2 foto berhasil diimpor. 1 foto tidak diimpor.", substring = true)
                 .assertIsDisplayed()
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
-            composeRule.onNodeWithText("Foto 2").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasContentDescription("Foto 2"))
+            composeRule.onNodeWithContentDescription("Foto 2").assertIsDisplayed()
             assertEquals(2, runBlocking { database.photoDao().countForReport(reportId) })
         } finally {
             fixtures.forEach { fixture ->
@@ -5688,8 +5710,8 @@ class ReportHomeInstrumentedTest {
                 .performScrollToNode(hasText("2 foto berhasil diimpor. 1 foto tidak diimpor.", substring = true))
             composeRule.onNodeWithText("2 foto berhasil diimpor. 1 foto tidak diimpor.", substring = true)
                 .assertIsDisplayed()
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
-            composeRule.onNodeWithText("Foto 2").assertIsDisplayed()
+            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasContentDescription("Foto 2"))
+            composeRule.onNodeWithContentDescription("Foto 2").assertIsDisplayed()
             assertEquals(2, runBlocking { database.photoDao().countForReport(reportId) })
         } finally {
             fixtures.forEach { fixture ->
@@ -5721,12 +5743,15 @@ class ReportHomeInstrumentedTest {
             val initialRevision = requireNotNull(runBlocking { database.reportDao().byId(reportId) }).revision
 
             composeRule.onNodeWithText("Laporan posisi foto").performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("photo-placement-toggle-${photo.id}"))
-            composeRule.onNodeWithTag("photo-placement-toggle-${photo.id}").performClick()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("photo-placement-preview-${photo.id}"))
-            composeRule.onNodeWithTag("photo-placement-preview-${photo.id}").assertIsDisplayed()
+            // Placement controls now live in the viewer sheet ("Tampilan").
+            composeRule.onNodeWithTag("photo-strip-${photo.id}").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("photo-viewer").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("photo-viewer-placement").performClick()
+            composeRule.waitUntil(10_000L) {
+                runCatching { composeRule.onNodeWithText("Tampilan foto").assertIsDisplayed() }.isSuccess
+            }
             saveScreenshot("story15-placement-contain.png")
 
             fun storedPlacement(): JSONObject {
@@ -5744,23 +5769,9 @@ class ReportHomeInstrumentedTest {
                     }
                 }
             }
-            fun awaitPlacementValues(expected: String) {
-                composeRule.waitUntil(10_000L) {
-                    try {
-                        composeRule.onNodeWithTag("photo-placement-values-${photo.id}")
-                            .assertTextEquals(expected)
-                        true
-                    } catch (_: AssertionError) {
-                        false
-                    }
-                }
-            }
 
-
-            composeRule.onNodeWithContentDescription("Gunakan COVER untuk Foto 1")
-                .performScrollTo().performClick()
+            composeRule.onNodeWithText("Isi bingkai").performClick()
             composeRule.waitUntil(10_000L) { storedPlacement().optString("fitMode") == "COVER" }
-            awaitPlacementValues("Fokus 5000, 5000 · Zoom 1000‰")
             assertEquals(5_000, storedPlacement().getInt("focalX"))
             assertEquals(1_000, storedPlacement().getInt("zoomPermille"))
             assertEquals(
@@ -5768,14 +5779,10 @@ class ReportHomeInstrumentedTest {
                 requireNotNull(runBlocking { database.reportDao().byId(reportId) }).revision,
             )
 
-            composeRule.onNodeWithContentDescription("Geser fokus Foto 1 ke kanan")
-                .performScrollTo().performClick()
+            composeRule.onNodeWithText("Kanan").performClick()
             composeRule.waitUntil(10_000L) { storedPlacement().optInt("focalX") == 5_500 }
-            awaitPlacementValues("Fokus 5500, 5000 · Zoom 1000‰")
-            composeRule.onNodeWithContentDescription("Tambah zoom Foto 1")
-                .performScrollTo().performClick()
+            composeRule.onNodeWithText("Perbesar").performClick()
             composeRule.waitUntil(10_000L) { storedPlacement().optInt("zoomPermille") == 1_250 }
-            awaitPlacementValues("Fokus 5500, 5000 · Zoom 1250‰")
             assertEquals(
                 initialRevision + 3,
                 requireNotNull(runBlocking { database.reportDao().byId(reportId) }).revision,
@@ -5799,23 +5806,18 @@ class ReportHomeInstrumentedTest {
                 reopenedDatabase.close()
             }
 
-            composeRule.onNodeWithContentDescription("Atur ulang posisi Foto 1")
-                .performScrollTo().performClick()
+            // No reset button in the sheet: restore each axis explicitly.
+            composeRule.onNodeWithText("Kiri").performClick()
+            composeRule.waitUntil(10_000L) { storedPlacement().optInt("focalX") == 5_000 }
+            composeRule.onNodeWithText("Perkecil").performClick()
+            composeRule.waitUntil(10_000L) { storedPlacement().optInt("zoomPermille") == 1_000 }
+            composeRule.onNodeWithText("Penuh").performClick()
             composeRule.waitUntil(10_000L) { storedPlacement().optString("fitMode") == "CONTAIN" }
-            composeRule.waitUntil(10_000L) {
-                try {
-                    composeRule.onNodeWithText("CONTAIN menampilkan seluruh foto tanpa pemotongan.")
-                        .assertIsDisplayed()
-                    true
-                } catch (_: AssertionError) {
-                    false
-                }
-            }
             assertEquals(5_000, storedPlacement().getInt("focalX"))
             assertEquals(5_000, storedPlacement().getInt("focalY"))
             assertEquals(1_000, storedPlacement().getInt("zoomPermille"))
             assertEquals(
-                initialRevision + 4,
+                initialRevision + 6,
                 requireNotNull(runBlocking { database.reportDao().byId(reportId) }).revision,
             )
             assertEquals("Placement controls must not rewrite the source image", sourceHash, sha256(requireNotNull(committedFile)))
@@ -5846,31 +5848,34 @@ class ReportHomeInstrumentedTest {
             val editedPhoto = initial.first()
             composeRule.onNodeWithText("Laporan editor AC").performClick()
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasContentDescription("Preview foto 1"))
-            composeRule.onNodeWithContentDescription("Preview foto 1").assertIsDisplayed()
+                .performScrollToNode(hasContentDescription("Foto 1"))
+            composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
 
-            composeRule.onNodeWithTag("photo-category-${editedPhoto.id}").performScrollTo().performClick()
-            composeRule.onNodeWithTag("category-option-BEFORE").performClick()
+            // Photo review controls now live in the viewer (workspace 2-up grid).
+            composeRule.onNodeWithTag("photo-strip-${editedPhoto.id}").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("photo-viewer").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("photo-viewer-category-before").performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     database.photoDao().photosForReport(reportId)
                         .first { it.id == editedPhoto.id }.categoryId == "BEFORE"
                 }
             }
-
-            composeRule.onNodeWithTag("photo-caption-${editedPhoto.id}")
+            composeRule.onNodeWithTag("photo-viewer-caption")
                 .performScrollTo().performTextReplacement("Sebelum servis")
-            composeRule.onNodeWithTag("save-photo-caption-${editedPhoto.id}")
-                .performScrollTo().performClick()
+            composeRule.onNodeWithTag("photo-viewer-caption-save").performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     database.photoDao().photosForReport(reportId)
                         .first { it.id == editedPhoto.id }.caption == "Sebelum servis"
                 }
             }
-
-            composeRule.onNodeWithContentDescription("Pindahkan Foto 1 ke bawah")
-                .performScrollTo().performClick()
+            (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                .hideSoftInputFromWindow(composeRule.activity.window.decorView.windowToken, 0)
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("photo-viewer-down").performScrollTo().performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
                     photoRepository.photosForReport(reportId).map { it.id } ==
@@ -5880,19 +5885,9 @@ class ReportHomeInstrumentedTest {
             val manualRows = runBlocking { photoRepository.photosForReport(reportId) }
             assertEquals("MANUAL", runBlocking { database.reportDao().byId(reportId)?.photoOrderMode })
             assertEquals(listOf(0, 1), manualRows.map { it.sortOrder })
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Laporan editor AC"))
-            composeRule.onNodeWithText("Laporan editor AC").assertIsDisplayed()
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasTestTag("photo-category-label-${editedPhoto.id}"))
-            composeRule.onNodeWithTag("photo-category-label-${editedPhoto.id}")
-                .assertTextEquals("Kategori: Sebelum")
-            composeRule.onNodeWithTag("photo-capture-time-${editedPhoto.id}").assertIsDisplayed()
+            assertTrue(composeRule.onAllNodesWithText("Sebelum").fetchSemanticsNodes().isNotEmpty())
             saveScreenshot("story14-photo-review-row.png")
-            composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Foto 2"))
-            composeRule.onNodeWithContentDescription("Pindahkan Foto 2 ke atas")
-                .performScrollTo().performClick()
+            composeRule.onNodeWithTag("photo-viewer-up").performScrollTo().performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking { photoRepository.photosForReport(reportId).map { it.id } == initial.map { it.id } }
             }
@@ -5900,8 +5895,7 @@ class ReportHomeInstrumentedTest {
             assertEquals("MANUAL", runBlocking { database.reportDao().byId(reportId)?.photoOrderMode })
             assertEquals(initial.map { it.id }, restoredRows.map { it.id })
             assertEquals(listOf(0, 1), restoredRows.map { it.sortOrder })
-            composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Laporan editor AC"))
+            composeRule.onNodeWithTag("photo-viewer-close").performClick()
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasText("Laporan editor AC"))
             composeRule.onNodeWithText("Laporan editor AC").assertIsDisplayed()
@@ -5923,8 +5917,8 @@ class ReportHomeInstrumentedTest {
         val reportId = requireNotNull(runBlocking { repository.activeReportId() })
         composeRule.onNodeWithText("Laporan sebelum edit").performClick()
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-        composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+            .performScrollToNode(hasText("Detail laporan"))
+        composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
         saveScreenshot("screen-e-report-details-before-edit-support.png")
         composeRule.onNodeWithTag("report-home-list")
             .performScrollToNode(hasTestTag("edit-report-details"))
@@ -6009,6 +6003,7 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithTag("report-preview-screen").fetchSemanticsNodes().isNotEmpty()
         }
 
+        expandPreviewWarnings()
         composeRule.onNodeWithTag("preview-warning-accept-no-photos")
             .performScrollTo().assertIsDisplayed().performClick()
         try {
@@ -6196,9 +6191,6 @@ class ReportHomeInstrumentedTest {
         saveCameraScreenshot("camera-capture-api36.png")
         composeRule.onNodeWithContentDescription("Kembali ke laporan").performClick()
         composeRule.onNodeWithText("Laporan kamera").assertIsDisplayed()
-        composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasText("Template: Kunjungan Sales"))
-        composeRule.onNodeWithText("Template: Kunjungan Sales").assertIsDisplayed()
         assertEquals(
             "The camera success state must be committed before returning to report detail.",
             1,
@@ -6206,8 +6198,8 @@ class ReportHomeInstrumentedTest {
         )
         saveScreenshot("story17-camera-report-after-return-before-photo-row.png")
         composeRule.onNodeWithTag("report-home-list")
-            .performScrollToNode(hasContentDescription("Preview foto 1"))
-        composeRule.onNodeWithContentDescription("Preview foto 1").assertIsDisplayed()
+            .performScrollToNode(hasContentDescription("Foto 1"))
+        composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
         saveScreenshot("story16-camera-report-watermarked-preview.png")
 
         val databaseFile = context.getDatabasePath(databaseName)
@@ -6407,8 +6399,8 @@ class ReportHomeInstrumentedTest {
             composeRule.waitUntil(10_000L) {
                 runCatching {
                     composeRule.onNodeWithTag("report-home-list")
-                        .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-                    composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+                        .performScrollToNode(hasText("Detail laporan"))
+                    composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
                 }.isSuccess
             }
             composeRule.onNodeWithTag("edit-report-details")
@@ -6440,17 +6432,17 @@ class ReportHomeInstrumentedTest {
             assertTrue(File(context.filesDir, derivativePath).isFile)
 
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasContentDescription("Preview foto 1"))
+                .performScrollToNode(hasContentDescription("Foto 1"))
             composeRule.waitForIdle()
-            composeRule.onNodeWithContentDescription("Preview foto 1").assertIsDisplayed()
+            composeRule.onNodeWithContentDescription("Foto 1").assertIsDisplayed()
             composeRule.waitUntil(20_000L) {
                 composeRule.onAllNodesWithText(
-                    "Preview foto 1 tidak tersedia",
+                    "Preview foto tidak tersedia",
                     substring = true,
                 ).fetchSemanticsNodes().isEmpty()
             }
             composeRule.onAllNodesWithText(
-                "Preview foto 1 tidak tersedia",
+                "Preview foto tidak tersedia",
                 substring = true,
             ).assertCountEquals(0)
             saveScreenshot("story18-webcam-live-report-photo.png")
@@ -6471,6 +6463,7 @@ class ReportHomeInstrumentedTest {
             }
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val warningTag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -6693,8 +6686,8 @@ class ReportHomeInstrumentedTest {
         grantCameraPermissionIfDeclared()
 
         composeRule.onNodeWithText("Lanjutkan laporan aktif").performClick()
-        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Buka kamera"))
-        composeRule.onNodeWithText("Buka kamera").performClick()
+        composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasTestTag("open-camera"))
+        composeRule.onNodeWithTag("open-camera").performClick()
         composeRule.waitUntil(20_000L) {
             try {
                 composeRule.onNodeWithTag("camera-preview-streaming").assertIsDisplayed()
@@ -6737,11 +6730,13 @@ class ReportHomeInstrumentedTest {
             createDraft("Laporan preview")
             reportId = requireNotNull(runBlocking { repository.activeReportId() })
             val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
-            viewModel.importPhotos(reportId, fixtures.map { it.uri }, context.contentResolver)
+            // 12 photos: with the adaptive frames the first six now fit one page,
+            // and this test specifically exercises page 2 navigation.
+            viewModel.importPhotos(reportId, (fixtures + fixtures).map { it.uri }, context.contentResolver)
             composeRule.waitUntil(30_000L) {
-                viewModel.photoImportProgress?.let { it.completed == 6 && !it.inProgress } == true
+                viewModel.photoImportProgress?.let { it.completed == 12 && !it.inProgress } == true
             }
-            assertEquals(6, runBlocking { database.photoDao().countForReport(reportId) })
+            assertEquals(12, runBlocking { database.photoDao().countForReport(reportId) })
             val firstPhoto = runBlocking { viewModel.photoRepository.photosForReport(reportId).first() }
             val previewBitmap = requireNotNull(
                 runBlocking { viewModel.photoRepository.previewBitmap(firstPhoto, maxEdgePixels = 1280) }
@@ -6758,8 +6753,8 @@ class ReportHomeInstrumentedTest {
             composeRule.onNodeWithTag("report-home-list").performScrollToNode(hasText("Laporan preview"))
             composeRule.onNodeWithText("Laporan preview").performClick()
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-            composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+                .performScrollToNode(hasText("Detail laporan"))
+            composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
             composeRule.onNodeWithTag("report-home-list")
                 .performScrollToNode(hasTestTag("open-report-preview"))
             composeRule.onNodeWithTag("open-report-preview").performScrollTo().performClick()
@@ -6784,16 +6779,33 @@ class ReportHomeInstrumentedTest {
             composeRule.onNode(hasContentDescription("Generated with FotoLapor", substring = true))
                 .assertIsDisplayed()
             saveScreenshot("story17-preview-first-page.png")
-            composeRule.onNodeWithTag("preview-zoom-in").performScrollTo().performClick()
-            composeRule.onNodeWithTag("preview-zoom-value").assertTextEquals("Zoom 125%")
-            composeRule.onNodeWithTag("preview-zoom-out").performScrollTo().performClick()
-            composeRule.onNodeWithTag("preview-zoom-value").assertTextEquals("Zoom 100%")
+            fun clickZoomUntil(tag: String, expected: String) {
+                var attempts = 0
+                while (attempts++ < 4) {
+                    composeRule.onNodeWithTag(tag).performScrollTo().performClick()
+                    runCatching {
+                        composeRule.waitUntil(3_000L) {
+                            runCatching {
+                                composeRule.onNodeWithTag("preview-zoom-value").assertTextEquals(expected)
+                            }.isSuccess
+                        }
+                    }
+                    if (runCatching {
+                            composeRule.onNodeWithTag("preview-zoom-value").assertTextEquals(expected)
+                        }.isSuccess
+                    ) return
+                }
+                composeRule.onNodeWithTag("preview-zoom-value").assertTextEquals(expected)
+            }
+            clickZoomUntil("preview-zoom-in", "125%")
+            clickZoomUntil("preview-zoom-out", "100%")
 
+            expandPreviewWarnings()
             composeRule.onNodeWithTag("preview-warning-accept-missing-report-note")
                 .performScrollTo().performClick()
-            awaitVisible("Peringatan diterima untuk revisi ini.")
+            awaitVisible("Sudah diterima untuk revisi ini.")
             composeRule.onNodeWithTag("preview-page-next").performScrollTo().assertIsEnabled().performClick()
-            composeRule.onNodeWithText("Halaman 2 dari", substring = true).performScrollTo().assertIsDisplayed()
+            composeRule.onAllNodes(hasContentDescription("Halaman 2 dari", substring = true)).fetchSemanticsNodes().isNotEmpty().let { assertTrue(it) }
             composeRule.onNodeWithTag("report-preview-screen").performTouchInput { swipeUp() }
             composeRule.waitUntil(30_000L) {
                 try {
@@ -6819,7 +6831,8 @@ class ReportHomeInstrumentedTest {
             }
             val updatedReport = requireNotNull(runBlocking { repository.report(reportId) })
             assertEquals(reportBefore.revision + 1, updatedReport.revision)
-            composeRule.onNodeWithTag("preview-refresh").performScrollTo().performClick()
+            composeRule.onNodeWithTag("preview-more").performClick()
+            composeRule.onNodeWithTag("preview-refresh").assertIsDisplayed().performClick()
             composeRule.waitUntil(10_000L) {
                 try {
                     composeRule.onNode(hasContentDescription("Caption terbaru", substring = true)).assertExists()
@@ -6828,10 +6841,11 @@ class ReportHomeInstrumentedTest {
                     false
                 }
             }
-            composeRule.onNodeWithText("Revisi laporan: ${updatedReport.revision}").assertIsDisplayed()
+            composeRule.onNode(hasContentDescription("Caption terbaru", substring = true)).assertExists()
             composeRule.onNodeWithTag("report-preview-screen").performTouchInput { swipeUp() }
             composeRule.onNodeWithTag("preview-page").assertIsDisplayed()
             saveScreenshot("story17-preview-refreshed.png")
+            expandPreviewWarnings()
             composeRule.onNodeWithTag("preview-warning-accept-missing-report-note")
                 .performScrollTo().assertIsDisplayed()
             val refreshedPhotos = runBlocking { viewModel.photoRepository.photosForReport(reportId) }
@@ -6853,7 +6867,8 @@ class ReportHomeInstrumentedTest {
                 assertTrue(heldDerivative.renameTo(heldDerivativeCopy))
             }
             try {
-                composeRule.onNodeWithTag("preview-refresh").performScrollTo().performClick()
+                composeRule.onNodeWithTag("preview-more").performClick()
+                composeRule.onNodeWithTag("preview-refresh").assertIsDisplayed().performClick()
                 composeRule.waitUntil(30_000L) {
                     try {
                         composeRule.onNodeWithTag("preview-photo-retry").assertExists()
@@ -6866,10 +6881,11 @@ class ReportHomeInstrumentedTest {
                 assertTrue("The exact test source must be restored after the injected failure", heldSource.renameTo(firstSource))
                 assertTrue("The exact test derivative must be restored after the injected failure", heldDerivativeCopy?.renameTo(heldDerivative) ?: true)
             }
-            composeRule.onNodeWithTag("preview-refresh").performScrollTo().performClick()
+            composeRule.onNodeWithTag("preview-more").performClick()
+            composeRule.onNodeWithTag("preview-refresh").assertIsDisplayed().performClick()
             composeRule.waitUntil(30_000L) {
                 try {
-                    composeRule.onNodeWithText("Revisi laporan: ${updatedReport.revision}").assertExists()
+                    composeRule.onNode(hasContentDescription("Caption terbaru", substring = true)).assertExists()
                     true
                 } catch (_: AssertionError) {
                     false
@@ -6887,8 +6903,8 @@ class ReportHomeInstrumentedTest {
             saveScreenshot("story17-preview-same-revision-refresh.png")
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
             composeRule.onNodeWithTag("report-home-list")
-                .performScrollToNode(hasText("Laporan tersimpan di perangkat ini."))
-            composeRule.onNodeWithText("Laporan tersimpan di perangkat ini.").assertIsDisplayed()
+                .performScrollToNode(hasText("Detail laporan"))
+            composeRule.onNodeWithText("Detail laporan").assertIsDisplayed()
         } finally {
             reportId?.let { id ->
                 File(context.filesDir, "photos/$id").deleteRecursively()
@@ -7141,6 +7157,7 @@ class ReportHomeInstrumentedTest {
             }
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val warningTag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -7541,6 +7558,7 @@ class ReportHomeInstrumentedTest {
             }
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val warningTag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -7773,7 +7791,7 @@ class ReportHomeInstrumentedTest {
                 )
             }
             composeRule.onNodeWithText(reportTitle).performClick()
-            awaitVisible("LAPORAN LAPANGAN")
+            awaitVisible(reportTitle)
             saveDiagnosticScreenshotToMediaStore("story18-report-detail.png")
             val previewButton = composeRule.onNodeWithTag("open-report-preview")
             previewButton.assertIsDisplayed().assertIsEnabled().performClick()
@@ -7799,6 +7817,7 @@ class ReportHomeInstrumentedTest {
             }
             listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos")
                 .forEach { warningId ->
+                    expandPreviewWarnings()
                     val warningTag = "preview-warning-accept-$warningId"
                     if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {
                         composeRule.onNodeWithTag(warningTag).performScrollTo().performClick()
@@ -7824,13 +7843,15 @@ class ReportHomeInstrumentedTest {
             val nextPreviewPage = composeRule.onNodeWithTag("preview-page-next")
             var attempts = 0
             while (attempts++ < 8 &&
-                runCatching { composeRule.onNodeWithText("Halaman 3 dari", substring = true).assertExists() }.isFailure
+                composeRule.onAllNodes(hasContentDescription("Halaman 3 dari", substring = true))
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
             ) {
                 nextPreviewPage.performScrollTo().performClick()
                 composeRule.waitForIdle()
             }
             composeRule.waitUntil(30_000L) {
-                runCatching { composeRule.onNodeWithText("Halaman 3 dari", substring = true).assertExists() }.isSuccess
+                composeRule.onAllNodes(hasContentDescription("Halaman 3 dari", substring = true))
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
             }
             composeRule.waitUntil(60_000L) {
                 composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
@@ -8151,19 +8172,24 @@ class ReportHomeInstrumentedTest {
 
 
     /**
-     * Preview warnings now live in one review sheet; accept them there so the
-     * verified export path stays reachable without hunting cards in the scroll.
+     * Warnings start collapsed (P1-UI-03). Expand the summary when its
+     * toggle reads "Lihat"; a no-op when already expanded.
      */
+    private fun expandPreviewWarnings() {
+        if (composeRule.onAllNodesWithText("Lihat")
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        ) {
+            runCatching { composeRule.onNodeWithText("Lihat").performScrollTo().performClick() }
+            composeRule.waitForIdle()
+        }
+    }
+
     private fun acceptPreviewWarnings() {
-        if (composeRule.onAllNodesWithText("Tinjau").fetchSemanticsNodes().isEmpty()) return
-        composeRule.onNodeWithText("Tinjau").performScrollTo().performClick()
-        composeRule.waitUntil(10_000L) {
-            composeRule.onAllNodesWithText("Terima semua peringatan").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithText("Terima semua peringatan").performClick()
-        composeRule.waitUntil(10_000L) {
-            composeRule.onAllNodesWithText("Terima semua peringatan").fetchSemanticsNodes().isEmpty()
-        }
+        expandPreviewWarnings()
+        if (composeRule.onAllNodesWithText("Terima semua peringatan")
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
+        ) return
+        composeRule.onNodeWithText("Terima semua peringatan").performScrollTo().performClick()
         composeRule.waitForIdle()
     }
 

@@ -56,6 +56,9 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -770,10 +773,10 @@ internal fun ReportHome(
         }
     }
     /**
-     * Saves the basic details and the template fields as one user action.
-     *
-     * Both writes need the same optimistic revision, so they must run in order:
-     * the details write bumps the revision and the field write uses the result.
+     * Saves the basic details and the template fields as one atomic
+     * transaction (see ReportRepository.saveReportEverything). The form
+     * only closes after this succeeds; a failure leaves data untouched
+     * and the user can retry with the same loaded revision state.
      */
     fun saveReportEverything(
         report: ReportDraft,
@@ -792,8 +795,8 @@ internal fun ReportHome(
         reportFieldValuesError = null
         scope.launch {
             try {
-                val updated = withContext(Dispatchers.IO) {
-                    repository.updateDetails(
+                withContext(Dispatchers.IO) {
+                    repository.saveReportEverything(
                         reportId = report.id,
                         expectedRevision = report.revision,
                         title = title,
@@ -801,17 +804,9 @@ internal fun ReportHome(
                         staffName = staffName,
                         locationText = locationText,
                         notes = notes,
+                        fields = fields,
+                        values = values,
                     )
-                }
-                if (fields.isNotEmpty()) {
-                    withContext(Dispatchers.IO) {
-                        repository.saveReportFieldValues(
-                            reportId = report.id,
-                            expectedRevision = updated.revision,
-                            fields = fields,
-                            values = values,
-                        )
-                    }
                 }
                 saveNotice = "Detail laporan tersimpan."
                 reload()
@@ -988,25 +983,31 @@ internal fun ReportHome(
     LaunchedEffect(saveResult) {
         when (val result = saveResult) {
             ReportSaveResult.Saved -> {
+                val cameraDestination = pendingReportId?.takeIf { templatePickerFromCamera }
                 selectedHomeTab = "REPORTS"
                 selectedTemplateId = null
                 selectedCustomTemplate = null
                 detailReportId = null
                 pendingReportId = null
+                templatePickerFromCamera = false
                 actionError = null
                 saveNotice = null
                 reload()
+                if (cameraDestination != null) cameraReportId = cameraDestination
             }
             is ReportSaveResult.ValidationFailed -> actionError = result.message
             ReportSaveResult.SavedButSessionUnknown -> {
+                val cameraDestination = pendingReportId?.takeIf { templatePickerFromCamera }
                 selectedHomeTab = "REPORTS"
                 selectedTemplateId = null
                 selectedCustomTemplate = null
                 detailReportId = null
                 pendingReportId = null
+                templatePickerFromCamera = false
                 actionError = null
                 saveNotice = "Laporan tersimpan, tetapi sesi aktif belum dapat dipastikan. Daftar laporan tetap tersedia."
                 reload()
+                if (cameraDestination != null) cameraReportId = cameraDestination
             }
             ReportSaveResult.OutcomeUnknown -> {
                 actionError = "Status penyimpanan belum dapat dipastikan. Muat ulang daftar sebelum mencoba lagi."
@@ -1016,7 +1017,7 @@ internal fun ReportHome(
         if (saveResult != null) viewModel.consumeSaveResult()
     }
 
-    fun selectActive(reportId: String, failureMessage: String) {
+    fun selectActive(reportId: String, failureMessage: String, onSuccess: (() -> Unit)? = null) {
         selectionError = null
         scope.launch {
             try {
@@ -1025,6 +1026,7 @@ internal fun ReportHome(
                 activeSessionError = null
                 saveNotice = null
                 selectionError = null
+                onSuccess?.invoke()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -1231,13 +1233,13 @@ internal fun ReportHome(
                 report = formReport,
                 fields = formFields,
                 savedValues = formSaved,
-                fieldsError = reportFieldValuesError,
-                fieldsLoading = detailReportId != null && reportTemplateFields == null,
+                fieldsError = reportFieldValuesError ?: reportTemplateFieldsError,
+                fieldsLoading = detailReportId != null && reportTemplateFields == null &&
+                    reportTemplateFieldsError == null,
                 savingBasic = reportDetailsSaving,
                 basicError = reportDetailsError?.takeIf { it.first == formReport.id }?.second,
                 savingFields = reportFieldValuesSaving,
                 onBack = { detailFormOpen = false },
-                onOpenDatePicker = null,
                 onSave = { title, jobDate, staffName, locationText, notes, values ->
                     saveReportEverything(
                         report = formReport,
@@ -1396,7 +1398,7 @@ internal fun ReportHome(
     if (templatePicker) {
         TemplateSelectionFlowScreen(
             contextNote = if (templatePickerFromCamera) {
-                "Langkah 2 dari 2 · Pilih bentuk laporan. Laporan baru dibuat dari template ini, lalu kamera dipakai untuk laporan tersebut."
+                "Pilih bentuk laporan. Setelah laporan dibuat, kamera langsung dibuka untuk laporan tersebut."
             } else {
                 null
             },
@@ -1430,7 +1432,6 @@ internal fun ReportHome(
                 selectedCustomTemplate = null
                 selectedTemplateId = template.id
                 templatePicker = false
-                templatePickerFromCamera = false
                 pendingReportId = UUID.randomUUID().toString()
                 title = ""
                 date = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date())
@@ -1442,7 +1443,6 @@ internal fun ReportHome(
                 selectedCustomTemplate = template
                 selectedTemplateId = template.id
                 templatePicker = false
-                templatePickerFromCamera = false
                 pendingReportId = UUID.randomUUID().toString()
                 title = ""
                 date = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date())
@@ -1641,13 +1641,48 @@ internal fun ReportHome(
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
+                    var projectMenuOpen by remember { mutableStateOf(false) }
                     Text(
                         selectedProject?.let { "Proyek aktif: ${it.name}" }
-                            ?: "Pilih proyek di beranda sebelum menyimpan laporan.",
+                            ?: "Belum ada proyek dipilih",
                         modifier = Modifier.testTag("report-project"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    Box(Modifier.fillMaxWidth()) {
+                        OutlinedButton(
+                            onClick = { projectMenuOpen = true },
+                            enabled = !saving,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .testTag("create-project-picker"),
+                        ) {
+                            Text(selectedProject?.name ?: "Pilih proyek")
+                        }
+                        DropdownMenu(
+                            expanded = projectMenuOpen,
+                            onDismissRequest = { projectMenuOpen = false },
+                        ) {
+                            projects.filter { !it.isArchived }.forEach { project ->
+                                DropdownMenuItem(
+                                    text = { Text(project.name) },
+                                    onClick = {
+                                        selectedProjectId = project.id
+                                        projectMenuOpen = false
+                                        actionError = null
+                                    },
+                                    modifier = Modifier.testTag("create-project-option-${project.id}"),
+                                )
+                            }
+                        }
+                    }
+                    if (projects.none { !it.isArchived }) {
+                        Text(
+                            "Belum ada proyek aktif. Buat proyek dari tab Proyek — isian di sini tetap ada.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("create-project-empty"),
+                        )
+                    }
                 }
             }
             Text("Isi informasi pekerjaan. Draf disimpan di perangkat ini.", style = MaterialTheme.typography.bodyMedium)
@@ -2125,7 +2160,8 @@ internal fun ReportHome(
                 val fieldDefs = reportTemplateFields?.takeIf { it.reportId == report.id }?.fields.orEmpty()
                 val fieldValues = reportTemplateFields?.takeIf { it.reportId == report.id }?.values.orEmpty()
                 val missingRequired = fieldDefs.count { it.required && fieldValues[it.fieldId].isNullOrBlank() }
-                val missingBasic = if (report.locationText.isNullOrBlank()) 1 else 0
+                val missingBasic = listOf(report.title, report.jobDate, report.staffName)
+                    .count { it.isBlank() }
                 val missingCount = missingRequired + missingBasic
                 val statusLabel = when (report.status.uppercase()) {
                     "DRAFT" -> "Draf"
@@ -2193,20 +2229,22 @@ internal fun ReportHome(
                     ) {
                         Button(
                             onClick = {
+                                // This button lives in this report's workspace, so the
+                                // destination is explicit: activate, then open the camera.
                                 if (isActive) {
                                     cameraReportId = report.id
                                 } else {
                                     selectActive(
                                         report.id,
                                         "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
-                                    )
+                                    ) { cameraReportId = report.id }
                                 }
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                 .testTag("open-camera"),
                             shape = RoundedCornerShape(14.dp),
                         ) {
-                            Text(if (isActive) "Ambil foto" else "Jadikan aktif", fontWeight = FontWeight.SemiBold)
+                            Text("Ambil foto", fontWeight = FontWeight.SemiBold)
                         }
                         OutlinedButton(
                             onClick = { previewReportId = report.id },
@@ -2241,7 +2279,7 @@ internal fun ReportHome(
                                     selectActive(
                                         report.id,
                                         "Laporan tidak dapat dijadikan sesi aktif. Kembali ke daftar lalu coba lagi.",
-                                    )
+                                    ) { cameraReportId = report.id }
                                 }
                             },
                             onImport = {
@@ -2430,7 +2468,7 @@ internal fun ReportHome(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text("Belum ada laporan", style = MaterialTheme.typography.titleMedium)
-                            Text("Buat laporan dari template bawaan. Draft tersimpan di perangkat ini.")
+                            Text("Buat laporan dari template bawaan. Draf tersimpan di perangkat ini.")
                             Button(
                                 onClick = { templatePicker = true; actionError = null },
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
@@ -3093,18 +3131,49 @@ private fun metadataForm(
     LaunchedEffect(error) {
         if (error != null) actionFeedbackRequester.bringIntoView()
     }
+    var showDatePicker by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(title, onTitle, label = { Text("Judul") }, modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !saving)
-        OutlinedTextField(date, onDate, label = { Text("Tanggal") }, modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !saving)
+        OutlinedTextField(
+            title, onTitle,
+            label = { Text("Judul") },
+            placeholder = { Text("Contoh: Servis AC kantor cabang") },
+            modifier = Modifier.fillMaxWidth().testTag("new-report-title"),
+            singleLine = true, enabled = !saving,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedTextField(
+                date, onDate,
+                label = { Text("Tanggal") },
+                placeholder = { Text("2026-12-11") },
+                modifier = Modifier.weight(1f).testTag("new-report-date"),
+                singleLine = true, enabled = !saving,
+            )
+            TextButton(
+                onClick = { showDatePicker = true },
+                enabled = !saving,
+                modifier = Modifier.testTag("new-report-date-pick"),
+            ) { Text("Pilih") }
+        }
         OutlinedTextField(
             staff,
             onStaff,
             label = { Text("Nama petugas") },
+            placeholder = { Text("Contoh: Budi Santoso") },
             modifier = Modifier.fillMaxWidth().testTag("new-report-staff"),
             singleLine = true,
             enabled = !saving,
         )
-        OutlinedTextField(location, onLocation, label = { Text("Lokasi (opsional)") }, modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !saving)
+        OutlinedTextField(
+            location, onLocation,
+            label = { Text("Lokasi (opsional)") },
+            placeholder = { Text("Contoh: Gudang A, Palembang") },
+            modifier = Modifier.fillMaxWidth().testTag("new-report-location"),
+            singleLine = true, enabled = !saving,
+        )
         Column(
             modifier = Modifier.fillMaxWidth().bringIntoViewRequester(actionFeedbackRequester),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3120,6 +3189,32 @@ private fun metadataForm(
             Button(onClick = onSave, enabled = !saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text(if (saving) "Menyimpan…" else "Simpan laporan")
             }
+        }
+    }
+    if (showDatePicker) {
+        val dateState = rememberDatePickerState()
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        dateState.selectedDateMillis?.let { millis ->
+                            onDate(
+                                java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT)
+                                    .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+                                    .format(java.util.Date(millis)),
+                            )
+                        }
+                        showDatePicker = false
+                    },
+                    modifier = Modifier.testTag("new-report-date-confirm"),
+                ) { Text("Pilih tanggal") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) { Text("Batal") }
+            },
+        ) {
+            DatePicker(state = dateState, showModeToggle = false)
         }
     }
 }
@@ -3261,7 +3356,7 @@ private fun PhotoViewerScreen(
     var placementOpen by rememberSaveable(photo.id) { mutableStateOf(false) }
     val pairableRole = photo.categoryId == "BEFORE" || photo.categoryId == "AFTER"
     Surface(modifier = Modifier.fillMaxSize().testTag("photo-viewer"), color = Color(0xFF0B0B0B)) {
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,

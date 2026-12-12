@@ -509,12 +509,20 @@ object LayoutPlanner {
                     val ratio = when {
                         style != null -> style.aspectRatio.widthOverHeight
                         portraitShare >= 0.6f -> 3f / 4f
+                        portraitShare <= 0.2f -> 4f / 3f
                         else -> 1f
                     }
-                    val width = if (style == null) availableWidth
-                    else minOf(availableWidth, style.size.maxHeightPoints * ratio)
-                    val height = if (style == null) photoHeight else width / ratio
-                    return Triple(width, height, ratio)
+                    if (style != null) {
+                        val width = minOf(availableWidth, style.size.maxHeightPoints * ratio)
+                        return Triple(width, width / ratio, ratio)
+                    }
+                    // Built-in (unstyled) grids must use the computed ratio for the
+                    // actual frame. The frame is the box the photo fit into under
+                    // the historical height budget (photoHeight, which design
+                    // tokens tighten in V2), so visible photo sizes are unchanged
+                    // while bounds now carry the honest aspect ratio.
+                    val width = minOf(availableWidth, photoHeight * ratio)
+                    return Triple(width, width / ratio, ratio)
                 }
 
                 var (rowCellWidth, rowFrameHeight, _) = frameFor(row)
@@ -546,9 +554,11 @@ object LayoutPlanner {
                         throw LayoutException("Photo row exceeds page body bounds")
                     }
                 }
+                val rowTotalWidth = row.size * rowCellWidth + (row.size - 1).coerceAtLeast(0) * gap
+                val rowStartX = contentLeft +
+                    maxOf(0f, (contentRight - contentLeft - rowTotalWidth) / 2f)
                 row.forEachIndexed { index, photo ->
-                    val x = contentLeft + index * (rowCellWidth + gap)
-                    // Floating-point division of the content width can push the last cell a
+                    val x = rowStartX + index * (rowCellWidth + gap)
                     // fraction past the right margin, which the bounds check rejects. Clamp so a
                     // full row always ends exactly on the content edge.
                     val right = minOf(x + rowCellWidth, contentRight)
@@ -580,7 +590,7 @@ object LayoutPlanner {
                     if (available <= 0) throw LayoutException("Photo caption exceeds page body bounds")
                     val end = minOf(lineCount, lineOffset + available)
                     for (column in captions.indices) {
-                        val left = contentLeft + column * (rowCellWidth + gap)
+                        val left = rowStartX + column * (rowCellWidth + gap)
                         val right = minOf(left + rowCellWidth, contentRight)
                         val lines = captions[column]
                         for (index in lineOffset until minOf(end, lines.size)) {
@@ -1183,15 +1193,29 @@ object LayoutPlanner {
             val hero = items.first()
             val candidates = items.drop(1)
             val totalWidth = contentRight - contentLeft
-            val heroHeight = if (candidates.isEmpty()) 240f else 200f
+            val heroBandHeight = if (candidates.isEmpty()) 240f else 200f
             var stackCount = minOf(candidates.size, 4)
-            while (stackCount > 1 && (heroHeight - GAP * (stackCount - 1)) / stackCount < 60f) {
+            while (stackCount > 1 && (heroBandHeight - GAP * (stackCount - 1)) / stackCount < 60f) {
                 stackCount--
             }
             val rest = candidates.take(stackCount)
             val overflow = candidates.drop(stackCount)
-            val heroWidth = if (rest.isEmpty()) totalWidth else (totalWidth - GAP) * 0.6f
-            val rightWidth = totalWidth - heroWidth - GAP
+            // Actual hero frame follows the hero photo orientation (3:4 portrait,
+            // 4:3 landscape, 1:1 square) within the historical band budget.
+            val heroRatio = when {
+                hero.heightPixels > hero.widthPixels -> 3f / 4f
+                hero.widthPixels > hero.heightPixels -> 4f / 3f
+                else -> 1f
+            }
+            val desiredHeroWidth = if (rest.isEmpty()) totalWidth else (totalWidth - GAP) * 0.6f
+            val heroWidth = minOf(desiredHeroWidth, heroBandHeight * heroRatio)
+            val heroHeight = heroWidth / heroRatio
+            val heroX = if (rest.isEmpty()) {
+                contentLeft + (totalWidth - heroWidth) / 2f
+            } else {
+                contentLeft
+            }
+            val rightWidth = maxOf(0f, totalWidth - heroWidth - GAP)
             val cellHeight = if (rest.isEmpty()) heroHeight else (heroHeight - GAP * (rest.size - 1)) / rest.size
             val heroCaption = wrap(hero.caption, maxOf(1, minOf(MAX_TEXT_CHARS, (heroWidth / 6f).toInt())))
             val restCaptions = rest.map {
@@ -1207,14 +1231,14 @@ object LayoutPlanner {
             page += LayoutElement.Photo(
                 hero,
                 FitMode.valueOf(hero.placement.fitMode.name),
-                LayoutRect(contentLeft, cursor, contentLeft + heroWidth, cursor + heroHeight),
+                LayoutRect(heroX, cursor, heroX + heroWidth, cursor + heroHeight),
                 watermarkLinesFor(hero),
             )
             heroCaption.forEachIndexed { index, line ->
                 val lineTop = cursor + heroHeight + 8f + index * CAPTION_LINE_HEIGHT
                 page += LayoutElement.Text(
                     line,
-                    LayoutRect(contentLeft, lineTop, contentLeft + heroWidth, lineTop + CAPTION_LINE_HEIGHT),
+                    LayoutRect(heroX, lineTop, heroX + heroWidth, lineTop + CAPTION_LINE_HEIGHT),
                     LayoutTextStyle.CAPTION,
                 )
             }

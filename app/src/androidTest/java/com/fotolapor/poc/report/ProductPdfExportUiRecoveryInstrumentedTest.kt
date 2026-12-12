@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
@@ -1223,6 +1224,10 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
     }
 
     private fun acceptVisibleWarnings() {
+        if (composeRule.onAllNodesWithText("Lihat").fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()) {
+            runCatching { composeRule.onNodeWithText("Lihat").performScrollTo().performClick() }
+            composeRule.waitForIdle()
+        }
         listOf("no-photos", "missing-location", "missing-report-note", "unmapped-photos").forEach { warning ->
             val tag = "preview-warning-accept-$warning"
             if (composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {

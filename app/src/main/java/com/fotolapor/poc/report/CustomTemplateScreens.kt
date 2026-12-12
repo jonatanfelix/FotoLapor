@@ -612,14 +612,6 @@ private fun StudioStartRoute(
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    number,
-                    modifier = Modifier.background(studioTint(), RoundedCornerShape(8.dp))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                    color = accent,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                )
                 Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             }
             Text(
@@ -2792,7 +2784,7 @@ private fun TemplateEditorBlockCard(
                         ),
                     )
                     Column {
-                        Text("Data: ${block.fieldName}")
+                        Text("Data: ${fieldLabel(block.fieldName)} · otomatis")
                         OutlinedButton(
                             onClick = { fieldMenuExpanded = true },
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -3637,7 +3629,7 @@ private fun com.fotolapor.poc.docx.ReportFieldType.labelForUi(): String = when (
 }
 
 private fun CustomTemplateBlockKind.inputLabel(): String = when (this) {
-    CustomTemplateBlockKind.HEADER -> "Teks header atau placeholder"
+    CustomTemplateBlockKind.HEADER -> "Teks header"
     CustomTemplateBlockKind.TEXT -> "Teks"
     CustomTemplateBlockKind.SIGNATURE -> "Label tanda tangan"
     CustomTemplateBlockKind.COMPANY_FOOTER -> "Konten footer perusahaan"

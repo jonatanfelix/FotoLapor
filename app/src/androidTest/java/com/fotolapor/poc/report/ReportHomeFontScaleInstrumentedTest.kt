@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.hasTestTag
@@ -446,11 +447,33 @@ class ReportHomeFontScaleInstrumentedTest {
                 .performScrollTo().performTextReplacement("Lokasi Uji")
             composeRule.onNodeWithTag("report-edit-notes")
                 .performScrollTo().performTextReplacement("Catatan editor uji font besar.")
+            // Atomic save (P0-UI-06) validates required template fields too.
+            listOf("ac-keluhan", "ac-tindakan", "ac-hasil").forEach { fieldId ->
+                runCatching {
+                    composeRule.onNodeWithTag("report-field-$fieldId")
+                        .performScrollTo().performTextReplacement("Isi uji $fieldId")
+                }
+            }
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            composeRule.waitForIdle()
+            // Unsaved changes: back must ask first (P0-UI-06). When the IME is
+            // open the first back only dismisses it, so handle the dialog if shown.
+            runCatching {
+                composeRule.waitUntil(3_000L) {
+                    composeRule.onAllNodesWithText("Buang perubahan?")
+                        .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+                }
+                composeRule.onNodeWithText("Lanjutkan mengedit").performClick()
+            }
             composeRule.waitForIdle()
             // Save lives in the pinned bar; no scrolling needed.
             assertActionableTarget("report-details-save")
             saveScreenshot("report-editor-font-scale-200-details.png", "accessibility-report-editor")
+            composeRule.waitUntil(10_000L) {
+                runCatching {
+                    composeRule.onNodeWithTag("report-details-save").assertIsEnabled()
+                }.isSuccess
+            }
             composeRule.onNodeWithTag("report-details-save").performClick()
             composeRule.waitUntil(10_000L) {
                 runBlocking {
@@ -505,6 +528,11 @@ class ReportHomeFontScaleInstrumentedTest {
                         .firstOrNull { it.id == firstPhoto.id }?.caption == "Sebelum servis"
                 }
             }
+            // Keyboard covers the lower viewer controls at 200% font; dismiss it
+            // (system BACK would instead trigger the activity back handler).
+            (context.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                .hideSoftInputFromWindow(composeRule.activity.window.decorView.windowToken, 0)
+            composeRule.waitForIdle()
 
             val moveDownTag = "photo-viewer-down"
             assertActionableTarget(moveDownTag)
@@ -694,6 +722,8 @@ class ReportHomeFontScaleInstrumentedTest {
             throw failure
         }
 
+        // Warnings start collapsed (P1-UI-03): open the summary explicitly.
+        composeRule.onNodeWithTag("preview-warning-toggle").assertIsDisplayed().performClick()
         val warningText = "Laporan belum memiliki foto. Tambahkan foto dari detail laporan atau terima peringatan ini."
         composeRule.onNodeWithText(warningText).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("preview-warning-accept-no-photos")
@@ -737,7 +767,8 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.onNodeWithTag("preview-page-indicator").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("preview-page-previous").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("preview-page-next").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("preview-more").performScrollTo().assertIsDisplayed()
+        // Top bar is fixed outside the scroll viewport (P0-UI-02): no scrolling needed.
+        composeRule.onNodeWithTag("preview-more").assertIsDisplayed()
         composeRule.onNodeWithTag("preview-more").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithText("Muat ulang pratinjau", useUnmergedTree = true)
@@ -747,7 +778,7 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("preview-back").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("preview-back").assertIsDisplayed()
     }
 
     private fun saveScreenshot(name: String, evidenceDirectory: String = "story-1-1") {

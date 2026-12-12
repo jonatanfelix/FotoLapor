@@ -20,6 +20,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -277,6 +278,10 @@ class ImportedDocxReportFlowInstrumentedTest {
             }
             composeRule.onNodeWithTag("preview-page").assertIsDisplayed()
             composeRule.onNodeWithText("Template: ${storedTemplate.name}").assertIsDisplayed()
+            if (composeRule.onAllNodesWithText("Lihat").fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()) {
+                runCatching { composeRule.onNodeWithText("Lihat").performScrollTo().performClick() }
+                composeRule.waitForIdle()
+            }
             listOf("missing-location", "missing-report-note", "unmapped-photos").forEach { warningId ->
                 val warningTag = "preview-warning-accept-$warningId"
                 if (composeRule.onAllNodesWithTag(warningTag).fetchSemanticsNodes().isNotEmpty()) {

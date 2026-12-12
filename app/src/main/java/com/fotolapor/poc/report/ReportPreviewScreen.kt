@@ -121,6 +121,60 @@ private data class LoadedPreviewPage(
     val bitmaps: Map<String, Bitmap>,
 )
 
+internal enum class PreviewPrimaryActionKind {
+    CREATE_PDF,
+    RELOAD_PREVIEW,
+    OPEN_WARNINGS,
+    SAVE_PDF,
+    SHARE_PDF,
+    NONE,
+}
+
+internal data class PreviewPrimaryState(
+    val label: String,
+    val enabled: Boolean,
+    val kind: PreviewPrimaryActionKind,
+)
+
+/**
+ * Single authoritative mapping from export/destination state to the pinned
+ * primary action. Sharing is only offered after the destination copy has
+ * SUCCEEDED; a verified private PDF without a saved destination must go
+ * through SAVE_PDF (stage + picker), never to shareSavedPdf().
+ */
+internal fun resolvePreviewPrimaryAction(
+    pointerLoaded: Boolean,
+    pageReady: Boolean,
+    pageLoadFailed: Boolean,
+    pendingWarningCount: Int,
+    verifiedPdfPresent: Boolean,
+    exportActive: Boolean,
+    exportStale: Boolean,
+    destinationStatus: ProductPdfDestinationStatus?,
+    destinationInProgress: Boolean,
+): PreviewPrimaryState = when {
+    destinationInProgress -> PreviewPrimaryState("Menyimpan…", false, PreviewPrimaryActionKind.NONE)
+    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.COPYING ->
+        PreviewPrimaryState("Menyimpan…", false, PreviewPrimaryActionKind.NONE)
+    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.SUCCEEDED ->
+        PreviewPrimaryState("Bagikan PDF", true, PreviewPrimaryActionKind.SHARE_PDF)
+    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.DESTINATION_PERMISSION_REQUIRED ->
+        PreviewPrimaryState("Pilih lokasi lagi", true, PreviewPrimaryActionKind.SAVE_PDF)
+    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.AWAITING_DESTINATION ->
+        PreviewPrimaryState("Pilih lokasi penyimpanan", true, PreviewPrimaryActionKind.SAVE_PDF)
+    verifiedPdfPresent ->
+        PreviewPrimaryState("Simpan PDF", true, PreviewPrimaryActionKind.SAVE_PDF)
+    exportStale ->
+        PreviewPrimaryState("Muat ulang preview", true, PreviewPrimaryActionKind.RELOAD_PREVIEW)
+    exportActive -> PreviewPrimaryState("Membuat PDF…", false, PreviewPrimaryActionKind.NONE)
+    !pointerLoaded -> PreviewPrimaryState("Memuat…", false, PreviewPrimaryActionKind.NONE)
+    pageLoadFailed -> PreviewPrimaryState("Buat PDF", false, PreviewPrimaryActionKind.NONE)
+    pendingWarningCount > 0 ->
+        PreviewPrimaryState("Periksa peringatan", true, PreviewPrimaryActionKind.OPEN_WARNINGS)
+    !pageReady -> PreviewPrimaryState("Buat PDF", false, PreviewPrimaryActionKind.NONE)
+    else -> PreviewPrimaryState("Buat PDF", true, PreviewPrimaryActionKind.CREATE_PDF)
+}
+
 @Composable
 internal fun ReportPreviewScreen(
     reportId: String,
@@ -682,20 +736,23 @@ internal fun ReportPreviewScreen(
         compilation?.snapshot?.reportRevision,
     ) { mutableStateListOf<String>() }
 
-    var primaryLabel by remember(reportId) { mutableStateOf("Bagikan PDF") }
+    var primaryLabel by remember(reportId) { mutableStateOf("Buat PDF") }
     var primaryEnabled by remember(reportId) { mutableStateOf(false) }
+    var primaryKind by remember(reportId) { mutableStateOf(PreviewPrimaryActionKind.NONE) }
     var primaryTarget by remember(reportId) { mutableStateOf<(() -> Unit)?>(null) }
+    var warningsOpen by remember(
+        compilation?.snapshot?.reportId,
+        compilation?.snapshot?.reportRevision,
+    ) { mutableStateOf(false) }
+    var headerMenuOpen by remember(reportId) { mutableStateOf(false) }
 
     Surface(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp).testTag("report-preview-screen"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            var headerMenuOpen by remember(reportId) { mutableStateOf(false) }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -764,6 +821,12 @@ internal fun ReportPreviewScreen(
                 }
             }
 
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
             when (val current = state) {
                 PreviewLoadState.Loading -> Text(
                     "Memuat susunan laporan dari penyimpanan lokal…",
@@ -808,48 +871,61 @@ internal fun ReportPreviewScreen(
                                 .testTag("preview-warning-summary"),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Text(
-                                if (pendingWarnings.isEmpty()) {
-                                    "Semua peringatan sudah ditinjau"
-                                } else {
-                                    "${pendingWarnings.size} hal perlu diperiksa"
-                                },
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                            )
-                            if (pendingWarnings.isNotEmpty()) {
-                                androidx.compose.material3.TextButton(
-                                    onClick = { acceptedWarnings.addAll(compiled.warnings.map { it.id }) },
-                                    modifier = Modifier.heightIn(min = 48.dp)
-                                        .testTag("preview-warning-accept-all"),
-                                ) { Text("Terima semua peringatan") }
-                            }
-                            compiled.warnings.forEach { warning ->
-                                val accepted = warning.id in acceptedWarnings
-                                Column(
-                                    modifier = Modifier.fillMaxWidth()
-                                        .testTag("preview-warning-${warning.id}"),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                                ) {
-                                    Text(
-                                        warning.message,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    if (accepted) {
-                                        Text(
-                                            "Sudah diterima untuk revisi ini.",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            modifier = Modifier.testTag(
-                                                "preview-warning-status-${warning.id}",
-                                            ),
-                                        )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    if (pendingWarnings.isEmpty()) {
+                                        "Semua peringatan sudah ditinjau"
                                     } else {
-                                        TextButton(
-                                            onClick = { acceptedWarnings.add(warning.id) },
-                                            modifier = Modifier
-                                                .testTag("preview-warning-accept-${warning.id}"),
-                                        ) { Text("Terima peringatan") }
+                                        "${pendingWarnings.size} hal perlu diperiksa"
+                                    },
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                TextButton(
+                                    onClick = { warningsOpen = !warningsOpen },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                        .testTag("preview-warning-toggle"),
+                                ) { Text(if (warningsOpen) "Tutup" else "Lihat") }
+                            }
+                            if (warningsOpen) {
+                                if (pendingWarnings.isNotEmpty()) {
+                                    androidx.compose.material3.TextButton(
+                                        onClick = { acceptedWarnings.addAll(compiled.warnings.map { it.id }) },
+                                        modifier = Modifier.heightIn(min = 48.dp)
+                                            .testTag("preview-warning-accept-all"),
+                                    ) { Text("Terima semua peringatan") }
+                                }
+                                compiled.warnings.forEach { warning ->
+                                    val accepted = warning.id in acceptedWarnings
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth()
+                                            .testTag("preview-warning-${warning.id}"),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        Text(
+                                            warning.message,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        if (accepted) {
+                                            Text(
+                                                "Sudah diterima untuk revisi ini.",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                modifier = Modifier.testTag(
+                                                    "preview-warning-status-${warning.id}",
+                                                ),
+                                            )
+                                        } else {
+                                            TextButton(
+                                                onClick = { acceptedWarnings.add(warning.id) },
+                                                modifier = Modifier
+                                                    .testTag("preview-warning-accept-${warning.id}"),
+                                            ) { Text("Terima peringatan") }
+                                        }
                                     }
                                 }
                             }
@@ -867,18 +943,34 @@ internal fun ReportPreviewScreen(
                             ),
                         )
                     }
+                    val primaryState = resolvePreviewPrimaryAction(
+                        pointerLoaded = pointerLoaded,
+                        pageReady = pageReady,
+                        pageLoadFailed = pageLoadMessage != null,
+                        pendingWarningCount = compiled.warnings.count { it.id !in acceptedWarnings },
+                        verifiedPdfPresent = verifiedPdf != null,
+                        exportActive = exportActive,
+                        exportStale = exportActionIsStale,
+                        destinationStatus = destinationRecord?.status,
+                        destinationInProgress = destinationActionInProgress,
+                    )
                     val currentPrimaryAction by androidx.compose.runtime.rememberUpdatedState {
-                        if (verifiedPdf != null) {
-                            shareSavedPdf()
-                        } else if (canExportPdf) {
-                            startProductPdfExport()
+                        when (primaryState.kind) {
+                            PreviewPrimaryActionKind.CREATE_PDF -> startProductPdfExport()
+                            PreviewPrimaryActionKind.RELOAD_PREVIEW -> {
+                                refreshToken++
+                                pageIndex = 0
+                            }
+                            PreviewPrimaryActionKind.OPEN_WARNINGS -> warningsOpen = true
+                            PreviewPrimaryActionKind.SAVE_PDF -> requestPdfDestination()
+                            PreviewPrimaryActionKind.SHARE_PDF -> shareSavedPdf()
+                            PreviewPrimaryActionKind.NONE -> Unit
                         }
                     }
                     androidx.compose.runtime.SideEffect {
-                        val label = if (verifiedPdf != null) "Bagikan PDF" else "Buat PDF"
-                        if (primaryLabel != label) primaryLabel = label
-                        val enabled = verifiedPdf != null || canExportPdf
-                        if (primaryEnabled != enabled) primaryEnabled = enabled
+                        if (primaryLabel != primaryState.label) primaryLabel = primaryState.label
+                        if (primaryEnabled != primaryState.enabled) primaryEnabled = primaryState.enabled
+                        if (primaryKind != primaryState.kind) primaryKind = primaryState.kind
                         primaryTarget = currentPrimaryAction
                     }
 
@@ -1015,12 +1107,13 @@ internal fun ReportPreviewScreen(
                 }
             }
         }
+                }
         if (primaryTarget != null && state is PreviewLoadState.Ready) {
             Surface(
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 3.dp,
                 shadowElevation = 8.dp,
-                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Button(
                     onClick = { primaryTarget?.invoke() },

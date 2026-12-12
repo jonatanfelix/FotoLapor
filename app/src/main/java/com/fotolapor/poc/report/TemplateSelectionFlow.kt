@@ -1923,7 +1923,7 @@ private data class DocxImportPreviewUiState(
 
 private fun docxPreviewFailureMessage(failure: Exception): String = when {
     failure is LayoutException && failure.message == "Photo grids inside table cells are not supported" ->
-        "Grid foto di dalam sel tabel belum didukung. Pindahkan {{FOTO_GRID:n}} ke paragraf di luar tabel."
+        "Grid foto di dalam sel tabel belum didukung. Pindahkan grid foto ke paragraf di luar tabel."
     failure is LayoutException ->
         "Tata letak DOCX belum dapat dipratinjau: ${failure.message ?: "struktur halaman tidak didukung"}."
     else ->
