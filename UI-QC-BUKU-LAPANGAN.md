@@ -16,3 +16,15 @@
 4. Cancel the system save chooser, retry, then open the share sheet without sharing externally. Check current vs stale export, warning focus, and zoom proportions.
 
 Do not treat a build, screenshots or selected tests as complete release sign-off. No database/schema, PDF generation or evidence construction changes are expected in the UI-only diff.
+
+
+## Device evidence for this candidate
+
+- Application source: `eb37a07ac3512513c151ebeff928cf5df7b7b51f`; following documentation commit does not change APK source.
+- Tested installed app SHA-256: `564aa0caa63db8b54549670a46e5206c1eb5b6b64c9c5b7c9554de2bc0e20fcb`.
+- Offline Java 17 build: assembleDebug, assembleDebugAndroidTest and 274/274 unit tests passed.
+- Synthetic API 36 visual passes: normal width plus 320dp at 200% font scale. Home has no unknown photo count reported as zero; five navigation destinations have intact icons and accessibility names. Home → All Reports → Workspace starts at the workspace header rather than inheriting scroll. Preview Back and Share button are visible without scrolling; Back was exercised. The normal Preview had all three AC values and both captions.
+- Remaining visual QA note: status pill on the scrolled recent-report row is tight on the compact layout. This is not a TalkBack sign-off. PDF sharing itself was not triggered in the final visual retest; targeted instrumentation is logged separately.
+
+Synthetic screenshots: [Home](docs/ui-qc/buku-lapangan/home.png) · [Workspace](docs/ui-qc/buku-lapangan/workspace.png) · [Preview](docs/ui-qc/buku-lapangan/preview.png) · [Preview 320dp/200%](docs/ui-qc/buku-lapangan/preview-small.png).
+
