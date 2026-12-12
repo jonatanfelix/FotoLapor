@@ -1614,13 +1614,13 @@ class ReportHomeInstrumentedTest {
         composeRule.onNodeWithTag("start-template-blank").performClick()
         awaitVisible("Buat Template")
         seedClassicEditorBlocks()
+        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
+            .assertIsDisplayed().performTextReplacement("Checklist Gedung")
         composeRule.onNodeWithTag("template-editor-open-controls").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("template-editor-controls-sheet")
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performScrollTo().performTextReplacement("Checklist Gedung")
         composeRule.onNodeWithTag("template-editor-close-controls").performClick()
         reviewAndSaveEditorTemplate()
 
@@ -1724,13 +1724,13 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Mulai dengan caramu.")
         composeRule.onNodeWithTag("start-template-blank").performClick()
         awaitVisible("Buat Template")
+        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
+            .assertIsDisplayed().performTextReplacement("Inspeksi Dinamis")
         composeRule.onNodeWithTag("template-editor-open-controls").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("template-editor-controls-sheet")
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performScrollTo().performTextReplacement("Inspeksi Dinamis")
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
         composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
         composeRule.onNodeWithTag("add-template-block-custom_field").performScrollTo().performClick()
@@ -1886,13 +1886,13 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Mulai dengan caramu.")
         composeRule.onNodeWithTag("start-template-blank").performClick()
         awaitVisible("Buat Template")
+        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
+            .assertIsDisplayed().performTextReplacement("Uji Coba")
         composeRule.onNodeWithTag("template-editor-open-controls").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("template-editor-controls-sheet")
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performScrollTo().performTextReplacement("Uji Coba")
         composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
         composeRule.onNodeWithTag("add-template-block-custom_field").performScrollTo().performClick()
         composeRule.waitUntil(5_000L) {
@@ -2145,13 +2145,13 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Mulai dengan caramu.")
         composeRule.onNodeWithTag("start-template-blank").performClick()
         awaitVisible("Buat Template")
+        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
+            .assertIsDisplayed().performTextReplacement("Checklist Gudang")
         composeRule.onNodeWithTag("template-editor-open-controls").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("template-editor-controls-sheet")
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performScrollTo().performTextReplacement("Checklist Gudang")
         composeRule.onNodeWithTag("template-add-block").performScrollTo().performClick()
         composeRule.onNodeWithTag("add-template-block-custom_field").performScrollTo().performClick()
         composeRule.waitUntil(5_000L) {
@@ -2164,8 +2164,7 @@ class ReportHomeInstrumentedTest {
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
         val blockId = requireNotNull(viewModel.customTemplateEditorDraft)
             .blocks.single { it.kind == com.fotolapor.poc.template.CustomTemplateBlockKind.CUSTOM_FIELD }.id
-        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performScrollTo().performTextReplacement("Checklist Gudang")
+        composeRule.onNodeWithTag("custom-template-name").assertTextContains("Checklist Gudang")
         composeRule.onNodeWithTag("custom-field-label-$blockId")
             .performScrollTo().performTextReplacement("Pemeriksaan")
         composeRule.onNodeWithText("Ubah jenis jawaban").performScrollTo().performClick()
@@ -2338,7 +2337,7 @@ class ReportHomeInstrumentedTest {
                 .fetchSemanticsNodes().isNotEmpty()
         }
         seedClassicEditorBlocks()
-        composeRule.onNodeWithTag("custom-template-name").performScrollTo()
+        composeRule.onNodeWithTag("custom-template-name").assertIsDisplayed()
             .performTextReplacement("Checklist")
         val viewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
         composeRule.onNodeWithTag("template-editor-open-controls").performClick()
@@ -2434,7 +2433,7 @@ class ReportHomeInstrumentedTest {
             .performScrollTo().performClick()
         awaitVisible("Edit Template")
         composeRule.onNodeWithTag("custom-template-name")
-            .performScrollTo().performTextReplacement("Checklist Revisi")
+            .assertIsDisplayed().performTextReplacement("Checklist Revisi")
         // The block list lives inside the controls sheet; reopen it if adding a block closed it.
         if (composeRule.onAllNodesWithTag("template-editor-controls-sheet")
                 .fetchSemanticsNodes().isEmpty()
@@ -2785,13 +2784,12 @@ class ReportHomeInstrumentedTest {
             composeRule.onAllNodesWithTag("template-editor-open-controls")
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("template-editor-open-controls").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("custom-template-name")
                 .fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performTextReplacement("Keempat")
+            .assertIsDisplayed().performTextReplacement("Keempat")
         composeRule.waitForIdle()
         reviewAndSaveEditorTemplate()
         composeRule.onNodeWithText("Tiga template kustom tersimpan").assertIsDisplayed()
@@ -4897,7 +4895,7 @@ class ReportHomeInstrumentedTest {
         awaitVisible("Nama template harus 1–80 karakter tanpa karakter kontrol.")
         assertTrue(store.list().isEmpty())
         composeRule.onNodeWithTag("template-editor-review-cancel").performClick()
-        composeRule.onNodeWithTag("custom-template-name").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("custom-template-name").assertIsDisplayed()
         composeRule.onNodeWithTag("custom-template-name").performClick().assertIsFocused()
         composeRule.onNodeWithTag("custom-template-name").performTextReplacement("Template UI")
         val editorViewModel = ViewModelProvider(composeRule.activity)[ReportHomeViewModel::class.java]
@@ -7401,7 +7399,7 @@ class ReportHomeInstrumentedTest {
             awaitVisible("Mulai dengan caramu.")
             composeRule.onNodeWithTag("start-template-blank").performScrollTo().performClick()
             awaitVisible("Buat Template")
-            composeRule.onNodeWithTag("custom-template-name").performScrollTo().performTextReplacement(templateName)
+            composeRule.onNodeWithTag("custom-template-name").assertIsDisplayed().performTextReplacement(templateName)
             composeRule.onNodeWithTag("template-editor-palette-action").performClick()
             composeRule.onNodeWithTag("template-document-palette-ocean").performClick()
 

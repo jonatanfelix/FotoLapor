@@ -135,7 +135,7 @@ class CanvasTemplateUiTest {
         composeRule.onAllNodesWithTag("template-editor-close-controls").fetchSemanticsNodes().firstOrNull()
             ?.let { composeRule.onNodeWithTag("template-editor-close-controls").performClick() }
         waitForTag("custom-template-name")
-        composeRule.onNodeWithTag("custom-template-name").performScrollTo()
+        composeRule.onNodeWithTag("custom-template-name").assertIsDisplayed()
             .performTextReplacement("Kanvas Bebas UI")
         composeRule.onNodeWithTag("template-editor-review").performClick()
         composeRule.onNodeWithTag("template-editor-save").performClick()

@@ -603,7 +603,7 @@ class ReportHomeFontScaleInstrumentedTest {
         }
         composeRule.onNodeWithTag("template-editor-name-action").assertIsDisplayed().performClick()
 
-        val nameField = composeRule.onNodeWithTag("custom-template-name").performScrollTo()
+        val nameField = composeRule.onNodeWithTag("custom-template-name")
         saveScreenshot("font-scale-custom-editor-name-200-before-assert.png", evidenceDirectory = "story-2-1")
         nameField.assertIsDisplayed()
         saveScreenshot("font-scale-custom-editor-name-200.png", evidenceDirectory = "story-2-1")
@@ -646,9 +646,8 @@ class ReportHomeFontScaleInstrumentedTest {
         assertTrue("Reorder control must remain at least 48dp high: $moveTargetHeightDp", moveTargetHeightDp >= 48f)
         // Clear the preset name so the review dialog surfaces the name-validation
         // error this test asserts below (a named preset would save cleanly).
-        composeRule.onNodeWithTag("custom-template-name", useUnmergedTree = true)
-            .performScrollTo().performTextReplacement("")
         composeRule.onNodeWithTag("template-editor-close-controls").performScrollTo().performClick()
+        nameField.assertIsDisplayed().performTextReplacement("")
 
         val saveAction = composeRule.onNodeWithTag("template-editor-review").assertIsDisplayed()
         val saveNode = saveAction.fetchSemanticsNode()
