@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -83,6 +84,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -1259,6 +1261,15 @@ internal fun ReportHome(
         )
         return
     }
+    // Keep the offset beneath the viewer, form and preview, but never carry it to a different list.
+    val listRoute = when {
+        cameraReportId != null -> "camera:$cameraReportId"
+        detailReportId != null -> "report:$detailReportId"
+        projectDetailOpen -> "project:$selectedProjectId"
+        selectedHomeTab == "HOME" -> "home:$selectedProjectId"
+        else -> selectedHomeTab
+    }
+    val reportListState = key(listRoute) { rememberLazyListState() }
     if (detailFormOpen) {
         val formReport = detail
         if (formReport != null) {
@@ -1793,6 +1804,7 @@ internal fun ReportHome(
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().imePadding()) {
         LazyColumn(
+            state = reportListState,
             modifier = Modifier.weight(1f)
                 .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(
