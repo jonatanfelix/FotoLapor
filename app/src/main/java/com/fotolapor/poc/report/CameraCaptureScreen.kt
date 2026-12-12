@@ -18,6 +18,12 @@ import androidx.camera.core.AspectRatio
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -116,6 +122,11 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 
+// Camera controls intentionally retain a dark, opaque contrast pair over any scene.
+private val CameraInk = Color(0xFF10211F)
+private val CameraTile = Color(0xFF263E39)
+private val CameraMint = Color(0xFFB8F3D1)
+
 private val cameraMainExecutor: Executor = Executor { command ->
     Handler(Looper.getMainLooper()).post(command)
 }
@@ -151,6 +162,7 @@ internal fun CameraCaptureScreen(
     var photoCount by remember { mutableStateOf(0) }
     var statusMessage by remember { mutableStateOf<String?>(null) }
     var controlsHeightPx by remember { mutableStateOf(0) }
+    var headerHeightPx by remember { mutableStateOf(0) }
     var latestPhotoPreview by remember { mutableStateOf<ImageBitmap?>(null) }
     var watermarkSettings by remember { mutableStateOf<ReportPhotoWatermarkSettings?>(null) }
     var currentLocation by remember { mutableStateOf<PhotoLocation?>(null) }
@@ -298,8 +310,42 @@ internal fun CameraCaptureScreen(
                 projectName = projectName,
                 reportTitle = report.title,
                 onBack = onBack,
-                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
-            )
+                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth()
+                    .onSizeChanged { headerHeightPx = it.height },
+            ) {
+                val compact = LocalDensity.current.fontScale > 1.25f
+                TextButton(
+                    onClick = {
+                        val settings = watermarkSettings
+                        if (settings != null) {
+                            wmDate = settings.config.includeDate
+                            wmTime = settings.config.includeTime
+                            wmGps = settings.watermarkGps
+                            wmAllowDeviceGps = settings.allowDeviceGps
+                            wmCorner = settings.config.style.corner
+                        }
+                        wmError = null
+                        showWatermarkSheet = true
+                    },
+                    enabled = watermarkSettings != null,
+                    contentPadding = PaddingValues(horizontal = if (compact) 0.dp else 10.dp),
+                    colors = ButtonDefaults.textButtonColors(
+                        containerColor = CameraTile,
+                        contentColor = Color.White,
+                        disabledContainerColor = CameraTile,
+                        disabledContentColor = Color.White.copy(alpha = 0.72f),
+                    ),
+                    modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
+                        .testTag("camera-watermark-open"),
+                ) {
+                    Icon(Icons.Filled.Settings, contentDescription = if (compact) "Watermark" else null,
+                        modifier = Modifier.size(20.dp))
+                    if (!compact) Text(
+                        "Watermark", modifier = Modifier.padding(start = 6.dp),
+                        style = MaterialTheme.typography.labelMedium, maxLines = 1,
+                    )
+                }
+            }
             val watermarkStyle = watermarkSettings?.config?.style ?: PhotoWatermarkStyle.DEFAULT
             val watermarkAlignment = when (watermarkStyle.corner) {
                 PhotoWatermarkCorner.TOP_LEFT -> Alignment.TopStart
@@ -313,24 +359,14 @@ internal fun CameraCaptureScreen(
                 style = watermarkStyle,
                 modifier = Modifier.align(watermarkAlignment).padding(
                     start = 16.dp, end = 16.dp,
-                    top = if (watermarkStyle.corner.isTop) 114.dp else 0.dp,
+                    top = if (watermarkStyle.corner.isTop)
+                        with(LocalDensity.current) { headerHeightPx.toDp() } + 12.dp else 0.dp,
                     bottom = if (watermarkStyle.corner.isTop) 0.dp
                         else with(LocalDensity.current) { controlsHeightPx.toDp() } + 12.dp,
                 )
                     .testTag("camera-watermark-overlay"),
             )
-            if (previewStreaming) {
-                Text(
-                    "Kamera siap",
-                    color = Color.White,
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 82.dp)
-                        .background(Color.Black.copy(alpha = 0.48f), RoundedCornerShape(6.dp))
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                        .testTag("camera-preview-streaming")
-                        .semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            } else if (cameraError == null) {
+            if (!previewStreaming && cameraError == null) {
                 CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.Center),
                     color = Color.White,
@@ -346,7 +382,7 @@ internal fun CameraCaptureScreen(
 
             Column(
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                    .background(Color.Black.copy(alpha = 0.82f))
+                    .background(Brush.verticalGradient(listOf(CameraInk.copy(alpha = .88f), CameraInk)))
                     .onSizeChanged { controlsHeightPx = it.height }
                     .testTag("camera-control-bar"),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -365,6 +401,12 @@ internal fun CameraCaptureScreen(
                     )
                 }
                 if (photoCategories.any { it.categoryId != "ALL" }) {
+                    val stageColors = FilterChipDefaults.filterChipColors(
+                        containerColor = CameraTile,
+                        labelColor = Color.White,
+                        selectedContainerColor = CameraMint,
+                        selectedLabelColor = CameraInk,
+                    )
                     Row(
                         modifier = Modifier.fillMaxWidth()
                             .horizontalScroll(rememberScrollState())
@@ -375,14 +417,18 @@ internal fun CameraCaptureScreen(
                         FilterChip(
                             selected = activeCategoryId == null,
                             onClick = { activeCategoryId = null },
-                            label = { Text("Umum") },
+                            colors = stageColors,
+                            shape = CircleShape,
+                            label = { Text("Umum", maxLines = 1) },
                             modifier = Modifier.heightIn(min = 48.dp).testTag("camera-category-all"),
                         )
                         photoCategories.filter { it.categoryId != "ALL" }.forEach { category ->
                             FilterChip(
                                 selected = activeCategoryId == category.categoryId,
                                 onClick = { activeCategoryId = category.categoryId },
-                                label = { Text(category.label) },
+                                colors = stageColors,
+                                shape = CircleShape,
+                                label = { Text(category.label, maxLines = 1) },
                                 modifier = Modifier.heightIn(min = 48.dp)
                                     .testTag("camera-category-${category.categoryId.lowercase()}"),
                             )
@@ -390,35 +436,14 @@ internal fun CameraCaptureScreen(
                     }
                 }
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.End,
-                ) {
-                    TextButton(
-                        onClick = {
-                            val settings = watermarkSettings
-                            if (settings != null) {
-                                wmDate = settings.config.includeDate
-                                wmTime = settings.config.includeTime
-                                wmGps = settings.watermarkGps
-                                wmAllowDeviceGps = settings.allowDeviceGps
-                                wmCorner = settings.config.style.corner
-                            }
-                            wmError = null
-                            showWatermarkSheet = true
-                        },
-                        enabled = watermarkSettings != null,
-                        modifier = Modifier.heightIn(min = 48.dp).testTag("camera-watermark-open"),
-                    ) { Text("Watermark", color = Color.White) }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Equal wings keep the shutter centered, independent of count and font scale.
+                    Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
-                            modifier = Modifier.size(56.dp).clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF303030))
+                            modifier = Modifier.size(56.dp).clip(RoundedCornerShape(14.dp))
+                                .background(CameraTile).border(1.dp, Color.White.copy(alpha = .6f), RoundedCornerShape(14.dp))
                                 .clickable {
                                     val latest = latestPhotoId
                                     if (latest != null) onOpenPhoto(latest) else onBack()
@@ -449,6 +474,9 @@ internal fun CameraCaptureScreen(
                         }
                         Text(
                             if (latestPhotoId == null) "Kembali" else "Lihat foto",
+                            modifier = Modifier.padding(top = 4.dp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             color = Color.White,
                             style = MaterialTheme.typography.labelSmall,
                         )
@@ -605,16 +633,22 @@ internal fun CameraCaptureScreen(
                         }.testTag("camera-capture"),
                     ) {
                         Box(
-                            modifier = Modifier.size(60.dp).clip(CircleShape)
-                                .border(3.dp, Color.Black, CircleShape),
-                        )
+                            modifier = Modifier.size(68.dp).border(4.dp, CameraInk, CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (captureInProgress) CircularProgressIndicator(
+                                color = CameraInk, modifier = Modifier.size(32.dp), strokeWidth = 3.dp,
+                            )
+                        }
                     }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             "Foto: $photoCount",
                             color = Color.White,
                             style = MaterialTheme.typography.labelMedium,
-                            modifier = Modifier.testTag("camera-photo-count"),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.background(CameraTile, CircleShape)
+                                .padding(horizontal = 10.dp, vertical = 5.dp).testTag("camera-photo-count"),
                         )
                         if (camera?.cameraInfo?.hasFlashUnit() == true) {
                             TextButton(
@@ -625,17 +659,21 @@ internal fun CameraCaptureScreen(
                                 },
                                 modifier = Modifier.heightIn(min = 48.dp),
                             ) {
-                                Text(if (flashEnabled) "Flash aktif" else "Flash", color = Color.White)
+                                Text(if (flashEnabled) "Flash aktif" else "Flash", color = if (flashEnabled) CameraMint else Color.White)
                             }
+                        }
                     }
                 }
+                if (previewStreaming) {
+                    Text(
+                        "Kamera siap",
+                        color = CameraMint,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                            .testTag("camera-preview-streaming")
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                    )
                 }
-                Text(
-                    "FOTO",
-                    color = Color.White,
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.padding(bottom = 10.dp),
-                )
             }
         } else {
             Column(
@@ -837,10 +875,11 @@ private fun CameraTopBar(
     reportTitle: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    watermarkAction: @Composable () -> Unit,
 ) {
     Row(
-        modifier = modifier.background(Color.Black.copy(alpha = 0.5f))
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+        modifier = modifier.background(Brush.verticalGradient(listOf(CameraInk, CameraInk.copy(alpha = .86f))))
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -853,12 +892,12 @@ private fun CameraTopBar(
                 .testTag("camera-back"),
             contentAlignment = Alignment.Center,
         ) {
-            Text("←", color = Color.White, style = MaterialTheme.typography.headlineSmall)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
         }
-        Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(start = 6.dp, end = 10.dp)) {
             Text(
                 projectName ?: "Proyek tidak tersedia",
-                color = Color.White.copy(alpha = 0.82f),
+                color = CameraMint,
                 style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -873,6 +912,7 @@ private fun CameraTopBar(
                 modifier = Modifier.testTag("camera-report-title"),
             )
         }
+        watermarkAction()
     }
 }
 
