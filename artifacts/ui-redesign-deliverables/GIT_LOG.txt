@@ -1,8 +1,8 @@
+62076ad feat(ui): final visual refinement pass
+e410874 docs(ui): repackage deliverables with PDF samples
 8b93a87 docs(ui): built-in PDF samples for all 8 current templates
 7ccf81b docs(ui): before/after screenshots and packaged deliverables
 1b7fe3c docs(ui): deliverables from df881269b8 with strict packaging
 df88126 fix(ui): corrective pass from independent review
 daeae3c feat(pdf): label-value lines for built-in summaries
 5344dab docs(ui): refresh deliverables checksum and head
-d3b8275 feat(ui): wire workspace, detail form, preview and tests (follow-up)
-f0bf347 feat(ui): photo-first report workspace, document-first preview

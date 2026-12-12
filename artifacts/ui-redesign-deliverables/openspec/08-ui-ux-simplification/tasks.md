@@ -128,3 +128,38 @@
       GIT_HEAD/APK_SHA256 are regenerated from the packaged build.
 - [ ] Owner visual acceptance (7.3) still required. Manual TalkBack walkthrough
       has not been performed and is not claimed.
+
+## 9. Final visual refinement pass (2026-12-12)
+
+- [x] Branch reconcile: `main` fast-forwarded to `master` (no force-push, no
+      history loss); both branches carry the refinement commits.
+- [x] Home consistency: with an active report, Home shows a single
+      `LAPORAN AKTIF` continuation card (Ambil foto primary, Buka laporan,
+      Buat laporan baru) instead of the new-report CTA; header intro text
+      removed. Bottom navigation uses one Material icon family
+      (Home/List/Add/Build/Settings — no emoji or glyphs).
+- [x] Workspace: empty reports show exactly one primary `Ambil foto`
+      (empty-state action; the header action row hides its duplicate), and
+      the detail entry trailing label is `Isi` only when information is
+      missing, otherwise `Edit`.
+- [x] Preview chrome: neutral page boundary (1dp outline, no dark frame),
+      lighter bottom action bar (1dp tonal / 3dp shadow), and warnings now
+      open as a compact review sheet instead of expanding inline over the
+      document. Acknowledgement and evidence guards unchanged.
+- [x] PDF composition v2 (schema 23, gated): current built-in layouts and
+      modern custom templates grow frames toward full cell width
+      (cap 1.5x historical height; hero band 260/300pt). Legacy generic
+      built-ins and pre-23 stored custom revisions keep historical frames —
+      guarded by `LayoutGeometryTest.legacyGenericLayoutKeepsHistoricalFrameHeight`
+      and `modernCompositionEnlargesPortraitFrames`. Sample PDFs regenerated
+      with realistic photos and all-page contact sheets; the Dokumentasi
+      Umum closing page now carries photos plus the summary.
+- [x] Verification: unit 267 PASS; ReportHome shards 36+36 PASS (72 methods,
+      1 pre-existing @Ignore); FontScale API36 14/14 and API24 14/14 PASS.
+      Raw logs in deliverables `logs/` are tied to the packaged commit/APK.
+- [x] Final screenshots: Home (active), workspace empty and with photos,
+      report form, preview, warning sheet opened, export completed,
+      Template Studio entry.
+- [ ] Owner visual acceptance (7.3) still open by design. Manual TalkBack
+      walkthrough has not been performed and is not claimed. Evidence-integrity
+      findings from the earlier audit remain a separate release blocker.
