@@ -28,3 +28,4 @@ Do not treat a build, screenshots or selected tests as complete release sign-off
 
 Synthetic screenshots: [Home](docs/ui-qc/buku-lapangan/home.png) · [Workspace](docs/ui-qc/buku-lapangan/workspace.png) · [Preview](docs/ui-qc/buku-lapangan/preview.png) · [Preview 320dp/200%](docs/ui-qc/buku-lapangan/preview-small.png).
 
+Targeted API 36 instrumentation: 11/11 camera/project/preview/field/evidence cases passed. Font-scale suite: 12/14 initially passed; the two remaining cases stopped in shared setup looking for the former + Proyek text, not at an accessibility assertion. Updated only the setup locator to the stable project-create tag, rebuilt the test APK, and reran those two: 2/2 passed against the unchanged application APK. This is 14/14 cases across the initial run and focused rerun, not a full-suite release run.
