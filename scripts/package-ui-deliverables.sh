@@ -14,6 +14,7 @@ missing=()
 [ -f openspec/changes/08-ui-ux-simplification/tasks.md ] || missing+=("openspec/changes/08-ui-ux-simplification/tasks.md")
 [ -d docs/ui-audit/before ] && [ "$(find docs/ui-audit/before -name '*.png' | wc -l)" -gt 0 ] || missing+=("docs/ui-audit/before/*.png (before screenshots)")
 [ -d docs/ui-audit/after ] && [ "$(find docs/ui-audit/after -name '*.png' | wc -l)" -gt 0 ] || missing+=("docs/ui-audit/after/*.png (after screenshots)")
+[ -d artifacts/built-in-samples ] && [ "$(find artifacts/built-in-samples -name '*.pdf' | wc -l)" -ge 8 ] || missing+=("artifacts/built-in-samples/*.pdf (run TemplateFamilySamplesInstrumentedTest and pull c04-samples)")
 if [ "${#missing[@]}" -gt 0 ]; then
   echo "PACKAGING FAILED - missing required artifacts:" >&2
   printf ' - %s\n' "${missing[@]}" >&2
@@ -27,6 +28,8 @@ cp docs/ui-audit/README.md "$OUT/"
 cp DESIGN.md "$OUT/"
 cp -r openspec/changes/08-ui-ux-simplification "$OUT/openspec/"
 cp "$APK" "$OUT/FotoLapor-debug.apk"
+mkdir -p "$OUT/pdf-samples"
+cp artifacts/built-in-samples/*.pdf artifacts/built-in-samples/*.png "$OUT/pdf-samples/"
 for f in artifacts/ui-redesign-*.log; do [ -f "$f" ] && cp "$f" "$OUT/logs/" || true; done
 sha256sum "$OUT/FotoLapor-debug.apk" | awk '{print $1}' > "$OUT/APK_SHA256.txt"
 git rev-parse HEAD > "$OUT/GIT_HEAD.txt"
