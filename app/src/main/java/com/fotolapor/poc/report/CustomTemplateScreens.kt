@@ -39,6 +39,8 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
@@ -1434,7 +1436,8 @@ internal fun CustomTemplateEditorScreen(
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
-    val nameSection = remember { BringIntoViewRequester() }
+    val nameFocus = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+    var outlineOnly by remember { mutableStateOf(false) }
     val photoSection = remember { BringIntoViewRequester() }
     var addMenuExpanded by remember { mutableStateOf(false) }
     var editorControlsOpen by remember { mutableStateOf(false) }
@@ -1515,6 +1518,7 @@ internal fun CustomTemplateEditorScreen(
     }
 
     fun closeControls() {
+        outlineOnly = false
         editorControlsOpen = false
         focusBlockOnly = false
         pendingFirstField = null
@@ -1539,72 +1543,73 @@ internal fun CustomTemplateEditorScreen(
             .background(studioPaper())
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
+        // Keep the actual page central. Naming is inline; panel choices never cover the
+        // canvas until the user asks for a specific tool.
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
-                shape = CircleShape,
-                color = studioTint(),
-            ) {
-                IconButton(
-                    onClick = ::requestExit,
+            IconButton(
+                onClick = ::requestExit,
+                enabled = !isSaving,
+                modifier = Modifier.size(48.dp).testTag("template-editor-back"),
+            ) { Icon(Icons.Filled.ArrowBack, contentDescription = "Kembali") }
+            Column(Modifier.weight(1f).testTag("template-editor-step-identity")) {
+                androidx.compose.foundation.text.BasicTextField(
+                    value = name,
+                    onValueChange = { value ->
+                        hasUnsavedEdits = true
+                        onNameChange(value)
+                    },
                     enabled = !isSaving,
-                    modifier = Modifier.size(48.dp).testTag("template-editor-back"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.ArrowBack,
-                        contentDescription = "Kembali",
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-            }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    "TEMPLATE STUDIO",
-                    color = studioAccent(),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp,
-                )
-                Text(
-                    if (isEditing) "Edit Template" else "Buat Template",
-                    modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    "Mode desain template · perubahan disimpan ke template ini",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.titleMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(studioAccent()),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .focusRequester(nameFocus)
+                        .testTag("custom-template-name")
+                        .semantics { contentDescription = "Nama template" },
+                    decorationBox = { input ->
+                        Box(contentAlignment = Alignment.CenterStart) {
+                            if (name.isEmpty()) Text(
+                                "Nama template",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            )
+                            input()
+                        }
+                    },
                 )
             }
-            OutlinedButton(
-                enabled = blocks.isNotEmpty() && !isSaving,
-                onClick = { fullPreviewRequest.value = true },
-                modifier = Modifier.heightIn(min = 48.dp)
-                    .testTag("template-editor-full-preview"),
-                shape = RoundedCornerShape(12.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+            IconButton(
+                onClick = { nameFocus.requestFocus(); keyboardController?.show() },
+                enabled = !isSaving,
+                modifier = Modifier.testTag("template-editor-name-action"),
+            ) { Icon(Icons.Filled.Edit, contentDescription = "Ubah nama template") }
+            Button(
+                onClick = {
+                    keyboardController?.hide()
+                    reviewError = try {
+                        validateTemplateName(name.trim())
+                        compileDraft()
+                        null
+                    } catch (failure: TemplateStoreException) {
+                        failure.message ?: "Periksa nama template sebelum menyimpan."
+                    } catch (failure: IllegalArgumentException) {
+                        failure.message ?: "Periksa isi template sebelum menyimpan."
+                    }
+                    showSaveReview = true
+                },
+                enabled = !isSaving,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("template-editor-review"),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
             ) {
-                Text("Perbesar", style = MaterialTheme.typography.labelMedium)
+                Text(if (isSaving) "Menyimpan…" else "Simpan", style = MaterialTheme.typography.labelLarge)
             }
         }
-        if (undoBlockChange != null || redoBlockChange != null) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
-                TextButton(
-                    onClick = { undoBlockChange?.invoke() },
-                    enabled = undoBlockChange != null && !isSaving,
-                    modifier = Modifier.testTag("template-editor-undo"),
-                ) { Text("Urungkan") }
-                TextButton(
-                    onClick = { redoBlockChange?.invoke() },
-                    enabled = redoBlockChange != null && !isSaving,
-                    modifier = Modifier.testTag("template-editor-redo"),
-                ) { Text("Ulangi") }
-            }
-        }
-
         errorMessage?.let { message ->
             Text(
                 message,
@@ -1617,39 +1622,47 @@ internal fun CustomTemplateEditorScreen(
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(
+                enabled = blocks.isNotEmpty() && !isSaving,
+                onClick = { keyboardController?.hide(); fullPreviewRequest.value = true },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("template-editor-full-preview"),
+            ) { Text("Perbesar") }
+            TextButton(
+                onClick = { keyboardController?.hide(); showPageManager = true },
+                enabled = !isSaving,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("template-editor-manage-pages"),
+            ) { Text("Halaman") }
+            StudioHistoryButton(
+                undo = true, enabled = undoBlockChange != null && !isSaving,
+                tag = "template-editor-undo", onClick = { undoBlockChange?.invoke() },
+            )
+            StudioHistoryButton(
+                undo = false, enabled = redoBlockChange != null && !isSaving,
+                tag = "template-editor-redo", onClick = { redoBlockChange?.invoke() },
+            )
+        }
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
         Column(
             modifier = Modifier.fillMaxWidth().testTag("template-editor-step-preview"),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    if (blocks.isEmpty()) "DRAF KOSONG  /  ${orientation.label}"
-                    else "PRATINJAU  /  DATA CONTOH",
-                    modifier = Modifier.weight(1f).padding(start = 4.dp),
-                    color = studioAccent(),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.6.sp,
-                )
-                TextButton(
-                    onClick = {
-                        keyboardController?.hide()
-                        showPageManager = true
-                    },
-                    enabled = !isSaving,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("template-editor-manage-pages"),
-                ) { Text("Kelola halaman") }
-            }
             if (blocks.isEmpty()) {
                 Surface(
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                         .fillMaxWidth(0.83f)
+                        .heightIn(min = 200.dp)
                         .aspectRatio(orientation.pageWidthPoints / orientation.pageHeightPoints)
                         .testTag("template-editor-empty-preview"),
                     shape = RoundedCornerShape(4.dp),
@@ -1697,11 +1710,18 @@ internal fun CustomTemplateEditorScreen(
                     documentPalette = documentPalette,
                     originalDocument = originalDocument,
                     selectedBlockId = selectedBlockId,
-                    onBlockSelected = { if (!isSaving) selectFromPage(it) },
+                    onBlockSelected = { id ->
+                        if (!isSaving) {
+                            if (manualPages.any { it.id == id }) {
+                                selectedBlockId = id
+                                canvasEditorBlockId = id
+                            } else selectFromPage(id)
+                        }
+                    },
                     manualPageRequest = manualPageRequest,
                 )
                 Text(
-                    "Ketuk elemen di pratinjau untuk memilihnya. Tekan “Perbesar” untuk membaca detail.",
+                    "Data contoh · Ketuk bagian yang ingin diubah.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -1717,7 +1737,10 @@ internal fun CustomTemplateEditorScreen(
                     }
                 ) {
                     Text("Simulasi jumlah foto", style = MaterialTheme.typography.titleSmall)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         val counts = if (blocks.any { it.threePhotoGallery }) listOf(0, 1, 3, 12) else listOf(0, 4, 12)
                         counts.forEach { count ->
                             FilterChip(
@@ -1728,11 +1751,6 @@ internal fun CustomTemplateEditorScreen(
                             )
                         }
                     }
-                    Text(
-                        "Simulasi saja. Jumlah halaman alur dapat berubah saat data laporan berbeda.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         }
@@ -1763,38 +1781,15 @@ internal fun CustomTemplateEditorScreen(
             }
         }
         Card(
-            modifier = Modifier.fillMaxWidth().bringIntoViewRequester(nameSection)
-                .testTag("template-editor-step-identity"),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(18.dp),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                TemplateEditorStepHeading("01", "Identitas", "Nama untuk galeri saja; judul dokumen tetap terpisah.")
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { value ->
-                        hasUnsavedEdits = true
-                        onNameChange(value)
-                    },
-                    label = { Text("Nama template") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("custom-template-name"),
-                )
-            }
-        }
-
-
-        Card(
             modifier = Modifier.fillMaxWidth().testTag("template-editor-step-layout"),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                TemplateEditorStepHeading(
-                    "02",
-                    "Susunan foto",
-                    "Atur kelompok foto dan tata letak halaman.",
-                    modifier = Modifier.bringIntoViewRequester(photoSection),
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Tata letak",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.bringIntoViewRequester(photoSection).semantics { heading() },
                 )
                 blocks.forEachIndexed { index, block ->
                     if (block.kind == CustomTemplateBlockKind.PHOTO_PAIR) {
@@ -1822,11 +1817,6 @@ internal fun CustomTemplateEditorScreen(
                     }
                 }
                 Text("Foto per halaman", style = MaterialTheme.typography.titleSmall)
-                Text(
-                    "Otomatis mengikuti ruang halaman, atau tetapkan batas jumlah foto.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                )
                 OutlinedButton(
                     onClick = { photosPerPageMenuExpanded = true },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -1859,80 +1849,28 @@ internal fun CustomTemplateEditorScreen(
                 }
             }
         }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Susunan halaman", style = MaterialTheme.typography.titleSmall)
-                    if (blocks.isEmpty()) {
-                        Text("Belum ada blok. Tambahkan blok sebelum menyimpan.")
-                    } else {
-                        blocks.forEachIndexed { index, block ->
-                            TextButton(
-                                onClick = { selectFromPage(block.id) },
-                                modifier = Modifier.fillMaxWidth().testTag("template-order-${block.id}"),
-                            ) {
-                                Text("${index + 1}. ${block.kind.displayName()}${if (block.id == selectedBlockId) " · dipilih" else ""}")
-                            }
-                        }
-                    }
-                }
-            }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            TextButton(
-                onClick = { scope.launch { nameSection.bringIntoView() } },
-                enabled = !isSaving,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("template-editor-name-action"),
-                contentPadding = PaddingValues(horizontal = 6.dp),
-            ) { Text("Nama", color = studioAccent()) }
-            TextButton(
-                onClick = {
-                    keyboardController?.hide()
-                    if (singlePhotoPair != null) {
-                        photoPairBlockId = singlePhotoPair.id
-                    } else {
-                        scope.launch { photoSection.bringIntoView() }
-                    }
-                },
-                enabled = !isSaving,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("template-editor-photo-action"),
-                contentPadding = PaddingValues(horizontal = 6.dp),
-            ) { Text(if (singlePhotoPair == null) "Foto" else "Atur foto", color = studioAccent()) }
-            TextButton(
-                onClick = {
-                    keyboardController?.hide()
-                    showPalette = true
-                },
-                enabled = !isSaving,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("template-editor-palette-action"),
-                contentPadding = PaddingValues(horizontal = 6.dp),
-            ) { Text("Palet", color = studioAccent()) }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            OutlinedButton(
-                onClick = {
-                    keyboardController?.hide()
-                    editorControlsOpen = true
-                    addMenuExpanded = false
-                },
-                enabled = !isSaving,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                    .testTag("template-editor-open-controls"),
-                shape = RoundedCornerShape(14.dp),
-            ) { Text("Tambah") }
-            TextButton(
-                onClick = {
+        StudioToolShelf(
+            enabled = !isSaving,
+            onAdd = {
+                keyboardController?.hide()
+                outlineOnly = false
+                focusBlockOnly = false
+                editorControlsOpen = true
+            },
+            onPhoto = {
+                keyboardController?.hide()
+                if (singlePhotoPair != null) photoPairBlockId = singlePhotoPair.id
+                else scope.launch { photoSection.bringIntoView() }
+            },
+            onPalette = { keyboardController?.hide(); showPalette = true },
+            onLayers = {
+                keyboardController?.hide()
+                outlineOnly = true
+                focusBlockOnly = false
+                editorControlsOpen = true
+            },
+            onTryFill = {
                     keyboardController?.hide()
                     try {
                         tryFillDocument = compileDraft()
@@ -1940,12 +1878,8 @@ internal fun CustomTemplateEditorScreen(
                     } catch (failure: IllegalArgumentException) {
                         tryFillError = failure.message ?: "Periksa susunan template sebelum mencoba isian."
                     }
-                },
-                enabled = !isSaving,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                    .testTag("template-editor-try-fill"),
-            ) { Text("Pratinjau isi") }
-        }
+            },
+        )
         tryFillError?.let { message ->
             AlertDialog(
                 onDismissRequest = { tryFillError = null },
@@ -1963,30 +1897,6 @@ internal fun CustomTemplateEditorScreen(
                 },
             )
         }
-        Button(
-            onClick = {
-                keyboardController?.hide()
-                reviewError = try {
-                    validateTemplateName(name.trim())
-                    compileDraft()
-                    null
-                } catch (failure: TemplateStoreException) {
-                    failure.message ?: "Periksa nama template sebelum menyimpan."
-                } catch (failure: IllegalArgumentException) {
-                    failure.message ?: "Periksa isi template sebelum menyimpan."
-                }
-                showSaveReview = true
-            },
-            enabled = !isSaving,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp)
-                .heightIn(min = 56.dp).testTag("template-editor-review"),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = studioAccent(),
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-        ) { Text(if (isSaving) "Menyimpan…" else "Simpan") }
-
     }
     if (showSaveReview) {
         val failure = reviewError
@@ -2063,7 +1973,9 @@ internal fun CustomTemplateEditorScreen(
         ) {
             val sheetScroll = rememberScrollState()
             val sheetViewport = remember { mutableStateOf<LayoutCoordinates?>(null) }
-            androidx.compose.runtime.LaunchedEffect(focusBlockOnly) { sheetScroll.scrollTo(0) }
+            androidx.compose.runtime.LaunchedEffect(focusBlockOnly, outlineOnly, gridSettingsOpen) {
+                sheetScroll.scrollTo(0)
+            }
             Column(
                 modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
             ) {
@@ -2079,40 +1991,43 @@ internal fun CustomTemplateEditorScreen(
                         .testTag("template-editor-controls-sheet"),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(
-                        when {
-                            firstFieldEditor -> "Tambah kolom data"
-                            focusBlockOnly -> "Sesuaikan"
-                            else -> "Blok template"
-                        },
-                        style = MaterialTheme.typography.titleLarge,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            when {
+                                firstFieldEditor -> "Tambah kolom"
+                                focusBlockOnly -> "Sunting elemen"
+                                gridSettingsOpen -> "Kisi foto"
+                                outlineOnly -> "Lapisan"
+                                else -> "Tambah elemen"
+                            },
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(
+                            onClick = ::closeControls,
+                            modifier = Modifier.heightIn(min = 48.dp)
+                                .testTag("template-editor-close-controls"),
+                        ) { Text(if (firstFieldEditor) "Batal" else "Selesai") }
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         if (focusBlockOnly && !firstFieldEditor) {
-                            OutlinedButton(
+                            TextButton(
                                 onClick = {
                                     keyboardController?.hide()
                                     focusBlockOnly = false
+                                    outlineOnly = true
                                 },
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                    .testTag("template-editor-show-order"),
-                            ) { Text("Susunan halaman") }
-                        } else if (!firstFieldEditor) {
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("template-editor-show-order"),
+                            ) { Text("Lihat semua lapisan") }
+                        } else if (!firstFieldEditor && !gridSettingsOpen) {
                             OutlinedButton(
                                 onClick = { addMenuExpanded = true },
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                    .testTag("template-add-block"),
-                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("template-add-block"),
                             ) { Text("Blok lainnya") }
                         }
-                        TextButton(
-                            onClick = ::closeControls,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .testTag("template-editor-close-controls"),
-                        ) { Text(if (firstFieldEditor) "Batal" else "Selesai") }
                         if (firstFieldEditor) {
                             Button(
                                 onClick = {
@@ -2132,7 +2047,7 @@ internal fun CustomTemplateEditorScreen(
                         }
                     }
                     firstFieldError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                    if (!firstFieldEditor && !focusBlockOnly) {
+                    if (!firstFieldEditor && !focusBlockOnly && !outlineOnly && !gridSettingsOpen) {
                         CustomBlockTileGrid(
                             options = customBlockPickerOptions.filterNot { option ->
                                 option.kind.isPageFurniture() && blocks.any { it.kind == option.kind }
@@ -2161,7 +2076,6 @@ internal fun CustomTemplateEditorScreen(
                                 Modifier.padding(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
-                                Text("Pengaturan Photo Grid", style = MaterialTheme.typography.titleSmall)
                                 OutlinedTextField(
                                     value = gridLabel,
                                     onValueChange = { gridLabel = it },
@@ -2224,12 +2138,12 @@ internal fun CustomTemplateEditorScreen(
                     modifier = Modifier.fillMaxWidth().testTag("template-editor-step-blocks"),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-            if (focusBlockOnly) {
-                Text("Sesuaikan elemen", style = MaterialTheme.typography.titleMedium)
-            } else if (!firstFieldEditor) {
-                TemplateEditorStepHeading(
-                    "03", "Susunan halaman", "Seret pegangan untuk mengurutkan, atau pilih blok dan gunakan Naik/Turun.",
-                )
+            if (!focusBlockOnly && !firstFieldEditor && !gridSettingsOpen) {
+                if (blocks.isNotEmpty()) Text(
+                    "Seret untuk mengurutkan · ketuk untuk mengedit",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ) else if (outlineOnly) Text("Belum ada elemen. Pilih Tambah untuk mulai.")
                 TemplateBlockOutline(
                     blocks = blocks,
                     selectedBlockId = selectedBlockId,
@@ -2458,6 +2372,7 @@ internal fun CustomTemplateEditorScreen(
 
     newCanvas?.let { canvas ->
         CanvasEditorDialog(
+            documentPalette = documentPalette,
             pageWidthPoints = orientation.pageWidthPoints,
             pageHeightPoints = orientation.pageHeightPoints,
             initial = canvas.canvasElements,
@@ -2477,6 +2392,7 @@ internal fun CustomTemplateEditorScreen(
         blocks.firstOrNull { it.id == blockId }?.let { canvasBlock ->
             val canvasSnapshot = remember(blockId) { canvasBlock.canvasElements }
             CanvasEditorDialog(
+                documentPalette = documentPalette,
                 pageWidthPoints = orientation.pageWidthPoints,
                 pageHeightPoints = orientation.pageHeightPoints,
                 initial = canvasSnapshot,
@@ -2521,6 +2437,7 @@ internal fun CustomTemplateEditorScreen(
                                 }
                                 showPalette = false
                             },
+                            leadingIcon = { StudioPaletteSwatch(palette) },
                             label = { Text(palette.label) },
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                 .testTag("template-document-palette-${palette.name.lowercase()}"),
@@ -2601,35 +2518,6 @@ internal fun CustomTemplateEditorScreen(
 }
 
 @Composable
-private fun TemplateEditorStepHeading(
-    number: String,
-    title: String,
-    description: String,
-    modifier: Modifier = Modifier,
-) {
-    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            number,
-            modifier = Modifier.background(
-                MaterialTheme.colorScheme.primaryContainer,
-                RoundedCornerShape(10.dp),
-            ).padding(horizontal = 11.dp, vertical = 8.dp),
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            style = MaterialTheme.typography.labelLarge,
-        )
-        Spacer(Modifier.width(12.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                description,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-    }
-}
-
-@Composable
 private fun TemplateEditorBlockCard(
     index: Int,
     block: CustomTemplateBlock,
@@ -2666,11 +2554,6 @@ private fun TemplateEditorBlockCard(
                 else -> block.kind.displayName()
             }
             Text("${index + 1}. $blockName", style = MaterialTheme.typography.titleSmall)
-            Text(
-                if (selected) "Dipilih · properti blok aktif" else "Ketuk untuk memilih blok",
-                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.labelSmall,
-            )
             when (block.kind) {
                 CustomTemplateBlockKind.PHOTO_PAIR -> {
                     Text(

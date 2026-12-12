@@ -438,7 +438,10 @@ private fun DraftPreviewPage(
             val y = position.y * page.heightPoints / size.height
             page.editRegions.lastOrNull {
                 x in it.bounds.left..it.bounds.right && y in it.bounds.top..it.bounds.bottom
-            }?.blockId?.let { onSelect?.invoke(it) }
+            }?.blockId.let { owner ->
+                // A manual page is one editable canvas. It may have no flow edit regions.
+                (owner ?: page.manualCanvasBlockId)?.let { onSelect?.invoke(it) }
+            }
         }
     }
     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
