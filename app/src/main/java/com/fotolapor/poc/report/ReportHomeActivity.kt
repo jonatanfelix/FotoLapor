@@ -43,6 +43,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
@@ -1675,7 +1679,7 @@ internal fun ReportHome(
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                 .testTag("create-project-picker"),
                         ) {
-                            Text(selectedProject?.name ?: "Pilih proyek")
+                            Text(if (selectedProject == null) "Pilih proyek" else "Ganti proyek")
                         }
                         DropdownMenu(
                             expanded = projectMenuOpen,
@@ -1714,7 +1718,8 @@ internal fun ReportHome(
                     }
                 }
             }
-            Text("Isi informasi pekerjaan. Draf disimpan di perangkat ini.", style = MaterialTheme.typography.bodyMedium)
+            Text("Isi informasi pekerjaan. Draf disimpan di perangkat ini.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             metadataForm(
                 title = title,
                 onTitle = { title = it; actionError = null },
@@ -1771,35 +1776,66 @@ internal fun ReportHome(
         }
         return
     }
+    val isDashboard = selectedHomeTab == "HOME" && !projectDetailOpen &&
+        detailReportId == null && cameraReportId == null && watermarkSettingsReportId == null
+    val projectList = selectedHomeTab == "PROJECTS" && !projectDetailOpen &&
+        detailReportId == null && cameraReportId == null && watermarkSettingsReportId == null
+    val activeTitle = dashboardReport?.let { report ->
+        if (selectedProjectId == null) "${destinations.activeProjectName} · ${report.title}" else report.title
+    }
+    val openTemplates: () -> Unit = {
+        templatePicker = true
+        actionError = null
+        dashboardActionMessage = null
+    }
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().imePadding()) {
         LazyColumn(
             modifier = Modifier.weight(1f)
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(if (cameraReportId == null) 24.dp else 0.dp)
+                .padding(
+                    horizontal = if (cameraReportId == null) 16.dp else 0.dp,
+                    vertical = if (cameraReportId == null) 12.dp else 0.dp,
+                )
                 .testTag("report-home-list"),
             verticalArrangement = Arrangement.spacedBy(if (cameraReportId == null) 12.dp else 0.dp),
         ) {
         if (cameraReportId == null) {
-            if (selectedHomeTab == "HOME" && !projectDetailOpen && detailReportId == null) {
-            item {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                        Text(
-                            "FOTOLAPOR  /  LAPORAN LAPANGAN",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.labelMedium,
-                        )
-                        Text("FotoLapor", style = MaterialTheme.typography.headlineMedium)
-                        Text(
-                            "Dokumentasi kerja, tersusun menjadi laporan siap dibagikan.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+            if (isDashboard) {
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.primary) {
+                            Box(Modifier.size(38.dp), contentAlignment = Alignment.Center) {
+                                FieldCameraIcon()
+                            }
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text("FotoLapor", style = MaterialTheme.typography.headlineMedium)
+                            Text(
+                                "Tersimpan offline di perangkat ini",
+                                modifier = Modifier.testTag("dashboard-storage-status"),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        androidx.compose.material3.IconButton(
+                            onClick = {
+                                appSettingsOpen = true
+                                selectedHomeTab = "SETTINGS"
+                                settingsSaveStatus = null
+                                settingsSaveError = null
+                            },
+                            modifier = Modifier.testTag("dashboard-settings"),
+                        ) {
+                            Icon(Icons.Filled.Settings, contentDescription = "Pengaturan",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
-            }
             }
             if (projectDetailOpen && selectedProject != null && detailReportId == null &&
                 watermarkSettingsReportId == null && selectedTemplateId == null
@@ -1859,241 +1895,97 @@ internal fun ReportHome(
                     ) { Text("Kembali ke proyek") }
                 }
             } else if (detailReportId == null && watermarkSettingsReportId == null && selectedTemplateId == null) {
-                if (selectedHomeTab == "HOME" || selectedHomeTab == "PROJECTS") {
-                    if (selectedHomeTab == "PROJECTS") {
-                        item { Text("Proyek", modifier = Modifier.testTag("project-list-title"), style = MaterialTheme.typography.titleLarge) }
-                    }
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Column(
-                            Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            if (projects.isEmpty()) {
-                                Text(
-                                    "Belum ada proyek. Tekan + untuk membuat proyek pertama.",
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                            Text(
-                                selectedProject?.let { "Proyek aktif: ${it.name}" } ?: "Belum ada proyek dipilih",
-                                modifier = Modifier.testTag("active-project"),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.labelMedium,
-                            )
-                        }
-                        Button(
-                            onClick = {
-                                projectName = ""
-                                projectError = null
-                                projectDialogOpen = true
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                                .semantics { contentDescription = "Buat proyek baru" }
-                                .testTag("project-create"),
-                            shape = RoundedCornerShape(12.dp),
-                        ) { Text("+ Proyek") }
-                    }
-                }
-                projectLoadError?.let { message ->
+                if (projectList) {
                     item {
-                        Text(message, color = MaterialTheme.colorScheme.error)
-                        OutlinedButton(onClick = ::reload) { Text("Muat ulang proyek") }
+                        Text("Proyek", modifier = Modifier.testTag("project-list-title"),
+                            style = MaterialTheme.typography.headlineMedium)
                     }
                 }
-                items(projects, key = { "project-${it.id}" }) { project ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth()
-                            .clickable { openProject(project) }
-                            .testTag("project-open-${project.id}"),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = RoundedCornerShape(18.dp),
-                    ) {
+                if (isDashboard || projectList) {
+                    stickyHeader {
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                                .padding(vertical = 2.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(project.name, style = MaterialTheme.typography.titleMedium)
+                            Column(Modifier.weight(1f)) {
                                 Text(
-                                    "${reports.count { it.projectId == project.id }} laporan",
+                                    selectedProject?.let { "Proyek aktif: ${it.name}" } ?: "Belum ada proyek dipilih",
+                                    modifier = Modifier.testTag("active-project"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodySmall,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
+                                if (isDashboard && activeTitle != null) {
+                                    Text(
+                                        "Laporan: $activeTitle",
+                                        modifier = Modifier.testTag("dashboard-active-report"),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                             }
                             TextButton(
-                                onClick = { projectToArchive = project },
-                                enabled = !projectArchiveBusy,
-                                modifier = Modifier.heightIn(min = 48.dp).testTag("project-archive-${project.id}"),
-                            ) { Text("⋮") }
-                        }
-                    }
-                }
-                if (archivedProjects.isNotEmpty()) {
-                    item { Text("Proyek terarsip", style = MaterialTheme.typography.titleMedium) }
-                    items(archivedProjects, key = { "archived-project-${it.id}" }) { project ->
-                        Card(
-                            modifier = Modifier.fillMaxWidth()
-                                .clickable { openProject(project) }
-                                .testTag("project-open-archived-${project.id}"),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            shape = RoundedCornerShape(18.dp),
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Text(
-                                    "${project.name} · terarsip",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                TextButton(
-                                    enabled = !projectArchiveBusy,
-                                    onClick = { changeProjectArchive(project.id, false) },
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("project-restore-${project.id}"),
-                                ) { Text("Pulihkan") }
-                            }
-                        }
-                    }
-                }
-                }
-                if (selectedHomeTab == "HOME" || selectedHomeTab == "REPORTS") {
-                    item {
-                        Text(
-                            if (selectedHomeTab == "REPORTS") "Semua laporan" else "Laporan terbaru",
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    }
-                if (selectedHomeTab == "HOME") {
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                        ),
-                        shape = RoundedCornerShape(20.dp),
-                    ) {
-                        Column(
-                            Modifier.fillMaxWidth().padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(
-                                "LAPORAN BARU",
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                            Text("Mulai laporan lapangan", style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "Pilih template, isi detail pekerjaan, lalu lanjutkan dengan kamera.",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            if (reports.none { selectedProjectId == null || it.projectId == selectedProjectId }) {
-                                Text(
-                                    "Belum ada laporan",
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                            Button(
                                 onClick = {
-                                    templatePicker = true
-                                    actionError = null
-                                    dashboardActionMessage = null
+                                    projectName = ""
+                                    projectError = null
+                                    projectDialogOpen = true
                                 },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                    .testTag("dashboard-create-report"),
-                                shape = RoundedCornerShape(12.dp),
-                            ) { Text("Buat laporan") }
+                                modifier = Modifier.heightIn(min = 48.dp)
+                                    .semantics { contentDescription = "Buat proyek baru" }
+                                    .testTag("project-create"),
+                            ) {
+                                Icon(Icons.Filled.Add, contentDescription = null)
+                                Text("Proyek")
+                            }
+                        }
+                    }
+                    projectLoadError?.let { message ->
+                        item {
+                            Text(message, color = MaterialTheme.colorScheme.error)
+                            OutlinedButton(onClick = ::reload) { Text("Muat ulang proyek") }
                         }
                     }
                 }
-                }
-                if (selectedHomeTab == "HOME") {
-                item {
-                    val activeReportTitle = dashboardReport?.let { report ->
-                        if (selectedProjectId == null) {
-                            "${destinations.activeProjectName} · ${report.title}"
-                        } else report.title
-                    }
-                    if (activeReportTitle != null) {
-                        // R26: with a valid active report, continuing with the camera is
-                        // the one dominant action on Home.
-                        Button(
-                            onClick = ::openDashboardCamera,
-                            enabled = !loading,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                                .testTag("dashboard-capture"),
-                            shape = RoundedCornerShape(12.dp),
-                        ) {
-                            Text("Ambil foto · $activeReportTitle", maxLines = 1)
-                        }
-                    } else {
-                        OutlinedButton(
-                            onClick = ::openDashboardCamera,
-                            enabled = !loading,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                .testTag("dashboard-capture"),
-                        ) {
-                            Text("Ambil foto · pilih laporan dulu", maxLines = 1)
-                        }
-                    }
-                }
-                item {
-                    OutlinedButton(
-                        onClick = { selectedHomeTab = "REPORTS" },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("dashboard-all-reports"),
-                    ) { Text("Lihat semua laporan") }
-                }
-                item {
-                    OutlinedButton(
-                        onClick = {
-                            templatePicker = true
-                            actionError = null
-                            dashboardActionMessage = null
-                        },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("dashboard-template-library"),
-                    ) { Text("Template") }
-                }
-                item {
-                    OutlinedButton(
-                        onClick = {
-                            appSettingsOpen = true
-                            selectedHomeTab = "SETTINGS"
-                            settingsSaveStatus = null
-                            settingsSaveError = null
-                        },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .testTag("dashboard-settings"),
-                    ) { Text("Pengaturan") }
-                }
-                item {
-                    Text(
-                        "Data disimpan di perangkat ini dan fitur inti tersedia offline.",
-                        modifier = Modifier.testTag("dashboard-storage-status"),
-                    )
-                }
-                dashboardActionMessage?.let { message ->
+                if (isDashboard) {
                     item {
-                        Text(
-                            message,
-                            color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.testTag("dashboard-action-message")
-                                .semantics { liveRegion = LiveRegionMode.Polite },
+                        DashboardActions(
+                            activeTitle = activeTitle,
+                            cameraEnabled = !loading && !projectArchiveBusy && !selectingReport,
+                            onCapture = ::openDashboardCamera,
+                            onCreate = openTemplates,
                         )
                     }
-                }
-                }
+                    dashboardActionMessage?.let { message ->
+                        item {
+                            Text(
+                                message,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.testTag("dashboard-action-message")
+                                    .semantics { liveRegion = LiveRegionMode.Polite },
+                            )
+                        }
+                    }
+                    item {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text("Laporan terbaru", modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.titleLarge)
+                            TextButton(
+                                onClick = { selectedHomeTab = "REPORTS" },
+                                modifier = Modifier.weight(1f, fill = false).heightIn(min = 48.dp)
+                                    .testTag("dashboard-all-reports"),
+                            ) { Text("Lihat semua laporan") }
+                        }
+                    }
+                } else if (selectedHomeTab == "REPORTS") {
+                    item { Text("Semua laporan", style = MaterialTheme.typography.headlineMedium) }
                 }
             } else if (detailReportId == null) {
                 item { Text("Laporan", style = MaterialTheme.typography.titleLarge) }
@@ -2515,6 +2407,28 @@ internal fun ReportHome(
                     ) { Text("Muat ulang daftar") }
                 }
             }
+            projectList -> {
+                if (projects.isEmpty()) {
+                    item { Text("Belum ada proyek. Tekan + untuk membuat proyek pertama.") }
+                }
+            }
+            isDashboard && visibleReports.isEmpty() -> {
+                item {
+                    Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.medium) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text("Belum ada laporan", style = MaterialTheme.typography.titleMedium)
+                            Text("Mulai dari template, lalu tambahkan foto pekerjaan.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            TextButton(onClick = openTemplates, modifier = Modifier.heightIn(min = 48.dp)
+                                .testTag("dashboard-template-library")) { Text("Pilih template bawaan") }
+                        }
+                    }
+                }
+            }
             visibleReports.isEmpty() -> {
                 item {
                     Card(
@@ -2646,6 +2560,79 @@ internal fun ReportHome(
                     }
                 }
 
+            }
+        }
+        if (isDashboard && (visibleReports.isNotEmpty() || loadError != null || loading)) {
+            item {
+                TextButton(onClick = openTemplates, modifier = Modifier.heightIn(min = 48.dp)
+                    .testTag("dashboard-template-library")) { Text("Template") }
+            }
+        }
+        if (isDashboard || projectList) {
+            if (isDashboard && projects.isNotEmpty()) {
+                item { Text("Proyek", style = MaterialTheme.typography.titleLarge) }
+            }
+            items(projects, key = { "project-${it.id}" }) { project ->
+                Card(
+                    modifier = Modifier.fillMaxWidth()
+                        .clickable { openProject(project) }
+                        .testTag("project-open-${project.id}"),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = RoundedCornerShape(18.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(Icons.Filled.List, contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(project.name, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "${reports.count { it.projectId == project.id }} laporan",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        TextButton(
+                            onClick = { projectToArchive = project },
+                            enabled = !projectArchiveBusy,
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("project-archive-${project.id}"),
+                        ) {
+                            Icon(Icons.Filled.MoreVert, contentDescription = "Arsipkan ${project.name}")
+                        }
+                    }
+                }
+            }
+            if (archivedProjects.isNotEmpty()) {
+                item { Text("Proyek terarsip", style = MaterialTheme.typography.titleMedium) }
+                items(archivedProjects, key = { "archived-project-${it.id}" }) { project ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth()
+                            .clickable { openProject(project) }
+                            .testTag("project-open-archived-${project.id}"),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        shape = RoundedCornerShape(18.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                "${project.name} · terarsip",
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButton(
+                                enabled = !projectArchiveBusy,
+                                onClick = { changeProjectArchive(project.id, false) },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("project-restore-${project.id}"),
+                            ) { Text("Pulihkan") }
+                        }
+                    }
+                }
             }
         }
         }
@@ -3311,7 +3298,7 @@ private fun FotoLaporBottomNavigation(
             NavigationBarItem(
                 selected = selectedDestination == "PROJECTS",
                 onClick = { onSelect("PROJECTS") },
-                icon = { Text("▦", fontSize = 20.sp) },
+                icon = { Icon(Icons.Filled.List, contentDescription = null) },
                 label = { Text("Proyek", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.testTag("bottom-nav-projects"),
                 colors = NavigationBarItemDefaults.colors(
@@ -3331,7 +3318,7 @@ private fun FotoLaporBottomNavigation(
                             Modifier.size(46.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("📷", fontSize = 19.sp)
+                            FieldCameraIcon()
                         }
                     }
                 },
@@ -3356,7 +3343,7 @@ private fun FotoLaporBottomNavigation(
             NavigationBarItem(
                 selected = selectedDestination == "TEMPLATES",
                 onClick = { onSelect("TEMPLATES") },
-                icon = { Text("▧", fontSize = 20.sp) },
+                icon = { FieldTemplateIcon() },
                 label = { Text("Template", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.testTag("bottom-nav-templates"),
                 colors = NavigationBarItemDefaults.colors(

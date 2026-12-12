@@ -406,6 +406,11 @@ class ReportHomeProjectInstrumentedTest {
             composeRule.waitUntil(10_000L) {
                 composeRule.onAllNodes(hasText("Proyek aktif: Proyek Baru")).fetchSemanticsNodes().isNotEmpty()
             }
+            // Switching to an empty project must not expose the previous report as a capture target.
+            composeRule.onNodeWithTag("dashboard-create-report").assertIsDisplayed()
+            composeRule.onAllNodes(hasTestTag("dashboard-active-report")).fetchSemanticsNodes().let {
+                assertTrue("Previous project's report must not appear on the dashboard", it.isEmpty())
+            }
             home.performScrollToNode(hasTestTag("dashboard-capture"))
             composeRule.onNodeWithTag("dashboard-capture").assertTextEquals("Ambil foto · pilih laporan dulu")
             composeRule.onNodeWithTag("bottom-nav-camera").performClick()
