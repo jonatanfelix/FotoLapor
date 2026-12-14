@@ -82,7 +82,7 @@ class ProjectRoomMigrationInstrumentedTest {
             try {
                 assertEquals(2, upgraded.reportDao().all().size)
                 val database = upgraded.openHelper.writableDatabase
-                assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+                assertEquals(13, scalarInt(database, "PRAGMA user_version"))
                 assertEquals(1, scalarInt(database, "SELECT COUNT(*) FROM projects"))
                 assertEquals(
                     1,
@@ -133,7 +133,7 @@ class ProjectRoomMigrationInstrumentedTest {
         try {
             assertTrue(runBlocking { upgraded.reportDao().all().isEmpty() })
             val database = upgraded.openHelper.writableDatabase
-            assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+            assertEquals(13, scalarInt(database, "PRAGMA user_version"))
             assertEquals(0, scalarInt(database, "SELECT COUNT(*) FROM projects"))
             assertEquals(0, scalarInt(database, "SELECT COUNT(*) FROM reports"))
             assertTrue(foreignKeyViolations(database).isEmpty())
@@ -157,7 +157,7 @@ class ProjectRoomMigrationInstrumentedTest {
         var upgraded = ReportDatabase.open(context, name)
         try {
             val database = upgraded.openHelper.writableDatabase
-            assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+            assertEquals(13, scalarInt(database, "PRAGMA user_version"))
             assertEquals(reportsBefore, rows(database, "reports", reportsBefore.first().keys.toList()))
             assertEquals(0, scalarInt(database, "SELECT COUNT(*) FROM report_field_values"))
             assertTrue(foreignKeyViolations(database).isEmpty())
@@ -257,7 +257,7 @@ class ProjectRoomMigrationInstrumentedTest {
         val retried = ReportDatabase.open(context, name)
         try {
             val database = retried.openHelper.writableDatabase
-            assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+            assertEquals(13, scalarInt(database, "PRAGMA user_version"))
             assertEquals(reportBefore, rows(database, "reports", reportBefore.first().keys.toList()))
             assertEquals(photosBefore, rows(database, "photos", photosBefore.first().keys.toList()))
             assertEquals(0, scalarInt(database, "SELECT COUNT(*) FROM report_field_values"))
@@ -341,7 +341,7 @@ class ProjectRoomMigrationInstrumentedTest {
         val retried = ReportDatabase.open(context, name)
         try {
             val database = retried.openHelper.writableDatabase
-            assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+            assertEquals(13, scalarInt(database, "PRAGMA user_version"))
             assertEquals(reportBefore, rows(database, "reports", reportBefore.first().keys.toList()))
             assertEquals(photosBefore, rows(database, "photos", photosBefore.first().keys.toList()))
             assertTrue(foreignKeyViolations(database).isEmpty())
@@ -415,7 +415,7 @@ class ProjectRoomMigrationInstrumentedTest {
             try {
                 assertEquals(2, migrated.reportDao().all().size)
                 val database = migrated.openHelper.writableDatabase
-                assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+                assertEquals(13, scalarInt(database, "PRAGMA user_version"))
                 assertEquals(1, scalarInt(database, "SELECT COUNT(*) FROM projects"))
                 assertTrue(foreignKeyViolations(database).isEmpty())
                 val migratedReports = rows(database, "reports")
@@ -456,7 +456,7 @@ class ProjectRoomMigrationInstrumentedTest {
             val reports = reopened.reportDao().all()
             assertEquals(2, reports.size)
             val database = reopened.openHelper.writableDatabase
-            assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+            assertEquals(13, scalarInt(database, "PRAGMA user_version"))
             assertEquals(
                 "07a55d86afcb1958c4ef9f86c7a2b3da",
                 scalarText(database, "SELECT identity_hash FROM room_master_table WHERE id=42"),
@@ -534,7 +534,7 @@ class ProjectRoomMigrationInstrumentedTest {
         val retried = ReportDatabase.open(context, name)
         try {
             val database = retried.openHelper.writableDatabase
-            assertEquals(11, scalarInt(database, "PRAGMA user_version"))
+            assertEquals(13, scalarInt(database, "PRAGMA user_version"))
             assertEquals(reportBefore, rows(database, "reports", reportBefore.first().keys.toList()))
             assertEquals(photosBefore, rows(database, "photos", photosBefore.first().keys.toList()))
             assertTrue(foreignKeyViolations(database).isEmpty())

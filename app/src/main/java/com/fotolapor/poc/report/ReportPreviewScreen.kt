@@ -2,9 +2,9 @@ package com.fotolapor.poc.report
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import android.app.Activity
-import android.content.ClipData
 import android.content.Intent
-import androidx.core.content.FileProvider
+import android.view.View
+import android.view.ViewTreeObserver
 
 import android.graphics.Bitmap
 import androidx.work.WorkInfo
@@ -38,6 +38,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
@@ -74,6 +75,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -110,6 +112,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -141,7 +145,7 @@ internal enum class PreviewPrimaryActionKind {
     CREATE_PDF,
     RELOAD_PREVIEW,
     OPEN_WARNINGS,
-    SAVE_PDF,
+    CREATE_AND_SHARE_PDF,
     SHARE_PDF,
     NONE,
 }
@@ -152,12 +156,7 @@ internal data class PreviewPrimaryState(
     val kind: PreviewPrimaryActionKind,
 )
 
-/**
- * Single authoritative mapping from export/destination state to the pinned
- * primary action. Sharing is only offered after the destination copy has
- * SUCCEEDED; a verified private PDF without a saved destination must go
- * through SAVE_PDF (stage + picker), never to shareSavedPdf().
- */
+/** Save remains a separate action. Sharing never requires a public copy. */
 internal fun resolvePreviewPrimaryAction(
     pointerLoaded: Boolean,
     pageReady: Boolean,
@@ -168,26 +167,21 @@ internal fun resolvePreviewPrimaryAction(
     exportStale: Boolean,
     destinationStatus: ProductPdfDestinationStatus?,
     destinationInProgress: Boolean,
+    shareOnDemand: Boolean = false,
+    sharing: Boolean = false,
 ): PreviewPrimaryState = when {
-    destinationInProgress -> PreviewPrimaryState("Menyimpan…", false, PreviewPrimaryActionKind.NONE)
-    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.COPYING ->
+    sharing -> PreviewPrimaryState("Menyiapkan PDF…", false, PreviewPrimaryActionKind.NONE)
+    destinationInProgress || destinationStatus == ProductPdfDestinationStatus.COPYING ->
         PreviewPrimaryState("Menyimpan…", false, PreviewPrimaryActionKind.NONE)
-    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.SUCCEEDED ->
-        PreviewPrimaryState("Bagikan PDF", true, PreviewPrimaryActionKind.SHARE_PDF)
-    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.DESTINATION_PERMISSION_REQUIRED ->
-        PreviewPrimaryState("Pilih lokasi lagi", true, PreviewPrimaryActionKind.SAVE_PDF)
-    verifiedPdfPresent && destinationStatus == ProductPdfDestinationStatus.AWAITING_DESTINATION ->
-        PreviewPrimaryState("Pilih lokasi penyimpanan", true, PreviewPrimaryActionKind.SAVE_PDF)
-    verifiedPdfPresent ->
-        PreviewPrimaryState("Simpan PDF", true, PreviewPrimaryActionKind.SAVE_PDF)
-    exportStale ->
-        PreviewPrimaryState("Muat ulang preview", true, PreviewPrimaryActionKind.RELOAD_PREVIEW)
+    exportStale -> PreviewPrimaryState("Muat ulang preview", true, PreviewPrimaryActionKind.RELOAD_PREVIEW)
     exportActive -> PreviewPrimaryState("Membuat PDF…", false, PreviewPrimaryActionKind.NONE)
     !pointerLoaded -> PreviewPrimaryState("Memuat…", false, PreviewPrimaryActionKind.NONE)
     pageLoadFailed -> PreviewPrimaryState("Buat PDF", false, PreviewPrimaryActionKind.NONE)
+    verifiedPdfPresent -> PreviewPrimaryState("Bagikan PDF", true, PreviewPrimaryActionKind.SHARE_PDF)
     pendingWarningCount > 0 ->
         PreviewPrimaryState("Periksa peringatan", true, PreviewPrimaryActionKind.OPEN_WARNINGS)
-    !pageReady -> PreviewPrimaryState("Buat PDF", false, PreviewPrimaryActionKind.NONE)
+    !pageReady -> PreviewPrimaryState("Memuat…", false, PreviewPrimaryActionKind.NONE)
+    shareOnDemand -> PreviewPrimaryState("Bagikan PDF", true, PreviewPrimaryActionKind.CREATE_AND_SHARE_PDF)
     else -> PreviewPrimaryState("Buat PDF", true, PreviewPrimaryActionKind.CREATE_PDF)
 }
 
@@ -203,6 +197,7 @@ internal fun ReportPreviewScreen(
     destinationPickerResult: ProductPdfDestinationPickerResult?,
     onDestinationPickerResultConsumed: (sequence: Long) -> Unit,
     onLaunchProductPdfDestination: (reportId: String, jobId: String, intent: Intent) -> Unit,
+    shareOnDemand: Boolean = false,
     onBack: () -> Unit,
 ) {
     var refreshToken by rememberSaveable(reportId) { mutableIntStateOf(0) }
@@ -227,6 +222,10 @@ internal fun ReportPreviewScreen(
     var destinationRecord by remember(reportId) { mutableStateOf<ProductPdfDestinationRecord?>(null) }
     var destinationActionError by remember(reportId) { mutableStateOf<String?>(null) }
     var destinationActionInProgress by remember(reportId) { mutableStateOf(false) }
+    // Never restore a request to open another app after navigation, process death or rotation.
+    var sharing by remember(reportId) { mutableStateOf(false) }
+    var shareError by remember(reportId, refreshToken) { mutableStateOf<String?>(null) }
+    val previewView = LocalView.current
     val exportScope = rememberCoroutineScope()
     val evidenceContext = LocalContext.current.applicationContext
     var evidencePackageMessage by remember(reportId) { mutableStateOf<String?>(null) }
@@ -455,24 +454,29 @@ internal fun ReportPreviewScreen(
         }
     }
 
+    suspend fun queueExport(request: PendingProductPdfExport): ProductPdfExportJobPointer {
+        productPdfExporter.validateCurrentRevision(request.compilation, request.orderedPhotos)
+        val pointer = exportCoordinator.startNew(
+            report = request.report,
+            compilation = request.compilation,
+            orderedPhotoSources = request.orderedPhotos,
+            acceptedWarningIds = request.acceptedWarningIds,
+            maxImageEdgePixels = request.maxImageEdgePixels,
+        )
+        verifiedPdf = null
+        latestPointer = pointer
+        pointerLoaded = true
+        return pointer
+    }
+
     fun submitProductPdfExport(request: PendingProductPdfExport) {
+        if (sharing || destinationActionInProgress) return
+        shareError = null
         exportActionError = null
         exportActionIsStale = false
         exportScope.launch {
             try {
-                productPdfExporter.validateCurrentRevision(
-                    request.compilation,
-                    request.orderedPhotos,
-                )
-                val pointer = exportCoordinator.startNew(
-                    report = request.report,
-                    compilation = request.compilation,
-                    orderedPhotoSources = request.orderedPhotos,
-                    acceptedWarningIds = request.acceptedWarningIds,
-                    maxImageEdgePixels = request.maxImageEdgePixels,
-                )
-                latestPointer = pointer
-                pointerLoaded = true
+                queueExport(request)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: StaleProductPreviewException) {
@@ -482,6 +486,71 @@ internal fun ReportPreviewScreen(
                 exportActionError = "Snapshot ekspor belum tersimpan. Periksa ruang penyimpanan lalu coba lagi."
             } catch (failure: Exception) {
                 exportActionError = "Ekspor belum dapat dijadwalkan. Data laporan dan foto asli tetap tersimpan."
+            }
+        }
+    }
+
+    // One explicit tap owns exactly one attempt. A failed/cancelled job never falls back
+    // to an older successful PDF, and a later WorkManager observer cannot open a chooser.
+    fun shareProductPdf(fresh: PendingProductPdfExport? = null, sourceWindow: View = previewView) {
+        if (sharing || destinationActionInProgress) return
+        val preview = (state as? PreviewLoadState.Ready) ?: return
+        val attempt = latestPointer
+        // Compose Dialog uses a different window: the activity deliberately loses focus.
+        // Bind the gesture to its actual view. Neither a closed dialog nor a resumed
+        // activity can inherit a share requested by a different foreground window.
+        val fromDialog = sourceWindow !== previewView
+        if (fullScreenPreview != fromDialog || !sourceWindow.isAttachedToWindow ||
+            !sourceWindow.hasWindowFocus()
+        ) return
+        sharing = true
+        shareError = null
+        exportActionError = null
+        exportScope.launch {
+            val tree = sourceWindow.viewTreeObserver
+            var lostFocus = false
+            val watchFocus = ViewTreeObserver.OnWindowFocusChangeListener { focused ->
+                if (!focused) lostFocus = true
+            }
+            tree.addOnWindowFocusChangeListener(watchFocus)
+            try {
+                val pointer = if (fresh != null) {
+                    val queued = queueExport(fresh)
+                    val finished = withTimeoutOrNull(180_000L) {
+                        workManager.getWorkInfosByTagFlow(
+                            ProductPdfExportCoordinator.attemptTag(queued.attemptId),
+                        ).first { infos -> infos.singleOrNull()?.state?.isFinished == true }.single()
+                    }
+                    if (finished?.state != WorkInfo.State.SUCCEEDED) {
+                        shareError = "PDF terbaru belum siap. Tidak ada yang dibagikan. Coba lagi."
+                        return@launch
+                    }
+                    queued
+                } else {
+                    checkNotNull(attempt)
+                }
+                val chooser = verifiedProductPdfChooser(
+                    appContext, photoRepository, destinationCoordinator, preview.report, pointer,
+                )
+                currentCoroutineContext().ensureActive()
+                if (latestPointer != pointer || state !== preview || fullScreenPreview != fromDialog ||
+                    lostFocus || !sourceWindow.isAttachedToWindow || !sourceWindow.hasWindowFocus()
+                ) {
+                    shareError = "Pratinjau berubah atau ditutup. Ketuk Bagikan PDF lagi."
+                    return@launch
+                }
+                uiContext.startActivity(chooser)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: android.content.ActivityNotFoundException) {
+                shareError = "Menu berbagi tidak tersedia. Simpan PDF atau coba lagi."
+            } catch (_: Exception) {
+                verifiedPdf = null
+                exportActionIsStale = true
+                shareError = "PDF terbaru belum bisa diverifikasi. Muat ulang pratinjau lalu coba lagi."
+            } finally {
+                if (tree.isAlive) tree.removeOnWindowFocusChangeListener(watchFocus)
+                sharing = false
             }
         }
     }
@@ -537,7 +606,8 @@ internal fun ReportPreviewScreen(
                     Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                         addCategory(Intent.CATEGORY_OPENABLE)
                         type = "application/pdf"
-                        putExtra(Intent.EXTRA_TITLE, "FotoLapor-$reportId.pdf")
+                        val report = active.snapshot.report
+                        putExtra(Intent.EXTRA_TITLE, reportPdfDisplayName(report.title, report.jobDate))
                     },
                 )
             } catch (cancelled: CancellationException) {
@@ -556,45 +626,9 @@ internal fun ReportPreviewScreen(
         }
     }
 
-    fun shareSavedPdf() {
-        val completed = destinationRecord
-        if (completed?.status != ProductPdfDestinationStatus.SUCCEEDED || destinationActionInProgress) return
-        destinationActionInProgress = true
-        destinationActionError = null
-        exportScope.launch {
-            try {
-                val pointer = checkNotNull(latestPointer)
-                check(pointer.jobId == completed.jobId && completed.reportId == reportId)
-                val active = photoRepository.currentProductPdf(appContext, reportId, pointer.attemptId)
-                check(active.sha256 == completed.pdfSha256)
-                val privatePdf = withContext(Dispatchers.IO) {
-                    destinationCoordinator.verifiedPrivatePdf(completed)
-                }
-                val uri = FileProvider.getUriForFile(
-                    uiContext,
-                    "${appContext.packageName}.product-pdf-share",
-                    privatePdf,
-                )
-                val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "application/pdf"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    clipData = ClipData.newUri(appContext.contentResolver, "FotoLapor PDF", uri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                uiContext.startActivity(Intent.createChooser(sendIntent, "Bagikan PDF"))
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                destinationActionError =
-                    "PDF belum dapat dibagikan. Pilih lokasi baru untuk memastikan salinan lengkap."
-            } finally {
-                destinationActionInProgress = false
-            }
-        }
-    }
-
-
     LaunchedEffect(reportId, refreshToken) {
+        exportActionIsStale = false
+        exportActionError = null
         state = PreviewLoadState.Loading
         pageIndex = 0
         loadedPage = null
@@ -765,7 +799,7 @@ internal fun ReportPreviewScreen(
     var primaryLabel by remember(reportId) { mutableStateOf("Buat PDF") }
     var primaryEnabled by remember(reportId) { mutableStateOf(false) }
     var primaryKind by remember(reportId) { mutableStateOf(PreviewPrimaryActionKind.NONE) }
-    var primaryTarget by remember(reportId) { mutableStateOf<(() -> Unit)?>(null) }
+    var primaryTarget by remember(reportId) { mutableStateOf<((View) -> Unit)?>(null) }
     var warningsOpen by remember(
         compilation?.snapshot?.reportId,
         compilation?.snapshot?.reportRevision,
@@ -797,14 +831,20 @@ internal fun ReportPreviewScreen(
                     )
                 }
                 Text(
-                    (state as? PreviewLoadState.Ready)?.report?.title?.takeIf { it.isNotBlank() }
-                        ?: "Pratinjau laporan",
+                    ready?.report?.title?.takeIf { it.isNotBlank() }?.let { "Preview · $it" }
+                        ?: "Preview laporan",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).semantics { heading() },
                 )
+                if (currentPage != null) {
+                    IconButton(
+                        onClick = { fullScreenPreview = true },
+                        modifier = Modifier.size(48.dp).testTag("preview-fullscreen"),
+                    ) { Icon(Icons.Filled.Search, "Preview layar penuh") }
+                }
                 Box {
                     androidx.compose.material3.IconButton(
                         onClick = { headerMenuOpen = true },
@@ -831,7 +871,7 @@ internal fun ReportPreviewScreen(
                             )
                         }
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text("Muat ulang pratinjau") },
+                            text = { Text("Muat ulang preview") },
                             onClick = { headerMenuOpen = false; refreshToken++; pageIndex = 0 },
                             modifier = Modifier.testTag("preview-refresh"),
                         )
@@ -883,7 +923,6 @@ internal fun ReportPreviewScreen(
                     val pageDescription = activePage?.accessibilityDescription(
                         pageNumber = boundedPageIndex + 1,
                         pageCount = totalPages,
-                        photos = current.orderedPhotos.associateBy { it.id },
                     ).orEmpty()
                     val templateImagesReady = currentTemplateImageParts.all { it in templatePreviewImages }
                     val pageLoadMessage = pageLoadError ?: templatePreviewImageError
@@ -893,7 +932,7 @@ internal fun ReportPreviewScreen(
                     val exportWarningsAccepted = compiled.warnings.all { it.id in acceptedWarnings }
                     val exportActive = workInfo?.state?.let { !it.isFinished } == true
                     val canExportPdf = pageReady && pageLoadMessage == null && exportWarningsAccepted &&
-                        pointerLoaded && !exportActive
+                        pointerLoaded && !exportActive && !sharing && !destinationActionInProgress
 
                     var reviewRequested by remember(compiled) { mutableStateOf(false) }
                     if (compiled.warnings.isNotEmpty()) {
@@ -1000,17 +1039,15 @@ internal fun ReportPreviewScreen(
                             }
                         }
                     }
+                    fun currentExport() = PendingProductPdfExport(
+                        report = current.report,
+                        compilation = compiled,
+                        orderedPhotos = current.orderedPhotos,
+                        acceptedWarningIds = acceptedWarnings.toList(),
+                        maxImageEdgePixels = (compiled.snapshot.autoQuality ?: defaultPdfImageQuality).maxImageEdgePixels,
+                    )
                     fun startProductPdfExport() {
-                        if (!canExportPdf) return
-                        submitProductPdfExport(
-                            PendingProductPdfExport(
-                                report = current.report,
-                                compilation = compiled,
-                                orderedPhotos = current.orderedPhotos,
-                                acceptedWarningIds = acceptedWarnings.toList(),
-                                maxImageEdgePixels = defaultPdfImageQuality.maxImageEdgePixels,
-                            ),
-                        )
+                        if (canExportPdf) submitProductPdfExport(currentExport())
                     }
                     val primaryState = resolvePreviewPrimaryAction(
                         pointerLoaded = pointerLoaded,
@@ -1022,8 +1059,10 @@ internal fun ReportPreviewScreen(
                         exportStale = exportActionIsStale,
                         destinationStatus = destinationRecord?.status,
                         destinationInProgress = destinationActionInProgress,
+                        shareOnDemand = shareOnDemand,
+                        sharing = sharing,
                     )
-                    val currentPrimaryAction by androidx.compose.runtime.rememberUpdatedState {
+                    val currentPrimaryAction by androidx.compose.runtime.rememberUpdatedState { sourceWindow: View ->
                         when (primaryState.kind) {
                             PreviewPrimaryActionKind.CREATE_PDF -> startProductPdfExport()
                             PreviewPrimaryActionKind.RELOAD_PREVIEW -> {
@@ -1034,8 +1073,8 @@ internal fun ReportPreviewScreen(
                                 warningsOpen = true
                                 reviewRequested = true
                             }
-                            PreviewPrimaryActionKind.SAVE_PDF -> requestPdfDestination()
-                            PreviewPrimaryActionKind.SHARE_PDF -> shareSavedPdf()
+                            PreviewPrimaryActionKind.CREATE_AND_SHARE_PDF -> shareProductPdf(currentExport(), sourceWindow)
+                            PreviewPrimaryActionKind.SHARE_PDF -> shareProductPdf(sourceWindow = sourceWindow)
                             PreviewPrimaryActionKind.NONE -> Unit
                         }
                     }
@@ -1198,17 +1237,26 @@ internal fun ReportPreviewScreen(
                         pdfReady = workInfo?.state == WorkInfo.State.SUCCEEDED && verifiedPdf != null,
                         record = destinationRecord,
                         actionError = destinationActionError,
-                        actionInProgress = destinationActionInProgress,
+                        actionInProgress = destinationActionInProgress || sharing,
                         onSave = ::requestPdfDestination,
-                        onShare = ::shareSavedPdf,
+                        onShare = { shareProductPdf() },
                     )
                 }
             }
         }
                 }
             if (primaryTarget != null && state is PreviewLoadState.Ready) {
+                shareError?.let { message ->
+                    Text(
+                        message,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.testTag("product-pdf-share-error")
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
                 Button(
-                    onClick = { primaryTarget?.invoke() },
+                    onClick = { primaryTarget?.invoke(previewView) },
                     enabled = primaryEnabled,
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -1236,104 +1284,66 @@ internal fun ReportPreviewScreen(
         val pageReady = fullPage != null &&
             fullPagePhotos.all { it in pageBitmaps } &&
             fullPageImages.all { it in templatePreviewImages }
+        val failure = pageLoadError ?: templatePreviewImageError
         Dialog(
             onDismissRequest = { fullScreenPreview = false },
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-            ) {
+            val dialogView = LocalView.current
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(
-                    modifier = Modifier.fillMaxSize()
-                        .windowInsetsPadding(WindowInsets.safeDrawing)
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                "Preview penuh",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Text(
-                                "DATA LAPORAN · ${ready?.report?.title.orEmpty()}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        TextButton(
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
                             onClick = { fullScreenPreview = false },
-                            modifier = Modifier.testTag("preview-fullscreen-close"),
-                        ) { Text("Tutup") }
-                    }
-                    Text(
-                        "Halaman ${fullPageIndex + 1} dari ${pages.size}",
-                        modifier = Modifier.testTag("preview-fullscreen-page-indicator"),
-                    )
-                    BoxWithConstraints(
-                        modifier = Modifier.fillMaxWidth().weight(1f),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        when {
-                            fullPage == null -> Text("Halaman preview tidak tersedia.")
-                            !pageReady -> CircularProgressIndicator()
-                            else -> {
-                                val aspectRatio = fullPage.widthPoints / fullPage.heightPoints
-                                val pageWidth = minOf(maxWidth, maxHeight * aspectRatio)
-                                Canvas(
-                                    modifier = Modifier.width(pageWidth)
-                                        .aspectRatio(aspectRatio)
-                                        .previewPaper()
-                                        .testTag("preview-fullscreen-page")
-                                        .semantics {
-                                            contentDescription = "Halaman ${fullPageIndex + 1} dari ${pages.size}"
-                                            role = Role.Image
-                                        },
-                                ) {
-                                    val scale = minOf(
-                                        size.width / fullPage.widthPoints,
-                                        size.height / fullPage.heightPoints,
-                                    )
-                                    drawIntoCanvas { canvas ->
-                                        TemplatePagePreviewRenderer.draw(
-                                            canvas = canvas.nativeCanvas,
-                                            page = fullPage,
-                                            scaleX = scale,
-                                            scaleY = scale,
-                                            previewImages = templatePreviewImages,
-                                            photoBitmaps = pageBitmaps,
-                                            pageIndex = fullPageIndex,
-                                            pageCount = pages.size,
-                                        )
-                                    }
-                                }
-                            }
+                            modifier = Modifier.size(48.dp).testTag("preview-fullscreen-close"),
+                        ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Kembali") }
+                        Column(Modifier.weight(1f)) {
+                            Text("Preview · Laporan", style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                ready?.report?.title.orEmpty(), style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = { pageIndex = (fullPageIndex - 1).coerceAtLeast(0) },
-                            enabled = fullPageIndex > 0,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .testTag("preview-fullscreen-previous"),
-                        ) { Text("Sebelumnya") }
-                        OutlinedButton(
-                            onClick = { pageIndex = (fullPageIndex + 1).coerceAtMost(pages.lastIndex) },
-                            enabled = fullPageIndex < pages.lastIndex,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .testTag("preview-fullscreen-next"),
-                        ) { Text("Berikutnya") }
+                    if (pageReady && fullPage != null && failure == null) {
+                        DocumentPageViewport(
+                            page = fullPage, images = templatePreviewImages, photos = pageBitmaps,
+                            index = fullPageIndex, count = pages.size, onPage = { pageIndex = it },
+                            description = fullPage.accessibilityDescription(
+                                pageNumber = fullPageIndex + 1, pageCount = pages.size,
+                            ),
+                            tag = "preview-fullscreen", modifier = Modifier.fillMaxWidth().weight(1f),
+                        )
+                    } else Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                        when {
+                            failure != null -> Column(Modifier.verticalScroll(rememberScrollState())) {
+                                Text(failure, color = MaterialTheme.colorScheme.error)
+                                OutlinedButton(onClick = { pageImageRetry++ }) { Text("Muat ulang halaman") }
+                            }
+                            fullPage == null && state !is PreviewLoadState.Loading -> Text("Halaman tidak tersedia.")
+                            else -> CircularProgressIndicator()
+                        }
+                    }
+                    shareError?.let { Text(it, color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("preview-fullscreen-error")) }
+                    if (primaryTarget != null && ready != null && pageReady && failure == null) {
+                        // Delegate to the very same warning, revision, and verified-file checks as the main screen.
+                        Button(
+                            onClick = {
+                                if (primaryKind == PreviewPrimaryActionKind.OPEN_WARNINGS ||
+                                    primaryKind == PreviewPrimaryActionKind.RELOAD_PREVIEW
+                                ) fullScreenPreview = false
+                                primaryTarget?.invoke(dialogView)
+                            },
+                            enabled = primaryEnabled,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                                .testTag("preview-fullscreen-action"),
+                        ) { Text(primaryLabel, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center) }
                     }
                 }
             }
@@ -1581,7 +1591,7 @@ private fun ProductPdfDestinationControls(
                 )
             }
             ProductPdfDestinationStatus.AWAITING_DESTINATION -> Text(
-                "Pemilihan lokasi dibatalkan. PDF privat tetap tersimpan dan siap dicoba lagi.",
+                "PDF tersimpan di FotoLapor. Pilih lokasi jika perlu salinan lain.",
                 modifier = Modifier.testTag("product-pdf-destination-awaiting")
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
@@ -1645,15 +1655,15 @@ private fun ReportPreviewBlockingError?.toUserMessage(): String = when (this) {
 private fun com.fotolapor.poc.layout.LayoutPage.accessibilityDescription(
     pageNumber: Int,
     pageCount: Int,
-    photos: Map<String, PhotoEntity>,
 ): String = buildString {
     append("Halaman $pageNumber dari $pageCount. ")
     elements.forEach { element ->
         when (element) {
             is LayoutElement.Text -> append("${element.text}. ")
             is LayoutElement.Photo -> {
-                val photo = photos[element.photo.id]
-                append("Foto ${photo?.caption?.takeIf(String::isNotBlank) ?: element.photo.id}. ")
+                // Only the layout's visible text may announce captions. Never reveal
+                // an internal ID or re-introduce hidden metadata via TalkBack.
+                append("Foto. ")
                 element.watermarkLines.forEach { line -> append("$line. ") }
             }
             else -> Unit

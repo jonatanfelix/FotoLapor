@@ -20,6 +20,18 @@ internal object PhotoWatermarkRenderer {
         lines: List<String>,
         style: PhotoWatermarkStyle = PhotoWatermarkStyle.DEFAULT,
     ) {
+        // Only explicit catalog snapshots use this layout. In particular, do not add
+        // a stamp or restyle existing sealed, pending or GPS-redacted evidence.
+        if (style.catalogLayout || style.evidenceCode != null) {
+            StampComposition.draw(canvas, bounds, lines, style)
+            return
+        }
+        if (style.design != StampDesign.LEGACY) {
+            if (lines.isNotEmpty() || style.logoPngBase64 != null) {
+                ProfessionalStampRenderer.draw(canvas, bounds, lines, style)
+            }
+            return
+        }
         if (lines.isEmpty()) return
         val width = bounds.right - bounds.left
         val height = bounds.bottom - bounds.top

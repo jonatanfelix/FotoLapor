@@ -11,6 +11,8 @@ import androidx.room.withTransaction
 import com.fotolapor.poc.report.data.PhotoEntity
 import com.fotolapor.poc.report.data.PreferenceActiveReportStore
 import com.fotolapor.poc.report.data.ReportDatabase
+import com.fotolapor.poc.report.data.QUICK_PHOTO_ID
+import com.fotolapor.poc.report.data.preserveReportAssets
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -170,7 +172,7 @@ internal class ReportDeletionCoordinator(
     }
 
     private fun validateReportId(reportId: String) {
-        require(reportId.matches(Regex("[A-Za-z0-9_-]{1,80}"))) { "ID laporan tidak valid." }
+        require(reportId != QUICK_PHOTO_ID && reportId.matches(Regex("[A-Za-z0-9_-]{1,80}"))) { "ID laporan tidak valid." }
     }
 }
 
@@ -181,7 +183,7 @@ internal class ReportDeletionWorker(
     override suspend fun doWork(): Result {
         val reportId = inputData.getString(KEY_REPORT_ID) ?: return failure(ERROR_INVALID_REQUEST)
         val databaseName = inputData.getString(KEY_DATABASE_NAME) ?: return failure(ERROR_INVALID_REQUEST)
-        if (!reportId.matches(Regex("[A-Za-z0-9_-]{1,80}")) ||
+        if (reportId == QUICK_PHOTO_ID || !reportId.matches(Regex("[A-Za-z0-9_-]{1,80}")) ||
             !databaseName.matches(Regex("[A-Za-z0-9_.-]{1,120}")) || databaseName.contains("..")
         ) return failure(ERROR_INVALID_REQUEST)
 
@@ -206,10 +208,11 @@ internal class ReportDeletionWorker(
             return try {
                 if (report.deleteState == DELETE_PENDING) {
                     if (relatedWorkRunning(workManager, destinationStore, reportId)) return Result.retry()
-                    cleaner.deleteReport(reportId, database.photoDao().photosForReport(reportId))
+                    cleaner.deleteReport(reportId)
                     database.withTransaction {
                         val latest = database.reportDao().byId(reportId) ?: return@withTransaction
                         if (latest.deleteState != DELETE_PENDING) return@withTransaction
+                        database.preserveReportAssets(reportId)
                         database.photoDao().deleteAllForReport(reportId)
                         check(database.reportDao().deletePendingReport(reportId) == 1) {
                             "Laporan berubah sebelum penghapusan selesai."
@@ -229,6 +232,7 @@ internal class ReportDeletionWorker(
                         if (latest.deleteState != ACTIVE) return@withTransaction
                         val pending = database.photoDao().photosPendingDeletion(reportId)
                             .firstOrNull { it.id == photoId } ?: return@withTransaction
+                        pending.pairId?.let { database.photoDao().clearPairGroup(reportId, it) }
                         check(database.photoDao().deletePendingPhoto(reportId, photoId) == 1) {
                             "Foto berubah sebelum penghapusan selesai."
                         }
@@ -296,46 +300,21 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
         File(filesRoot, "product-pdf-destinations"),
     )
 
-    fun deleteReport(reportId: String, photos: List<PhotoEntity> = emptyList()) {
+    /**
+     * A v11 source path often contains the original report's ID; it is not proof
+     * of ownership. Only report-local export/cache files are safe to clean up.
+     * Originals and photo-evidence-derivatives belong to the gallery.
+     */
+    fun deleteReport(reportId: String) {
         validateReportId(reportId)
-        deleteOwnedTree(filesRoot, "photos/$reportId")
         deleteOwnedTree(filesRoot, "photo-derivatives/$reportId")
-        photos.forEach { photo ->
-            photo.derivativeRelativePath
-                ?.takeIf { it.startsWith("photo-evidence-derivatives/") }
-                ?.let { deleteEvidenceDerivative(photo.id, it) }
-        }
         deleteExportArtifacts(reportId)
-        verifyReportFilesAbsent(reportId, photos)
     }
 
     fun deletePhoto(reportId: String, photo: PhotoEntity) {
         validateReportId(reportId)
         require(photo.reportId == reportId && photo.id.isNotBlank()) { "Foto tidak cocok dengan laporan." }
-        deletePhotoFile(reportId, photo.sourceRelativePath, "photos")
-        photo.derivativeRelativePath?.let { relativePath ->
-            if (relativePath.startsWith("photo-evidence-derivatives/")) {
-                deleteEvidenceDerivative(photo.id, relativePath)
-            } else {
-                deletePhotoFile(reportId, relativePath, "photo-derivatives")
-            }
-        }
         deleteExportArtifacts(reportId)
-        verifyPhotoAbsent(reportId, photo)
-    }
-
-    fun verifyPhotoAbsent(reportId: String, photo: PhotoEntity) {
-        validateReportId(reportId)
-        require(photo.reportId == reportId) { "Foto tidak cocok dengan laporan." }
-        require(!File(filesRoot, photo.sourceRelativePath).exists()) {
-            "Salinan foto asli FotoLapor masih tersedia setelah pembersihan."
-        }
-        photo.derivativeRelativePath?.let { relativePath ->
-            require(!File(filesRoot, relativePath).exists()) {
-                "Gambar turunan FotoLapor masih tersedia setelah pembersihan."
-            }
-        }
-        verifyExportArtifactsAbsent(reportId)
     }
 
     private fun deleteExportArtifacts(reportId: String) {
@@ -352,42 +331,6 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
         check(destinations.jobIdsForReport(reportId).isEmpty())
         check(!File(filesRoot, "product-pdf-jobs/latest/$reportId.json").exists())
         check(exportJobs.snapshotJobIdsForReport(reportId).isEmpty())
-    }
-
-    private fun verifyReportFilesAbsent(reportId: String, photos: List<PhotoEntity> = emptyList()) {
-        check(!File(filesRoot, "photos/$reportId").exists())
-        check(!File(filesRoot, "photo-derivatives/$reportId").exists())
-        photos.forEach { photo ->
-            photo.derivativeRelativePath
-                ?.takeIf { it.startsWith("photo-evidence-derivatives/") }
-                ?.let { relativePath ->
-                    check(!File(filesRoot, relativePath).exists()) {
-                        "Turunan segel bukti masih tersedia setelah laporan dihapus."
-                    }
-                }
-        }
-        verifyExportArtifactsAbsent(reportId)
-    }
-
-    private fun deletePhotoFile(reportId: String, relativePath: String, expectedDirectory: String) {
-        val segments = relativePath.split('/')
-        if (segments.size != 3 || segments[0] != expectedDirectory || segments[1] != reportId ||
-            segments[2].isBlank() || segments[2] == "." || segments[2] == ".."
-        ) throw IOException("Path foto tidak berada di direktori privat FotoLapor yang diizinkan.")
-        val parent = File(filesRoot, "$expectedDirectory/$reportId").canonicalFile
-        ensureInside(filesRoot, parent)
-        val file = File(parent, segments[2])
-        deleteDirectFile(parent, file)
-    }
-
-    private fun deleteEvidenceDerivative(photoId: String, relativePath: String) {
-        val segments = relativePath.split('/')
-        if (segments.size != 2 || segments[0] != "photo-evidence-derivatives" ||
-            segments[1] != "$photoId.jpg"
-        ) throw IOException("Path turunan segel tidak berada di direktori privat FotoLapor yang diizinkan.")
-        val parent = File(filesRoot, "photo-evidence-derivatives").canonicalFile
-        ensureInside(filesRoot, parent)
-        deleteDirectFile(parent, File(parent, segments[1]))
     }
 
     private fun deleteOwnedTree(root: File, relativePath: String) {
@@ -423,19 +366,6 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
         }
     }
 
-    private fun deleteDirectFile(parent: File, file: File) {
-        val canonicalParent = parent.canonicalFile
-        val canonicalFile = file.canonicalFile
-        ensureInside(filesRoot, canonicalFile)
-        if (canonicalFile.parentFile != canonicalParent) {
-            throw IOException("File privat FotoLapor mengarah ke lokasi yang tidak diizinkan.")
-        }
-        if (file.exists() && !file.delete() && file.exists()) {
-            throw IOException("File privat FotoLapor tidak dapat dihapus.")
-        }
-        if (file.exists()) throw IOException("File privat FotoLapor masih tersedia.")
-    }
-
     private fun ensureInside(root: File, file: File) {
         val canonicalRoot = root.canonicalFile
         val canonicalFile = file.canonicalFile
@@ -445,6 +375,6 @@ internal class ReportDeletionFileCleaner(private val context: Context) {
     }
 
     private fun validateReportId(reportId: String) {
-        require(reportId.matches(Regex("[A-Za-z0-9_-]{1,80}"))) { "ID laporan tidak valid." }
+        require(reportId != QUICK_PHOTO_ID && reportId.matches(Regex("[A-Za-z0-9_-]{1,80}"))) { "ID laporan tidak valid." }
     }
 }

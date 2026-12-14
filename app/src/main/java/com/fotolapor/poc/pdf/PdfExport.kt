@@ -168,7 +168,9 @@ object PdfExportEngine {
                             RectF(destination.left, destination.top, destination.right, destination.bottom),
                             paint
                         )
-                        PhotoWatermarkRenderer.draw(canvas, destination, element.watermarkLines, page.photoWatermarkStyle)
+                        if (element.drawReportWatermark) {
+                            PhotoWatermarkRenderer.draw(canvas, destination, element.watermarkLines, page.photoWatermarkStyle)
+                        }
                         if (element.showBorder == true) LayoutCanvasStyles.drawPhotoDecoration(canvas, element.bounds, page.tokens)
                     } finally {
                         bitmap.recycle()

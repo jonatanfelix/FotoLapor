@@ -53,8 +53,9 @@ internal object PdfEvidenceRows {
                 val proof = evidence[photo.id]
                 put(JSONObject().apply {
                     put("photoId", photo.id)
-                    put("origin", proof?.origin ?: "LEGACY")
-                    put("state", proof?.state ?: "LEGACY")
+                    val unsigned = if (photo.sourceKind == "ANNOTATION") "ANNOTATION" else "LEGACY"
+                    put("origin", proof?.origin ?: unsigned)
+                    put("state", proof?.state ?: unsigned)
                     put("sourceSha256", proof?.sourceSha256 ?: photo.sourceSha256)
                     put("derivativeSha256", proof?.derivativeSha256.orEmpty())
                     put("signerFingerprint", proof?.signerFingerprint.orEmpty())
@@ -86,6 +87,12 @@ internal object PdfEvidenceRows {
     }
 
     fun digest(rows: JSONArray, snapshotSha256: String): String = entries(rows, snapshotSha256).digest()
+
+    // A signed original can be visible with different location consent in two reports.
+    // Bind that decision separately, without changing the historical evidence ZIP schema.
+    fun visibleDigest(states: Map<String, String>): String = JSONArray().apply {
+        states.toSortedMap().forEach { (id, state) -> put(JSONArray().put(id).put(state)) }
+    }.toString().digest()
 }
 
 /** Never take a caller-supplied file/digest as authority for a signature. */
@@ -163,7 +170,14 @@ internal suspend fun readCurrentProductPdf(
             ) != frozen
         }
     ) stale()
+    val visible = photos.evidenceStatesForReport(reportId)
     val evidence = database.photoDao().evidenceForReport(reportId).associateBy { it.photoId }
+    if ("BROKEN" in visible.values) stale()
+    val expectedVisible = output.getString(ProductPdfExportWorker.KEY_VISIBLE_STATES_SHA256)
+    if (expectedVisible == null) {
+        // Old jobs did not store effective consent. Never reuse an unverifiable redaction.
+        if (visible != evidence.mapValues { it.value.state }) stale()
+    } else if (PdfEvidenceRows.visibleDigest(visible) != expectedVisible) stale()
     if (PdfEvidenceRows.digest(PdfEvidenceRows.build(currentPhotos, evidence), pointer.snapshotSha256) != evidenceDigest ||
         jobs.loadPointer(reportId) != pointer || reports.report(reportId) != report
     ) stale()

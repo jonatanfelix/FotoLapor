@@ -91,7 +91,9 @@ internal object TemplatePagePreviewRenderer {
                                 photoImagePaint,
                             )
                         }
-                        PhotoWatermarkRenderer.draw(canvas, renderedBounds, element.watermarkLines, page.photoWatermarkStyle)
+                        if (element.drawReportWatermark) {
+                            PhotoWatermarkRenderer.draw(canvas, renderedBounds, element.watermarkLines, page.photoWatermarkStyle)
+                        }
                         when (element.showBorder) {
                             true -> LayoutCanvasStyles.drawPhotoDecoration(canvas, element.bounds, tokens)
                             null -> if (bitmap != null) canvas.drawRect(rect, borderPaint)

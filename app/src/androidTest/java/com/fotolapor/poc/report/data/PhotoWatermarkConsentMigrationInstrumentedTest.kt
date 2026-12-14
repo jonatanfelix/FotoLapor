@@ -25,7 +25,7 @@ class PhotoWatermarkConsentMigrationInstrumentedTest {
             val db = migrated.openHelper.writableDatabase
             db.query("PRAGMA user_version").use { cursor ->
                 check(cursor.moveToFirst())
-                assertEquals(11, cursor.getInt(0))
+                assertEquals(13, cursor.getInt(0))
             }
             assertEquals("Laporan lama", runBlocking { migrated.reportDao().byId("legacy-report")?.title })
 

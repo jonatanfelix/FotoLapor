@@ -227,7 +227,13 @@ class ReportHomeFontScaleInstrumentedTest {
             .performScrollToNode(hasTestTag("dashboard-create-report"))
         composeRule.onNodeWithTag("dashboard-create-report").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
-        composeRule.confirmTemplatePreviewIfOpen()
+        composeRule.waitUntil(15_000L) {
+            composeRule.onAllNodesWithTag("saved-template-preview-use").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("saved-template-preview-use").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.waitUntil(15_000L) {
+            composeRule.onAllNodesWithTag("new-report-title").fetchSemanticsNodes().isNotEmpty()
+        }
         val reportFormList = composeRule.onNodeWithTag("report-home-list")
         repeat(6) {
             val titleFieldAvailable = runCatching {
@@ -691,7 +697,13 @@ class ReportHomeFontScaleInstrumentedTest {
             .performScrollToNode(hasTestTag("dashboard-create-report"))
         composeRule.onNodeWithTag("dashboard-create-report").performScrollTo().performClick()
         composeRule.onNodeWithText("Kunjungan Sales").performScrollTo().performClick()
-        composeRule.confirmTemplatePreviewIfOpen()
+        composeRule.waitUntil(15_000L) {
+            composeRule.onAllNodesWithTag("saved-template-preview-use").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("saved-template-preview-use").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.waitUntil(15_000L) {
+            composeRule.onAllNodesWithTag("new-report-title").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("Judul").performScrollTo().performTextReplacement("Preview aksesibel")
         composeRule.onNodeWithText("Tanggal").performScrollTo().performTextReplacement("2026-10-25")
         composeRule.onNodeWithText("Nama petugas").performScrollTo().performTextReplacement("Rina")
@@ -770,10 +782,10 @@ class ReportHomeFontScaleInstrumentedTest {
         composeRule.onNodeWithTag("preview-more").assertIsDisplayed()
         composeRule.onNodeWithTag("preview-more").performClick()
         composeRule.waitUntil(10_000L) {
-            composeRule.onAllNodesWithText("Muat ulang pratinjau", useUnmergedTree = true)
+            composeRule.onAllNodesWithText("Muat ulang preview", useUnmergedTree = true)
                 .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
         }
-        composeRule.onNodeWithText("Muat ulang pratinjau", useUnmergedTree = true).performClick()
+        composeRule.onNodeWithText("Muat ulang preview", useUnmergedTree = true).performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("preview-page").fetchSemanticsNodes().isNotEmpty()
         }

@@ -13,6 +13,7 @@ import kotlinx.coroutines.CompletableDeferred
 import java.util.concurrent.atomic.AtomicBoolean
 class ReportHomeTestActivity : ReportHomeActivity() {
     override fun onboardingAllowed(): Boolean = testOnboardingMode
+    override fun betaExperienceEnabled(): Boolean = testBetaExperience
     override fun reportDatabaseName(): String = requireNotNull(testDatabaseName)
         .also { require(it.matches(Regex("reports_test_[0-9a-f]{32}\\.db"))) }
 
@@ -142,6 +143,7 @@ class ReportHomeTestActivity : ReportHomeActivity() {
         @Volatile var testActiveKey: String? = null
         @Volatile var testLastProjectKey: String? = null
         @Volatile var testOnboardingMode: Boolean = false
+        @Volatile var testBetaExperience: Boolean = false
         @Volatile var testFontScaleOverride: Float? = null
         @Volatile var testSaveGate: CompletableDeferred<Unit>? = null
         @Volatile var testFailFirstReportRead: Boolean = false

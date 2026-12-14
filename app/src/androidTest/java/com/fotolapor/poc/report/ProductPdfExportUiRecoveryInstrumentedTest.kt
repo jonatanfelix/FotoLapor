@@ -119,7 +119,7 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
                 Manifest.permission.POST_NOTIFICATIONS,
             )
         }
-        val title = "Story 1.10 ${pickerAction} destination"
+        val title = "Story 1.10 $pickerAction destination ${token.take(10)}"
         var reportId: String? = null
         var pointer: ProductPdfExportJobPointer? = null
         val store = ProductPdfExportJobStore(File(context.filesDir, "product-pdf-jobs"))
@@ -330,7 +330,7 @@ class ProductPdfExportUiRecoveryInstrumentedTest {
                 val copiedSource = File(evidenceDirectory, "private-pdf-expected.pdf")
                 privatePdf.copyTo(copiedSource, overwrite = true)
                 File(evidenceDirectory, "picker-save-metadata.txt").writeText(
-                    "reportId=$id\nexpectedFileName=FotoLapor-$id.pdf\nprivatePdfSha256=$privatePdfSha256\nprivatePdfByteCount=${privatePdf.length()}\nreturnedGrantFlags=${destinationRecord.returnedGrantFlags}\npersistedModeFlags=${destinationRecord.persistedModeFlags}\ncopyMode=${destinationRecord.copyMode}\n",
+                    "reportId=$id\nexpectedFileName=FotoLapor - $title - 2026-10-25.pdf\nprivatePdfSha256=$privatePdfSha256\nprivatePdfByteCount=${privatePdf.length()}\nreturnedGrantFlags=${destinationRecord.returnedGrantFlags}\npersistedModeFlags=${destinationRecord.persistedModeFlags}\ncopyMode=${destinationRecord.copyMode}\n",
                 )
                 val succeededScreenshot =
                     requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())

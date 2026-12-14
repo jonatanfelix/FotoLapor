@@ -98,12 +98,66 @@ internal fun PhotoWatermarkStyle.toJsonOverride(): JSONObject? =
     if (this == PhotoWatermarkStyle.DEFAULT) null else JSONObject()
         .put("opacityPercent", opacityPercent)
         .put("corner", corner.name)
+        .apply {
+            // Omit new defaults so re-encoding historical v1/v2 settings preserves the original bytes.
+            if (!showEvidenceStamp) put("showEvidenceStamp", false)
+            if (catalogLayout) put("catalogLayout", true)
+            evidenceCode?.let {
+                require(it != PhotoWatermarkStyle.PREVIEW_CODE) { "Kode pratinjau bukan bukti foto." }
+                put("evidenceCode", it)
+            }
+            // A missing v2 block is *exactly* the old renderer. Do not change the
+            // signed bytes of existing configs or repurpose legacy style defaults.
+            if (design != StampDesign.LEGACY) {
+                put("appearanceV2", JSONObject()
+                    .put("design", design.name).put("center", center.name)
+                    .apply {
+                        // Omit both fields for old snapshots, including R2 catalog entries.
+                        if (catalogRevision != 1) put("catalogRevision", catalogRevision)
+                        if (splitCompany) put("splitCompany", true)
+                    }
+                    .put("font", font.name).put("textScale", textScale).put("bold", bold)
+                    .put("textRgb", textRgb).put("panelRgb", panelRgb)
+                    .put("backgroundOpacity", backgroundOpacity).put("alignment", alignment.name)
+                    .put("padding", padding).put("spacing", spacing).put("margin", margin)
+                    .put("datePattern", datePattern.name).put("clock12", clock12)
+                    .put("includeCompany", includeCompany).put("includeCustomer", includeCustomer)
+                    .put("includeStage", includeStage).put("includeContact", includeContact)
+                    .put("useProfileLogo", useProfileLogo).put("logoPngBase64", logoPngBase64)
+                    .put("logoRight", logoRight).put("logoSize", logoSize)
+                    .put("logoGap", logoGap).put("logoOpacity", logoOpacity))
+            }
+        }
 
 internal fun JSONObject.photoWatermarkStyle(): PhotoWatermarkStyle {
     if (!has("style")) return PhotoWatermarkStyle.DEFAULT
     val style = getJSONObject("style")
-    return PhotoWatermarkStyle(
+    val base = PhotoWatermarkStyle(
         opacityPercent = style.getInt("opacityPercent"),
         corner = PhotoWatermarkCorner.valueOf(style.getString("corner")),
+        showEvidenceStamp = !style.has("showEvidenceStamp") || style.getBoolean("showEvidenceStamp"),
+        catalogLayout = style.has("catalogLayout") && style.getBoolean("catalogLayout"),
+        evidenceCode = if (style.has("evidenceCode")) style.getString("evidenceCode") else null,
     )
+    if (!style.has("appearanceV2")) return base
+    return with(style.getJSONObject("appearanceV2")) {
+        base.copy(
+            design = StampDesign.valueOf(getString("design")).also { require(it != StampDesign.LEGACY) },
+            center = StampCenter.valueOf(getString("center")),
+            catalogRevision = if (has("catalogRevision")) getInt("catalogRevision") else 1,
+            splitCompany = has("splitCompany") && getBoolean("splitCompany"),
+            font = StampFont.valueOf(getString("font")), textScale = getInt("textScale"),
+            bold = getBoolean("bold"), textRgb = getInt("textRgb"), panelRgb = getInt("panelRgb"),
+            backgroundOpacity = getInt("backgroundOpacity"),
+            alignment = StampAlignment.valueOf(getString("alignment")),
+            padding = getInt("padding"), spacing = getInt("spacing"), margin = getInt("margin"),
+            datePattern = StampDate.valueOf(getString("datePattern")), clock12 = getBoolean("clock12"),
+            includeCompany = getBoolean("includeCompany"), includeCustomer = getBoolean("includeCustomer"),
+            includeStage = getBoolean("includeStage"), includeContact = getBoolean("includeContact"),
+            useProfileLogo = getBoolean("useProfileLogo"),
+            logoPngBase64 = if (has("logoPngBase64")) getString("logoPngBase64") else null,
+            logoRight = getBoolean("logoRight"), logoSize = getInt("logoSize"),
+            logoGap = getInt("logoGap"), logoOpacity = getInt("logoOpacity"),
+        )
+    }
 }

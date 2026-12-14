@@ -42,6 +42,7 @@ class PhotoCommitCancellationInstrumentedTest {
         val releaseInsert = CountDownLatch(1)
         val callbackExecutor = Executor { command -> command.run() }
         var database: ReportDatabase? = null
+        var signer: PhotoRepository? = null
         var captureJob: kotlinx.coroutines.Job? = null
         val captureScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val activeStore = PreferenceActiveReportStore(context, activeKey)
@@ -75,7 +76,7 @@ class PhotoCommitCancellationInstrumentedTest {
                 null,
                 "story12-$token",
             )
-            val photoRepository = PhotoRepository(openDatabase, privateRoot)
+            val photoRepository = PhotoRepository(openDatabase, privateRoot).also { signer = it }
             val temporaryFile = photoRepository.createCaptureTempFile()
             val bitmap = Bitmap.createBitmap(8, 6, Bitmap.Config.ARGB_8888)
             try {
@@ -104,6 +105,9 @@ class PhotoCommitCancellationInstrumentedTest {
             releaseInsert.countDown()
             captureJob?.cancelAndJoin()
             captureScope.cancel()
+            // The cancelled submitter is not the owner of the post-commit seal.
+            // Keep the fixture database and files alive through that real job.
+            withTimeout(25_000L) { signer?.finishSealing()?.join() }
             database?.close()
             activeStore.set(null)
             context.deleteDatabase(databaseName)

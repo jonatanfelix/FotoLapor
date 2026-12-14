@@ -16,6 +16,7 @@ import androidx.work.ForegroundInfo
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
+import com.fotolapor.poc.report.data.AutoLaporSnapshot
 import com.fotolapor.poc.report.data.PhotoEntity
 import com.fotolapor.poc.report.data.PdfEvidenceRows
 import com.fotolapor.poc.report.data.productPdfSha256
@@ -71,6 +72,13 @@ internal data class ProductPdfExportRequestSnapshot(
             report.templateContentRevision,
             report.templateDefinitionSha256,
         )
+        val auto = AutoLaporSnapshot.decode(report.autoLaporJson)
+        if (builtIn in BuiltInTemplates.auto || auto != null) {
+            require(schemaVersion >= 7 && builtIn in BuiltInTemplates.auto &&
+                auto != null && auto.templateId == report.templateId &&
+                auto.quality.maxImageEdgePixels == maxImageEdgePixels
+            ) { "The saved AutoLapor profile and print settings do not match this document." }
+        }
         if (report.templateId.startsWith("builtin.")) {
             require(builtIn != null && builtIn.schemaVersion == report.templateSchemaVersion &&
                 builtIn.canonicalDefinition == canonicalDefinition
@@ -128,7 +136,8 @@ internal data class ProductPdfExportRequestSnapshot(
 
     companion object {
         const val LEGACY_SCHEMA_VERSION = 1
-        const val CURRENT_SCHEMA_VERSION = 6
+        // v7 freezes the printable session profile, stage order, layout and quality.
+        const val CURRENT_SCHEMA_VERSION = 7
 
         fun supportsSchemaVersion(version: Int): Boolean =
             version in LEGACY_SCHEMA_VERSION..CURRENT_SCHEMA_VERSION
@@ -148,7 +157,8 @@ internal data class ProductPdfExportRequestSnapshot(
                 compilation.snapshot.templateId == report.templateId &&
                 compilation.snapshot.templateSchemaVersion == report.templateSchemaVersion &&
                 compilation.snapshot.templateContentRevision == report.templateContentRevision &&
-                compilation.snapshot.templateDefinitionSha256 == report.templateDefinitionSha256
+                compilation.snapshot.templateDefinitionSha256 == report.templateDefinitionSha256 &&
+                compilation.snapshot.autoLaporJson == report.autoLaporJson
             ) { "Report changed before its export snapshot was saved." }
             require(compilation.snapshot.photoIds == orderedPhotoSources.map(PhotoEntity::id)) {
                 "Photo inputs do not match the report preview order."
@@ -167,7 +177,7 @@ internal data class ProductPdfExportRequestSnapshot(
                     ArrayList(orderedPhotoSources.map(PhotoEntity::copy)),
                 ),
                 acceptedWarningIds = Collections.unmodifiableList(ArrayList(accepted)),
-                maxImageEdgePixels = maxImageEdgePixels,
+                maxImageEdgePixels = compilation.snapshot.autoQuality?.maxImageEdgePixels ?: maxImageEdgePixels,
                 canonicalDefinition = compilation.snapshot.canonicalDefinition,
                 reportFieldValues = Collections.unmodifiableMap(
                     LinkedHashMap(compilation.snapshot.reportFieldValues),
@@ -535,9 +545,10 @@ internal class ProductPdfExportWorker(
                     return PdfEvidenceRows.digest(PdfEvidenceRows.build(snapshot.orderedPhotoSources, rows), snapshotSha)
                 }
                 val proofHash = evidenceDigest()
+                val visibleStates = photoRepository.evidenceStatesForReport(reportId)
                 val compilation = snapshot.compile(
                     customTemplate,
-                    photoRepository.evidenceStatesForReport(reportId),
+                    visibleStates,
                     photoRepository.frozenWatermarkLinesForReport(reportId),
                     photoRepository.preStampedPhotoIdsForReport(reportId),
                 )
@@ -545,7 +556,9 @@ internal class ProductPdfExportWorker(
                 check(currentReport?.deleteState == "ACTIVE") {
                     "Report is pending deletion; the export was cancelled."
                 }
-                if (currentReport?.revision != snapshot.report.revision) return failed(ERROR_INVALID_JOB)
+                if (currentReport.revision != snapshot.report.revision ||
+                    currentReport.autoLaporJson != snapshot.report.autoLaporJson
+                ) return failed(ERROR_INVALID_JOB)
                 check(database.photoDao().photosPendingDeletion(reportId).isEmpty()) {
                     "A photo is pending deletion; the export cannot use a stale snapshot."
                 }
@@ -574,6 +587,7 @@ internal class ProductPdfExportWorker(
                 val pdfHash = result.file.productPdfSha256()
                 workerContext.ensureActive()
                 if (store.loadPointer(reportId) != pointer || evidenceDigest() != proofHash ||
+                    photoRepository.evidenceStatesForReport(reportId) != visibleStates ||
                     database.reportDao().byId(reportId) != currentReport ||
                     database.photoDao().photosPendingDeletion(reportId).isNotEmpty()
                 ) {
@@ -587,6 +601,7 @@ internal class ProductPdfExportWorker(
                         .putString(KEY_JOB_ID, jobId)
                         .putString(KEY_OUTPUT_SHA256, pdfHash)
                         .putString(KEY_EVIDENCE_SHA256, proofHash)
+                        .putString(KEY_VISIBLE_STATES_SHA256, PdfEvidenceRows.visibleDigest(visibleStates))
                         .putString(KEY_OUTPUT_PATH, result.file.absolutePath)
                         .putInt(KEY_PAGE_COUNT, result.pageCount)
                         .putLong(KEY_BYTE_COUNT, result.byteCount)
@@ -690,6 +705,7 @@ internal class ProductPdfExportWorker(
         const val KEY_OUTPUT_PATH = "output_path"
         const val KEY_OUTPUT_SHA256 = "output_sha256"
         const val KEY_EVIDENCE_SHA256 = "evidence_sha256"
+        const val KEY_VISIBLE_STATES_SHA256 = "visible_states_sha256"
         const val KEY_PAGE_COUNT = "page_count"
         const val KEY_BYTE_COUNT = "byte_count"
         const val KEY_ERROR_CODE = "error_code"
@@ -797,10 +813,12 @@ private fun ReportDraft.toJson() = JSONObject()
     .put("locationPolicyVersion", locationPolicyVersion)
     .put("notes", notes)
     .putNullable("projectId", projectId)
+    .put("autoLaporJson", autoLaporJson)
 
 private fun reportFromJson(json: JSONObject, schemaVersion: Int): ReportDraft {
     val includesNotes = schemaVersion >= 2
     require(json.length() == when {
+        schemaVersion >= 7 -> 25
         schemaVersion >= 4 -> 24
         includesNotes -> 23
         else -> 22
@@ -832,6 +850,7 @@ private fun reportFromJson(json: JSONObject, schemaVersion: Int): ReportDraft {
         locationPolicyVersion = json.getInt("locationPolicyVersion"),
         notes = if (includesNotes) json.getString("notes") else "",
         projectId = if (schemaVersion >= 4) json.nullableString("projectId") else null,
+        autoLaporJson = if (schemaVersion >= 7) json.getString("autoLaporJson") else "",
     )
 }
 

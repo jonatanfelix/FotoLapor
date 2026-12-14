@@ -3,4 +3,5 @@
     <files-path
         name="verified_product_pdfs"
         path="product-pdf-destinations/pdfs/" />
+    <cache-path name="verified_photo_shares" path="verified-photo-share/" />
 </paths>

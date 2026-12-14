@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.fotolapor.poc.report.data.AutoLaporRepository
 import com.fotolapor.poc.report.data.ReportDatabase
 import com.fotolapor.poc.report.data.ReportRepository
 import com.fotolapor.poc.report.data.PhotoRepository
@@ -118,6 +119,9 @@ internal class ReportHomeViewModel(
     private val docxImportDiagnosticStore: DocxImportDiagnosticStore? = null,
     private val templateDraftFile: TemplateDraftFile? = null,
 ) : ViewModel() {
+    internal val autoLapor = AutoLaporRepository(database)
+    internal val backupDatabase get() = database
+
     private val saveScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val docxSaveMutex = Mutex()
     private var docxImportJob: Job? = null
@@ -227,6 +231,10 @@ internal class ReportHomeViewModel(
             uris.forEachIndexed { index, uri ->
                 try {
                     val result = withContext(Dispatchers.IO) {
+                        // A pending picker result can arrive after Activity recreation,
+                        // before the project list/session state has reloaded.
+                        val target = requireNotNull(repository.report(reportId))
+                        check(!target.isSessionSnapshot() && database.autoLaporDao().session(reportId) == null)
                         photoRepository.importPickedPhoto(reportId, uri, contentResolver)
                     }
                     imported++
@@ -572,7 +580,11 @@ internal class ReportHomeViewModel(
     }
 
     override fun onCleared() {
+        // An import finishing its atomic commit can still submit a seal during
+        // cancellation. Let both owners quiesce before closing their shared Room.
+        checkNotNull(saveScope.coroutineContext[Job]).invokeOnCompletion {
+            photoRepository.finishSealing { database.close() }
+        }
         saveScope.cancel()
-        database.close()
     }
 }

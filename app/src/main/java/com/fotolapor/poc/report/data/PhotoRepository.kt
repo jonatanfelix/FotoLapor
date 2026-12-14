@@ -24,6 +24,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.withTransaction
 import java.io.File
 import java.io.FileInputStream
@@ -44,6 +45,8 @@ import com.fotolapor.poc.layout.LayoutRect
 import com.fotolapor.poc.watermark.PhotoWatermarkMetadata
 import com.fotolapor.poc.watermark.PhotoWatermarkRenderer
 import com.fotolapor.poc.watermark.PhotoWatermarkStyle
+import com.fotolapor.poc.watermark.StampDesign
+import com.fotolapor.poc.watermark.toJsonOverride
 import com.fotolapor.poc.watermark.ReportPhotoWatermarkConfigJson
 import com.fotolapor.poc.watermark.ReportPhotoWatermarkConfigV1
 import com.fotolapor.poc.watermark.ReportWatermarkSnapshot
@@ -59,6 +62,10 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -69,6 +76,8 @@ private const val MAX_PDF_EXPORT_EDGE = 2400
 private const val MAX_PREVIEW_IMAGE_EDGE = 1600
 private const val THUMBNAIL_EDGE = 360
 private const val EVIDENCE_REVOKED = "GPS_REVOKED"
+// Display-only: local scope does not allow coordinates; the signed source remains intact.
+private const val EVIDENCE_HIDDEN = "GPS_HIDDEN"
 private const val EVIDENCE_BROKEN = "BROKEN"
 private const val DERIVATIVE_JPEG_QUALITY = 88
 
@@ -192,64 +201,73 @@ data class PhotoEvidenceEntity(
     val updatedAtEpochMs: Long,
 )
 
+/** Minimal read-only projection: no prior report captions, links, or brand/customer details. */
+data class CapturedPhotoSide(val id: String, val categoryId: String?, val originId: String, val templateId: String)
+data class CapturedWorkStages(val id: String, val autoLaporJson: String)
+
 @Dao
 interface PhotoDao {
-    @Query("SELECT COALESCE(MAX(sortOrder), -1) + 1 FROM photos WHERE reportId = :reportId")
+    // Original rows and uses have independent lifetime (unlinked assets may survive).
+    @Query(
+        "SELECT COALESCE(MAX(n), -1) + 1 FROM (" +
+            "SELECT MAX(sortOrder) n FROM photos WHERE reportId = :reportId UNION ALL " +
+            "SELECT MAX(sortOrder) n FROM report_photos WHERE reportId = :reportId)",
+    )
     suspend fun nextSortOrder(reportId: String): Int
 
-    @Query("SELECT COUNT(*) FROM photos WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
+    @Query("SELECT COUNT(*) FROM report_photos WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
     suspend fun countForReport(reportId: String): Int
 
-    @Query("SELECT * FROM photos WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
+    @Query("SELECT * FROM $REPORT_PHOTO_ROWS WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
     suspend fun photosForReport(reportId: String): List<PhotoEntity>
 
-    @Query("SELECT * FROM photos WHERE reportId = :reportId")
+    @Query("SELECT * FROM $REPORT_PHOTO_ROWS WHERE reportId = :reportId")
     suspend fun allPhotosForReport(reportId: String): List<PhotoEntity>
 
     @Query(
-        "SELECT * FROM photos WHERE reportId = :reportId AND deleteState = 'DELETE_PENDING'",
+        "SELECT * FROM $REPORT_PHOTO_ROWS WHERE reportId = :reportId AND deleteState = 'DELETE_PENDING'",
     )
     suspend fun photosPendingDeletion(reportId: String): List<PhotoEntity>
-    @Query("SELECT * FROM photos WHERE deleteState = 'DELETE_PENDING' ORDER BY reportId ASC, sortOrder ASC")
+    @Query("SELECT * FROM $REPORT_PHOTO_ROWS WHERE deleteState = 'DELETE_PENDING' ORDER BY reportId ASC, sortOrder ASC")
     suspend fun allPhotosPendingDeletion(): List<PhotoEntity>
 
-    @Query("SELECT EXISTS(SELECT 1 FROM photos WHERE reportId = :reportId AND sourceSha256 = :sourceSha256 AND deleteState = 'ACTIVE')")
+    @Query("SELECT EXISTS(SELECT 1 FROM $REPORT_PHOTO_ROWS WHERE reportId = :reportId AND sourceSha256 = :sourceSha256 AND deleteState = 'ACTIVE')")
     suspend fun hasSourceHash(reportId: String, sourceSha256: String): Boolean
 
     @Query(
-        "UPDATE photos SET categoryId = :categoryId, caption = :caption " +
+        "UPDATE report_photos SET categoryId = :categoryId, caption = :caption " +
             "WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE'",
     )
     suspend fun updateMetadata(reportId: String, photoId: String, categoryId: String?, caption: String?): Int
     @Query(
-        "UPDATE photos SET pairId = :pairId " +
+        "UPDATE report_photos SET pairId = :pairId " +
             "WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE'",
     )
     suspend fun updatePairId(reportId: String, photoId: String, pairId: String?): Int
 
     @Query(
-        "UPDATE photos SET pairId = NULL " +
+        "UPDATE report_photos SET pairId = NULL " +
             "WHERE reportId = :reportId AND pairId = :pairId AND deleteState = 'ACTIVE'",
     )
     suspend fun clearPairGroup(reportId: String, pairId: String): Int
 
-    @Query("SELECT * FROM photos WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE' LIMIT 1")
+    @Query("SELECT * FROM $REPORT_PHOTO_ROWS WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE' LIMIT 1")
     suspend fun photoForReport(reportId: String, photoId: String): PhotoEntity?
 
     @Query(
-        "UPDATE photos SET deleteState = 'DELETE_PENDING' " +
+        "UPDATE report_photos SET deleteState = 'DELETE_PENDING' " +
             "WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE'",
     )
     suspend fun markDeletePending(reportId: String, photoId: String): Int
 
-    @Query("DELETE FROM photos WHERE reportId = :reportId AND id = :photoId AND deleteState = 'DELETE_PENDING'")
+    @Query("DELETE FROM report_photos WHERE reportId = :reportId AND id = :photoId AND deleteState = 'DELETE_PENDING'")
     suspend fun deletePendingPhoto(reportId: String, photoId: String): Int
 
-    @Query("DELETE FROM photos WHERE reportId = :reportId")
+    @Query("DELETE FROM report_photos WHERE reportId = :reportId")
     suspend fun deleteAllForReport(reportId: String): Int
 
     @Query(
-        "UPDATE photos SET layoutPlacementJson = :placementJson " +
+        "UPDATE report_photos SET layoutPlacementJson = :placementJson " +
             "WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE'",
     )
     suspend fun updatePlacement(reportId: String, photoId: String, placementJson: String): Int
@@ -257,7 +275,8 @@ interface PhotoDao {
     @Query(
         "UPDATE photos SET latitude = NULL, longitude = NULL, locationAccuracyMeters = NULL, " +
             "locationCapturedAtEpochMs = NULL, locationSource = NULL " +
-            "WHERE reportId = :reportId AND locationSource = :source AND deleteState = 'ACTIVE'",
+            "WHERE reportId = :reportId AND locationSource = :source AND deleteState IN ('ACTIVE','TRASH') " +
+            "AND NOT EXISTS (SELECT 1 FROM photo_evidence e WHERE e.photoId = photos.id AND e.reportId != :reportId)",
     )
     suspend fun clearLocationForSource(reportId: String, source: String): Int
 
@@ -302,15 +321,96 @@ interface PhotoDao {
         watermarkGps: Boolean,
     ): Int
 
-    @Query("UPDATE photos SET sortOrder = -sortOrder - 1 WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
+    @Query("UPDATE report_photos SET sortOrder = -sortOrder - 1 WHERE reportId = :reportId AND deleteState = 'ACTIVE'")
     suspend fun stageManualOrder(reportId: String): Int
 
-    @Query("UPDATE photos SET sortOrder = :sortOrder WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE'")
+    @Query("UPDATE report_photos SET sortOrder = :sortOrder WHERE reportId = :reportId AND id = :photoId AND deleteState = 'ACTIVE'")
     suspend fun updateSortOrder(reportId: String, photoId: String, sortOrder: Int): Int
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun insert(photo: PhotoEntity): Long
+    suspend fun insertAsset(photo: PhotoEntity): Long
 
-    @Query("SELECT * FROM photos WHERE reportId = :reportId AND deleteState = 'ACTIVE' ORDER BY sortOrder DESC LIMIT 1")
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertUse(use: ReportPhotoUse)
+
+    @Transaction
+    suspend fun insert(photo: PhotoEntity): Long {
+        val rowId = insertAsset(photo)
+        insertUse(
+            ReportPhotoUse(
+                photo.reportId, photo.id, photo.sortOrder, photo.caption, photo.categoryId,
+                photo.pairId, photo.layoutPlacementJson, photo.deleteState,
+            ),
+        )
+        return rowId
+    }
+
+    @Query("SELECT * FROM photos WHERE id = :photoId AND deleteState = 'ACTIVE' LIMIT 1")
+    suspend fun assetById(photoId: String): PhotoEntity?
+
+    @Query(
+        "SELECT p.* FROM photos p JOIN reports r ON r.id = p.reportId " +
+            "WHERE r.deleteState = 'ACTIVE' AND p.deleteState = 'ACTIVE' " +
+            "ORDER BY p.importedAtEpochMs DESC, p.id ASC",
+    )
+    suspend fun galleryAssets(): List<PhotoEntity>
+
+    // The signed source's original photos row stores the shutter side. A later membership
+    // edit changes report_photos, never this row. Inspection uses these keys for unrelated
+    // roles (Dokumentasi/Tindakan), so do not reinterpret them as comparison sides.
+    @Query(
+        "SELECT p.id, p.categoryId, r.id AS originId, r.templateId FROM photos p " +
+            "JOIN reports r ON r.id = p.reportId " +
+            "JOIN photo_evidence e ON e.photoId = p.id AND e.reportId = p.reportId " +
+            "WHERE p.id IN (:ids) AND p.sourceKind = 'CAMERA' AND p.deleteState = 'ACTIVE' " +
+            "AND r.deleteState = 'ACTIVE' AND r.templateId IN ('$PAIR_FORMAT', '$WORK_FORMAT') " +
+            "AND p.categoryId IN ('BEFORE', 'AFTER')",
+    )
+    suspend fun originalCameraSides(ids: List<String>): List<CapturedPhotoSide>
+
+    // Fetch the saved configuration at most once per Work report, not its logo per photo.
+    @Query("SELECT id, autoLaporJson FROM reports WHERE id IN (:ids) AND deleteState = 'ACTIVE' AND templateId = '$WORK_FORMAT'")
+    suspend fun capturedWorkStages(ids: List<String>): List<CapturedWorkStages>
+
+    // A deleted report's assets may live under Quick. Only historical capture
+    // context identifies Foto Cepat; the Gallery projection cannot do this.
+    @Query(
+        "SELECT e.photoId FROM photo_evidence e JOIN photos p ON p.id = e.photoId " +
+            "WHERE e.reportId = :quickId AND p.sourceKind = 'CAMERA' AND p.deleteState = 'ACTIVE'",
+    )
+    suspend fun quickCameraOrigins(quickId: String): List<String>
+
+    @Query("SELECT * FROM photos WHERE reportId = :reportId")
+    suspend fun storedAssets(reportId: String): List<PhotoEntity>
+
+    // Includes previously unlinked photos, but never assets merely parked in Quick
+    // storage after their original report was deleted.
+    @Query(
+        "SELECT e.* FROM photo_evidence e JOIN photos p ON p.id = e.photoId " +
+            "WHERE e.reportId = :reportId AND p.reportId = :reportId AND p.deleteState IN ('ACTIVE','TRASH') " +
+            "AND e.state != 'GPS_REVOKED'",
+    )
+    suspend fun sourceProofs(reportId: String): List<PhotoEvidenceEntity>
+
+    @Query(
+        "UPDATE photos SET reportId = :privateScope, sortOrder = :orderIndex, " +
+            // Preserve v11 deletion tombstones, even if cleanup was interrupted.
+            "categoryId = NULL, caption = NULL, pairId = NULL, " +
+            "layoutPlacementJson = :placement, " +
+            "derivativeRelativePath = CASE WHEN derivativeRelativePath LIKE 'photo-derivatives/%' " +
+            "THEN NULL ELSE derivativeRelativePath END " +
+            "WHERE reportId = :previousScope AND id = :id",
+    )
+    suspend fun retainAsset(
+        previousScope: String, id: String, privateScope: String, orderIndex: Int, placement: String,
+    ): Int
+
+    @Query(
+        "UPDATE reports SET revision = revision + 1, updatedAtEpochMs = :now " +
+            "WHERE id != :except AND id IN (SELECT reportId FROM report_photos WHERE id = :photoId)",
+    )
+    suspend fun invalidateOtherReports(photoId: String, except: String, now: Long): Int
+
+    @Query("SELECT * FROM $REPORT_PHOTO_ROWS WHERE reportId = :reportId AND deleteState = 'ACTIVE' ORDER BY sortOrder DESC LIMIT 1")
     suspend fun latestForReport(reportId: String): PhotoEntity?
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
@@ -319,11 +419,16 @@ interface PhotoDao {
     @Query("SELECT * FROM photo_evidence WHERE photoId = :photoId LIMIT 1")
     suspend fun evidenceForPhoto(photoId: String): PhotoEvidenceEntity?
 
-    @Query("SELECT * FROM photo_evidence WHERE reportId = :reportId")
+    @Query(
+        "SELECT e.* FROM photo_evidence e JOIN report_photos u ON u.id = e.photoId " +
+            "WHERE u.reportId = :reportId AND u.deleteState = 'ACTIVE'",
+    )
     suspend fun evidenceForReport(reportId: String): List<PhotoEvidenceEntity>
 
     @Query(
-        "SELECT * FROM photo_evidence WHERE state = 'PENDING' ORDER BY createdAtEpochMs ASC LIMIT :limit",
+        "SELECT e.* FROM photo_evidence e JOIN photos p ON p.id = e.photoId JOIN reports r ON r.id = p.reportId " +
+            "WHERE e.state = 'PENDING' AND p.deleteState = 'ACTIVE' AND r.deleteState = 'ACTIVE' " +
+            "ORDER BY e.createdAtEpochMs ASC LIMIT :limit",
     )
     suspend fun pendingEvidence(limit: Int): List<PhotoEvidenceEntity>
 
@@ -366,9 +471,32 @@ internal class PhotoRepository(
     private val hasFineLocationPermission: () -> Boolean = { false },
     private val templateStore: TemplateDocumentStore? = null,
 ) {
-    private val sealScope = kotlinx.coroutines.CoroutineScope(
-        kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO,
-    )
+    private val sealJob = SupervisorJob()
+    private val sealScope = CoroutineScope(sealJob + Dispatchers.IO)
+
+    /**
+     * Stop accepting captures and drain already submitted seals without blocking
+     * the main thread. A slow seal is cancelled at the deadline; Room stays open
+     * through its non-cancellable file cleanup. Its still-PENDING row is retried
+     * on the next camera launch. Never close the SQLite pool underneath a signer.
+     */
+    internal fun finishSealing(onFinished: () -> Unit = {}): Job {
+        sealJob.complete()
+        if (sealJob.isCompleted) {
+            onFinished()
+            return sealJob
+        }
+        val deadline = CoroutineScope(Dispatchers.Default).launch {
+            delay(15_000L)
+            sealJob.cancel()
+        }
+        sealJob.invokeOnCompletion {
+            deadline.cancel()
+            onFinished()
+        }
+        return sealJob
+    }
+
     private companion object {
         // Bounded locks shared by camera, preview and worker repository instances.
         // A retry waits for cleanup instead of publishing PENDING and silently exiting.
@@ -376,7 +504,66 @@ internal class PhotoRepository(
         val gpsLine = Regex("""[+-]?\d{1,3}\.\d{5}, [+-]?\d{1,3}\.\d{5}""")
     }
 
-suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoCategory> = withContext(Dispatchers.IO) {
+    /** Keep the camera's private settings separate from any selected user report. */
+    suspend fun quickPhotoDraft(): ReportDraft = database.quickContext().toDraft().copy(projectId = null)
+
+    suspend fun latestPhoto(reportId: String): PhotoEntity? = photoDao.latestForReport(reportId)
+
+    /** One lazy-loadable source per capture/import, never a caption copied from some report. */
+    suspend fun galleryPhotos(): List<PhotoEntity> = withContext(Dispatchers.IO) {
+        photoDao.galleryAssets().map { asset ->
+            asset.copy(
+                reportId = QUICK_PHOTO_ID,
+                categoryId = null,
+                caption = null,
+                pairId = null,
+                layoutPlacementJson = DEFAULT_PHOTO_PLACEMENT_JSON,
+            )
+        }
+    }
+
+    /** Do not trust a caller-supplied file, report or caption for a gallery item. */
+    private suspend fun currentPhoto(photo: PhotoEntity): PhotoEntity? =
+        if (photo.reportId == QUICK_PHOTO_ID) photoDao.assetById(photo.id)
+        else photoDao.photoForReport(photo.reportId, photo.id)
+
+    suspend fun originalCameraSides(ids: List<String>): Map<String, String> = withContext(Dispatchers.IO) {
+        val candidates = ids.distinct().chunked(500).flatMap { photoDao.originalCameraSides(it) }
+        val work = candidates.filter { it.templateId == WORK_FORMAT }.map { it.originId }.distinct()
+            .chunked(500).flatMap { photoDao.capturedWorkStages(it) }
+            .associate { saved ->
+                val snapshot = runCatching { AutoLaporSnapshot.decode(saved.autoLaporJson) }.getOrNull()
+                saved.id to snapshot?.takeIf { it.templateId == WORK_FORMAT }?.stages
+            }
+        candidates.mapNotNull { photo ->
+            comparisonCaptureSide(photo.templateId, photo.categoryId, work[photo.originId])?.let { photo.id to it }
+        }.toMap()
+    }
+
+    suspend fun quickCaptureIds(): Set<String> = withContext(Dispatchers.IO) {
+        photoDao.quickCameraOrigins(QUICK_PHOTO_ID).toSet()
+    }
+
+    suspend fun createReportFromSelection(title: String, photos: List<GallerySelection>): String =
+        database.createGalleryDraft(title, photos.toList())
+
+    suspend fun attachGalleryPhotos(
+        reportId: String,
+        photos: List<GallerySelection>,
+    ): List<PhotoEntity> {
+        val selected = photos.toList()
+        return database.withTransaction {
+            // A stale gallery picker must never bypass the active-session/stage check
+            // or the explicit revision action. Only legacy reports use this route.
+            val report = requireNotNull(database.reportDao().byId(reportId)) { "Laporan tidak tersedia." }
+            require(report.autoLaporJson.isEmpty() && !report.templateId.startsWith("builtin.auto.")) {
+                "Pilih laporan aktif dan tahapnya sebelum menambahkan foto."
+            }
+            database.attachSelections(reportId, selected)
+        }
+    }
+
+    suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoCategory> = withContext(Dispatchers.IO) {
         require(SAFE_REPORT_ID.matches(reportId)) { "ID laporan tidak valid." }
         val report = database.reportDao().byId(reportId)
             ?: throw IllegalArgumentException("Laporan tidak ditemukan.")
@@ -477,6 +664,16 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     ): PhotoCommitResult = withContext(Dispatchers.IO) {
         if (!SAFE_REPORT_ID.matches(reportId)) {
             throw PhotoImportException(PhotoImportIssue.REPORT_UNAVAILABLE)
+        }
+        if (reportId == QUICK_PHOTO_ID) database.quickContext()
+        else {
+            // The legacy picker has no confirmed stage. AutoLapor imports into Quick first,
+            // then explicitly attaches to the chosen live session and stage.
+            val target = database.reportDao().byId(reportId)
+            if (target == null || target.deleteState != "ACTIVE" ||
+                target.autoLaporJson.isNotEmpty() || target.templateId.startsWith("builtin.auto.")) {
+                throw PhotoImportException(PhotoImportIssue.REPORT_UNAVAILABLE)
+            }
         }
         if (!importPendingDirectory.isDirectory && !importPendingDirectory.mkdirs()) {
             throw PhotoImportException(PhotoImportIssue.STORAGE_UNAVAILABLE)
@@ -660,6 +857,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         frozenWatermarkLines: List<String>? = null,
     ): PhotoCommitResult {
         if (!SAFE_REPORT_ID.matches(reportId)) throw IOException("ID laporan tidak valid.")
+        if (reportId == QUICK_PHOTO_ID) database.quickContext()
         val allowed = allowedDirectory.canonicalFile
         val original = stagedFile.canonicalFile
         if (original.parentFile != allowed || !original.isFile || original.length() < 3) {
@@ -689,6 +887,19 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                     val report = database.reportDao().byId(reportId)
                     if (report == null || report.deleteState != "ACTIVE") {
                         throw MissingPhotoReportException()
+                    }
+                    if (report.autoLaporJson.isNotEmpty() || report.templateId.startsWith("builtin.auto.")) {
+                        // Recheck inside the same transaction as insert, even after a late picker result.
+                        val active = database.autoLaporDao().activeSession()?.reportId == reportId
+                        if (sourceKind == "PICKER_IMPORT" && (!active || categoryId == null)) {
+                            throw MissingPhotoReportException()
+                        }
+                        check(active) {
+                            "Sesi foto telah berubah. Buka kembali pekerjaan."
+                        }
+                        require(categoryId in requireNotNull(AutoLaporSnapshot.decode(report.autoLaporJson)).stages.keys) {
+                            "Tahap foto tidak tersedia."
+                        }
                     }
                     val allowedCategoryIds = resolvePhotoCategoryIds(report)
                     require(
@@ -728,8 +939,31 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                     // C03: freeze the watermark snapshot and persist a PENDING evidence
                     // record in the same transaction as the photo row. The derivative
                     // and signature are produced right after commit (see sealEvidence).
-                    val frozenConfig = frozenWatermarkConfig
+                    val savedConfig = frozenWatermarkConfig
                         ?: ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
+                    // A picker file is not a shutter event. There is no capture-time profile
+                    // here, so never infer it from a current report or the Quick placeholder.
+                    val captureSettings = if (sourceKind == "PICKER_IMPORT" && savedConfig.style.design != StampDesign.LEGACY) {
+                        val quick = reportId == QUICK_PHOTO_ID
+                        val style = savedConfig.style
+                        savedConfig.copy(
+                            includeJob = !quick && savedConfig.includeJob,
+                            includeLocation = !quick && savedConfig.includeLocation,
+                            includeStaff = !quick && !report.templateId.startsWith("builtin.auto.") && savedConfig.includeStaff,
+                            style = style.copy(
+                                useProfileLogo = false,
+                                logoPngBase64 = style.logoPngBase64.takeIf { savedConfig.enabled && !style.useProfileLogo },
+                            ),
+                        )
+                    } else savedConfig
+                    // Only a new shutter event can bind a code. The original hash is already
+                    // covered by the signed manifest. Neither retries nor historical display
+                    // derive a new visual stamp from the current report settings.
+                    val frozenConfig = captureSettings.copy(
+                        style = if (sourceKind == "CAMERA" && captureSettings.enabled) {
+                            captureSettings.style.withSourceStamp(sourceHash)
+                        } else captureSettings.style.copy(evidenceCode = null),
+                    )
                     // Consent can be withdrawn between the shutter and durable source commit.
                     val frozenLines = frozenWatermarkLines?.let { lines ->
                         if (location == null || !report.watermarkGps) lines.filterNot(gpsLine::matches)
@@ -759,9 +993,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                             derivativeRelativePath = null,
                             derivativeSha256 = null,
                             derivativeBytes = null,
-                            watermarkConfigJson = frozenWatermarkConfig?.let {
-                                ReportPhotoWatermarkConfigJson.encode(it)
-                            } ?: report.photoWatermarkConfigJson,
+                            watermarkConfigJson = if (frozenWatermarkConfig != null || frozenConfig != savedConfig) {
+                                ReportPhotoWatermarkConfigJson.encode(frozenConfig)
+                            } else report.photoWatermarkConfigJson,
                             watermarkLinesJson = encodeWatermarkLines(frozenLines),
                             locationLatitude = location?.latitude,
                             locationLongitude = location?.longitude,
@@ -797,6 +1031,11 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     // overrides it; an explicitly retired proof cannot be revived by a later opt-in.
     private fun mustRedact(report: ReportEntity, evidence: PhotoEvidenceEntity): Boolean {
         if (evidence.state == EVIDENCE_REVOKED) return true
+        // Deleting the origin report parks its asset in Quick storage. That storage
+        // change is neither a withdrawal nor permission to publish old coordinates.
+        if (report.id == QUICK_PHOTO_ID && evidence.reportId != QUICK_PHOTO_ID &&
+            (evidence.locationSource != null || decodeWatermarkLines(evidence.watermarkLinesJson).any(gpsLine::matches))
+        ) return true
         val sourceAllowed = when (evidence.locationSource) {
             PhotoLocationSource.DEVICE.name -> report.allowDeviceGps
             PhotoLocationSource.EXIF.name -> report.readExifGps
@@ -822,11 +1061,24 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     }
 
     // Viewer status is a fresh verification, not a claim derived from a historical Room flag.
-    internal suspend fun evidenceForPhoto(photoId: String): PhotoEvidenceEntity? =
+    internal suspend fun evidenceForPhoto(
+        photoId: String,
+        viewingReportId: String? = null,
+    ): PhotoEvidenceEntity? =
         withContext(Dispatchers.IO) {
             val evidence = photoDao.evidenceForPhoto(photoId) ?: return@withContext null
-            val report = database.reportDao().byId(evidence.reportId) ?: return@withContext null
-            if (mustRedact(report, evidence)) return@withContext evidence.copy(state = EVIDENCE_REVOKED)
+            val context = if (viewingReportId == null || viewingReportId == QUICK_PHOTO_ID) {
+                photoDao.assetById(photoId)
+            } else photoDao.photoForReport(viewingReportId, photoId)
+            val report = database.reportDao().byId(context?.reportId ?: return@withContext null)
+                ?: return@withContext null
+            if (mustRedact(report, evidence)) return@withContext evidence.copy(
+                state = if (evidence.state == EVIDENCE_REVOKED) EVIDENCE_REVOKED else EVIDENCE_HIDDEN,
+                derivativeRelativePath = null,
+                watermarkLinesJson = encodeWatermarkLines(displayLines(report, evidence)),
+                locationLatitude = null, locationLongitude = null,
+                locationAccuracyMeters = null, locationSource = null,
+            )
             if (evidence.state != "SEALED") return@withContext evidence
             val status = try {
                 verifyEvidence(photoId)?.status
@@ -843,7 +1095,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             val report = database.reportDao().byId(reportId) ?: return@withContext emptyMap()
             photoDao.evidenceForReport(reportId).associate { evidence ->
                 val state = when {
-                    mustRedact(report, evidence) -> EVIDENCE_REVOKED
+                    evidence.state == EVIDENCE_REVOKED -> EVIDENCE_REVOKED
+                    mustRedact(report, evidence) -> EVIDENCE_HIDDEN
                     evidence.state != "SEALED" -> evidence.state
                     else -> try {
                         checkedDerivative(evidence)
@@ -871,7 +1124,11 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     // becomes sealed between layout compilation and bitmap decoding.
     suspend fun preStampedPhotoIdsForReport(reportId: String): Set<String> =
         withContext(Dispatchers.IO) {
-            photoDao.evidenceForReport(reportId).mapTo(mutableSetOf()) { it.photoId }
+            // An annotated copy already carries its fixed marks and an explicit
+            // ANOTASI strip. A later report must never stamp it a second time.
+            val stamped = photoDao.evidenceForReport(reportId).mapTo(mutableSetOf()) { it.photoId }
+            photoDao.photosForReport(reportId).filter { it.sourceKind == "ANNOTATION" }
+                .mapTo(stamped) { it.id }
         }
 
     suspend fun sealPendingEvidence(limit: Int = 20) = withContext(Dispatchers.IO) {
@@ -885,6 +1142,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     private suspend fun sealEvidence(photoId: String, retry: Boolean) {
         val lock = sealLocks[photoId.hashCode() and (sealLocks.size - 1)]
         lock.withLock {
+            if (photoDao.assetById(photoId) == null) return
             val state = photoDao.evidenceForPhoto(photoId)?.state
             if (state == "FAILED" && retry) {
                 photoDao.updateEvidenceState(photoId, "PENDING", null, System.currentTimeMillis())
@@ -900,9 +1158,9 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         if (evidence.state != "PENDING" && evidence.state != "FAILED") return@withContext
         var uncommitted: File? = null
         try {
-            val photo = photoDao.photoForReport(evidence.reportId, photoId)
+            val photo = photoDao.assetById(photoId)
                 ?: throw IOException("Foto tidak ditemukan untuk disegel.")
-            val report = database.reportDao().byId(evidence.reportId)
+            val report = database.reportDao().byId(photo.reportId)
                 ?.takeIf { it.deleteState == "ACTIVE" }
                 ?: throw IOException("Laporan tidak tersedia untuk menyegel foto.")
             check(!mustRedact(report, evidence)) { "Izin lokasi untuk bukti ini telah dicabut." }
@@ -915,6 +1173,12 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             }
             val config = ReportPhotoWatermarkConfigJson.decode(evidence.watermarkConfigJson)
             val lines = decodeWatermarkLines(evidence.watermarkLinesJson)
+            config.style.evidenceCode?.let { code ->
+                check(photo.sourceSha256 == evidence.sourceSha256 &&
+                    config.style.withSourceStamp(evidence.sourceSha256).evidenceCode == code) {
+                    "Kode bukti tidak sesuai dengan file asli."
+                }
+            }
             val relativePath = "photo-evidence-derivatives/$photoId.jpg"
             val destination = resolvePrivatePath(relativePath)
             if (!writeWatermarkDerivative(photo, lines, destination, config.style)) {
@@ -1001,7 +1265,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         val fingerprint = evidence.signerFingerprint ?: return@withContext malformed
         val derivativePath = evidence.derivativeRelativePath ?: return@withContext malformed
         if (evidence.state != "SEALED") return@withContext malformed
-        val photo = photoDao.photoForReport(evidence.reportId, photoId) ?: return@withContext malformed
+        val photo = photoDao.assetById(photoId) ?: return@withContext malformed
         val source = resolvePrivatePath(photo.sourceRelativePath)
         if (!source.isFile || source.length() != evidence.sourceBytes) {
             return@withContext PhotoEvidenceSeal.Verification(PhotoEvidenceSeal.Status.SOURCE_MISMATCH)
@@ -1207,6 +1471,11 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             require(categoryId == null || categoryId in allowedCategoryIds) {
                 "Kategori tidak tersedia pada template laporan."
             }
+            val use = requireNotNull(photoDao.photoForReport(reportId, photoId)) { "Foto tidak ditemukan di laporan." }
+            if (categoryId != use.categoryId) use.pairId?.let { pairId ->
+                val count = photoDao.photosForReport(reportId).count { it.pairId == pairId }
+                check(count > 0 && photoDao.clearPairGroup(reportId, pairId) == count) { "Pasangan foto berubah." }
+            }
             val normalizedCaption = caption?.trim()?.takeIf(String::isNotEmpty)
             require(photoDao.updateMetadata(reportId, photoId, categoryId, normalizedCaption) == 1) {
                 "Foto tidak ditemukan di laporan."
@@ -1307,8 +1576,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     suspend fun loadPhotoWatermarkSettings(reportId: String): ReportPhotoWatermarkSettings =
         withContext(Dispatchers.IO) {
             require(SAFE_REPORT_ID.matches(reportId)) { "ID laporan tidak valid." }
-            val report = database.reportDao().byId(reportId)
-                ?: throw IllegalArgumentException("Laporan tidak ditemukan.")
+            val report = if (reportId == QUICK_PHOTO_ID) database.quickContext()
+                else database.reportDao().byId(reportId) ?: throw IllegalArgumentException("Laporan tidak ditemukan.")
             require(report.deleteState == "ACTIVE") { "Laporan tidak dapat diubah." }
             val config = ReportPhotoWatermarkConfigJson.decode(report.photoWatermarkConfigJson)
             require(report.photoWatermarkConfigVersion == config.version) {
@@ -1366,8 +1635,8 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         require(SAFE_REPORT_ID.matches(reportId)) { "ID laporan tidak valid." }
 
         val configJson = ReportPhotoWatermarkConfigJson.encode(config)
-        val existing = database.reportDao().byId(reportId)
-            ?: throw IllegalArgumentException("Laporan tidak ditemukan.")
+        val existing = if (reportId == QUICK_PHOTO_ID) database.quickContext()
+            else database.reportDao().byId(reportId) ?: throw IllegalArgumentException("Laporan tidak ditemukan.")
         require(existing.deleteState == "ACTIVE") { "Laporan tidak dapat diubah." }
         if (allowDeviceGps && !existing.allowDeviceGps && !hasFineLocationPermission()) {
             throw SecurityException("Izin lokasi akurat belum diberikan.")
@@ -1419,16 +1688,20 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
                 photoDao.clearLocationForSource(reportId, PhotoLocationSource.EXIF.name)
             }
             val saved = checkNotNull(database.reportDao().byId(reportId))
-            // Normal setting changes keep signed assets and their links. Retire only
-            // proofs affected by withdrawal, including any no longer linked in photos.
-            photoDao.evidenceForReport(reportId).forEach { row ->
-                if (row.state != EVIDENCE_REVOKED && mustRedact(saved, row)) {
+            // A default-off consumer, a cosmetic edit, or parking a deleted report’s
+            // asset in Quick is not a withdrawal at capture origin. Explicit opt-out
+            // there retires the proof and stales every report using this asset.
+            val withdrew = (current.allowDeviceGps && !allowDeviceGps) ||
+                (current.readExifGps && !readExifGps) || (current.watermarkGps && !watermarkGps)
+            if (withdrew) photoDao.sourceProofs(reportId).forEach { row ->
+                if (!mustRedact(current, row) && mustRedact(saved, row)) {
                     val safeLines = encodeWatermarkLines(displayLines(saved, row))
                     check(photoDao.retireLocationEvidence(row.photoId, safeLines, System.currentTimeMillis()) == 1)
+                    photoDao.invalidateOtherReports(row.photoId, reportId, System.currentTimeMillis())
                     retiredFiles += "photo-evidence-derivatives/" + row.photoId + ".jpg"
                 }
             }
-            photoDao.photosForReport(reportId).mapNotNullTo(obsoleteCaches) {
+            photoDao.storedAssets(reportId).mapNotNullTo(obsoleteCaches) {
                 it.derivativeRelativePath?.takeIf { path -> path.startsWith("photo-derivatives/") }
             }
             photoDao.invalidateDerivatives(reportId)
@@ -1450,9 +1723,10 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     }
 
     private suspend fun backfillExifGps(reportId: String) {
-        for (photo in photoDao.photosForReport(reportId)) {
+        for (photo in photoDao.storedAssets(reportId)) {
             currentCoroutineContext().ensureActive()
             if (photo.locationSource != null) continue
+            if (photoDao.evidenceForPhoto(photo.id)?.reportId?.let { it != reportId } == true) continue
             val location = readExifGps(resolvePrivatePath(photo.sourceRelativePath)) ?: continue
             photoDao.updateExifLocation(reportId, photo.id, location.latitude, location.longitude)
         }
@@ -1500,6 +1774,7 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     }
 
     private fun evidencePackageProblem(state: String?): String? = when (state) {
+        EVIDENCE_HIDDEN -> "Koordinat disembunyikan di laporan ini. Paket bukti tidak tersedia."
         "GPS_REVOKED" -> "Izin GPS dicabut. Simpan PDF tanpa koordinat. Paket bukti tidak tersedia untuk foto ini."
         "BROKEN" -> "Salinan tersegel hilang atau berubah. Periksa foto asli sebelum membuat paket bukti."
         "PENDING", "FAILED" -> "Bukti foto belum selesai disegel. Selesaikan penyegelan sebelum membuat paket bukti."
@@ -1741,16 +2016,23 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
 
     suspend fun sealSharingPhoto(photo: PhotoEntity, scratch: File, write: (File) -> Unit) =
         withContext(Dispatchers.IO) {
-            val current = checkNotNull(photoDao.photoForReport(photo.reportId, photo.id))
+            val current = checkNotNull(currentPhoto(photo))
             val report = checkNotNull(database.reportDao().byId(current.reportId))
             check(report.deleteState == "ACTIVE")
             val source = resolvePrivatePath(current.sourceRelativePath)
             check(source.isFile && source.length() == current.byteSize && sha256(source) == current.sourceSha256)
             val evidence = photoDao.evidenceForPhoto(current.id)
             if (evidence != null && mustRedact(report, evidence)) {
-                throw IOException("Izin GPS dicabut. Salinan segel lama tidak dapat dibagikan.")
+                throw IOException(
+                    if (evidence.state == EVIDENCE_REVOKED) "Izin GPS dicabut. Salinan segel lama tidak dapat dibagikan."
+                    else "Koordinat disembunyikan. Salinan tersegel dengan GPS tidak dapat dibagikan.",
+                )
             }
-            if (evidence?.state == "SEALED") {
+            if (current.sourceKind == "ANNOTATION") {
+                check(evidence == null && current.mimeType == "image/jpeg")
+                source.copyTo(scratch, overwrite = true)
+                check(sha256(scratch) == current.sourceSha256)
+            } else if (evidence?.state == "SEALED") {
                 val status = verifyEvidence(current.id)?.status
                 check(status == PhotoEvidenceSeal.Status.INTACT_UNKNOWN_SIGNER ||
                     status == PhotoEvidenceSeal.Status.INTACT_TRUSTED
@@ -1792,10 +2074,17 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
     }
 
     suspend fun thumbnail(photo: PhotoEntity): Bitmap? = withContext(Dispatchers.IO) {
-        val current = photoDao.photoForReport(photo.reportId, photo.id) ?: return@withContext null
-        val report = database.reportDao().byId(photo.reportId) ?: return@withContext null
+        val current = currentPhoto(photo) ?: return@withContext null
+        val report = database.reportDao().byId(current.reportId) ?: return@withContext null
         if (report.deleteState != "ACTIVE") return@withContext null
         val evidence = photoDao.evidenceForPhoto(current.id)
+        if (current.sourceKind == "ANNOTATION") {
+            val source = resolvePrivatePath(current.sourceRelativePath)
+            if (evidence != null || !source.isFile || source.length() != current.byteSize ||
+                sha256(source) != current.sourceSha256
+            ) return@withContext null
+            return@withContext decodeSampledFile(source, 0, THUMBNAIL_EDGE)
+        }
         if (evidence?.state == "SEALED" && !mustRedact(report, evidence)) {
             val file = try {
                 checkedDerivative(evidence)
@@ -1898,27 +2187,83 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
         }
         val edge = maxEdgePixels.coerceIn(THUMBNAIL_EDGE, MAX_PDF_EXPORT_EDGE)
         return runBlocking {
-            val evidence = photoDao.evidenceForPhoto(photo.id)
+            // A gallery selection can be an old, report-first asset on the very first
+            // launch after v11. Resolve its true storage context before the quick
+            // camera has ever been opened. Never synthesize a proof for a picker row.
+            val current = if (photo.reportId == QUICK_PHOTO_ID) {
+                currentPhoto(photo)?.takeIf {
+                    it.sourceRelativePath == photo.sourceRelativePath &&
+                        it.sourceSha256 == photo.sourceSha256 && it.byteSize == photo.byteSize
+                } ?: throw IOException("Foto tidak tersedia di galeri.")
+            } else photo
+            val evidence = photoDao.evidenceForPhoto(current.id)
             if (evidence == null) {
                 // Legacy sources alone get their stamp from the layout.
                 decodeSampledFile(source, photo.orientationDegrees, edge)
             } else {
-                val report = database.reportDao().byId(photo.reportId)?.takeIf { it.deleteState == "ACTIVE" }
+                val report = database.reportDao().byId(current.reportId)?.takeIf { it.deleteState == "ACTIVE" }
                     ?: throw IOException("Laporan tidak tersedia.")
-                decodeEvidenceBitmap(report, photo, evidence, edge)
+                decodeEvidenceBitmap(report, current, evidence, edge)
             }
         } ?: throw IOException("Salinan foto tidak dapat dibaca. Coba muat ulang laporan.")
     }
 
+    /**
+     * Annotation is a different, visibly marked asset. Use a checked, bounded raster,
+     * never the picker URI. Strip EXIF and location lines even if consent is currently
+     * on: a flat, long-lived edited copy cannot follow a future GPS withdrawal.
+     * Do not accept a broken, hidden, retired or unfinished proof as new evidence.
+     */
+    internal suspend fun annotationFrame(photo: PhotoEntity): Bitmap = withContext(Dispatchers.IO) {
+        val current = checkNotNull(currentPhoto(photo))
+        val report = checkNotNull(database.reportDao().byId(current.reportId))
+        check(report.deleteState == "ACTIVE" && current.sourceSha256 == photo.sourceSha256)
+        val source = resolvePrivatePath(current.sourceRelativePath)
+        check(source.isFile && source.length() == current.byteSize && sha256(source) == current.sourceSha256)
+        val proof = photoDao.evidenceForPhoto(current.id)
+        if (proof == null) {
+            // Legacy / already annotated source. The decoder drops source EXIF.
+            return@withContext checkNotNull(decodeSampledFile(source, current.orientationDegrees, MAX_PREVIEW_IMAGE_EDGE))
+        }
+        require(proof.state == "SEALED" && !mustRedact(report, proof)) {
+            "Foto belum tersegel atau izin lokasi berubah. Salinan anotasi belum dapat dibuat."
+        }
+        val verification = verifyEvidence(current.id)?.status
+        check(verification == PhotoEvidenceSeal.Status.INTACT_TRUSTED ||
+            verification == PhotoEvidenceSeal.Status.INTACT_UNKNOWN_SIGNER)
+        val lines = decodeWatermarkLines(proof.watermarkLinesJson)
+        if (proof.locationSource == null && lines.none(gpsLine::matches)) {
+            return@withContext checkNotNull(decodeEvidenceBitmap(report, current, proof, MAX_PREVIEW_IMAGE_EDGE))
+        }
+        val bitmap = checkNotNull(decodeSampledFile(source, current.orientationDegrees, MAX_PREVIEW_IMAGE_EDGE))
+        val clean = try { checkNotNull(bitmap.copy(Bitmap.Config.ARGB_8888, true)) } finally { bitmap.recycle() }
+        try {
+            val style = ReportPhotoWatermarkConfigJson.decode(proof.watermarkConfigJson).style
+            PhotoWatermarkRenderer.draw(
+                Canvas(clean), LayoutRect(0f, 0f, clean.width.toFloat(), clean.height.toFloat()),
+                lines.filterNot(gpsLine::matches), style,
+            )
+            check(isDisplayCurrent(report, proof))
+            clean
+        } catch (failure: Throwable) {
+            clean.recycle()
+            throw failure
+        }
+    }
+
     /** The same historical raster is used by preview and export, even after a style change. */
     suspend fun previewBitmap(photo: PhotoEntity, maxEdgePixels: Int): Bitmap? = withContext(Dispatchers.IO) {
-        val current = photoDao.photoForReport(photo.reportId, photo.id) ?: return@withContext null
-        val report = database.reportDao().byId(photo.reportId) ?: return@withContext null
+        val current = currentPhoto(photo) ?: return@withContext null
+        val report = database.reportDao().byId(current.reportId) ?: return@withContext null
         if (report.deleteState != "ACTIVE") return@withContext null
         val edge = maxEdgePixels.coerceIn(THUMBNAIL_EDGE, MAX_PREVIEW_IMAGE_EDGE)
         val evidence = photoDao.evidenceForPhoto(current.id)
         if (evidence == null) {
-            decodeSampledFile(resolvePrivatePath(current.sourceRelativePath), current.orientationDegrees, edge)
+            val source = resolvePrivatePath(current.sourceRelativePath)
+            if (current.sourceKind == "ANNOTATION" && (!source.isFile || source.length() != current.byteSize ||
+                    sha256(source) != current.sourceSha256)
+            ) return@withContext null
+            decodeSampledFile(source, current.orientationDegrees, edge)
         } else {
             try {
                 decodeEvidenceBitmap(report, current, evidence, edge)
@@ -1946,8 +2291,18 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             null
         }
         val timestamp = photo.captureTimeUtcEpochMs ?: photo.importedAtEpochMs
-        val date = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date(timestamp))
-        val time = SimpleDateFormat("HH:mm", Locale.ROOT).format(Date(timestamp))
+        val modernImport = photo.sourceKind == "PICKER_IMPORT" && config.style.design != StampDesign.LEGACY
+        val origin = when {
+            !modernImport -> ""
+            photo.captureTimeUtcEpochMs != null -> "EXIF · "
+            else -> "Impor · "
+        }
+        val date = origin + if (modernImport) {
+            SimpleDateFormat(config.style.datePattern.pattern, Locale.forLanguageTag("id-ID")).format(Date(timestamp))
+        } else SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date(timestamp))
+        val time = (if (config.includeDate) "" else origin) + if (modernImport && config.style.clock12) {
+            SimpleDateFormat("hh:mm a", Locale.US).format(Date(timestamp))
+        } else SimpleDateFormat("HH:mm", Locale.ROOT).format(Date(timestamp))
         val snapshot = ReportWatermarkSnapshot.create(config.rendererConfig(report.watermarkGps))
         return snapshot.linesFor(
             PhotoWatermarkMetadata(
@@ -1973,6 +2328,10 @@ suspend fun photoCategoryOptionsForReport(reportId: String): List<TemplatePhotoC
             append("stamp-3").append(0.toChar())
             append(style.corner.name).append(0.toChar())
             append(style.opacityPercent).append(0.toChar())
+            // Legacy cache keys stay valid; v2 includes typography, geometry and immutable logo.
+            if (style.design != StampDesign.LEGACY || style.catalogLayout || style.evidenceCode != null) {
+                append(style.toJsonOverride().toString()).append(0.toChar())
+            }
             append(photo.sourceSha256).append(0.toChar())
             append(photo.orientationDegrees).append(0.toChar())
             lines.forEach { append(it).append(0.toChar()) }

@@ -57,6 +57,7 @@ private object SealKey {
 
 @Composable
 internal fun ExportPhotoSealButton(photo: PhotoEntity, repository: PhotoRepository) {
+    if (photo.sourceKind == "ANNOTATION") return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var open by remember(photo.id) { mutableStateOf(false) }
@@ -208,6 +209,11 @@ internal fun VerifyPhotoSealButton() {
  */
 @Composable
 internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository) {
+    if (photo.sourceKind == "ANNOTATION") {
+        Text("Salinan beranotasi · Bukan bukti tangkapan asli.", color = Color.White,
+            style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("photo-evidence-status"))
+        return
+    }
     var evidence by remember(photo) { mutableStateOf<PhotoEvidenceEntity?>(null) }
     var loaded by remember(photo) { mutableStateOf(false) }
     var retrying by remember(photo) { mutableStateOf(false) }
@@ -216,7 +222,7 @@ internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository)
         var attempts = 0
         do {
             evidence = try {
-                repository.evidenceForPhoto(photo.id)
+                repository.evidenceForPhoto(photo.id, photo.reportId)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -236,6 +242,12 @@ internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository)
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag("photo-evidence-status"),
         )
+        current.state == "GPS_HIDDEN" -> Text(
+            "Koordinat disembunyikan. Segel asli tetap tersimpan, tetapi tidak berlaku untuk salinan ini.",
+            color = Color(0xFFB8C0CC),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.testTag("photo-evidence-status"),
+        )
         current.state == "BROKEN" || current.state == "GPS_REVOKED" -> Text(
             if (current.state == "BROKEN") "Segel tidak utuh. Periksa foto asli dan salinan tersegel."
             else "Izin GPS dicabut. Salinan tanpa koordinat ini bukan bukti tersegel.",
@@ -243,13 +255,28 @@ internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository)
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag("photo-evidence-status"),
         )
-        current.state == "SEALED" -> Text(
-            "Tersegel ${if (current.origin == "CAMERA") "saat diambil" else "saat diimpor"} · " +
-                "penanda ${current.signerFingerprint?.take(12) ?: "?"}… · berkas cocok dengan segel.",
-            color = Color(0xFFB8C0CC),
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.testTag("photo-evidence-status"),
-        )
+        current.state == "SEALED" -> {
+            // evidenceForPhoto already rechecked the signature and both file digests.
+            // The short code refers to the original file, not to the signer's key.
+            val code = remember(current) {
+                if (current.origin != "CAMERA") null else try {
+                    val frozen = com.fotolapor.poc.watermark.ReportPhotoWatermarkConfigJson
+                        .decode(current.watermarkConfigJson)
+                    if (frozen.enabled) frozen.style.recordedCodeFor(current.sourceSha256) else null
+                } catch (_: IllegalArgumentException) { null }
+            }
+            if (code != null) {
+                Text("Kode foto $code", color = Color.White, style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.testTag("photo-evidence-code"))
+            }
+            Text(
+                "Tersegel ${if (current.origin == "CAMERA") "saat diambil" else "saat diimpor"} · " +
+                    "berkas cocok dengan segel.\nKunci penyegel: ${current.signerFingerprint?.take(12) ?: "?"}…",
+                color = Color(0xFFB8C0CC),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.testTag("photo-evidence-status"),
+            )
+        }
         else -> {
             Text(
                 "Segel bukti belum selesai (${current.state}). Foto asli tetap aman; segel bisa dicoba lagi.",
@@ -265,7 +292,7 @@ internal fun EvidenceStatusLine(photo: PhotoEntity, repository: PhotoRepository)
                         try {
                             withContext(Dispatchers.IO) { repository.retryEvidenceSeal(photo.id) }
                             evidence = withContext(Dispatchers.IO) {
-                                runCatching { repository.evidenceForPhoto(photo.id) }.getOrNull()
+                                runCatching { repository.evidenceForPhoto(photo.id, photo.reportId) }.getOrNull()
                             }
                         } finally {
                             retrying = false

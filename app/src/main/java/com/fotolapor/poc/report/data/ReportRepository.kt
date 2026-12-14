@@ -93,6 +93,8 @@ data class ReportEntity(
     val notes: String = "",
     @ColumnInfo(defaultValue = "'legacy-previous-reports'")
     val projectId: String,
+    @ColumnInfo(defaultValue = "''")
+    val autoLaporJson: String = "",
 )
 @Entity(
     tableName = "report_field_values",
@@ -117,10 +119,10 @@ data class ReportFieldValueEntity(
 
 @Dao
 interface ReportDao {
-    @Query("SELECT * FROM projects WHERE isArchived = 0 ORDER BY name COLLATE NOCASE ASC, id ASC")
+    @Query("SELECT * FROM projects WHERE isArchived = 0 AND id != '$QUICK_PROJECT_ID' ORDER BY name COLLATE NOCASE ASC, id ASC")
     suspend fun activeProjects(): List<ProjectEntity>
 
-    @Query("SELECT * FROM projects WHERE isArchived = 1 ORDER BY name COLLATE NOCASE ASC, id ASC")
+    @Query("SELECT * FROM projects WHERE isArchived = 1 AND id != '$QUICK_PROJECT_ID' ORDER BY name COLLATE NOCASE ASC, id ASC")
     suspend fun archivedProjects(): List<ProjectEntity>
 
     @Query("UPDATE projects SET isArchived = :archived, updatedAtEpochMs = :updatedAt WHERE id = :id")
@@ -134,6 +136,7 @@ interface ReportDao {
 
     @Transaction
     suspend fun insertDraftForActiveProject(report: ReportEntity): ReportEntity {
+        require(report.id != QUICK_PHOTO_ID && report.projectId != QUICK_PROJECT_ID) { "ID laporan dicadangkan." }
         val project = projectById(report.projectId)
         require(project != null && !project.isArchived) { "Proyek tidak ditemukan atau sudah diarsipkan." }
         if (insert(report) != -1L) return report
@@ -152,7 +155,7 @@ interface ReportDao {
         return existing
     }
 
-    @Query("SELECT * FROM reports ORDER BY createdAtEpochMs DESC, id ASC")
+    @Query("SELECT * FROM reports WHERE projectId != '$QUICK_PROJECT_ID' ORDER BY createdAtEpochMs DESC, id ASC")
     suspend fun all(): List<ReportEntity>
 
     @Query("SELECT * FROM reports WHERE id = :id LIMIT 1")
@@ -257,7 +260,7 @@ interface ReportDao {
         updatedAtEpochMs: Long,
     ): Int
 
-    @Query("SELECT * FROM reports WHERE deleteState = 'ACTIVE' ORDER BY createdAtEpochMs DESC, id ASC LIMIT 1")
+    @Query("SELECT * FROM reports WHERE deleteState = 'ACTIVE' AND autoLaporJson = '' AND projectId != '$QUICK_PROJECT_ID' ORDER BY createdAtEpochMs DESC, id ASC LIMIT 1")
     suspend fun latest(): ReportEntity?
     @Query("SELECT * FROM reports WHERE deleteState = 'DELETE_PENDING' ORDER BY createdAtEpochMs DESC, id ASC")
     suspend fun reportsPendingDeletion(): List<ReportEntity>
@@ -327,19 +330,22 @@ interface ReportDao {
         ProjectEntity::class,
         ReportEntity::class,
         PhotoEntity::class,
+        ReportPhotoUse::class,
         ReportFieldValueEntity::class,
         PhotoEvidenceEntity::class,
+        AutoLaporProfileRow::class, AutoLaporPresetRow::class, AutoLaporSessionRow::class,
     ],
-    version = 11,
+    version = 13,
     exportSchema = true,
 )
 abstract class ReportDatabase : RoomDatabase() {
     abstract fun reportDao(): ReportDao
     abstract fun photoDao(): PhotoDao
+    abstract fun autoLaporDao(): AutoLaporDao
     companion object {
         internal fun migrationsForTests(): Array<Migration> = arrayOf(
             MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6,
-            MIGRATION_6_7, ProjectMigration7To8.migration, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11,
+            MIGRATION_6_7, ProjectMigration7To8.migration, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, PHOTO_USES_11_12, AUTO_LAPOR_12_13,
         )
 
         private val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -474,6 +480,7 @@ abstract class ReportDatabase : RoomDatabase() {
                     MIGRATION_8_9,
                     MIGRATION_9_10,
                     MIGRATION_10_11,
+                    PHOTO_USES_11_12, AUTO_LAPOR_12_13,
                 )
                 .build()
 
@@ -531,6 +538,7 @@ data class ReportDraft(
     val locationPolicyVersion: Int = 1,
     val notes: String = "",
     val projectId: String? = null,
+    val autoLaporJson: String = "",
 )
 
 data class ReportTemplateSnapshot(
@@ -826,7 +834,7 @@ class ReportRepository(private val dao: ReportDao, private val activeStore: Pref
             activeStore.set(PreferenceActiveReportStore.NO_ACTIVE_REPORT_ID)
             return null
         }
-        if (report.deleteState != "ACTIVE") return null
+        if (report.deleteState != "ACTIVE" || report.projectId == QUICK_PROJECT_ID) return null
         return report.toDraft()
     }
     suspend fun report(id: String): ReportDraft? = dao.byId(id)?.toDraft()
@@ -857,4 +865,5 @@ class ReportRepository(private val dao: ReportDao, private val activeStore: Pref
         locationPolicyVersion,
         notes = notes,
         projectId = projectId,
+        autoLaporJson = autoLaporJson,
     )

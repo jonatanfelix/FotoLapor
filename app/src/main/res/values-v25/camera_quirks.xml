@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Use CameraX device defaults outside Android 7.0. -->
+    <string-array name="fotolapor_camera_quirks" translatable="false" />
+</resources>

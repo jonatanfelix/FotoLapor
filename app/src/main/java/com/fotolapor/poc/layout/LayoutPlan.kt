@@ -21,6 +21,7 @@ import com.fotolapor.poc.docx.PhotoFlowCategories
 import com.fotolapor.poc.docx.photoFlowPlaceholders
 import com.fotolapor.poc.watermark.PhotoWatermarkConfig
 import com.fotolapor.poc.docx.TEMPLATE_PHOTO_CATEGORY_SCHEMA_VERSION
+import com.fotolapor.poc.docx.TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION
 import com.fotolapor.poc.watermark.PhotoWatermarkMetadata
 import com.fotolapor.poc.watermark.PhotoWatermarkStyle
 import com.fotolapor.poc.report.data.PhotoCropGeometry
@@ -93,6 +94,8 @@ sealed interface LayoutElement {
             placement = photo.placement,
         ),
         val showBorder: Boolean? = null,
+        // Captured pixels, not an empty text list, determine whether another mark is safe.
+        val drawReportWatermark: Boolean = true,
     ) : LayoutElement
     data class Image(val partName: String, val bytes: ByteArray, override val bounds: LayoutRect) : LayoutElement
     data class TableCell(
@@ -162,6 +165,29 @@ internal enum class PhotoPairIssue(val userMessage: String) {
 
 internal class PhotoPairValidationException(val issue: PhotoPairIssue) : IllegalArgumentException(issue.userMessage)
 
+/**
+ * Resolve this for each slot while the plan still knows the immutable source IDs.
+ * Empty lines alone cannot distinguish a sealed/annotated raster from a user who
+ * requested only a logo. No mutable ID list is retained in the resulting pages.
+ */
+internal fun List<LayoutElement>.withWatermarkPolicy(
+    enabled: Boolean, preStampedPhotoIds: Set<String>,
+): List<LayoutElement> = map { slot ->
+    if (slot is LayoutElement.Photo && (!enabled || slot.photo.id in preStampedPhotoIds)) {
+        slot.copy(drawReportWatermark = false)
+    } else slot
+}
+
+/** Both catalog and job documents must use the same immutable historical pixels. */
+internal fun ReportWatermarkSnapshot.linesForPhoto(
+    photo: LayoutPhoto,
+    frozen: Map<String, List<String>>,
+    preStamped: Set<String>,
+): List<String> = when {
+    photo.id in preStamped -> emptyList()
+    else -> frozen[photo.id] ?: linesFor(photo.watermarkMetadata)
+}
+
 /** Deterministic pagination over the imported template geometry. */
 object LayoutPlanner {
     private const val FOOTER_HEIGHT = CanvasGeometry.FOOTER_RESERVE_PT
@@ -222,11 +248,8 @@ object LayoutPlanner {
             template.photoWatermarkDefaults,
             reportWatermarkOverride
         )
-        fun watermarkLinesFor(photo: LayoutPhoto): List<String> = when {
-            photo.id in preStampedPhotoIds -> emptyList()
-            frozenWatermarkLines.containsKey(photo.id) -> frozenWatermarkLines.getValue(photo.id)
-            else -> reportWatermarkSnapshot.linesFor(photo.watermarkMetadata)
-        }
+        fun watermarkLinesFor(photo: LayoutPhoto): List<String> =
+            reportWatermarkSnapshot.linesForPhoto(photo, frozenWatermarkLines, preStampedPhotoIds)
         val editorial = template.editorialDesign
         val baseTokens = DocumentDesignTokens.forSchema(template.schemaVersion, template.documentPalette)
         val designTokens = editorial?.tokens(baseTokens, template.documentPalette) ?: baseTokens
@@ -240,6 +263,14 @@ object LayoutPlanner {
                 else -> 237f
             }
         } else if (photos.size >= 8) basePhotoHeight * 0.78f else basePhotoHeight
+        // Parallel main (62076ad) wrote this combination for independent custom
+        // flows. Rimba inherited the flag only on catalogue copies (omitEmpty =
+        // true). Never infer a renderer for ambiguous built-in pins from their SHA.
+        val mainCustomFlow = template.schemaVersion == TEMPLATE_PHOTO_COMPOSITION_SCHEMA_VERSION &&
+            template.photoCompositionV2 && !template.omitEmptyBuiltInSections && editorial == null
+        val flowCap = if (mainCustomFlow) photoHeight * 1.5f else photoHeight
+        fun flowHeight(width: Float, ratio: Float) =
+            if (mainCustomFlow) minOf(width / ratio, flowCap) else photoHeight
         val footerText = template.companyFooter?.text?.lineSequence()
             ?.filter { it.isNotBlank() }
             ?.flatMap { wrap(it, maxOf(1, ((contentRight - contentLeft) / 10f).toInt())).asSequence() }
@@ -561,6 +592,14 @@ object LayoutPlanner {
                 offset = end
             }
         }
+        fun unstyledRatio(row: List<LayoutPhoto>): Float {
+            val portraitShare = row.count { it.heightPixels > it.widthPixels }.toFloat() / row.size.coerceAtLeast(1)
+            return when {
+                portraitShare >= 0.6f -> 3f / 4f
+                portraitShare <= 0.2f -> 4f / 3f
+                else -> 1f
+            }
+        }
         fun addPhotos(items: List<LayoutPhoto>, columns: Int, style: com.fotolapor.poc.docx.PhotoGridStyle? = null) {
             if (columns !in 1..4) throw LayoutException("Grid column count is outside the supported range")
             val gap = style?.gapPoints?.toFloat() ?: GAP
@@ -568,7 +607,7 @@ object LayoutPlanner {
             val ratio = style?.aspectRatio?.widthOverHeight ?: 1f
             val cellWidth = if (style == null) availableWidth else minOf(availableWidth, style.size.maxHeightPoints * ratio)
             if (cellWidth <= 0f) throw LayoutException("Photo grid spacing exceeds page body width")
-            val frameHeight = if (style == null) photoHeight else cellWidth / ratio
+            val frameHeight = if (style == null) flowCap else cellWidth / ratio
             val firstPageCaptionLines = when {
                 style == null && !template.photoCompositionV2 -> Int.MAX_VALUE
                 else -> {
@@ -596,15 +635,8 @@ object LayoutPlanner {
                 // Pick the frame ratio from the row's own orientation mix, keeping the
                 // template ratio as the upper bound for the cell width.
                 fun frameFor(photos: List<LayoutPhoto>): Triple<Float, Float, Float> {
-                    val portraitShare = photos.count { it.heightPixels > it.widthPixels }.toFloat() /
-                        photos.size.coerceAtLeast(1)
                     // An explicit template style always wins: the template author chose it.
-                    val ratio = when {
-                        style != null -> style.aspectRatio.widthOverHeight
-                        portraitShare >= 0.6f -> 3f / 4f
-                        portraitShare <= 0.2f -> 4f / 3f
-                        else -> 1f
-                    }
+                    val ratio = style?.aspectRatio?.widthOverHeight ?: unstyledRatio(photos)
                     if (style != null) {
                         val width = minOf(availableWidth, style.size.maxHeightPoints * ratio)
                         return Triple(width, width / ratio, ratio)
@@ -614,7 +646,7 @@ object LayoutPlanner {
                     // the historical height budget (photoHeight, which design
                     // tokens tighten in V2), so visible photo sizes are unchanged
                     // while bounds now carry the honest aspect ratio.
-                    val width = minOf(availableWidth, photoHeight * ratio)
+                    val width = minOf(availableWidth, flowHeight(availableWidth, ratio) * ratio)
                     return Triple(width, width / ratio, ratio)
                 }
 
@@ -1413,7 +1445,8 @@ object LayoutPlanner {
             val cellWidth = (contentRight - contentLeft - GAP * (columns - 1)) / columns
             val maxCaptionChars = maxOf(1, minOf(MAX_TEXT_CHARS, (cellWidth / 6f).toInt()))
             val captionLines = photos.maxOfOrNull { wrap(it.caption, maxCaptionChars).size } ?: 0
-            return photoHeight + captionLines * CAPTION_LINE_HEIGHT +
+            val frame = if (mainCustomFlow) flowHeight(cellWidth, unstyledRatio(photos)) else photoHeight
+            return frame + captionLines * CAPTION_LINE_HEIGHT +
                 if (captionLines > 0) 8f else 12f
         }
         fun paragraphIsEmptyLabel(block: TemplateBodyBlock): Boolean {
@@ -1667,7 +1700,9 @@ object LayoutPlanner {
                     throw LayoutException("Layout element exceeds page body bounds")
                 }
                 val allElements = if (footerElements.isEmpty()) pageElements else pageElements + footerElements
-                LayoutPage(pageWidth, pageHeight, allElements, footer, designTokens,
+                LayoutPage(pageWidth, pageHeight,
+                    allElements.withWatermarkPolicy(reportWatermarkSnapshot.config.enabled, preStampedPhotoIds),
+                    footer, designTokens,
                     photoWatermarkStyle = reportWatermarkSnapshot.config.style,
                     showPageNumbers = template.companyFooter?.showPageNumbers ?: true,
                     origin = when {

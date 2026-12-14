@@ -1,6 +1,6 @@
 # Template preview photo fixtures
 
-Development/app-preview assets only. All are people-free public photographs published on Wikimedia Commons under CC0 1.0. Downloaded thumbnails are resampled to a maximum 960 px edge, re-encoded as JPEG quality 84, and stripped of EXIF/metadata. None contain user data.
+Development/app-preview assets only. All are people-free public photographs published on Wikimedia Commons under CC0 1.0 or explicitly dedicated to the public domain. Downloaded thumbnails are resampled to a maximum 960 px edge, re-encoded as JPEG quality 84, and stripped of EXIF/metadata. None contain user data.
 
 | Asset | Source and attribution | License | SHA-256 |
 |---|---|---|---|
@@ -10,3 +10,10 @@ Development/app-preview assets only. All are people-free public photographs publ
 | `air-conditioning-equipment.jpg` | [Air conditioning unit being thrown out during building renovation](https://commons.wikimedia.org/wiki/File:Air_conditionning_unit_being_thrown_out_during_building_renovation.jpg), Syced; [960 px source](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Air_conditionning_unit_being_thrown_out_during_building_renovation.jpg/960px-Air_conditionning_unit_being_thrown_out_during_building_renovation.jpg) | CC0 1.0 | `08e1bd5fa40edd2b9b33d4ded9b4b362b0189a47f66a9f129c97d7cda6c85e27` |
 
 Attribution is retained even though CC0 does not require attribution. `warehouse-shelves.jpg` is a supermarket shelf scene, not a literal warehouse; it serves as a distinct nonpersonal shelf-condition sample. Do not use these assets as real customer evidence.
+
+Additional public-domain photographs used only for illustrative printer preset previews, not evidence:
+
+| Asset | Source and attribution | License | SHA-256 |
+|---|---|---|---|
+| `printer-paper-tray.jpg` | [Brother HL-1050 03](https://commons.wikimedia.org/wiki/File:Brother_HL-1050_03.jpg), Hubert Berberich | Public domain (released by the author) | `f1cf2b1bea1d4183092c8465d4c60062eef1cebf71541882b809bb8ed35e011f` |
+| `printer-open-cover.jpg` | [HP Deskjet D1560 Open Cover](https://commons.wikimedia.org/wiki/File:HP_Deskjet_D1560_Open_Cover.jpg), Marco Tangerino | Public domain (released by the author) | `b19fbf492fc38ad9bbafc423e18f44c550207436e197fb2dd790672aed9268d6` |

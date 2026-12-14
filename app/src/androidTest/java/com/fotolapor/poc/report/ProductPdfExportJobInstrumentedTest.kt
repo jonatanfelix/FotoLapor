@@ -20,6 +20,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -141,6 +142,9 @@ class ProductPdfExportJobInstrumentedTest {
         payload.put("schemaVersion", 1)
         payload.getJSONObject("report").remove("notes")
         payload.getJSONObject("report").remove("projectId")
+        // v7 introduced autoLaporJson. Even an empty value is an extra key on v1/v2.
+        payload.getJSONObject("report").remove("autoLaporJson")
+        assertEquals(22, payload.getJSONObject("report").length())
         payload.remove("maxImageEdgePixels")
         payload.remove("reportFieldValues")
         val legacyPayload = payload.toString()
@@ -155,12 +159,15 @@ class ProductPdfExportJobInstrumentedTest {
         )
 
         try {
+            val schemaOneBytes = snapshotFile.readBytes()
             val restored = store.loadSnapshot(jobId, digest)
             assertEquals(1, restored.schemaVersion)
+            assertEquals("", restored.report.autoLaporJson)
             assertEquals("", restored.report.notes)
             assertEquals(PdfImageQuality.STANDARD.maxImageEdgePixels, restored.maxImageEdgePixels)
             assertEquals("", restored.compile().snapshot.scalarValues["CATATAN"])
             assertEquals(listOf(jobId), store.snapshotJobIdsForReport(reportId))
+            assertArrayEquals(schemaOneBytes, snapshotFile.readBytes())
             val schemaTwoJobId = UUID.randomUUID().toString()
             store.saveSnapshot(schemaTwoJobId, snapshot)
             val schemaTwoFile = File(directory, "snapshots/$schemaTwoJobId.json")
@@ -168,6 +175,8 @@ class ProductPdfExportJobInstrumentedTest {
             val schemaTwoPayload = JSONObject(schemaTwoEnvelope.getString("payload")).apply {
                 put("schemaVersion", 2)
                 getJSONObject("report").remove("projectId")
+                getJSONObject("report").remove("autoLaporJson")
+                assertEquals(23, getJSONObject("report").length())
                 remove("maxImageEdgePixels")
                 remove("reportFieldValues")
             }.toString()
@@ -180,7 +189,10 @@ class ProductPdfExportJobInstrumentedTest {
                     .toString(),
                 Charsets.UTF_8,
             )
+            val schemaTwoBytes = schemaTwoFile.readBytes()
             val restoredSchemaTwo = store.loadSnapshot(schemaTwoJobId, schemaTwoDigest)
+            assertArrayEquals(schemaTwoBytes, schemaTwoFile.readBytes())
+            assertEquals("", restoredSchemaTwo.report.autoLaporJson)
             assertEquals(2, restoredSchemaTwo.schemaVersion)
             assertEquals(report.notes, restoredSchemaTwo.report.notes)
             assertEquals(PdfImageQuality.STANDARD.maxImageEdgePixels, restoredSchemaTwo.maxImageEdgePixels)

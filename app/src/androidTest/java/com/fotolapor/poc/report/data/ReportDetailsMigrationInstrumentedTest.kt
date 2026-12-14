@@ -72,7 +72,7 @@ class ReportDetailsMigrationInstrumentedTest {
                     assertEquals("", cursor.getString(0))
                 }
             }
-            assertEquals(11, database.openHelper.writableDatabase.version)
+            assertEquals(13, database.openHelper.writableDatabase.version)
         } finally {
             database.close()
             activeStore.set(null)

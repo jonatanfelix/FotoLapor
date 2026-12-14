@@ -23,6 +23,7 @@ class AppSettingsStore(context: Context) {
     private val dataStore = context.applicationContext.fotoLaporSettingsDataStore
     private val defaultStaffNameKey = stringPreferencesKey("default_staff_name")
     private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed")
+    private val hideReportGuideKey = booleanPreferencesKey("hide_report_creation_guide")
     private val defaultPdfImageQualityKey = stringPreferencesKey("default_pdf_image_quality")
     private val appThemeModeKey = stringPreferencesKey("app_theme_mode")
     private val watermarkDefaultsApplyKey = booleanPreferencesKey("watermark_defaults_apply")
@@ -34,6 +35,17 @@ class AppSettingsStore(context: Context) {
     suspend fun defaultStaffName(): String = dataStore.data.first()[defaultStaffNameKey].orEmpty()
     suspend fun onboardingCompleted(): Boolean =
         dataStore.data.first()[onboardingCompletedKey] ?: false
+
+    // The report guide is independent of general onboarding. Absence means show it.
+    internal suspend fun reportGuideHidden(): Boolean =
+        dataStore.data.first()[hideReportGuideKey] ?: false
+
+    internal suspend fun setReportGuideHidden(hidden: Boolean) {
+        dataStore.edit { prefs ->
+            if (hidden) prefs[hideReportGuideKey] = true else prefs.remove(hideReportGuideKey)
+        }
+    }
+
     suspend fun pdfImageQuality(): PdfImageQuality =
         PdfImageQuality.fromPreferenceValue(dataStore.data.first()[defaultPdfImageQualityKey])
     suspend fun appThemeMode(): AppThemeMode =

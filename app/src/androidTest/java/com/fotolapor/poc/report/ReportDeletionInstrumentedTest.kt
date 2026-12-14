@@ -94,12 +94,9 @@ class ReportDeletionInstrumentedTest {
         val reportId = requireNotNull(runBlocking { repository.activeReportId() })
         openReportDeletionDialog(reportId)
         awaitVisible("Hapus laporan")
-        awaitVisible("FotoLapor akan menghapus foto asli yang disimpan FotoLapor")
-        awaitVisible("gambar turunan FotoLapor")
-        awaitVisible("snapshot ekspor FotoLapor")
-        awaitVisible("PDF privat FotoLapor")
-        awaitVisible("File sumber di luar aplikasi")
-        awaitVisible("PDF yang sudah disalin ke lokasi pilihan Anda")
+        awaitVisible("Laporan dan salinan PDF internalnya dihapus")
+        awaitVisible("Foto asli dan segelnya tetap ada di galeri")
+        awaitVisible("File di luar FotoLapor dan PDF yang sudah disimpan tidak berubah")
         composeRule.onNodeWithText("Batal").assertIsDisplayed()
         composeRule.onNodeWithText("Batal").performClick()
 
@@ -129,13 +126,10 @@ class ReportDeletionInstrumentedTest {
             runBlocking { database.photoDao().insert(photo) }
             openWorkspace(reportId)
             openPhotoDeletionDialog(reportId, photoId, 1)
-            awaitVisible("Hapus foto")
-            awaitVisible("FotoLapor akan menghapus foto asli yang disimpan FotoLapor")
-            awaitVisible("gambar turunan FotoLapor")
-            awaitVisible("snapshot ekspor FotoLapor")
-            awaitVisible("PDF privat FotoLapor untuk laporan ini")
-            awaitVisible("File sumber di luar aplikasi")
-            awaitVisible("PDF yang sudah disalin ke lokasi pilihan Anda")
+            awaitVisible("Keluarkan foto dari laporan")
+            awaitVisible("Foto hanya dikeluarkan dari laporan ini")
+            awaitVisible("Foto asli dan segelnya tetap ada di galeri")
+            awaitVisible("PDF yang sudah disimpan di luar FotoLapor tidak berubah")
             composeRule.onNodeWithText("Batal").assertIsDisplayed().performClick()
             workspaceItem("photo-strip-$photoId")
             assertEquals("ACTIVE", runBlocking { database.photoDao().photoForReport(reportId, photoId)?.deleteState })
@@ -182,7 +176,7 @@ class ReportDeletionInstrumentedTest {
             staged.delete()
         }
     }
-    @Test fun confirmedReportDeletionRemovesPrivateCopiesButPreservesPickerSourceAndSafPdf() {
+    @Test fun confirmedReportDeletionRemovesPrivateExportsButPreservesGalleryPickerSourceAndSafPdf() {
         createReport("Story 1.11 cleanup")
         val reportId = requireNotNull(runBlocking { repository.activeReportId() })
         val activeStore = PreferenceActiveReportStore(context, activeKey)
@@ -341,7 +335,9 @@ class ReportDeletionInstrumentedTest {
             assertNotNull(runBlocking { repository.report(unrelated.id) })
             assertNotNull(runBlocking { database.photoDao().photoForReport(unrelated.id, unrelatedPhotoId) })
             assertTrue(unrelatedSource.isFile)
-            assertFalse(File(context.filesDir, imported.sourceRelativePath).exists())
+            assertArrayEquals(externalSourceBytes, File(context.filesDir, imported.sourceRelativePath).readBytes())
+            assertTrue(runBlocking { database.photoDao().galleryAssets().any { it.id == imported.id } })
+            assertNull(runBlocking { database.photoDao().photoForReport(reportId, imported.id) })
             assertFalse(File(context.filesDir, derivativePath).exists())
             assertFalse(snapshot.exists())
             assertFalse(exportPointer.exists())
@@ -401,7 +397,7 @@ class ReportDeletionInstrumentedTest {
             composeRule.activityRule.scenario.recreate()
             openWorkspace(reportId)
             openPhotoDeletionDialog(reportId, imported.id, 1)
-            awaitVisible("Hapus foto")
+            awaitVisible("Keluarkan foto dari laporan")
             composeRule.onNodeWithTag("confirm-delete-photo-${imported.id}")
                 .performClick()
 
@@ -411,7 +407,8 @@ class ReportDeletionInstrumentedTest {
             )
             assertNull(runBlocking { database.photoDao().photoForReport(reportId, imported.id) })
             assertNotNull(runBlocking { repository.report(reportId) })
-            assertTrue("Only the FotoLapor-owned copy must be deleted", !privateCopy.isFile)
+            assertArrayEquals("Gallery source must survive unlink", externalSourceBytes, privateCopy.readBytes())
+            assertTrue(runBlocking { database.photoDao().galleryAssets().any { it.id == imported.id } })
             assertArrayEquals(
                 "The picker source outside FotoLapor must remain byte-identical",
                 externalSourceBytes,
@@ -423,7 +420,7 @@ class ReportDeletionInstrumentedTest {
             runCatching { context.contentResolver.delete(sourceUri, null, null) }
         }
     }
-    @Test fun confirmedPhotoDeletionRemovesOnlyThatPhotoAndPrivateExports() {
+    @Test fun confirmedPhotoDeletionRemovesOnlyThatUseAndPrivateExports() {
         val title = "Story 1.11 hapus foto"
         createReport(title)
         val reportId = requireNotNull(runBlocking { repository.activeReportId() })
@@ -509,7 +506,7 @@ class ReportDeletionInstrumentedTest {
             openWorkspace(reportId)
             workspaceItem("photo-strip-$siblingId")
             openPhotoDeletionDialog(reportId, photoId, 2)
-            awaitVisible("PDF privat FotoLapor")
+            awaitVisible("Foto asli dan segelnya tetap ada di galeri")
             composeRule.onNodeWithTag("confirm-delete-photo-$photoId").performClick()
 
             assertEquals(
@@ -520,8 +517,9 @@ class ReportDeletionInstrumentedTest {
             assertNotNull(runBlocking { database.photoDao().photoForReport(reportId, siblingId) })
             assertNotNull(runBlocking { repository.report(reportId) })
             assertEquals(reportId, runBlocking { PreferenceActiveReportStore(context, activeKey).get() })
-            assertFalse(photoFile.exists())
-            assertFalse(derivative.exists())
+            assertArrayEquals(byteArrayOf(1, 2, 3), photoFile.readBytes())
+            assertArrayEquals(byteArrayOf(7, 8, 9), derivative.readBytes())
+            assertTrue(runBlocking { database.photoDao().galleryAssets().any { it.id == photoId } })
             assertTrue(siblingFile.isFile)
             assertTrue(siblingDerivative.isFile)
             assertArrayEquals(byteArrayOf(4, 5, 6), siblingFile.readBytes())
@@ -568,7 +566,8 @@ class ReportDeletionInstrumentedTest {
             )
         }
         runBlocking { activeStore.set(reportId) }
-        val blocker = File(context.filesDir, "photos/$reportId")
+        // Report-owned render cache (not the gallery-owned source folder) must be removable.
+        val blocker = File(context.filesDir, "photo-derivatives/$reportId")
         check(blocker.parentFile?.isDirectory == true || blocker.parentFile?.mkdirs() == true)
         blocker.writeText("test-only cleanup obstruction")
         try {

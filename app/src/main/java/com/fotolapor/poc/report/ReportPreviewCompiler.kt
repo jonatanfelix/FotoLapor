@@ -15,6 +15,8 @@ import com.fotolapor.poc.layout.LayoutException
 import com.fotolapor.poc.layout.LayoutPhoto
 import com.fotolapor.poc.layout.LayoutPlan
 import com.fotolapor.poc.layout.LayoutPlanner
+import com.fotolapor.poc.layout.composeAutoLapor
+import com.fotolapor.poc.report.data.AutoLaporSnapshot
 import com.fotolapor.poc.layout.PhotoPairIssue
 import com.fotolapor.poc.layout.PhotoPairValidationException
 import com.fotolapor.poc.report.data.PhotoEntity
@@ -69,6 +71,8 @@ internal data class ReportPreviewSnapshot(
     val photoPlacements: Map<String, PhotoPlacementV1>,
     val scalarValues: Map<String, String>,
     val reportFieldValues: Map<String, String>,
+    val autoLaporJson: String = "",
+    val autoQuality: PdfImageQuality? = null,
 )
 
 internal data class ReportPreviewCompilation(
@@ -392,7 +396,8 @@ internal object ReportPreviewCompiler {
                 add(TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoList)))
             }
         }).let { blocks ->
-            if (!includeUnmappedPhotos) blocks else blocks + listOf(
+            // The generic list already displays every source photo in report order.
+            if (!includeUnmappedPhotos || layoutId == "generic") blocks else blocks + listOf(
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.Text("Foto belum terpetakan"))),
                 TemplateBodyBlock.Paragraph(listOf(TokenBlock.PhotoCategory("UNMAPPED"))),
             )
@@ -439,6 +444,9 @@ internal object ReportPreviewCompiler {
             else -> emptyList()
         }
         val photoFlowMappings = when (layoutId) {
+            // Historical generic pins contain one PhotoList. Their definition predates
+            // explicit mappings, but today's document schema requires one per slot.
+            "generic", "auto-work-v1", "auto-inspection-v1", "auto-pair-v1" -> listOf(PhotoFlowMapping("ALL"))
             "ac-service-v2" -> buildList {
                 add(PhotoFlowMapping("BEFORE"))
                 add(PhotoFlowMapping("AFTER"))
@@ -448,7 +456,7 @@ internal object ReportPreviewCompiler {
             "cleaning-v2", "cleaning-v3" -> buildList {
                 add(PhotoFlowMapping("BEFORE"))
                 add(PhotoFlowMapping("AFTER"))
-                if (editorialDesign != null && includeUnmappedPhotos) add(PhotoFlowMapping("ALL"))
+                if (includeUnmappedPhotos) add(PhotoFlowMapping("ALL"))
             }
             "sales-v3", "warehouse-inspection-v3", "maintenance-v3", "general-v4",
             "sales-v2", "warehouse-inspection-v2", "construction-progress-v2",
@@ -514,6 +522,13 @@ internal object ReportPreviewCompiler {
         )
         val placementSnapshot = immutableMap(photoPlacements)
         val fieldValueSnapshot = immutableMap(reportFieldValues.toSortedMap())
+        // A missing profile is valid for old layouts. A missing/corrupt snapshot
+        // on an AutoLapor job must never silently substitute today's profile.
+        val auto = try {
+            AutoLaporSnapshot.decode(report.autoLaporJson)
+        } catch (_: Exception) {
+            null
+        }
         val snapshot = ReportPreviewSnapshot(
             reportId = report.id,
             reportRevision = report.revision,
@@ -527,6 +542,8 @@ internal object ReportPreviewCompiler {
             photoPlacements = placementSnapshot,
             scalarValues = scalarValues,
             reportFieldValues = fieldValueSnapshot,
+            autoLaporJson = report.autoLaporJson,
+            autoQuality = auto?.quality,
         )
         fun blocked(error: ReportPreviewBlockingError) = ReportPreviewCompilation(
             snapshot = snapshot,
@@ -539,6 +556,13 @@ internal object ReportPreviewCompiler {
             report.jobDate.isBlank() || report.staffName.isBlank()
         ) {
             return blocked(ReportPreviewBlockingError.REPORT_UNAVAILABLE)
+        }
+        if (builtInTemplate in BuiltInTemplates.auto) {
+            if (auto == null || auto.templateId != report.templateId) {
+                return blocked(ReportPreviewBlockingError.TEMPLATE_CONTENT_UNSUPPORTED)
+            }
+        } else if (report.autoLaporJson.isNotEmpty()) {
+            return blocked(ReportPreviewBlockingError.TEMPLATE_CONTENT_UNSUPPORTED)
         }
         if (builtInTemplate == null && pinnedCustomTemplate == null) {
             return blocked(ReportPreviewBlockingError.TEMPLATE_REVISION_UNAVAILABLE)
@@ -604,14 +628,18 @@ internal object ReportPreviewCompiler {
                 message = "Laporan belum memiliki foto. Tambahkan foto dari detail laporan atau terima peringatan ini.",
             )
         }
-        if ("LOKASI" in metadataFields && report.locationText.isNullOrBlank()) {
+        // The camera-first flow only asks for a title and optional captions. Blank
+        // report metadata is intentional there; integrity and photo warnings still apply.
+        val quickReport = auto != null ||
+            (report.projectId == "documentation-v1" && report.templateId == "builtin.general")
+        if (!quickReport && "LOKASI" in metadataFields && report.locationText.isNullOrBlank()) {
             warnings += ReportPreviewWarning(
                 id = "missing-location",
                 code = ReportPreviewWarningCode.MISSING_LOCATION,
                 message = "Lokasi laporan belum diisi. Periksa detail laporan atau terima peringatan ini.",
             )
         }
-        if ("CATATAN" in metadataFields && report.notes.isBlank()) {
+        if (!quickReport && "CATATAN" in metadataFields && report.notes.isBlank()) {
             warnings += ReportPreviewWarning(
                 id = "missing-report-note",
                 code = ReportPreviewWarningCode.MISSING_REPORT_NOTE,
@@ -636,7 +664,11 @@ internal object ReportPreviewCompiler {
             warnings += ReportPreviewWarning(
                 id = "unmapped-photos",
                 code = ReportPreviewWarningCode.UNMAPPED_PHOTOS,
-                message = "${unmappedIds.size} foto belum dipetakan ke kategori template; foto tetap ditampilkan di bagian terpisah.",
+                message = if (builtInTemplate?.layoutId == "generic") {
+                    "${unmappedIds.size} foto belum dipetakan ke kategori template; foto tetap ditampilkan dalam daftar."
+                } else {
+                    "${unmappedIds.size} foto belum dipetakan ke kategori template; foto tetap ditampilkan di bagian terpisah."
+                },
                 photoIds = immutableList(unmappedIds),
             )
         }
@@ -724,7 +756,15 @@ internal object ReportPreviewCompiler {
             document
         }
         val layout = try {
-            LayoutPlanner.create(
+            if (auto != null) LayoutPlanner.composeAutoLapor(
+                template = layoutDocument,
+                options = auto,
+                photos = layoutPhotos,
+                scalarValues = scalarValues,
+                reportWatermarkOverride = photoWatermarkConfig.rendererConfig(report.watermarkGps),
+                frozenWatermarkLines = frozenWatermarkLines,
+                preStampedPhotoIds = preStampedPhotoIds,
+            ) else LayoutPlanner.create(
                 template = layoutDocument,
                 photos = layoutPhotos,
                 scalarValues = scalarValues,
@@ -749,7 +789,11 @@ internal object ReportPreviewCompiler {
             warnings += ReportPreviewWarning(
                 id = "comparison-overflow",
                 code = ReportPreviewWarningCode.COMPARISON_OVERFLOW,
-                message = "${photoIds.size} foto tidak masuk ke satu pasangan. Foto tetap ditampilkan di bagian Foto Tambahan Perbandingan.",
+                message = if (auto != null) {
+                    "${photoIds.size} foto belum berpasangan. Periksa pasangan atau tampilkan sebagai foto tambahan."
+                } else {
+                    "${photoIds.size} foto tidak masuk ke satu pasangan. Foto tetap ditampilkan di bagian Foto Tambahan Perbandingan."
+                },
                 photoIds = immutableList(photoIds),
             )
         }
@@ -779,12 +823,14 @@ internal object ReportPreviewCompiler {
                 photoIds = immutableList(broken),
             )
         }
-        val redacted = photoSnapshot.map { it.id }.filter { evidenceStates[it] == "GPS_REVOKED" }
+        val redacted = photoSnapshot.map { it.id }.filter {
+            evidenceStates[it] == "GPS_REVOKED" || evidenceStates[it] == "GPS_HIDDEN"
+        }
         if (redacted.isNotEmpty()) {
             warnings += ReportPreviewWarning(
                 id = "evidence-redacted",
                 code = ReportPreviewWarningCode.EVIDENCE_PENDING,
-                message = "Izin GPS dicabut. Salinan tanpa koordinat bukan bukti tersegel.",
+                message = "Koordinat disembunyikan. Salinan tanpa koordinat bukan bukti tersegel.",
                 photoIds = immutableList(redacted),
             )
         }

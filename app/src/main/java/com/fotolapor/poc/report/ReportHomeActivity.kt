@@ -247,24 +247,45 @@ open class ReportHomeActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize().testTag("app-theme-surface"),
                         color = MaterialTheme.colorScheme.background,
                     ) {
-                        ReportHome(
-                            viewModel = homeViewModel,
-                            lifecycleOwner = this@ReportHomeActivity,
-                            templateStoreDirectory = this@ReportHomeActivity.templateStoreDirectory(),
-                            lastProjectPreferenceKey = this@ReportHomeActivity.lastProjectPreferenceKey(),
-                            onboardingAllowed = this@ReportHomeActivity.onboardingAllowed(),
-                            appThemeMode = appThemeMode,
-                            onThemeModeChanged = { storedThemeMode = it },
-                            onLaunchProductPdfDestination = { reportId, jobId, intent ->
-                                homeViewModel.prepareProductPdfDestinationPicker(reportId, jobId)
-                                try {
-                                    destinationPickerLauncher.launch(intent)
-                                } catch (failure: Exception) {
-                                    homeViewModel.clearProductPdfDestinationPicker(reportId, jobId)
-                                    throw failure
-                                }
-                            },
-                        )
+                        val openPdfDestination: (String, String, Intent) -> Unit = { reportId, jobId, intent ->
+                            homeViewModel.prepareProductPdfDestinationPicker(reportId, jobId)
+                            try {
+                                destinationPickerLauncher.launch(intent)
+                            } catch (failure: Exception) {
+                                homeViewModel.clearProductPdfDestinationPicker(reportId, jobId)
+                                throw failure
+                            }
+                        }
+                        val workspace: @Composable (String?, ReportTool?, (() -> Unit)?, ReportSettingsLinks?) -> Unit =
+                            { reportId, tool, onExit, links ->
+                            ReportHome(
+                                viewModel = homeViewModel,
+                                lifecycleOwner = this@ReportHomeActivity,
+                                templateStoreDirectory = this@ReportHomeActivity.templateStoreDirectory(),
+                                lastProjectPreferenceKey = this@ReportHomeActivity.lastProjectPreferenceKey(),
+                                onboardingAllowed = !betaExperienceEnabled() && onboardingAllowed(),
+                                appThemeMode = appThemeMode,
+                                onThemeModeChanged = { storedThemeMode = it },
+                                onLaunchProductPdfDestination = openPdfDestination,
+                                initialReportId = reportId,
+                                initialReportTool = tool,
+                                onExitToReports = onExit,
+                                settingsLinks = links,
+                            )
+                        }
+                        if (betaExperienceEnabled()) {
+                            FotoLaporBetaHome(
+                                viewModel = homeViewModel,
+                                lifecycleOwner = this@ReportHomeActivity,
+                                templateStoreDirectory = templateStoreDirectory(),
+                                onLaunchPdfDestination = openPdfDestination,
+                                reportWorkspace = { reportId, tool, onExit, links ->
+                                    workspace(reportId, tool, onExit, links)
+                                },
+                            )
+                        } else {
+                            workspace(null, null, null, null)
+                        }
                     }
                 }
             }
@@ -273,6 +294,7 @@ open class ReportHomeActivity : ComponentActivity() {
 
     protected open fun reportDatabaseName(): String = "reports.db"
     protected open fun onboardingAllowed(): Boolean = true
+    protected open fun betaExperienceEnabled(): Boolean = true
     protected open fun activeReportPreferenceKey(): String = "active_report_id"
     protected open fun lastProjectPreferenceKey(): String = "last_project_id"
     open fun templateStoreDirectory(): File = File(filesDir, "templates")
@@ -306,9 +328,15 @@ internal fun ReportHome(
     appThemeMode: AppThemeMode,
     lastProjectPreferenceKey: String,
     onThemeModeChanged: (AppThemeMode) -> Unit,
+    initialReportId: String? = null,
+    initialReportTool: ReportTool? = null,
+    onExitToReports: (() -> Unit)? = null,
+    settingsLinks: ReportSettingsLinks? = null,
 ) {
     val repository = viewModel.repository
     var reports by remember { mutableStateOf<List<ReportDraft>>(emptyList()) }
+    fun sessionLabel(report: ReportDraft): String? = settingsLinks?.sessionStatus?.invoke(report.id)
+        ?: if (report.isSessionSnapshot()) "Laporan" else null
     var activeId by remember { mutableStateOf<String?>(null) }
     var projects by remember { mutableStateOf<List<ProjectEntity>>(emptyList()) }
     var archivedProjects by remember { mutableStateOf<List<ProjectEntity>>(emptyList()) }
@@ -316,7 +344,7 @@ internal fun ReportHome(
     var projectArchiveBusy by remember { mutableStateOf(false) }
     var selectedProjectId by rememberSaveable { mutableStateOf<String?>(null) }
     var projectDetailOpen by rememberSaveable { mutableStateOf(false) }
-    var selectedHomeTab by rememberSaveable { mutableStateOf("HOME") }
+    var selectedHomeTab by rememberSaveable { mutableStateOf(initialReportTool?.name ?: "HOME") }
     var projectPhotoCounts by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var projectLoadError by remember { mutableStateOf<String?>(null) }
     var projectDialogOpen by rememberSaveable { mutableStateOf(false) }
@@ -331,12 +359,20 @@ internal fun ReportHome(
     val selected = remember(selectedTemplateId) {
         BuiltInTemplates.all.firstOrNull { it.id == selectedTemplateId }
     }
-    var templatePicker by rememberSaveable { mutableStateOf(false) }
+    var templatePicker by rememberSaveable { mutableStateOf(initialReportTool == ReportTool.TEMPLATES) }
+    // A restored route from before the catalog consolidation must not reopen the
+    // old Canvas, template import or authoring flow. Historical reports are read
+    // by their pinned template revision, independently of this creation picker.
+    if (onExitToReports != null && (initialReportTool == ReportTool.TEMPLATES ||
+            selectedHomeTab == "TEMPLATES" || templatePicker || selectedTemplateId != null)) {
+        LaunchedEffect(Unit) { onExitToReports() }
+        return
+    }
     /** True when the picker was opened from the camera flow, so it can explain why it appeared. */
     var templatePickerFromCamera by rememberSaveable { mutableStateOf(false) }
     /** Explains that a photo needs a report before opening the picker. */
     var cameraNeedsReport by rememberSaveable { mutableStateOf(false) }
-    var detailReportId by rememberSaveable { mutableStateOf<String?>(null) }
+    var detailReportId by rememberSaveable { mutableStateOf(initialReportId) }
     var watermarkSettingsReportId by rememberSaveable { mutableStateOf<String?>(null) }
     var photoViewerPhotoId by rememberSaveable { mutableStateOf<String?>(null) }
     var detailFormOpen by rememberSaveable { mutableStateOf(false) }
@@ -356,7 +392,7 @@ internal fun ReportHome(
     var selectingReport by remember { mutableStateOf(false) }
     var loadError by remember { mutableStateOf<String?>(null) }
     var dashboardActionMessage by remember { mutableStateOf<String?>(null) }
-    var appSettingsOpen by rememberSaveable { mutableStateOf(false) }
+    var appSettingsOpen by rememberSaveable { mutableStateOf(initialReportTool == ReportTool.SETTINGS) }
     var defaultStaffName by remember { mutableStateOf("") }
     var pdfImageQuality by remember { mutableStateOf(PdfImageQuality.STANDARD) }
     var defaultPhotoWatermarkPreferences by remember {
@@ -384,7 +420,7 @@ internal fun ReportHome(
     val destinations = remember(reports, projects, selectedProjectId, activeId) {
         CaptureDestinations(reports, projects, selectedProjectId, activeId)
     }
-    val dashboardReport = destinations.active.takeUnless {
+    val dashboardReport = destinations.active?.takeIf { sessionLabel(it) == null }.takeUnless {
         loading || loadError != null || activeSessionError != null || sessionWarning != null ||
             projectArchiveBusy || selectingReport
     }
@@ -608,6 +644,29 @@ internal fun ReportHome(
             }
         }
         loading = false
+    }
+
+    // A restored detail, photo picker or camera route may predate the project
+    // guard. Do not mount its legacy editors, even for a previously active job.
+    val sessionRoute = listOfNotNull(detailReportId, cameraReportId, watermarkSettingsReportId,
+        photoPickerReportId, photoDeletionConfirmationReportId, reportDeletionConfirmationId)
+        .firstOrNull { id -> settingsLinks?.sessionStatus?.invoke(id) != null ||
+            reports.any { it.id == id && it.isSessionSnapshot() } }
+    if (sessionRoute != null) {
+        LaunchedEffect(sessionRoute) {
+            if (settingsLinks != null) settingsLinks.openSession(sessionRoute)
+            else {
+                detailReportId = null
+                cameraReportId = null
+                watermarkSettingsReportId = null
+                photoPickerReportId = null
+                photoDeletionConfirmationReportId = null
+                reportDeletionConfirmationId = null
+                detailFormOpen = false
+                photoViewerPhotoId = null
+            }
+        }
+        return
     }
 
     LaunchedEffect(projectDetailOpen, selectedProjectId, reports, refresh) {
@@ -965,7 +1024,7 @@ internal fun ReportHome(
                 throw cancelled
             } catch (_: Exception) {
                 deletionActionError =
-                    "Foto belum dapat dihapus. File sumber eksternal dan PDF pilihan tetap aman."
+                    "Foto belum dapat dikeluarkan. Foto asli dan PDF yang sudah disimpan tetap aman."
             } finally {
                 photoDeletionConfirmationId = null
                 photoDeletionConfirmationReportId = null
@@ -1036,7 +1095,8 @@ internal fun ReportHome(
     fun selectActive(reportId: String, failureMessage: String, onSuccess: (() -> Unit)? = null) {
         if (selectingReport || projectArchiveBusy) return
         val target = reports.firstOrNull { it.id == reportId && it.deleteState == "ACTIVE" }
-        val owner = projects.firstOrNull { it.id == target?.projectId && !it.isArchived }
+        if (target == null || sessionLabel(target) != null) return
+        val owner = projects.firstOrNull { it.id == target.projectId && !it.isArchived }
         if (owner == null) {
             selectionError = reportId to "Proyek tidak tersedia. Pilih proyek aktif terlebih dahulu."
             return
@@ -1122,6 +1182,7 @@ internal fun ReportHome(
             try {
                 withContext(Dispatchers.IO) { appSettingsStore.savePdfImageQuality(value) }
                 pdfImageQuality = value
+                settingsLinks?.qualityChanged?.invoke(value)
                 settingsSaveStatus = "Kualitas PDF default disimpan."
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -1192,7 +1253,7 @@ internal fun ReportHome(
     }
 
     BackHandler(
-        enabled = saving || selectedTemplateId != null || templatePicker ||
+        enabled = saving || selectedTemplateId != null || templatePicker || appSettingsOpen ||
             watermarkSettingsReportId != null || cameraReportId != null || previewReportId != null ||
             detailReportId != null || projectDetailOpen || selectedHomeTab != "HOME",
     ) {
@@ -1216,14 +1277,22 @@ internal fun ReportHome(
                     templatePicker = false
                     templatePickerFromCamera = false
                     actionError = null
-                    if (selectedHomeTab == "TEMPLATES") selectedHomeTab = "HOME"
+                    if (initialReportTool == ReportTool.TEMPLATES) onExitToReports?.invoke()
+                    else if (selectedHomeTab == "TEMPLATES") selectedHomeTab = "HOME"
+                }
+                appSettingsOpen -> {
+                    appSettingsOpen = false
+                    if (initialReportTool == ReportTool.SETTINGS) onExitToReports?.invoke()
+                    else selectedHomeTab = "HOME"
                 }
                 detailReportId != null -> {
                     detailReportId = null
                     actionError = null
+                    if (initialReportId != null && !projectDetailOpen) onExitToReports?.invoke()
                 }
                 projectDetailOpen -> projectDetailOpen = false
                 else -> {
+                    onExitToReports?.invoke()
                     selectedHomeTab = "HOME"
                     detailReportId = null
                     actionError = null
@@ -1382,6 +1451,7 @@ internal fun ReportHome(
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) {
                 AppSettingsScreen(
+                    links = settingsLinks,
                     defaultStaffName = defaultStaffName,
                     defaultPdfImageQuality = pdfImageQuality,
                     themeMode = appThemeMode,
@@ -1406,11 +1476,12 @@ internal fun ReportHome(
                     },
                     onBack = {
                         appSettingsOpen = false
-                        selectedHomeTab = "HOME"
+                        if (onExitToReports != null) onExitToReports()
+                        else selectedHomeTab = "HOME"
                     },
                 )
             }
-            FotoLaporBottomNavigation(
+            if (onExitToReports == null) FotoLaporBottomNavigation(
                 selectedDestination = "SETTINGS",
                 onSelect = { destination ->
                     if (destination != "SETTINGS") {
@@ -1441,7 +1512,7 @@ internal fun ReportHome(
                 null
             },
             viewModel = viewModel,
-            mainNavigation = {
+            mainNavigation = if (onExitToReports != null) null else ({
                 FotoLaporBottomNavigation(
                     selectedDestination = "TEMPLATES",
                     onSelect = { destination ->
@@ -1467,7 +1538,7 @@ internal fun ReportHome(
                         openDashboardCamera()
                     },
                 )
-            },
+            }),
             onBuiltInSelected = { template ->
                 selectedCustomTemplate = null
                 selectedTemplateId = template.id
@@ -1494,7 +1565,8 @@ internal fun ReportHome(
                 templatePicker = false
                 templatePickerFromCamera = false
                 actionError = null
-                if (selectedHomeTab == "TEMPLATES") selectedHomeTab = "HOME"
+                if (initialReportTool == ReportTool.TEMPLATES) onExitToReports?.invoke()
+                else if (selectedHomeTab == "TEMPLATES") selectedHomeTab = "HOME"
             },
         )
         return
@@ -1789,7 +1861,7 @@ internal fun ReportHome(
         return
     }
     val compactDashboard = useCompactFieldLayout()
-    val isDashboard = selectedHomeTab == "HOME" && !projectDetailOpen &&
+    val isDashboard = onExitToReports == null && selectedHomeTab == "HOME" && !projectDetailOpen &&
         detailReportId == null && cameraReportId == null && watermarkSettingsReportId == null
     val projectList = selectedHomeTab == "PROJECTS" && !projectDetailOpen &&
         detailReportId == null && cameraReportId == null && watermarkSettingsReportId == null
@@ -1815,6 +1887,14 @@ internal fun ReportHome(
             verticalArrangement = Arrangement.spacedBy(if (cameraReportId == null) 12.dp else 0.dp),
         ) {
         if (cameraReportId == null) {
+            if (onExitToReports != null && detailReportId == null && !projectDetailOpen) {
+                item {
+                    TextButton(onClick = onExitToReports,
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("workspace-back-to-reports")) {
+                        Text("Kembali ke Laporan")
+                    }
+                }
+            }
             if (isDashboard) {
                 item {
                     Row(
@@ -1889,7 +1969,7 @@ internal fun ReportHome(
                         }
                     }
                 }
-                item {
+                if (onExitToReports == null) item {
                     Button(
                         enabled = !selectedProject.isArchived,
                         onClick = {
@@ -2167,6 +2247,7 @@ internal fun ReportHome(
                             detailFormOpen = false
                             detailReportId = null
                             actionError = null
+                            if (initialReportId != null && !projectDetailOpen) onExitToReports?.invoke()
                         },
                     ) { dismiss ->
                         com.fotolapor.poc.report.ui.MenuAction("Detail laporan") {
@@ -2425,12 +2506,20 @@ internal fun ReportHome(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text("Belum ada laporan", style = MaterialTheme.typography.titleMedium)
-                            Text("Buat laporan dari template bawaan. Draf tersimpan di perangkat ini.")
-                            Button(
-                                onClick = { templatePicker = true; actionError = null },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                                shape = RoundedCornerShape(16.dp),
-                            ) { Text("Pilih template bawaan") }
+                            if (onExitToReports != null) {
+                                Text("Mulai laporan baru dari tab Laporan.")
+                                OutlinedButton(
+                                    onClick = onExitToReports,
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                ) { Text("Kembali ke Laporan") }
+                            } else {
+                                Text("Buat laporan dari template bawaan. Draf tersimpan di perangkat ini.")
+                                Button(
+                                    onClick = { templatePicker = true; actionError = null },
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                                    shape = RoundedCornerShape(16.dp),
+                                ) { Text("Pilih template bawaan") }
+                            }
                         }
                     }
                 }
@@ -2467,9 +2556,13 @@ internal fun ReportHome(
                         )
                         is ReportRow.Item -> {
                             val report = row.report
-
+                            val status = sessionLabel(report)
                             Card(
-                                onClick = { detailReportId = report.id },
+                                onClick = {
+                                    if (status != null) settingsLinks?.openSession?.invoke(report.id)
+                                    else detailReportId = report.id
+                                },
+                                enabled = status == null || settingsLinks != null,
                                 modifier = Modifier.fillMaxWidth().testTag("report-row-${report.id}"),
                             ) {
                                 Column(
@@ -2501,6 +2594,10 @@ internal fun ReportHome(
                                                 "Menunggu hapus",
                                                 com.fotolapor.poc.report.ui.StatusTone.Attention,
                                             )
+                                            status != null -> com.fotolapor.poc.report.ui.StatusPill(
+                                                status,
+                                                com.fotolapor.poc.report.ui.StatusTone.Ready,
+                                            )
                                             activeId == report.id -> com.fotolapor.poc.report.ui.StatusPill(
                                                 "Aktif",
                                                 com.fotolapor.poc.report.ui.StatusTone.Ready,
@@ -2518,6 +2615,8 @@ internal fun ReportHome(
                                             onRetry = { retryDeletion(report.id) },
                                             onCompleted = ::reload,
                                         )
+                                    } else if (status != null) {
+                                        Text("Buka laporan", style = MaterialTheme.typography.labelLarge)
                                     } else if (activeId != report.id) {
                                         ActiveSelectionFeedback(
                                             message = selectionError?.takeIf { it.first == report.id }?.second,
@@ -2631,7 +2730,7 @@ internal fun ReportHome(
                     .testTag("report-action-error"),
             )
         }
-        if (showBottomNavigation) {
+        if (showBottomNavigation && onExitToReports == null) {
             FotoLaporBottomNavigation(
                 selectedDestination = if (selectedHomeTab == "REPORTS") "HOME" else selectedHomeTab,
                 onSelect = { destination ->
@@ -2667,9 +2766,8 @@ internal fun ReportHome(
             title = { Text("Hapus laporan") },
             text = {
                 Text(
-                    "FotoLapor akan menghapus foto asli yang disimpan FotoLapor, gambar turunan FotoLapor, " +
-                        "snapshot ekspor FotoLapor, dan PDF privat FotoLapor. File sumber di luar aplikasi " +
-                        "dan PDF yang sudah disalin ke lokasi pilihan Anda tidak akan dihapus.",
+                    "Laporan dan salinan PDF internalnya dihapus. Foto asli dan segelnya tetap ada di galeri. " +
+                        "File di luar FotoLapor dan PDF yang sudah disimpan tidak berubah.",
                 )
             },
             confirmButton = {
@@ -2697,12 +2795,11 @@ internal fun ReportHome(
                     photoDeletionConfirmationId = null
                 }
             },
-            title = { Text("Hapus foto") },
+            title = { Text("Keluarkan foto dari laporan") },
             text = {
                 Text(
-                    "FotoLapor akan menghapus foto asli yang disimpan FotoLapor, gambar turunan FotoLapor, " +
-                        "snapshot ekspor FotoLapor, dan PDF privat FotoLapor untuk laporan ini. File sumber " +
-                        "di luar aplikasi dan PDF yang sudah disalin ke lokasi pilihan Anda tidak akan dihapus.",
+                    "Foto hanya dikeluarkan dari laporan ini. Foto asli dan segelnya tetap ada di galeri. " +
+                        "PDF yang sudah disimpan di luar FotoLapor tidak berubah.",
                 )
             },
             confirmButton = {
@@ -2710,7 +2807,7 @@ internal fun ReportHome(
                     onClick = { deletePhoto(confirmedPhotoReportId, confirmedPhotoId) },
                     enabled = !deletionOperationInProgress,
                     modifier = Modifier.testTag("confirm-delete-photo-$confirmedPhotoId"),
-                ) { Text("Hapus") }
+                ) { Text("Keluarkan") }
             },
             dismissButton = {
                 TextButton(
@@ -2810,6 +2907,7 @@ private fun PhotoWatermarkSettingsScreen(
     var opacityPercent by rememberSaveable(reportId) { mutableStateOf(PhotoWatermarkStyle.DEFAULT.opacityPercent) }
     var corner by rememberSaveable(reportId) { mutableStateOf(PhotoWatermarkStyle.DEFAULT.corner) }
     var cornerMenuExpanded by remember { mutableStateOf(false) }
+    var loadedStyle by remember(reportId) { mutableStateOf(PhotoWatermarkStyle.DEFAULT) }
     var allowDeviceGps by rememberSaveable(reportId) { mutableStateOf(false) }
     var readExifGps by rememberSaveable(reportId) { mutableStateOf(false) }
     var watermarkGps by rememberSaveable(reportId) { mutableStateOf(false) }
@@ -2827,6 +2925,7 @@ private fun PhotoWatermarkSettingsScreen(
             includeJob = settings.config.includeJob
             includeNote = settings.config.includeNote
             customNote = settings.config.customNote
+            loadedStyle = settings.config.style
             opacityPercent = settings.config.style.opacityPercent
             corner = settings.config.style.corner
             allowDeviceGps = settings.allowDeviceGps
@@ -2881,7 +2980,7 @@ private fun PhotoWatermarkSettingsScreen(
         includeJob = includeJob,
         includeNote = includeNote,
         customNote = customNote.trim(),
-        style = PhotoWatermarkStyle(opacityPercent, corner),
+        style = loadedStyle.copy(opacityPercent = opacityPercent, corner = corner),
     )
     val sampleLines = remember(draftConfig, watermarkGps, allowDeviceGps, readExifGps, reportTitle) {
         ReportWatermarkSnapshot.create(draftConfig.rendererConfig(watermarkGps)).linesFor(
@@ -3604,7 +3703,7 @@ private fun PhotoViewerScreen(
             }
             Row(Modifier.fillMaxWidth().padding(12.dp)) {
                 TextButton(onClick = onDelete, modifier = Modifier.testTag("photo-viewer-delete")) {
-                    Text("Hapus foto", color = Color(0xFFFFB4AB))
+                    Text("Keluarkan dari laporan", color = Color(0xFFFFB4AB))
                 }
                 ExportPhotoSealButton(photo, photoRepository)
             }

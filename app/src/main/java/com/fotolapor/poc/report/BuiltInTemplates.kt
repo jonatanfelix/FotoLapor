@@ -171,7 +171,28 @@ object BuiltInTemplates {
         )
     }
 
-    val allRevisions = all + preEditorial + listOf(
+    // Session-only pins share the existing preview, export and revision checks.
+    // Keep them out of the Studio catalog: a new session also needs a frozen
+    // branding/layout snapshot, which an ordinary catalog draft cannot supply.
+    val auto = listOf(
+        template(
+            "builtin.auto.work", "Dokumentasi pekerjaan", "Foto sesuai urutan tahap pekerjaan",
+            listOf("DOKUMENTASI PEKERJAAN", "Tahap", "Catatan"),
+            photoCategoryIds = acCategories, layoutId = "auto-work-v1",
+        ),
+        template(
+            "builtin.auto.pair", "Sebelum & sesudah", "Bandingkan dua foto yang sudah dipasangkan",
+            listOf("PERBANDINGAN", "Sebelum", "Sesudah", "Foto tambahan", "Catatan"),
+            photoCategoryIds = acCategories, layoutId = "auto-pair-v1",
+        ),
+        template(
+            "builtin.auto.inspection", "Inspeksi lokasi", "Foto inspeksi, temuan dan tindakan",
+            listOf("INSPEKSI LOKASI", "Dokumentasi", "Temuan", "Tindakan", "Catatan"),
+            photoCategoryIds = acCategories, layoutId = "auto-inspection-v1",
+        ),
+    )
+
+    val allRevisions = all + auto + preEditorial + listOf(
         legacySalesV2,
         legacyInspectionV2,
         legacyMaintenanceV2,

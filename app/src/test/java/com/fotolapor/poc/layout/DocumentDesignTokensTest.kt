@@ -111,6 +111,35 @@ class DocumentDesignTokensTest {
         )
     }
 
+    @Test fun onlyStoredStandaloneMain23PhotosUseTheLargerHistoricalFrameBudget() {
+        val base = CustomTemplateDocumentFactory.create(
+            listOf(CustomTemplateBlock("photos", CustomTemplateBlockKind.PHOTO_LIST)),
+            modernDesign = true,
+        )
+        val stored = base.copy(schemaVersion = 23, photoCompositionV2 = true)
+        val unchanged = listOf(
+            base,
+            stored.copy(photoCompositionV2 = false),
+            stored.copy(omitEmptyBuiltInSections = true),
+            stored.copy(schemaVersion = 24),
+        )
+        for (count in listOf(1, 6, 8, 20)) {
+            val photos = List(count) { i ->
+                if (i % 2 == 0) LayoutPhoto("p$i", "ALL", 900, 1200, "Foto $i")
+                else LayoutPhoto("p$i", "ALL", 1200, 900, "Foto $i")
+            }
+            val normalHeight = if (count >= 8) 168f * 0.78f else 168f
+            for (document in unchanged + stored) {
+                val expected = if (document == stored) normalHeight * 1.5f else normalHeight
+                val pages = LayoutPlanner.create(document, photos).pages
+                val placed = pages.flatMap { it.elements.filterIsInstance<LayoutElement.Photo>() }
+                assertEquals(photos, placed.map { it.photo })
+                placed.forEach { assertEquals(expected, it.bounds.bottom - it.bounds.top, 0.01f) }
+                if (document == stored && count == 6) assertEquals(3, pages.size)
+            }
+        }
+    }
+
     @Test fun photoGridBlockStillEmitsItsHeadingUnderModernDesign() {
         val document = CustomTemplateDocumentFactory.create(
             listOf(

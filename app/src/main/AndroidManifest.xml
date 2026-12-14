@@ -7,6 +7,16 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <application android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:fullBackupContent="@xml/full_backup_content" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="FotoLapor">
+        <!-- CameraX metadata only, not a runnable component. Keep its automatic quirks. -->
+        <service
+            android:name="androidx.camera.core.impl.QuirkSettingsLoader$MetadataHolderService"
+            android:enabled="false"
+            android:exported="false"
+            tools:ignore="Instantiatable">
+            <meta-data
+                android:name="androidx.camera.core.quirks.FORCE_ENABLED"
+                android:resource="@array/fotolapor_camera_quirks" />
+        </service>
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"

@@ -14,9 +14,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +30,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,9 +40,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+
+/** Links to the original editors, not a second store of profile or watermark values. */
+internal class ReportSettingsLinks(
+    val openProfile: () -> Unit,
+    val openWatermark: () -> Unit,
+    val backup: @Composable () -> Unit,
+    val qualityChanged: (PdfImageQuality) -> Unit,
+    val sessionStatus: (String) -> String?,
+    val openSession: (String) -> Unit,
+)
 
 @Composable
 internal fun AppSettingsScreen(
@@ -57,6 +72,7 @@ internal fun AppSettingsScreen(
     onSaveDefaultPhotoWatermarkPreferences: (DefaultPhotoWatermarkPreferences) -> Unit,
     onOpenActiveWatermarkSettings: () -> Unit,
     onBack: () -> Unit,
+    links: ReportSettingsLinks? = null,
 ) {
     var staffName by rememberSaveable { mutableStateOf(defaultStaffName) }
     LaunchedEffect(defaultStaffName) { staffName = defaultStaffName }
@@ -76,7 +92,7 @@ internal fun AppSettingsScreen(
         watermarkTime = defaultWatermarkPreferences.includeTime
         watermarkLocation = defaultWatermarkPreferences.includeLocation
     }
-    BackHandler(onBack = onBack)
+    BackHandler { if (!saving) onBack() }
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -86,12 +102,51 @@ internal fun AppSettingsScreen(
             .testTag("app-settings-screen"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(
-            onClick = onBack,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings-back"),
-        ) { Text("Kembali") }
-        Text("Pengaturan", style = MaterialTheme.typography.headlineSmall)
-        Card(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            IconButton(
+                enabled = !saving, onClick = onBack,
+                modifier = Modifier.size(48.dp).testTag("settings-back"),
+            ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali") }
+            Text("Pengaturan", style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() })
+        }
+        saveError?.let { message ->
+            Text(
+                message,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+        saveStatus?.let { message ->
+            Text(
+                message,
+                modifier = Modifier.testTag("settings-save-status")
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+        ReportGuideSettingsEntry()
+        if (links != null) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Pekerjaan & foto", style = MaterialTheme.typography.titleMedium)
+                    Text("Atur identitas petugas dan pekerjaan berulang di profil.")
+                    OutlinedButton(onClick = links.openProfile, enabled = !saving,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings-profile")) {
+                        Text("Profil & preset")
+                    }
+                    Text("Watermark ini untuk foto biasa. Setiap laporan punya pengaturan sendiri.")
+                    OutlinedButton(onClick = links.openWatermark, enabled = !saving,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings-watermark")) {
+                        Text("Atur watermark foto biasa")
+                    }
+                    Text("Desain, grid dan identitas laporan bisa diubah saat mengatur laporan.",
+                        style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        // The legacy harness still exercises its own form; these defaults do not
+        // apply to professional work presets or camera/gallery reports.
+        if (links == null) Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Nama petugas default", style = MaterialTheme.typography.titleMedium)
                 Text("Dipakai untuk mengisi laporan baru dan tetap dapat diubah pada setiap laporan.")
@@ -106,20 +161,6 @@ internal fun AppSettingsScreen(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("default-staff-name"),
                 )
-                saveError?.let { message ->
-                    Text(
-                        message,
-                        color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                }
-                saveStatus?.let { message ->
-                    Text(
-                        message,
-                        modifier = Modifier.testTag("settings-save-status")
-                            .semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                }
                 Button(
                     onClick = { onSaveDefaultStaffName(staffName) },
                     enabled = !saving && staffName.trim() != defaultStaffName,
@@ -131,7 +172,7 @@ internal fun AppSettingsScreen(
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Kualitas gambar PDF", style = MaterialTheme.typography.titleMedium)
-                Text("Mengatur batas sisi panjang foto pada ekspor baru. Foto asli tidak diubah; ekspor yang sudah antre memakai kualitas saat dijadwalkan.")
+                Text("Default untuk laporan tanpa pilihan kualitas sendiri. Jika kualitas sudah diatur di laporan, pilihan laporan yang dipakai. Foto asli dan ekspor yang sudah antre tidak berubah.")
                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     PdfImageQuality.values().forEach { quality ->
                         val selected = defaultPdfImageQuality == quality
@@ -188,7 +229,7 @@ internal fun AppSettingsScreen(
                 }
             }
         }
-        Card(Modifier.fillMaxWidth()) {
+        if (links == null) Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Watermark default laporan baru", style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -254,7 +295,7 @@ internal fun AppSettingsScreen(
                 ) { Text(if (saving) "Menyimpan…" else "Simpan preferensi watermark") }
             }
         }
-        Card(Modifier.fillMaxWidth()) {
+        if (links == null) Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Watermark foto dan lokasi", style = MaterialTheme.typography.titleMedium)
                 Text("Preferensi watermark dan penggunaan lokasi diatur per laporan. Lokasi bersifat opsional.")
@@ -267,19 +308,25 @@ internal fun AppSettingsScreen(
                 } else {
                     Text("Buat atau pilih laporan aktif untuk mengatur watermark fotonya.")
                 }
-                VerifyPhotoSealButton()
             }
         }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Bantuan penggunaan", style = MaterialTheme.typography.titleMedium)
-                Text("Pilih template, buat laporan, ambil foto, periksa pratinjau, lalu ekspor PDF.")
+                Text("Privasi & penyimpanan", style = MaterialTheme.typography.titleMedium)
+                Text("Foto dan laporan disimpan di perangkat. Lokasi bersifat opsional. Periksa isi sebelum membagikan file.")
+                VerifyPhotoSealButton()
+            }
+        }
+        if (links != null) Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp)) {
+                links.backup()
             }
         }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Tentang FotoLapor", style = MaterialTheme.typography.titleMedium)
                 Text("Kamera dokumentasi kerja dengan laporan yang disimpan secara lokal.")
+                Text("Bahasa aplikasi: Indonesia", style = MaterialTheme.typography.bodySmall)
             }
         }
     }

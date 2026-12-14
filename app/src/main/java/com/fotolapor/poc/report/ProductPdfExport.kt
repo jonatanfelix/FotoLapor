@@ -86,6 +86,17 @@ internal data class ProductPdfExportSnapshot(
             require(plannedPhotoIds.toHashSet() == expectedIdSet) {
                 "Layout must place every report photo at least once and cannot introduce unknown photos."
             }
+            if (preview.autoLaporJson.isNotEmpty()) {
+                val sourcesById = sources.associateBy(PhotoEntity::id)
+                require(plannedPhotoIds.size == expectedIds.size && plan.pages.all { page ->
+                    page.elements.filterIsInstance<LayoutElement.Photo>().all { element ->
+                        val actual = element.photo
+                        val frozen = sourcesById.getValue(actual.id)
+                        actual.caption == frozen.caption.orEmpty() && actual.sourceCategoryId == frozen.categoryId &&
+                            actual.pairId == frozen.pairId && actual.placement == preview.photoPlacements[actual.id]
+                    }
+                }) { "AutoLapor must preserve every photo, caption, stage and pair exactly once." }
+            }
             val footer = plan.pages.first().footer
             require(plan.pages.all { page ->
                 page.widthPoints.isFinite() && page.heightPoints.isFinite() &&
@@ -182,7 +193,15 @@ suspend fun validateCurrentRevision(
                 exportContext.ensureActive()
                 val photo = photosById[layoutPhoto.id]
                     ?: throw IOException("Photo source is missing from the frozen export snapshot.")
-                photoRepository.exportBitmapForPdf(photo, maxImageEdgePixels)
+                val quality = snapshot.previewSnapshot.autoQuality
+                if (quality == null) {
+                    photoRepository.exportBitmapForPdf(photo, maxImageEdgePixels)
+                } else {
+                    // Read the verified historical pixels first. Power-of-two decoding alone
+                    // makes two quality settings identical for many sealed camera images.
+                    val source = photoRepository.exportBitmapForPdf(photo, PdfImageQuality.HIGH.maxImageEdgePixels)
+                    quality.forSessionPdf(source)
+                }
             }
             exportContext.ensureActive()
             if (!result.file.isFile || result.file != destination ||
@@ -237,7 +256,7 @@ suspend fun validateCurrentRevision(
         templateId == preview.templateId &&
         templateSchemaVersion == preview.templateSchemaVersion &&
         templateContentRevision == preview.templateContentRevision &&
-        templateDefinitionSha256 == preview.templateDefinitionSha256
+        templateDefinitionSha256 == preview.templateDefinitionSha256 && autoLaporJson == preview.autoLaporJson
 
     private fun samePhotoInputs(current: List<PhotoEntity>, frozen: List<PhotoEntity>): Boolean =
         current.size == frozen.size && current.indices.all { index ->
@@ -251,7 +270,8 @@ suspend fun validateCurrentRevision(
                 left.importedAtEpochMs == right.importedAtEpochMs &&
                 left.orientationDegrees == right.orientationDegrees &&
                 left.sortOrder == right.sortOrder && left.categoryId == right.categoryId &&
-                left.caption == right.caption && left.layoutPlacementJson == right.layoutPlacementJson &&
+                left.caption == right.caption && left.pairId == right.pairId &&
+                left.layoutPlacementJson == right.layoutPlacementJson &&
                 left.latitude == right.latitude && left.longitude == right.longitude &&
                 left.locationSource == right.locationSource
         }

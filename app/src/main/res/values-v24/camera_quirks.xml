@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- On API 24 a legacy camera can return unrotated pixels and undefined EXIF.
+         Let CameraX crop in sensor coordinates and write the requested orientation
+         before delivering the JPEG. No app-level rewrite of captured originals.
+         Recheck this CameraX 1.6.2 class name whenever upgrading camera-core. -->
+    <string-array name="fotolapor_camera_quirks" translatable="false">
+        <item>androidx.camera.core.internal.compat.quirk.ImageCaptureRotationOptionQuirk</item>
+    </string-array>
+</resources>

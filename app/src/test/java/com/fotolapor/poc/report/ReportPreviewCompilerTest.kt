@@ -31,6 +31,26 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReportPreviewCompilerTest {
+    @Test fun cameraFirstReportDoesNotAskForOptionalFieldsButKeepsEvidenceAndMissingPhotoWarnings() {
+        val general = BuiltInTemplates.all.single { it.id == "builtin.general" }
+        val normal = report(template = general, location = null)
+        val quick = normal.copy(projectId = "documentation-v1")
+        val photos = listOf(photo("one"))
+        val legacyWarnings = compile(normal, photos).warnings.map { it.id }
+        assertTrue(legacyWarnings.contains("missing-location"))
+        assertTrue(legacyWarnings.contains("missing-report-note"))
+        assertTrue(compile(quick, photos).warnings.isEmpty())
+        assertTrue(compile(quick, emptyList()).warnings.any { it.id == "no-photos" })
+        val broken = ReportPreviewCompiler.compile(
+            report = quick,
+            orderedPhotos = photos,
+            photoWatermarkConfig = ReportPhotoWatermarkConfigV1(),
+            photoPlacements = mapOf("one" to PhotoPlacementV1.DEFAULT),
+            evidenceStates = mapOf("one" to "BROKEN"),
+        )
+        assertTrue(broken.warnings.any { it.id == "evidence-broken" })
+    }
+
     @Test fun allCatalogTemplatesKeepTheirCanonicalBlocksAfterEditingAndReloading() {
         val directory = Files.createTempDirectory("catalog-duplicate").toFile()
         try {
@@ -672,6 +692,65 @@ class ReportPreviewCompilerTest {
             assertTrue(planText(latestPreview).contains("Updated template text"))
         } finally {
             directory.deleteRecursively()
+        }
+    }
+
+    @Test fun historicalGenericPinsCompileWithoutChangingTheTemplateOrDroppingPhotos() {
+        val pins = BuiltInTemplates.allRevisions.filter { it.layoutId == "generic" }
+        assertEquals(9, pins.size)
+        for (pin in pins) {
+            val draft = report(template = pin)
+            val label = "${pin.id} r${pin.contentRevision}"
+            for (count in listOf(0, 1, 5, 10)) {
+                val input = List(count) { i ->
+                    photo("old-$i", category = pin.photoCategoryIds[i % pin.photoCategoryIds.size], order = i)
+                }
+                val compiled = compile(draft, input)
+                assertNull(label, compiled.blockingError)
+                assertEquals(label, pin.sha256, compiled.snapshot.templateDefinitionSha256)
+                assertEquals(label, pin.canonicalDefinition, compiled.snapshot.canonicalDefinition)
+                val plan = requireNotNull(compiled.plan)
+                val placed = plan.pages.flatMap { it.elements.filterIsInstance<LayoutElement.Photo>() }
+                assertEquals(label, input.map { it.id }, placed.map { it.photo.id })
+                assertEquals(label, input.map { it.caption }, placed.map { it.photo.caption })
+                assertTrue(label, plan.unplacedPhotoIds.isEmpty())
+            }
+        }
+    }
+
+    @Test fun historicalGenericAcShowsAnUncategorizedPhotoExactlyOnce() {
+        val ac = BuiltInTemplates.allRevisions.single { it.id == "builtin.ac" && it.contentRevision == 2 }
+        val input = listOf(photo("before", "BEFORE"), photo("unknown", null, order = 1))
+        val compiled = compile(report(template = ac), input)
+        assertNull(compiled.blockingError)
+        val warning = compiled.warnings.single { it.id == "unmapped-photos" }
+        assertEquals(listOf("unknown"), warning.photoIds)
+        assertTrue(warning.message.contains("dalam daftar"))
+        assertFalse(planText(compiled).contains("Foto belum terpetakan"))
+        val images = requireNotNull(compiled.plan).pages.flatMap { it.elements.filterIsInstance<LayoutElement.Photo>() }
+        assertEquals(input.map { it.id }, images.map { it.photo.id })
+    }
+
+    @Test fun historicalCleaningPreservesPairsAndListsUncategorizedPhotosAfterTheWarningHeading() {
+        val pins = BuiltInTemplates.allRevisions.filter { it.layoutId in setOf("cleaning-v2", "cleaning-v3") }
+        assertEquals(2, pins.size)
+        for (pin in pins) {
+            val input = listOf(
+                photo("before", "BEFORE").copy(pairId = "pair-1"),
+                photo("after", "AFTER", order = 1).copy(pairId = "pair-1"),
+                photo("unknown", null, order = 2),
+            )
+            val compiled = compile(report(template = pin), input)
+            assertNull(pin.layoutId, compiled.blockingError)
+            assertEquals(listOf("unknown"), compiled.warnings.single { it.id == "unmapped-photos" }.photoIds)
+            val order = requireNotNull(compiled.plan).pages.flatMap { it.elements }.mapNotNull { element ->
+                when (element) {
+                    is LayoutElement.Photo -> element.photo.id
+                    is LayoutElement.Text -> element.text.takeIf { it == "Foto belum terpetakan" }
+                    else -> null
+                }
+            }
+            assertEquals(pin.layoutId, listOf("before", "after", "Foto belum terpetakan", "unknown"), order)
         }
     }
 
